@@ -1,6 +1,6 @@
 # SDK test build: post-quantum keys (ML-DSA-44, "dilithium")
 
-*3 December 2026 · branch `pq/dilithium` of the SDK (from main 8fa6542; not published yet) · builds on a separate build machine in `~/pq-work` only*
+*3 December 2026 · branch [`pq/dilithium`](https://github.com/ilubxrp589/xrpl-sdk/tree/pq/dilithium) of the SDK (from main 8fa6542; public, not merged) · builds on a separate build machine in `~/pq-work` only*
 
 **Goal.** The SDK can make, encode, sign and verify with XRPL post-quantum keys exactly as XRPLF's reference does (rippled `xrplf/quantum` @ee54310ad4, xrpl.js `xrplf/quantum` @15368c0b5f), proven four ways before anyone calls it done.
 

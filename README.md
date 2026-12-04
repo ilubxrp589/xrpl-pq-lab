@@ -35,7 +35,7 @@ Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
 
 ## Status
 
-- The Rust implementation lives on a test branch of the Halcyon XRPL Rust SDK and is not published yet.
+- The Rust implementation is on the [`pq/dilithium`](https://github.com/ilubxrp589/xrpl-sdk/tree/pq/dilithium) branch of [ilubxrp589/xrpl-sdk](https://github.com/ilubxrp589/xrpl-sdk), behind the opt-in `pq` cargo feature. It is a test branch: not merged into `main` and not released on crates.io. Start with `crates/xrpl-core/src/crypto/dilithium.rs` and the tests `crates/xrpl-core/tests/dilithium*.rs`.
 - Nothing here is a mainnet plan. `Quantum` is not in any `xrpld` release, and XRPLF says AlphaNet is not a mainnet plan or a date.
 - `ml-dsa` 0.1.2 has not been independently audited. This is test work, not production cryptography.
 
