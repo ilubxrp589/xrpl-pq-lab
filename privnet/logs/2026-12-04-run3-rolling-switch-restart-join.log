@@ -1,0 +1,108 @@
+keys: n1s n9LBuBo3… (52 chars), n1d pfAAZLiF… (1799 chars), n2s n9MiV96G… (52 chars), n2d p9g8RF1Q… (1799 chars), n3s n9LBNCfy… (52 chars), n3d p3BzozEY… (1799 chars)
+== A. three secp256k1 validators from one genesis ledger
+   xrpld xrpld version 0.0.0-dev+ee54310
+   sockets at start (expect only 127.0.0.1):
+     tcp   LISTEN    0      4096                                 127.0.0.1:15913                  0.0.0.0:*     users:(("xrpld-main",pid=2411916,fd=20))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15923                  0.0.0.0:*     users:(("xrpld-main",pid=2411916,fd=21))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15933                  0.0.0.0:*     users:(("xrpld-main",pid=2411916,fd=23))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15912                  0.0.0.0:*     users:(("xrpld-main",pid=2411897,fd=20))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15922                  0.0.0.0:*     users:(("xrpld-main",pid=2411897,fd=21))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15932                  0.0.0.0:*     users:(("xrpld-main",pid=2411897,fd=23))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15911                  0.0.0.0:*     users:(("xrpld-main",pid=2411878,fd=20))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15921                  0.0.0.0:*     users:(("xrpld-main",pid=2411878,fd=21))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15931                  0.0.0.0:*     users:(("xrpld-main",pid=2411878,fd=23))  
+   n1: proposing, 2 peers, validated 5 (46s)
+   n2: proposing, 1 peers, validated 5 (1s)
+   n3: proposing, 1 peers, validated 5 (1s)
+   Quantum enabled in the validated ledger: True
+== B. rolling switch to Dilithium validator keys
+   n1: proposing, 1 peers, validated 8 (35s)
+   -> B1 (switch n1 while a secp256k1 validator is still up): ok
+   n2: proposing, 1 peers, validated 11 (115s)
+   -> B2 (switch n2 while a secp256k1 validator is still up): ok
+   n3: TIMEOUT at proposing, 1 peers, validated 0
+     n3 log: 7 x 'Dilithium key before featureQuantum', 12 x 'Proposal: malformed', 0 x 'Unsupported public key type'
+   -> B3 (switch n3 last, no [features]): stuck
+   n3: proposing, 1 peers, validated 21 (34s)
+   -> B3f (switch n3 last, with [features] Quantum): ok
+== C. record 20 validated ledgers of the all-Dilithium network
+  [start] n1:proposing/peers 2/val 21  n2:proposing/peers 1/val 21  n3:proposing/peers 1/val 21
+....................
+  [end] n1:proposing/peers 2/val 32  n2:proposing/peers 1/val 32  n3:proposing/peers 1/val 32
+  ok    n1: network_id 24199
+  ok    n1: server_state proposing (a validator taking part in consensus)
+  ok    n1: 2 peers (the other two only)
+  ok    n1: Quantum enabled
+  ok    n1: its validator key is a 1799-char Dilithium node key (n1d)
+  ok    n1: trusts all 6 listed keys
+  FAIL  n1: its peer identity (pubkey_node) is a Dilithium key too (52 chars, 'n…')
+  ok    n2: network_id 24199
+  ok    n2: server_state proposing (a validator taking part in consensus)
+  FAIL  n2: 1 peers (the other two only)
+  ok    n2: Quantum enabled
+  ok    n2: its validator key is a 1799-char Dilithium node key (n2d)
+  ok    n2: trusts all 6 listed keys
+  FAIL  n2: its peer identity (pubkey_node) is a Dilithium key too (52 chars, 'n…')
+  ok    n3: network_id 24199
+  ok    n3: server_state proposing (a validator taking part in consensus)
+  FAIL  n3: 1 peers (the other two only)
+  ok    n3: Quantum enabled
+  ok    n3: its validator key is a 1799-char Dilithium node key (n3d)
+  ok    n3: trusts all 6 listed keys
+  FAIL  n3: its peer identity (pubkey_node) is a Dilithium key too (52 chars, 'n…')
+  ok    20 ledgers closed and validated while recording (wanted 20)
+  FAIL  10 ledgers carry a validation from each of n1d, n2d, n3d
+  ok    all 32 validations are from n1d, n2d, n3d
+  ok    every validation signature is exactly 2420 bytes
+  ok    every validation carries our network_id
+  ok    for each ledger, all validations name the same ledger hash
+
+FAIL: 32 validations over 11 ledgers, 0 manifests → ~/pq-work/privnet/privnet-capture-2026-12-04.json
+   sockets at the end of C:
+     tcp   LISTEN    0      4096                                 127.0.0.1:15913                  0.0.0.0:*     users:(("xrpld-main",pid=2427960,fd=20))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15923                  0.0.0.0:*     users:(("xrpld-main",pid=2427960,fd=21))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15933                  0.0.0.0:*     users:(("xrpld-main",pid=2427960,fd=23))  
+     tcp   ESTAB     0      0                                    127.0.0.1:51280                127.0.0.1:15911 users:(("xrpld-main",pid=2427960,fd=22))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15912                  0.0.0.0:*     users:(("xrpld-main",pid=2415840,fd=20))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15922                  0.0.0.0:*     users:(("xrpld-main",pid=2415840,fd=21))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15932                  0.0.0.0:*     users:(("xrpld-main",pid=2415840,fd=23))  
+     tcp   ESTAB     0      0                                    127.0.0.1:52108                127.0.0.1:15911 users:(("xrpld-main",pid=2415840,fd=22))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15911                  0.0.0.0:*     users:(("xrpld-main",pid=2414044,fd=20))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15921                  0.0.0.0:*     users:(("xrpld-main",pid=2414044,fd=21))  
+     tcp   LISTEN    0      4096                                 127.0.0.1:15931                  0.0.0.0:*     users:(("xrpld-main",pid=2414044,fd=23))  
+     tcp   ESTAB     0      0                                    127.0.0.1:15911                127.0.0.1:52108 users:(("xrpld-main",pid=2414044,fd=22))  
+     tcp   ESTAB     0      0                                    127.0.0.1:15911                127.0.0.1:51280 users:(("xrpld-main",pid=2414044,fd=24))  
+== D. full restart of the all-Dilithium network: all three stop, then start together
+   n1: proposing, 1 peers, validated 35 (44s)
+   -> D1 (full restart, n1 with --load, no [features]): ok
+   n2: proposing, 1 peers, validated 41 (21s)
+   -> D2 (full restart, n2 with --load, no [features]): ok
+   n3: proposing, 1 peers, validated 41 (1s)
+   -> D3 (full restart, n3 with --load, no [features]): ok
+   n1: proposing, 2 peers, validated 42 (29s)
+   -> D1f (full restart, n1 with --load, with [features] Quantum): ok
+   n2: proposing, 1 peers, validated 42 (1s)
+   -> D2f (full restart, n2 with --load, with [features] Quantum): ok
+   n3: proposing, 1 peers, validated 42 (1s)
+   -> D3f (full restart, n3 with --load, with [features] Quantum): ok
+== E. a brand-new tracking node (n4, empty database, no validator key) joins
+   n4: TIMEOUT at connected, 1 peers, validated 0
+     n4 log: 150 x 'Dilithium key before featureQuantum', 153 x 'Proposal: malformed', 0 x 'Unsupported public key type'
+   -> E (brand-new tracking node n4, no [features]): stuck
+   n4: full, 1 peers, validated 96 (6s)
+   -> Ef (brand-new tracking node n4, with [features] Quantum): ok
+== Results
+B1=ok | switch n1 while a secp256k1 validator is still up
+B2=ok | switch n2 while a secp256k1 validator is still up
+B3f=ok | switch n3 last, with [features] Quantum
+B3=stuck | switch n3 last, no [features]
+D1f=ok | full restart, n1 with --load, with [features] Quantum
+D1=ok | full restart, n1 with --load, no [features]
+D2f=ok | full restart, n2 with --load, with [features] Quantum
+D2=ok | full restart, n2 with --load, no [features]
+D3f=ok | full restart, n3 with --load, with [features] Quantum
+D3=ok | full restart, n3 with --load, no [features]
+Ef=ok | brand-new tracking node n4, with [features] Quantum
+E=stuck | brand-new tracking node n4, no [features]
+all xrpld stopped
+exit=1

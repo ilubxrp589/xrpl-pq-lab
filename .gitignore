@@ -8,3 +8,4 @@ __pycache__/
 /outreach/
 /tools/
 post-quantum-plan.*
+/validator-tests/

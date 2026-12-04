@@ -1,0 +1,212 @@
+# A private network of post-quantum validators: full log (2026-12-04)
+
+**Goal.** XRPLF ran ML-DSA-44 ("dilithium") on its AlphaNet validators, then moved them back to secp256k1; UOV comes next. We wanted to:
+- watch a network of XRPLF's own server signing **every validation and proposal with ML-DSA-44**;
+- record those messages;
+- learn what it takes to start, restart and join such a network;
+- give our own Rust validator engine real post-quantum traffic to check.
+
+This file logs everything: setup, every run in order (the failed ones too), what we found, our mistakes, the data, and how to reproduce it.
+
+- **Summary of the findings:** [`results-2026-12-04.md`](results-2026-12-04.md).
+- **Scripts:** [`run.sh`](run.sh) (the network) and [`capture.cjs`](capture.cjs) (records it).
+- **Our engine's side of it** (the code that checks these signatures): branch [`pq/verify-dilithium`](https://github.com/ilubxrp589/xrpl-validator/tree/pq/verify-dilithium) of our validator, with its own full log in `docs/post-quantum/dilithium-2026-12-04.md`.
+
+## Setup
+
+| | |
+|---|---|
+| Server | XRPLF `xrpld`, branch `xrplf/quantum` @`ee54310ad4`: the referee binary from [`../referee/results-2026-12-03.md`](../referee/results-2026-12-03.md) (`xrpld version 0.0.0-dev+ee54310`, sha256 `f2c91c6b…3613`) |
+| Machine | one separate build machine, 12 threads, 15 GB RAM, shared with other services; nodes run under `nice` |
+| Nodes | n1–n3 validators (n4: a non-validating node for one test). Ports: peer 15911–15914, admin JSON-RPC 15921–15924, admin WebSocket 15931–15934, all bound to **127.0.0.1** |
+| Isolation | `[peer_private] 1`. `[ips_fixed]` lists only the other local nodes, so xrpld never falls back to its public bootstrap hubs (`OverlayImpl.cpp:549-551` uses `[ips_fixed]` when `[ips]` is empty). Its own `[network_id]` 24199. Every socket the nodes opened was recorded before and after each run: **127.0.0.1 only, every time** |
+| Keys | throwaway: made by xrpld itself (`validation_create`, `key_type` secp256k1 or dilithium) on a standalone copy. Seeds stay on the build machine; no file here has one |
+| Trust | every node lists all six keys (3 secp256k1 + 3 ML-DSA-44) in `[validators]` and runs with `--quorum 2`, so consensus holds while one node restarts |
+| Amendment | `[amendments]` votes `Quantum` (ID `8BDE7A46…390B`) up, so `--start` puts it in the genesis ledger |
+
+A node's config, as `run.sh` writes it (seed redacted):
+
+```ini
+[server]
+port_peer
+port_rpc
+port_ws
+[port_peer]
+port = 15911
+ip = 127.0.0.1
+protocol = peer
+[port_rpc]
+port = 15921
+ip = 127.0.0.1
+admin = 127.0.0.1
+protocol = http
+[port_ws]
+port = 15931
+ip = 127.0.0.1
+admin = 127.0.0.1
+protocol = ws
+[network_id]
+24199
+[peer_private]
+1
+[ips_fixed]
+127.0.0.1 15912
+127.0.0.1 15913
+127.0.0.1 15914
+[node_size]
+tiny
+[validator_key_type]
+dilithium              # or secp256k1
+[validation_seed]
+s…                     # redacted (throwaway)
+[validators]
+n9…  (×3 secp256k1)
+p…   (×3 ML-DSA-44, 1799 characters each)
+[features]
+Quantum                # only where the log says "with [features] Quantum"
+[amendments]
+8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B Quantum
+[ssl_verify]
+0
+```
+
+## The runs, in order (UTC)
+
+### Run 1, 16:53: a brand-new network, all three validators on ML-DSA-44 keys — **never formed**
+
+Three fresh nodes, each with an ML-DSA-44 validator key, all started from one genesis ledger (`--start`).
+
+- They stayed `disconnected` with 0 peers for 6 minutes, and every connection failed at the peer handshake:
+  ```
+  Peer:DBG [002] Peer 127.0.0.1:34102 fails handshake (Unsupported public key type)
+  ```
+- **Why:**
+  - On this branch, `[validator_key_type] dilithium` also makes a fresh node's own **peer identity** an ML-DSA-44 key. Each node's `server_info.pubkey_node` was a 1799-character `p…` key.
+  - A node accepts an ML-DSA-44 peer identity only once `Quantum` is enabled in its *validated* rules (`Handshake.cpp:288-300`).
+  - A brand-new network has no validated ledger yet, so every node refused every other.
+- Sockets: only the 127.0.0.1 listeners; nothing outbound.
+- The full debug log of this run was not kept: run 2 reused the folder. The lines above are from the run's console output in our session.
+
+### Run 2, 17:01: start on secp256k1, then switch validators to ML-DSA-44 one at a time — the last one stuck
+
+This is the route AlphaNet took (secp256k1 keys first, then a switch).
+
+- **A.** Three secp256k1 validators from one genesis ledger: validating within 45 s, `Quantum` enabled in the validated ledger.
+- **B.** n1, then n2, were restarted on ML-DSA-44 keys. Both rejoined and validated (35 s, 85 s).
+- **n3**, restarted last, never validated a ledger in 300 s. Its log:
+  ```
+  Protocol:WRN [… Public Key: n94n1CLk…] Proposal: malformed
+  ```
+  (12 of these), plus 7 × "Dilithium key before featureQuantum".
+- **Why:**
+  - A node that has just restarted has no validated ledger.
+  - It then judges keys by `Rules(config().features)` (`LedgerMaster.cpp:1606-1615`), where `Quantum` is off.
+  - So it drops Dilithium validations (`PeerImp.cpp:2532-2537`) and calls Dilithium proposals malformed (`PeerImp.cpp:1939-1948`).
+  - Once no secp256k1 validator is left, it cannot reach a quorum, so it never gets the validated ledger it would need.
+  - n1 and n2 got through only because a secp256k1 validator was still running.
+
+### Run 3, 17:10–17:22: the whole experiment — [log](logs/2026-12-04-run3-rolling-switch-restart-join.log)
+
+| Step | Result |
+|---|---|
+| A. 3 secp256k1 validators, one genesis ledger | validating; `Quantum` enabled |
+| B1, B2. switch n1, n2 to ML-DSA-44 (a secp256k1 validator still up) | both rejoin |
+| B3. switch n3 last, **no** `[features]` | **stuck** (7 × "Dilithium key before featureQuantum", 12 × "Proposal: malformed") |
+| B3′. the same, **with** `[features] Quantum` | rejoined in 34 s |
+| C. record the all-ML-DSA-44 network | 11 validated ledgers, 32 validations, all 2420-byte signatures and 1799-character keys → [`privnet-capture-2026-12-04.json`](privnet-capture-2026-12-04.json) |
+| D. stop all three, start together with `--load`, **no** `[features]` | came back |
+| D′. the same with `[features] Quantum` | came back |
+| E. a brand-new **non-validating** node n4 (empty database) joins, **no** `[features]` | **stuck** at `connected` (150 × "Dilithium key before featureQuantum") |
+| E′. the same with `[features] Quantum` | synced (`full`) in 6 s |
+
+My recorder (`capture.cjs`) failed three of its own checks here. All three were wrong expectations, fixed in later runs:
+- **Peer identity:** it expected the peer identity to change with the validator key. A node keeps the identity it was first given; only a fresh node gets an ML-DSA-44 one.
+- **Peer count:** it expected 2 peers each. n2 and n3 only ever connected through n1.
+- **Ledger count:** it counted `ledgerClosed` events as validated ledgers.
+
+### Run 4, ~18:05–18:14: our engine joins as a listen-only peer — first try failed — [log](logs/2026-12-04-run4-listener-first-try.log)
+
+The listener is our validator engine's own peer code (`examples/pq_peer_listen.rs` on the branch above).
+
+- **The listener crashed before connecting.** rustls had no process-wide crypto provider: `NodeIdentity::generate()` builds rustls configs, and the engine installs the provider elsewhere. Fixed with one line.
+- **The recorder stopped too early.** n1 was catching up and replayed `ledgerClosed` events in a burst, so it stopped after 1–2 validated ledgers. It now waits for `server_info.validated_ledger.seq` to advance.
+- **That run overwrote the build machine's copy of run 3's recording.** The original was safe elsewhere and has been put back. Since then every run writes new, time-stamped files.
+
+### Run 5, ~18:15–18:22: the listener on the switched network — **PASS** — [log](logs/2026-12-04-run5-listener-rolling-network.log)
+
+The network was rebuilt as in run 3 (A, B, B′). The engine connected to n1 through its own handshake; n1's peer identity was still secp256k1. In 60 s it checked:
+
+| From | Proposals | Validations |
+|---|---|---|
+| ML-DSA-44 validator 795B086D… | 20 Valid | 20 Valid |
+| ML-DSA-44 validator 7B955FA1… | 20 Valid | 20 Valid |
+| ML-DSA-44 validator DDFC8FBD… | 22 Valid | 20 Valid |
+
+- A one-byte forgery of each kind: Invalid.
+- Data: [`pq-peer-capture-2026-12-04-1314.json`](pq-peer-capture-2026-12-04-1314.json) (62 proposals, 60 validations, as received) and [`privnet-capture-2026-12-04-1314.json`](privnet-capture-2026-12-04-1314.json) (29 validations over 10 ledgers, from xrpld's validations stream).
+
+### Run 6, ~19:10–19:19: a brand-new all-ML-DSA-44 network **with `[features] Quantum`** — **formed**; the engine checks an ML-DSA-44 peer identity — [log](logs/2026-12-04-run6-fresh-network-pq-identities.log)
+
+The same as run 1, plus `[features] Quantum` in every config.
+
+- **It formed:** all three proposing and validating within 45 s.
+- **Every node is post-quantum end to end:** its peer identity (`pubkey_node`) *and* its validator key are 1799-character `p…` ML-DSA-44 keys.
+- **The recording:** 10 validated ledgers, 30 validations, and every ledger has all three → [`privnet-capture-fresh-2026-12-04-1417.json`](privnet-capture-fresh-2026-12-04-1417.json).
+
+The engine's listener, against a node whose own identity is ML-DSA-44:
+
+| Setting | Result |
+|---|---|
+| `Quantum` off | refused at the handshake: `HandshakeFailed("ML-DSA-44 (dilithium) node identity before Quantum")`, as xrpld itself refuses |
+| `Quantum` on | connected; the peer's 1312-byte identity and its ML-DSA-44 session signature over the TLS shared value verified; 60 proposals + 60 validations from the 3 validators, **all Valid**; forgeries Invalid → [`pq-peer-capture-fresh-2026-12-04-1414.json`](pq-peer-capture-fresh-2026-12-04-1414.json) |
+
+## What we learned about running a post-quantum network (XRPLF `xrplf/quantum` @ee54310ad4)
+
+1. **Before a node has a validated ledger, `[features]` is the whole story.**
+   - Until then a node judges keys by `Rules(config().features)` (`LedgerMaster.cpp:1606-1615`).
+   - Without `[features] Quantum`, it refuses Dilithium peer identities, validations, proposals, manifests and lists.
+   - A node with `[features] Quantum` (runs 3 B3′/D′/E′, run 6) or a validated ledger in its database (`--load`, run 3 D) is fine.
+2. **What fails:**
+   - A brand-new all-Dilithium network never forms (run 1).
+   - The last validator to switch can't rejoin (runs 2, 3 B3).
+   - A brand-new node can't sync (run 3 E), and neither can one restarted without `--load` (run 3 B3).
+3. **On a real network (our reading, not tested at that scale):**
+   - Once more than about 20% of the trusted validators sign with Dilithium, the rest can't reach the 80% quorum.
+   - At that point a new or freshly restarted node with no validated ledger and no `[features] Quantum` would hang on its first sync.
+   - A rollout would want `[features] Quantum` in every node's config once the amendment is active, or another way to seed the validated rules.
+   - We don't know how AlphaNet handled this. Its validators switched on a network that already had validated ledgers, which is our runs 2 and 3 B1/B2.
+4. **Peer identities persist.**
+   - `[validator_key_type]` sets the key type of a node's peer identity only when the identity is first created (`NodeIdentity.cpp:44-67`, stored in the node's wallet database).
+   - Switching an existing node changes its validator key, not its identity.
+5. **Smaller details:**
+   - xrpld also signs partial validations with ML-DSA-44 (flags 0x80000000). They verify but never count toward quorum.
+   - The validations stream gives `ledger_index` as a string under API v1.
+   - `[peer_private] 1` nodes accept inbound peers from 127.0.0.1: the per-address limit applies only to public addresses, and 127.0.0.1 counts as a fixed peer (`Logic.h:258-300`).
+
+## The data
+
+| File | What | No secrets because |
+|---|---|---|
+| `privnet-capture-2026-12-04.json` | run 3: 32 validations (hex, as signed), 20 validated ledger headers' hashes, server_info snapshots, results of B–E | keys are public keys only |
+| `privnet-capture-2026-12-04-1314.json`, `pq-peer-capture-2026-12-04-1314.json` | run 5 | same |
+| `privnet-capture-fresh-2026-12-04-1417.json`, `pq-peer-capture-fresh-2026-12-04-1414.json` | run 6 | same |
+| `logs/` | console logs of runs 3–6, with the build machine's name and home path removed | — |
+
+Each validation in the captures is the full signed `STValidation` (the stream's `data` field). Anyone can verify one: the message is SHA-512Half(`VAL\0` ‖ the blob without its `Signature` field), with pure ML-DSA-44 and an empty context (`STValidation.cpp:130`, `PublicKey.cpp:253-273`).
+
+## How to reproduce
+
+1. Build XRPLF's `xrpld` from `xrplf/quantum` @`ee54310ad4`. The build notes, including the three fixes the build needed, are in [`../referee/results-2026-12-03.md`](../referee/results-2026-12-03.md).
+2. Copy `run.sh` and `capture.cjs` to `~/pq-work/privnet/`. `capture.cjs` needs Node and the `ws` package (we used the one inside an xrpl.js checkout; set `XJS` to it).
+3. Run one of:
+   ```sh
+   bash ~/pq-work/privnet/run.sh 10                # rolling switch + restart + join experiments (runs 2–3)
+   SKIP_DE=1 LISTEN='<listener command>' bash ~/pq-work/privnet/run.sh 10   # stops after recording, runs a listener (run 5)
+   MODE=fresh LISTEN='<listener command>' bash ~/pq-work/privnet/run.sh 10  # brand-new all-ML-DSA-44 network (run 6)
+   ```
+   It refuses to start if any of its ports is taken, never leaves xrpld running, and checks that every socket stayed on 127.0.0.1.
+
+## Open questions
+- How AlphaNet bootstraps new nodes while its validators sign with Dilithium: `[features] Quantum`, or something else?
+- Whether XRPLF intends `[features] Quantum` as the answer, or plans another way for a node to learn the rules before its first validated ledger.
+- UOV: we'll run the same experiments once XRPLF posts its findings from the UOV drill on AlphaNet (started 2026-12-04).
