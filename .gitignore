@@ -1,0 +1,10 @@
+# Third-party copies kept only as local evidence (rippled/xrpl.js source, XRPLF discussion text): not ours to republish.
+research/evidence/
+# Rendered copies of the .md files.
+*.pdf
+__pycache__/
+# Internal working notes and tools (kept locally, not published).
+/PLAN.md
+/outreach/
+/tools/
+post-quantum-plan.*

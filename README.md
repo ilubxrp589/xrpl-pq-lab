@@ -1,0 +1,44 @@
+# xrpl-pq-lab
+
+An independent test lab for **post-quantum signatures on the XRP Ledger**.
+
+The XRPL Foundation (XRPLF) is trialling ML-DSA-44 (NIST FIPS 204, called "dilithium" in its code) on its AlphaNet test network, behind the `Quantum` amendment. This lab implements the same thing from scratch in Rust, then checks it against NIST's official vectors, XRPLF's own server (`xrpld`, branch `xrplf/quantum`) and XRPLF's xrpl.js. Every claim here comes with a test that was run and the record of that run.
+
+## Results (3–4 December 2026)
+
+| Check | Result |
+|---|---|
+| NIST ACVP ML-DSA-44 vectors (keyGen 25, sigGen 120, sigVer 60) | 205 / 205 pass |
+| XRPLF's 95 seed → key vectors (`SecretKey_test.cpp`) | 95 / 95 identical |
+| Forgeries: every byte of a signature, key and message flipped in turn | 17,770 / 17,770 rejected |
+| XRPLF's `xrpld` as referee (standalone, offline, `Quantum` on): it accepts payments and a multisign signed by our Rust code, rejects a one-byte forgery, and our code verifies what `xrpld` signs | all checks pass |
+| The same referee run with xrpl.js, plus Rust ⇄ xrpl.js on the same account, both ways | all checks pass |
+| **Live on XRPLF's public AlphaNet** (NetworkID 24100) | 2 / 2 payments validated, tesSUCCESS |
+
+The two AlphaNet payments, each signed with a 1,312-byte ML-DSA-44 key and a 2,420-byte signature:
+
+| Signed by | Transaction | Ledger |
+|---|---|---|
+| our Rust SDK | `1B42FEC9084C1D326603DE1A9EF5AE25DEBD44FD4CA92074CB5D2BA823325C39` | 828741 |
+| xrpl.js (checked by our SDK before submitting) | `AA3DBFE37DDD315C8023F544F24896BA6D8778EEF4717C97808276E45E323B5D` | 828745 |
+
+Explorer: `https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/<hash>`. AlphaNet's public server keeps only about a day of history, so the full public record of both (signed blobs, metadata, ledger headers) is kept in [`referee/alphanet-proof-2026-12-04.json`](referee/alphanet-proof-2026-12-04.json).
+
+Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
+
+## What's here
+
+- [`research/rippled-dilithium-spec.md`](research/rippled-dilithium-spec.md): exactly what XRPLF's code does with ML-DSA-44, byte for byte, with `file:line` citations at pinned commits. It covers which FIPS 204 variant, the key and signature encodings, seed → key derivation, what gets signed on each surface, and where the XLS draft text and the code differ.
+- [`research/rippled-uov-spec.md`](research/rippled-uov-spec.md): the same for XRPLF's draft **UOV** (OV-Ip) work, the next candidate. It has a 46,591-byte key that is published once and then referenced by a 21- or 33-byte ID. That code is still a draft and changing.
+- [`referee/`](referee/): the referee harness (`run.sh`, `referee.py`, `xrpld.cfg`), the xrpl.js driver (`xrpljs_tool.cjs`), the AlphaNet script (`alphanet_proof.py`) and the full request/response transcripts of every run. Throwaway test secrets are redacted; everything needed to check the signatures is kept.
+- [`sdk-test-build/PLAN.md`](sdk-test-build/PLAN.md): the byte rules, the libraries (RustCrypto `ml-dsa` 0.1.2, cross-checked against `fips204` 0.5.0) and the four proofs.
+
+## Status
+
+- The Rust implementation lives on a test branch of the Halcyon XRPL Rust SDK and is not published yet.
+- Nothing here is a mainnet plan. `Quantum` is not in any `xrpld` release, and XRPLF says AlphaNet is not a mainnet plan or a date.
+- `ml-dsa` 0.1.2 has not been independently audited. This is test work, not production cryptography.
+
+## License
+
+MIT, with an attribution requirement: see [LICENSE](LICENSE).

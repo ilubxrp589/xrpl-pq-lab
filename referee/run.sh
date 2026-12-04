@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Proof P4 on the build machine: start the referee xrpld standalone + offline, run the checks, stop it. Never leaves it running.
+#   bash ~/pq-work/referee/run.sh          (copy referee/ to ~/pq-work/referee on the build machine first)
+set -uo pipefail
+R=$HOME/pq-work/referee
+XRPLD=${XRPLD:-$HOME/pq-work/bin/xrpld-quantum-ee54310}
+TOOL=${TOOL:-$HOME/pq-work/sdk-target/release/examples/pq_referee}
+RPC=http://127.0.0.1:15905
+STAMP=$(date +%Y-%m-%d)
+
+ss -ltn | grep -q ':15905 ' && { echo "port 15905 already in use, refusing"; exit 2; }
+rm -rf "$R/db"; mkdir -p "$R/db"; : > "$R/debug.log"
+"$XRPLD" --conf "$R/xrpld.cfg" -a --start > "$R/xrpld-stdout.log" 2>&1 &
+PID=$!
+trap 'kill $PID 2>/dev/null; sleep 3; kill -9 $PID 2>/dev/null; echo "referee xrpld (pid $PID) stopped"' EXIT
+for i in $(seq 1 60); do
+  curl -s -m 2 -d '{"method":"server_info"}' $RPC 2>/dev/null | grep -q '"status" *: *"success"' && break
+  kill -0 $PID 2>/dev/null || { echo "xrpld exited early"; tail -30 "$R/xrpld-stdout.log"; exit 3; }
+  sleep 1
+done
+echo "== xrpld $("$XRPLD" --version 2>/dev/null | head -1), pid $PID"
+echo "== its sockets (expect only the 127.0.0.1:15905 listener, no outbound):"
+ss -tunap 2>/dev/null | grep "pid=$PID," | tee "$R/sockets-${NAME:-transcript}-$STAMP.txt"
+# Optional: LABEL=xrpl.js TOOL="node $R/xrpljs_tool.cjs" runs a–e with xrpl.js; TOOL2/LABEL2 add check x (cross-check).
+NAME=${NAME:-transcript}
+python3 -I "$R/referee.py" --rpc $RPC --tool "$TOOL" --label "${LABEL:-SDK}" --out "$R/$NAME-$STAMP.json" \
+  ${TOOL2:+--tool2 "$TOOL2" --label2 "${LABEL2:-xrpl.js}"}
+rc=$?
+echo "== its sockets after the run:"
+ss -tunap 2>/dev/null | grep "pid=$PID," | tee -a "$R/sockets-${NAME:-transcript}-$STAMP.txt"
+exit $rc

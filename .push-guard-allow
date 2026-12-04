@@ -1,0 +1,6 @@
+# Public test vectors only, never real keys.
+# The well-known standalone genesis seed ("masterpassphrase"), in rippled's own tests.
+snoPBrXtMeMyMHUVTgbuqAfg1SUTb
+# XRPLF xrpl.js fixtures (packages/ripple-keypairs/test/fixtures/dilithium.json, packages/xrpl/test/wallet/dilithium.test.ts).
+ssTzt9thjP4Ss396aTL5kXHN2dCVn
+snVB4iTWYqsWZaj1hkvAy1QzqNbAg
