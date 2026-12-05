@@ -1,0 +1,101 @@
+keys: n1s n9MyJu5R… (52 chars), n1d p9wH6vBQ… (1799 chars), n2s n9MuXfyF… (52 chars), n2d p9zkXC7t… (1799 chars), n3s n9KitX3q… (52 chars), n3d p9dwAFLb… (1799 chars)
+== A. three secp256k1 validators from one genesis ledger
+   xrpld xrpld version 0.0.0-dev+d3b91dc
+   sockets at start (expect only 127.0.0.1):
+   n1: proposing, 2 peers, validated 5 (48s)
+   n2: proposing, 1 peers, validated 5 (1s)
+   n3: proposing, 1 peers, validated 5 (1s)
+   Quantum enabled in the validated ledger: True
+== B. rolling switch to Dilithium validator keys
+   n1: proposing, 1 peers, validated 8 (35s)
+   -> B1 (switch n1 while a secp256k1 validator is still up): ok
+   n2: proposing, 1 peers, validated 9 (84s)
+   -> B2 (switch n2 while a secp256k1 validator is still up): ok
+   n3: TIMEOUT at proposing, 1 peers, validated 0
+     n3 log: 7 x 'Dilithium key before featureQuantum', 11 x 'Proposal: malformed', 0 x 'Unsupported public key type'
+   -> B3 (switch n3 last, no [features]): stuck
+   n3: proposing, 1 peers, validated 19 (34s)
+   -> B3f (switch n3 last, with [features] Quantum): ok
+== C. record 10 validated ledgers of the all-Dilithium network
+  [start] n1:proposing/peers 2/val 19  n2:proposing/peers 1/val 19  n3:proposing/peers 1/val 19
+...................
+  [end] n1:proposing/peers 2/val 29  n2:proposing/peers 1/val 29  n3:proposing/peers 1/val 29
+  ok    n1: network_id 24199
+  ok    n1: server_state proposing (a validator taking part in consensus)
+  ok    n1: 2 peer(s), all local
+  ok    n1: Quantum enabled
+  ok    n1: its validator key is a 1799-char Dilithium node key (n1d)
+  ok    n1: trusts all 6 listed keys
+  info  n1: peer identity (pubkey_node) 52 chars 'n…' (kept from the node's first start; the validator key is separate)
+  ok    n2: network_id 24199
+  ok    n2: server_state proposing (a validator taking part in consensus)
+  ok    n2: 1 peer(s), all local
+  ok    n2: Quantum enabled
+  ok    n2: its validator key is a 1799-char Dilithium node key (n2d)
+  ok    n2: trusts all 6 listed keys
+  info  n2: peer identity (pubkey_node) 52 chars 'n…' (kept from the node's first start; the validator key is separate)
+  ok    n3: network_id 24199
+  ok    n3: server_state proposing (a validator taking part in consensus)
+  ok    n3: 1 peer(s), all local
+  ok    n3: Quantum enabled
+  ok    n3: its validator key is a 1799-char Dilithium node key (n3d)
+  ok    n3: trusts all 6 listed keys
+  info  n3: peer identity (pubkey_node) 52 chars 'n…' (kept from the node's first start; the validator key is separate)
+  ok    10 ledgers validated while recording (19 ledgerClosed events)
+  ok    10 of 10 validated ledgers carry a validation from each of n1d, n2d, n3d
+  ok    all 30 validations are from n1d, n2d, n3d
+  ok    every validation signature is exactly 2420 bytes
+  ok    every validation carries our network_id
+  ok    for each ledger, all validations name the same ledger hash
+PASS: 30 validations over 10 ledgers, 0 manifests → ~/pq-work/privnet/privnet-capture-2026-12-05-0001.json
+   sockets at the end of C:
+== C2. a listen-only peer joins the all-Dilithium network: ~/pq-work/vtest-target/debug/examples/pq_peer_listen --peer 127.0.0.1:15911 --network-id 24199 --secs 60 --out ~/pq-work/privnet/pq-peer-capture-d3b91dc-rolling-2026-12-05-0001.json
+connected to 127.0.0.1:15911 (network 24199) through the engine's handshake; the peer's identity is classic 02CF6393F54A… (33 bytes)
+what arrived in 60 s, as the engine judged it:
+  proposal   ML-DSA-44 A2B78B70AEE7…  Valid       20
+  proposal   ML-DSA-44 D61328398B57…  Valid       20
+  proposal   ML-DSA-44 FF4C97D6C621…  Valid       20
+  validation ML-DSA-44 A2B78B70AEE7…  Valid       20
+  validation ML-DSA-44 D61328398B57…  Valid       20
+  validation ML-DSA-44 FF4C97D6C621…  Valid       20
+  other messages: {"GetLedger": 40, "StatusChange": 40}
+  ok   every ML-DSA-44 proposal and validation verified (0 did not)
+  ok   proposals from 3 ML-DSA-44 keys (want 3)
+  ok   validations from 3 ML-DSA-44 keys (want 3)
+  ok   a proposal with one signature byte flipped: Some(Invalid)
+  ok   a validation with one signature byte flipped: Some(Invalid)
+PASS: 60 distinct proposals, 60 distinct validations → ~/pq-work/privnet/pq-peer-capture-d3b91dc-rolling-2026-12-05-0001.json
+   listener exit: 0
+== D. full restart of the all-Dilithium network: all three stop, then start together
+   n1: proposing, 2 peers, validated 52 (38s)
+   -> D1 (full restart, n1 with --load, no [features]): ok
+   n2: proposing, 1 peers, validated 52 (1s)
+   -> D2 (full restart, n2 with --load, no [features]): ok
+   n3: proposing, 1 peers, validated 52 (1s)
+   -> D3 (full restart, n3 with --load, no [features]): ok
+   n1: proposing, 2 peers, validated 52 (27s)
+   -> D1f (full restart, n1 with --load, with [features] Quantum): ok
+   n2: proposing, 1 peers, validated 52 (1s)
+   -> D2f (full restart, n2 with --load, with [features] Quantum): ok
+   n3: proposing, 1 peers, validated 52 (1s)
+   -> D3f (full restart, n3 with --load, with [features] Quantum): ok
+== E. a brand-new tracking node (n4, empty database, no validator key) joins
+   n4: TIMEOUT at connected, 1 peers, validated 0
+     n4 log: 150 x 'Dilithium key before featureQuantum', 150 x 'Proposal: malformed', 0 x 'Unsupported public key type'
+   -> E (brand-new tracking node n4, no [features]): stuck
+   n4: full, 1 peers, validated 105 (5s)
+   -> Ef (brand-new tracking node n4, with [features] Quantum): ok
+== Results
+B1=ok | switch n1 while a secp256k1 validator is still up
+B2=ok | switch n2 while a secp256k1 validator is still up
+B3f=ok | switch n3 last, with [features] Quantum
+B3=stuck | switch n3 last, no [features]
+D1f=ok | full restart, n1 with --load, with [features] Quantum
+D1=ok | full restart, n1 with --load, no [features]
+D2f=ok | full restart, n2 with --load, with [features] Quantum
+D2=ok | full restart, n2 with --load, no [features]
+D3f=ok | full restart, n3 with --load, with [features] Quantum
+D3=ok | full restart, n3 with --load, no [features]
+Ef=ok | brand-new tracking node n4, with [features] Quantum
+E=stuck | brand-new tracking node n4, no [features]
+all xrpld stopped

@@ -89,7 +89,7 @@ const need = (ok, what) => { console.log((ok ? '  ok    ' : '  FAIL  ') + what);
   need(hashAgree, 'for each ledger, all validations name the same ledger hash')
 
   const record = {
-    what: 'Private 3-validator network after a rolling switch from secp256k1 to ML-DSA-44 (Dilithium) validator keys; XRPLF xrpld xrplf/quantum @ee54310ad4',
+    what: 'Private 3-validator network after a rolling switch from secp256k1 to ML-DSA-44 (Dilithium) validator keys; XRPLF xrpld xrplf/quantum @' + (process.env.XRPLD_COMMIT || 'ee54310ad4'),
     when: new Date().toISOString(), network_id: NETWORK_ID,
     validators: KEYS, expect: EXPECT, snapshot_start: first, snapshot_end: end,
     ledgers, validations, manifests, failed_checks: failed,

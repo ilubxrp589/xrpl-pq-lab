@@ -1,0 +1,63 @@
+keys: n1s n9LbHfGD… (52 chars), n1d p3o1HAz9… (1799 chars), n2s n9LEqcWy… (52 chars), n2d p9wvZAsC… (1799 chars), n3s n9K8kGsT… (52 chars), n3d p96eH2Eb… (1799 chars)
+== F. a brand-new all-Dilithium network, [features] Quantum in every config
+   xrpld xrpld version 0.0.0-dev+d3b91dc
+   sockets at start (expect only 127.0.0.1):
+   n1: proposing, 2 peers, validated 5 (41s)
+   n2: proposing, 1 peers, validated 5 (1s)
+   n3: proposing, 1 peers, validated 5 (1s)
+   n1 peer identity: 1799 chars p3pEi4Aq…; validator key: 1799 chars
+   n2 peer identity: 1799 chars p3R7FRvu…; validator key: 1799 chars
+   n3 peer identity: 1799 chars pfi6vBfE…; validator key: 1799 chars
+   F: it formed: all three proposing and validating
+  [start] n1:proposing/peers 2/val 5  n2:proposing/peers 1/val 5  n3:proposing/peers 1/val 5
+..........
+  [end] n1:proposing/peers 2/val 15  n2:proposing/peers 1/val 15  n3:proposing/peers 1/val 15
+  ok    n1: network_id 24199
+  ok    n1: server_state proposing (a validator taking part in consensus)
+  ok    n1: 2 peer(s), all local
+  ok    n1: Quantum enabled
+  ok    n1: its validator key is a 1799-char Dilithium node key (n1d)
+  ok    n1: trusts all 6 listed keys
+  info  n1: peer identity (pubkey_node) 1799 chars 'p…' (kept from the node's first start; the validator key is separate)
+  ok    n2: network_id 24199
+  ok    n2: server_state proposing (a validator taking part in consensus)
+  ok    n2: 1 peer(s), all local
+  ok    n2: Quantum enabled
+  ok    n2: its validator key is a 1799-char Dilithium node key (n2d)
+  ok    n2: trusts all 6 listed keys
+  info  n2: peer identity (pubkey_node) 1799 chars 'p…' (kept from the node's first start; the validator key is separate)
+  ok    n3: network_id 24199
+  ok    n3: server_state proposing (a validator taking part in consensus)
+  ok    n3: 1 peer(s), all local
+  ok    n3: Quantum enabled
+  ok    n3: its validator key is a 1799-char Dilithium node key (n3d)
+  ok    n3: trusts all 6 listed keys
+  info  n3: peer identity (pubkey_node) 1799 chars 'p…' (kept from the node's first start; the validator key is separate)
+  ok    10 ledgers validated while recording (10 ledgerClosed events)
+  ok    10 of 10 validated ledgers carry a validation from each of n1d, n2d, n3d
+  ok    all 30 validations are from n1d, n2d, n3d
+  ok    every validation signature is exactly 2420 bytes
+  ok    every validation carries our network_id
+  ok    for each ledger, all validations name the same ledger hash
+PASS: 30 validations over 10 ledgers, 0 manifests → ~/pq-work/privnet/privnet-capture-fresh-2026-12-05-0012.json
+== F2. a listen-only peer joins it: ~/pq-work/vtest-target/debug/examples/pq_peer_listen --peer 127.0.0.1:15911 --network-id 24199 --quantum off --secs 5 --out /dev/null > ~/pq-work/privnet/run/listen-quantum-off-d3b91dc.txt 2>&1; grep -h 'before Quantum' ~/pq-work/privnet/run/listen-quantum-off-d3b91dc.txt | head -1; grep -q 'node identity before Quantum' ~/pq-work/privnet/run/listen-quantum-off-d3b91dc.txt && echo '   ok    with Quantum off the engine refuses the Dilithium peer identity' && ~/pq-work/vtest-target/debug/examples/pq_peer_listen --peer 127.0.0.1:15911 --network-id 24199 --secs 60 --want-pq-identity --out ~/pq-work/privnet/pq-peer-capture-d3b91dc-fresh-2026-12-05-0001.json
+Error: HandshakeFailed("ML-DSA-44 (dilithium) node identity before Quantum")
+   ok    with Quantum off the engine refuses the Dilithium peer identity
+connected to 127.0.0.1:15911 (network 24199) through the engine's handshake; the peer's identity is ML-DSA-44 2491F5BD94D9… (1312 bytes)
+what arrived in 60 s, as the engine judged it:
+  proposal   ML-DSA-44 7BB47E47E6CF…  Valid       20
+  proposal   ML-DSA-44 A3EE5ECA8FA6…  Valid       20
+  proposal   ML-DSA-44 DE9DEF464AA2…  Valid       20
+  validation ML-DSA-44 7BB47E47E6CF…  Valid       20
+  validation ML-DSA-44 A3EE5ECA8FA6…  Valid       20
+  validation ML-DSA-44 DE9DEF464AA2…  Valid       20
+  other messages: {"StatusChange": 40}
+  ok   every ML-DSA-44 proposal and validation verified (0 did not)
+  ok   proposals from 3 ML-DSA-44 keys (want 3)
+  ok   validations from 3 ML-DSA-44 keys (want 3)
+  ok   a proposal with one signature byte flipped: Some(Invalid)
+  ok   a validation with one signature byte flipped: Some(Invalid)
+  ok   the peer's own identity is ML-DSA-44, and its session signature verified (ML-DSA-44 2491F5BD94D9…)
+PASS: 60 distinct proposals, 60 distinct validations → ~/pq-work/privnet/pq-peer-capture-d3b91dc-fresh-2026-12-05-0001.json
+   listener exit: 0
+all xrpld stopped

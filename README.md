@@ -34,6 +34,12 @@ Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
 - `[features] Quantum` in the node's config fixes all of these. A database that already holds a validated ledger (`--load`) fixes the restart case.
 - Full log: [`privnet/README.md`](privnet/README.md). Findings: [`privnet/results-2026-12-04.md`](privnet/results-2026-12-04.md).
 
+**Kept current with XRPLF.** On 3–4 December, XRPLF pushed 36 commits to `xrplf/quantum` (@ee54310ad4 → @d3b91dc310), mostly hardening its Dilithium code. The library they use did not change. We read every code change against our SDK and engine:
+- One gap was found and fixed: before `Quantum`, a Dilithium key in *any* signature object (multi-signers, counterparty, batch signers) must refuse the transaction.
+- The SDK's token-length limits were aligned with the new ones.
+- XRPLF's xrpld was rebuilt at d3b91dc310, and every run above was repeated against it: the referee with our SDK, with xrpl.js, and the cross-check; the private network with our engine listening; and the brand-new ML-DSA-44 network with `Quantum` off and on. **All pass, with the same outcomes as before.**
+- Full log: [`referee/catchup-2026-12-04.md`](referee/catchup-2026-12-04.md).
+
 ## What's here
 
 - [`research/rippled-dilithium-spec.md`](research/rippled-dilithium-spec.md): exactly what XRPLF's code does with ML-DSA-44, byte for byte, with `file:line` citations at pinned commits. It covers which FIPS 204 variant, the key and signature encodings, seed → key derivation, what gets signed on each surface, and where the XLS draft text and the code differ.
