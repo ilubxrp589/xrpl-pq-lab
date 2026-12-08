@@ -62,14 +62,19 @@ Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
   - The first run stopped on a check of the referee itself (a manifest's ledger address, reported by the SDK's tool under the wrong numbering), not on xrpld or the SDK's library; the second passed.
   - Full log: [`referee/falcon-auf-2026-12-08.md`](referee/falcon-auf-2026-12-08.md).
 
+**All three algorithms on the public AlphaNet (8 December).** 28 transactions signed by our SDK on XRPLF's public AlphaNet, from five faucet accounts: ML-DSA-44, UOV and Falcon-512 payments; a UOV key published with `PQKeySet` at exactly 46,603 drops and used as master key, regular key, multi-signer and `Batch` signer; one payment multi-signed by all three algorithms; two mixed `Batch`es; a Falcon payment channel; and three `AccountDelete`s that returned the XRP to the faucet.
+  - **All 28 as expected**: 19 applied (and 4 inner `Batch` payments), 9 forgeries refused at submit and never in a ledger.
+  - Every validated one was photographed on AlphaNet's public explorer the same day: 23 screenshots, beside the transactions' cards in [`tx-log/screenshots/`](tx-log/screenshots/README.md).
+  - Full log, with every transaction and its explorer link: [`referee/alphanet-drill-2026-12-08.md`](referee/alphanet-drill-2026-12-08.md).
+
 ## What's here
 
 - [`research/rippled-dilithium-spec.md`](research/rippled-dilithium-spec.md): exactly what XRPLF's code does with ML-DSA-44, byte for byte, with `file:line` citations at pinned commits. It covers which FIPS 204 variant, the key and signature encodings, seed → key derivation, what gets signed on each surface, and where the XLS draft text and the code differ.
 - [`research/rippled-uov-spec.md`](research/rippled-uov-spec.md): the same for XRPLF's draft **UOV** (OV-Ip) work. It has a 46,591-byte key that is published once and then referenced by a 21- or 33-byte ID. Updated 8 December to XRPLF's current branches; that code is still a draft and changing.
 - [`research/rippled-falcon-spec.md`](research/rippled-falcon-spec.md): the same for **Falcon-512** (round-3 Falcon from PQClean, 897-byte keys, 666-byte padded signatures, randomized signing, a seeded key derivation of its own).
 - [`research/alphanet-build-plan.md`](research/alphanet-build-plan.md): what AlphaNet actually runs (one branch carries ML-DSA-44, UOV and Falcon), the wire numbers it uses against XRPLF's development branches, and which xrpld builds our referee uses.
-- [`referee/`](referee/): the referee harness (`run.sh`, `referee.py`, `xrpld.cfg`, `xrpld-alphanet.cfg`), the xrpl.js driver (`xrpljs_tool.cjs`), the AlphaNet script (`alphanet_proof.py`) and the full request/response transcripts of every run. Throwaway test secrets are redacted; everything needed to check the signatures is kept.
-- [`tx-log/`](tx-log/): every transaction the lab has submitted (referee runs, AlphaNet, the private-network drill), one row per submission, refused ones included, with its hash, signer, key types, results and source record, as CSV and JSON. `build_log.py` rebuilds it from the records.
+- [`referee/`](referee/): the referee harness (`run.sh`, `referee.py` with its ML-DSA-44, UOV and Falcon suites, `xrpld.cfg`, `xrpld-alphanet.cfg`), the xrpl.js driver (`xrpljs_tool.cjs`), the AlphaNet scripts (`alphanet_proof.py`, `alphanet_drill.py`) and the full request/response transcripts of every run. Throwaway test secrets are redacted; everything needed to check the signatures is kept.
+- [`tx-log/`](tx-log/): every transaction the lab has submitted (referee runs, AlphaNet, the private-network drill), one row per submission, refused ones included, with its hash, signer, key types, results and source record, as CSV and JSON, and a picture of each (and of each AlphaNet transaction's page on the public explorer). `build_log.py` rebuilds it from the records.
 - [`privnet/`](privnet/): the private post-quantum network: `run.sh` (rolling switch, restart, join, and brand-new-network modes, localhost only), `capture.cjs`, every run's log, the recorded validations and proposals, and the [full log](privnet/README.md).
 - [`sdk-test-build/PLAN.md`](sdk-test-build/PLAN.md): the byte rules, the libraries (RustCrypto `ml-dsa` 0.1.2, cross-checked against `fips204` 0.5.0) and the four proofs.
 

@@ -10,3 +10,8 @@ snMwVWs2hZzfDUF3p2tHZ3EgmyhFs
 77AAED2698D56D6676323629160F4EEF21CFD9EE3D0745CC78FA291461F98278
 # XRPLF's Falcon seeded-key test vector (entropy 00..0F), quoted in research/rippled-falcon-spec.md.
 sp6JdwovBCsiwnMhXuvZGZtPUoGVj
+# Not keys: the IDs of two public transactions of the Falcon referee (the xrpld-signed Falcon payment of check F2 in
+# each run, rows referee-sdk-falcon-8b755ae-alphanet-2026-12-08[-1429]#F2.6). The check's text reads "...its own
+# seed) <ID>", which the guard's EVM-key pattern takes for a seed followed by a key; it matches the whole text.
+seed) 54D6A718B5F22B93C48D58DD0A1AF2C64816B6BA70D29572BE1EA10672DF6740
+seed) 5C22D6F743F8BF1BB7CADEEB1E08C31A78EB0D99182A3D56B90EB59E8B63625D
