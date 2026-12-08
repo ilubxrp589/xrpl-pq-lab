@@ -36,9 +36,12 @@ ss -tunap 2>/dev/null | grep "pid=$PID," | tee "$R/sockets-$NAME-$STAMP.txt"
 # CONF=xrpld-alphanet.cfg).
 # FALCON=1 runs the Falcon suite F0–F8 instead (the SDK's pq/algorithms pq_referee built with --features falcon; the
 # same XRPLD and CONF as UOV=1).
+# UOVX=1 / FALCONX=1 run the xrpl.js cross-checks UX0–UX6 / FX0–FX7 instead (the same XRPLD, CONF and TOOL as FALCON=1;
+# TOOL2="node $R/xrpljs_tool.cjs", which finds xrpl.js in ~/pq-work/xrpljs-uov and ~/pq-work/xrpljs-falcon).
 echo "== record: $R/$NAME-$STAMP.json"
 python3 -I "$R/referee.py" --rpc $RPC --tool "$TOOL" --label "${LABEL:-SDK}" --out "$R/$NAME-$STAMP.json" \
-  ${TOOL2:+--tool2 "$TOOL2" --label2 "${LABEL2:-xrpl.js}"} ${NEW:+--new} ${UOV:+--uov} ${FALCON:+--falcon} ${LEDGERS:+--ledgers-out "$LEDGERS"}
+  ${TOOL2:+--tool2 "$TOOL2" --label2 "${LABEL2:-xrpl.js}"} ${NEW:+--new} ${UOV:+--uov} ${FALCON:+--falcon} \
+  ${UOVX:+--uovx} ${FALCONX:+--falconx} ${LEDGERS:+--ledgers-out "$LEDGERS"}
 rc=$?
 echo "== its sockets after the run:"
 ss -tunap 2>/dev/null | grep "pid=$PID," | tee -a "$R/sockets-$NAME-$STAMP.txt"
