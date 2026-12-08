@@ -4,3 +4,9 @@ snoPBrXtMeMyMHUVTgbuqAfg1SUTb
 # XRPLF xrpl.js fixtures (packages/ripple-keypairs/test/fixtures/dilithium.json, packages/xrpl/test/wallet/dilithium.test.ts).
 ssTzt9thjP4Ss396aTL5kXHN2dCVn
 snVB4iTWYqsWZaj1hkvAy1QzqNbAg
+# XRPLF rippled's own UOV wallet test vector (UOVVectors.h / UOVKey_test.cpp / KeyGeneration_test.cpp on xrplf/uov,
+# xrplf/falcon and alphanet, "from pqov fac2ec1"), quoted in research/rippled-uov-spec.md: a public test seed and its sk_seed.
+snMwVWs2hZzfDUF3p2tHZ3EgmyhFs
+77AAED2698D56D6676323629160F4EEF21CFD9EE3D0745CC78FA291461F98278
+# XRPLF's Falcon seeded-key test vector (entropy 00..0F), quoted in research/rippled-falcon-spec.md.
+sp6JdwovBCsiwnMhXuvZGZtPUoGVj

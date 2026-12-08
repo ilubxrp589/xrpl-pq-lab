@@ -44,11 +44,20 @@ Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
 - Every change was read against our SDK and engine. The review lists what we will need to add for networks that turn the new amendments on. Both amendments are off by default.
 - XRPLF's xrpld was rebuilt at 683bd971f0, and every run above was repeated against it. **All pass, with the same outcomes as before:** with the new amendments off, the server treats our SDK, xrpl.js and our engine exactly as it did at d3b91dc310.
 - Full log: [`referee/catchup-2026-12-07.md`](referee/catchup-2026-12-07.md).
+- **Then the new features were built and tested (8 December).**
+  - The SDK learned the new transaction types, signing by reference, and checking ledgers that store transactions without their signatures. The engine learned validator references and account references.
+  - Against XRPLF's xrpld with both new amendments on, 12 of 12 referee checks pass, among them a `PQKeySet` fee of exactly 1,324 drops (1,323 is refused).
+  - **A transaction drill on a private network** used three validators with ML-DSA-44 signing keys whose manifests were published on the ledger (`SetManifest`). They switched to 33-byte references in ledger 10, and our engine verified 835 proposals and 831 validations, all valid, about 97% of them by reference. Of 73 real transactions (good, forged and edge cases), 72 behaved as expected; the 73rd was the drill script resending an identical transaction.
+  - Full log: [`privnet/drill-2026-12-08.md`](privnet/drill-2026-12-08.md).
+
+**More algorithms.** XRPLF is trialling several post-quantum schemes on AlphaNet: ML-DSA-44, UOV, and since 7 December **Falcon-512**, which all six AlphaNet validators now sign with. This lab is adding each one the same way: a byte spec, the SDK, the engine, the referee, then a drill.
 
 ## What's here
 
 - [`research/rippled-dilithium-spec.md`](research/rippled-dilithium-spec.md): exactly what XRPLF's code does with ML-DSA-44, byte for byte, with `file:line` citations at pinned commits. It covers which FIPS 204 variant, the key and signature encodings, seed → key derivation, what gets signed on each surface, and where the XLS draft text and the code differ.
-- [`research/rippled-uov-spec.md`](research/rippled-uov-spec.md): the same for XRPLF's draft **UOV** (OV-Ip) work, the next candidate. It has a 46,591-byte key that is published once and then referenced by a 21- or 33-byte ID. That code is still a draft and changing.
+- [`research/rippled-uov-spec.md`](research/rippled-uov-spec.md): the same for XRPLF's draft **UOV** (OV-Ip) work. It has a 46,591-byte key that is published once and then referenced by a 21- or 33-byte ID. Updated 8 December to XRPLF's current branches; that code is still a draft and changing.
+- [`research/rippled-falcon-spec.md`](research/rippled-falcon-spec.md): the same for **Falcon-512** (round-3 Falcon from PQClean, 897-byte keys, 666-byte padded signatures, randomized signing, a seeded key derivation of its own).
+- [`research/alphanet-build-plan.md`](research/alphanet-build-plan.md): what AlphaNet actually runs (one branch carries ML-DSA-44, UOV and Falcon), the wire numbers it uses against XRPLF's development branches, and which xrpld builds our referee uses.
 - [`referee/`](referee/): the referee harness (`run.sh`, `referee.py`, `xrpld.cfg`), the xrpl.js driver (`xrpljs_tool.cjs`), the AlphaNet script (`alphanet_proof.py`) and the full request/response transcripts of every run. Throwaway test secrets are redacted; everything needed to check the signatures is kept.
 - [`privnet/`](privnet/): the private post-quantum network: `run.sh` (rolling switch, restart, join, and brand-new-network modes, localhost only), `capture.cjs`, every run's log, the recorded validations and proposals, and the [full log](privnet/README.md).
 - [`sdk-test-build/PLAN.md`](sdk-test-build/PLAN.md): the byte rules, the libraries (RustCrypto `ml-dsa` 0.1.2, cross-checked against `fips204` 0.5.0) and the four proofs.
