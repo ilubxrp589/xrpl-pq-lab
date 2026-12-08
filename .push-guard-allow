@@ -15,3 +15,6 @@ sp6JdwovBCsiwnMhXuvZGZtPUoGVj
 # seed) <ID>", which the guard's EVM-key pattern takes for a seed followed by a key; it matches the whole text.
 seed) 54D6A718B5F22B93C48D58DD0A1AF2C64816B6BA70D29572BE1EA10672DF6740
 seed) 5C22D6F743F8BF1BB7CADEEB1E08C31A78EB0D99182A3D56B90EB59E8B63625D
+# Not a key: the transaction ID of xrpl.js's PQKeySet for the key of xrpld's seed (tx-log row
+# referee-sdk-x-uov-8b755ae-alphanet-2026-12-08#UX2.8), quoted in UX2's detail as "… for xrpld's seed <ID> verified …".
+seed F7F5F1918F99DAE55BEA26501B5C7D2502F74C14E8368920A00EABA6F4B70608

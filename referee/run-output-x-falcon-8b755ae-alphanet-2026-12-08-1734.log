@@ -1,0 +1,84 @@
+lock holder 3373388 waiting 17:34:07
+lock holder 3373388 owns the lock 17:34:07
+== xrpld xrpld version 0.0.0-dev+8b755ae, pid 3373400, config xrpld-alphanet.cfg
+== its sockets (expect only the 127.0.0.1:15905 listener, no outbound):
+tcp   LISTEN    0      4096                                127.0.0.1:15905                  0.0.0.0:*     users:(("xrpld-main",pid=3373400,fd=13))   
+== record: ~/pq-work/referee/transcript-sdk-x-falcon-8b755ae-alphanet-2026-12-08.json
+FX0   PASS The referee, and xrpl.js xrplf/falcon's numbering against xrpld's
+      build_version 0.0.0-dev+8b755ae; network_id 24100; Quantum, QuantumUOV, QuantumFalcon, OnChainManifests, BatchV1_1 enabled; base fee 10; server_definitions 9A4F67BD40583847…: xrpl.js xrplf/falcon numbers every name it shares with xrpld as xrpld does and has none of the 16 post-quantum items (Falcon adds none; the UOV signers below are signed through xrpl.js xrplf/alphanet-quantum-uov); per section (same / differ / only xrpld / only xrpl.js): TYPES 30/0/0/1; LEDGER_ENTRY_TYPES 29/0/3/3; TRANSACTION_TYPES 75/0/6/8; TRANSACTION_RESULTS 195/0/13/0; FIELDS 340/0/22/21
+FX1   PASS The same Falcon-512 keys from the same seeds in the SDK (PQClean), xrpl.js (noble) and xrpld
+      123 seeds: 100 from the label "xrpl-pq-lab Falcon xrpl.js cross-check seed <i>", 3 edge seeds (00..00, FF..FF and the published vector 00..0F), 8 the SDK drew, 8 xrpl.js drew, 4 xrpld drew; for each, the address, the 897-byte key, its SHA-512Half and the 1,281-byte secret key (by SHA-256) agree in the SDK and xrpl.js, and with xrpld (wallet_propose, validation_create), with the ht…, hf… and L9… tokens of the SDK and xrpld; xrpl.js cannot write those tokens (unexpected_payload_length: bytes.length does not match expectedLength. Ensure that the bytes are a Uint8Array.); 985 comparisons agree
+FX2   PASS Falcon payments: PQClean and noble sign the same bytes from the same randomness; each verifies the other
+      the same 88 random bytes: SDK and xrpl.js made the same 666-byte signature and blob 0C2A3C8F9BF138D58FBF1925AF3513E516C14DAD3F21C0ED2FA1BF647C219D0C, applied; the SDK's 39C250439E1F2CE8509262B65F96CFDF087952FC721D37B6D2F755FC2B5C7339 verified by xrpl.js's verifySignature, applied; xrpl.js Wallet.sign 93AE5D7FA50B144D266B56A99009A6E908C8142F067B3C1D59FA9EE4C618A51C verified by the SDK, applied; xrpld `sign` 77E300477A381CCDF49B9B6B76BB6600F6CC9F8EFB2C24B9D7A5DA7F2D491BF3 verified by both, applied; 7 comparisons agree
+FX3   PASS Multi-sign: Falcon and UOV signers, each library signing for its own, on one transaction
+      rGpcMthAf24ifwnyfRmo5mUze5PvbwPt3t SignerList [rKnE549yaPh2JkkrfT9ys5S2v3JN9iBzz5, rLKt5zE9Ugv3DuWXbMW4PPZjc5eTvyzmVS, rUAFJVHtMdHR9oV1JvvQqe4YemZV7cYKVN, r4PvRW1BXVbsT3xx9aECupEFDezZVtMDfe] (Falcon by xrpl.js, Falcon by the SDK, UOV by xrpl.js, UOV by the SDK; each UOV key published by the library that signs with it), quorum 4; submit_multisigned 2475E8DDCEF6EF78584572C93E36D5288AC75A4C6BBD528DB73D46CE23251C7B and xrpl.js's `multisign` 92C393B05839A5151402F53EFF9916D03846AE50BDD8063D28690FEC57CDFC51: tesSUCCESS; the SDK verifies all four; xrpl.js verifies each signer in the branch of its algorithm (no xrpl.js branch here has both: the other one answers invalid_key:
+
+Type: public
+Key: 091336D0269D6BDEB22A9E31A7401F0474CBC2F795E17AC98C860E12A75EBAA64057840349AD64F6E8CF67B00043056C9297B6A2786827DF77085896A20097993D44B2F71F16258DC45C717197A89E5695C897AABE50DDE974746DCE255956C010E3091CB4561392441215B94C812BCCCA8C5263740942CB88F2FD424B5134616068D65080BF2D7EA82A6E0A6D1FAA184693C8C96DD84F3BFF01DF935866713793B7A8C099792AE3B081F0CEE25DCD5965424637FD439D7BE64673945BD3A3615ADAC80DB44E204FB6F64F6F7AC6749AF541E74038FEE13351441A344BD60411F2BFC5FF9AC723467F15F136DBAA88380E8E9A5228AE1FE1F835688561381A0D358EC85ABA509A9B7C472A8BC10DB5C14C75333A0CA8F1D3B10E6A16D27A1C956DE88477646ED39E5CF4DBA0A98468654A41156CDD55F87A13BA8768890ADCB553687C4984FFC39BE5B02F9472280C6226B114465618167B348604B935DBC6A34ACB196A03775EEEE5A91698670879B3DA22E721595471751D6796278987756344A98F71A0739C044880D43EBB1D93D168729C704AA3880D6CC2E0C3E8D45672B7A549EF2799349A03C94CB715A4C4C5BCD9054FF6881A354AC41864DC83AF9555A7C86EC4834692A300DDE3A06A57274A145AA88D6246352CA3489ADBB95AB6F5B917587CDDBB350E8460B69DC1B2E6C75276555E869B266DA941B97A08CB7E85B1719A73933BAED98110046F51978CE6918F56BE301E58232B2F5F1730DCD066D58734FCA8C09F56928C749C174A6BE87FA151A2392C0486513286D6D1E7824D0D506E088E946238D5EC2127557238D1E5AEA904F4EE18D0E679672595D38F52EA618515F3B2DCEC46B9DF353C8E986EEA8A7A47D17609EEEAE65BC2B4422A0001C807DE20C2BC2A1711436416B7D3058FC37A44B910DE103621CA996B7BA3D91325FE21F6C3227185E8575EEBA580A06CC68F65B94BEEEFF8890BF7128A96303EA07762997D2B9F1B3FB034F0E94F17D8862E0848F08BCE7E184E637605B014ACA95947E22650FDF8A759CED35AD01226BF2B70B0CED2F10E2594926410AA6556862B46BD8658914EBB88D605D36FBD847A7953AE68BDA8245CEBB16E5622CD78A3B9278BBD285253EF108E6AC018F54D8C5C1A54BBC6BDE99FA9919F496A8283B8C87EF0C729BFAFA824F0D55B65317569C69EE7A7041D0586241E7A1D7AA7A7A7830A88762E2B6168A68AF0B989F4DD7244463C85B599B02DB2E1020646C2
+Prefix: 0x09
+Length: 897 bytes
+
+Acceptable public formats are:
+ed25519           - Prefix: 0xed   Length: 33 bytes
+ecdsa-secp256k1   - Prefix: 0x02   Length: 33 bytes
+ecdsa-secp256k1   - Prefix: 0x03   Length: 33 bytes
+ecdsa-secp256k1   - Prefix: 0x04   Length: 65 bytes
+dilithium         - Prefix: None   Length: 1312 bytes
+uov               - Prefix: 0xf0   Length: 46593 bytes
+uov               - Prefix: 0xf1   Length: 21 bytes
+uov               - Prefix: 0xf2   Length: 33 bytes
+; invalid_key:
+
+Type: public
+Key: 098EDD3C760DE503BE14E776342FD70F02E5B00FEC5E9B6984EA1A04990C143237BB817212D5F6019D0B8D685AA08BC4D5405642C4690192C6A378B3E986DCA8A7DE2B9692A36544F8C28A35074D4DECD121366B262184A1C1AFA622912A9180DD90FA3BBCE7EA2A2C01AD80B8C7B4086B08C4D51B321A459D0835D2D4E0D185AE59E95CDDF742FA3D2474D7921CC11C03D0C98258F18907F9826CB5DA45167F9BDD232A670346D58C178658CA8312757264F868A206217F2CA333A5078F2792D2D7C191EB0CFAF943C8429DBC4601DA090F66219DA4D8CFCF1C208DC0029D94D43962740545476910E03D9A5A113B03011CC9CFD94BA1CCC4D73EA47E57CE129B3E87024F88C7BAD7819F47112A021F079F16B8FB07A11BB402ED174038581B341E11A64347C215C966C2422D1A0CC0E6A31B4BE10FFC9D662243C3B32EAD7333DD5ABEF66AF06ECB4760F572C7C6A25D0F952661AACE717E9AE24BA3ACA7B44AB98B4A034137B80118155A08B6C1631BDA016338C0A284DF24AA9069E8379C10240199F4D1D79E218B594739A09B939FC9D1B526822B334C14B1E8D16C750E7E87740DDC7551E54A732E239DC9A754525090434E16A80EEC9B3FB53387C80AF8AE32D1B3D2616674F86913305EEE37724E32B92712A09D83F7D9A7F84BB099C5F8D95452BC9320B14C8446E486D4D10A4969150545BADAEE8F2CB42B22AC60AB30B6C7AEE2B56A49BBC2A9DD199FD67805F29B3F1B15B50BA28E4587DD7126501602142EB433848BD43CAD788B1261DB1F89FCB868999782F95990ABCF2EAFF183216FA2C09E6149E37822299C951712554E785F7603EAD281C8809E16094EAF7F05BD1FE9970BFEB5D96058EC16C493E5C2F49261BA32159A63070ECF6DF502393FC570B85A33D055991D1629667BD8A949926CB9221F28E21105AFF8D7EE3D2CAA685A36256B8C8030803154D9825EEE71344D65A0D109821CD33D3B29F18738E575AF0D3F37300749214C02194228BAAD223AD947626D2D1D37C5D2443D0F5C79BB864EA238322283514CD72EA80E2A4104949A8A16C7FA260EA3501128CCEF47381A2103B26F4819B62C5A64A8DC56127681CBD8772225738644E015A049E539E89EE0677910E5D39F746786ABF8FFDF653B7DF0F9F1E86C79687B97B396BF69999DE45F41830CA47BD15B2F5A7A50315615616A6D240034B667A93C646263279FCB6660F7F1A72E2121C4C1E0ABDC43370D33B201D927776573344BE58D
+Prefix: 0x09
+Length: 897 bytes
+
+Acceptable public formats are:
+ed25519           - Prefix: 0xed   Length: 33 bytes
+ecdsa-secp256k1   - Prefix: 0x02   Length: 33 bytes
+ecdsa-secp256k1   - Prefix: 0x03   Length: 33 bytes
+ecdsa-secp256k1   - Prefix: 0x04   Length: 65 bytes
+dilithium         - Prefix: None   Length: 1312 bytes
+uov               - Prefix: 0xf0   Length: 46593 bytes
+uov               - Prefix: 0xf1   Length: 21 bytes
+uov               - Prefix: 0xf2   Length: 33 bytes
+; invalid_key:
+
+Type: public
+Key: F1830754B4199495A69FE9A061318032C71DEB8CEC
+Prefix: 0xf1
+Length: 21 bytes
+
+Acceptable public formats are:
+ed25519           - Prefix: 0xed   Length: 33 bytes
+ecdsa-secp256k1   - Prefix: 0x02   Length: 33 bytes
+ecdsa-secp256k1   - Prefix: 0x03   Length: 33 bytes
+ecdsa-secp256k1   - Prefix: 0x04   Length: 65 bytes
+falcon            - Prefix: 0x09   Length: 897 bytes
+; invalid_key:
+
+Type: public
+Key: F1EAB0633AF9BAE84385AFFEFF9EBF135378F331FD
+Prefix: 0xf1
+Length: 21 bytes
+
+Acceptable public formats are:
+ed25519           - Prefix: 0xed   Length: 33 bytes
+ecdsa-secp256k1   - Prefix: 0x02   Length: 33 bytes
+ecdsa-secp256k1   - Prefix: 0x03   Length: 33 bytes
+ecdsa-secp256k1   - Prefix: 0x04   Length: 65 bytes
+falcon            - Prefix: 0x09   Length: 897 bytes
+); 4 comparisons agree
+FX4   PASS Batch: a Falcon outer signature from one library, a Falcon BatchSigner from the other, both ways
+      outer by xrpl.js: 6DE7C9899554FCCDA1B868EF6816E4F4E06575F36B6A917F0E3EB62ECFAA5A97 tesSUCCESS, inner 3EFD4C4803D0CDDE…, A956A16597EACD6B…; outer by SDK: 5F5B82E6908D214A13B423B77F886A0AC50BD97A570E3E7E97F3A28AFE280350 tesSUCCESS, inner 7FADFE96303CB20B…, 2263F7DFF90968B6…; both libraries verify every signature; 4 comparisons agree
+FX5   PASS A Falcon payment channel: claim signatures made by each library, checked by the other and by xrpld
+      xrpl.js's PaymentChannelCreate 1B8503C6852FF222387A487AD4B180BD98350431463A83EA7EE28FA5F4DAB01D → channel 34722867E66A2551…; the same 88 random bytes: the same 666-byte claim signature from both; xrpl.js's claim signature: the SDK and channel_verify true; the SDK's: xrpl.js and channel_verify true; one byte flipped: false in all three, and a claim with it → temBAD_SIGNATURE: Malformed: Bad signature.; the claim 82C0B59EDD32A24D115322B7AF9408FDE094F030A1F662AFBC3CF83A57A24F3C (xrpl.js's claim signature) tesSUCCESS, Balance 3 XRP; 6 comparisons agree
+FX6   PASS Forged Falcon signatures (flip, unpadded, nonzero padding, header) refused by the SDK, xrpl.js and xrpld
+      flip (666 bytes) → invalidTransaction: fails local checks: Invalid signature.; unpadded (657 bytes) → invalidTransaction: fails local checks: Invalid signature.; nonzero-padding (666 bytes) → invalidTransaction: fails local checks: Invalid signature.; header (666 bytes) → invalidTransaction: fails local checks: Invalid signature.; both libraries answer false for each; each changed nothing; xrpl.js's genuine payment F9B044E42A437F754B25259ABEB5620E9B926F61E803848DDA253D07257D7BE7 then applied; 4 comparisons agree
+FX7   PASS Every ledger of the run: the same transactions, IDs and bytes in xrpld, the SDK and xrpl.js
+      21 ledgers with transactions, 25 transactions (Batch, PQKeySet, Payment, PaymentChannelClaim, PaymentChannelCreate, SignerListSet): the SDK rebuilds each ledger's hashes; xrpl.js decodes every transaction and encodes it back byte for byte with xrpld's ID (xrplf/falcon, and xrplf/alphanet-quantum-uov for the PQKeySets); none of the 5 refused blobs is in any of them; 42 comparisons agree
+== its sockets after the run:
+tcp   LISTEN    0      4096                                127.0.0.1:15905                  0.0.0.0:*     users:(("xrpld-main",pid=3373400,fd=13))   
+referee xrpld (pid 3373400) stopped
+lock holder 3373388 released 17:34:52

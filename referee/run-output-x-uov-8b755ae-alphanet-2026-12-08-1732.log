@@ -1,0 +1,16 @@
+lock holder 3371573 waiting 17:32:51
+lock holder 3371573 owns the lock 17:32:51
+== xrpld xrpld version 0.0.0-dev+8b755ae, pid 3371585, config xrpld-alphanet.cfg
+== its sockets (expect only the 127.0.0.1:15905 listener, no outbound):
+tcp   LISTEN    0      4096                                127.0.0.1:15905                  0.0.0.0:*     users:(("xrpld-main",pid=3371585,fd=13))   
+== record: ~/pq-work/referee/transcript-sdk-x-uov-8b755ae-alphanet-2026-12-08.json
+UX0   PASS The referee, and AlphaNet's numbers in the SDK and in xrpl.js xrplf/alphanet-quantum-uov
+      build_version 0.0.0-dev+8b755ae; network_id 24100; Quantum, QuantumUOV, QuantumFalcon, OnChainManifests, BatchV1_1 enabled; base fee 10; server_definitions 9A4F67BD40583847…: the SDK recomputes it and holds all 16 post-quantum items; xrpl.js holds 8 of them, each numbered as xrpld numbers it (FIELDS/PQKeyID, FIELDS/PQKeySignature, FIELDS/PQPublicKey, FIELDS/PQPublicKeyData, FIELDS/PQPublicKeyType, LEDGER_ENTRY_TYPES/PQPublicKey, TRANSACTION_RESULTS/terNO_PQ_KEY, TRANSACTION_TYPES/PQKeySet), and lacks the 8 on-chain manifest items; per section (same / differ / only xrpld / only xrpl.js): TYPES 30/0/0/1; LEDGER_ENTRY_TYPES 30/0/2/3; TRANSACTION_TYPES 76/0/5/8; TRANSACTION_RESULTS 196/0/12/0; FIELDS 345/0/17/21
+UX1   PASS The same UOV keys from the same seeds in the SDK, in xrpl.js and in xrpld
+      64 seeds: 50 from the label "xrpl-pq-lab UOV xrpl.js cross-check seed <i>", 3 edge seeds, 4 the SDK drew, 4 xrpl.js drew, 2 xrpld drew, and XRPLF's wallet vector; for each, address, F1, key form (by SHA-256; 46,593 bytes), F2, node ID and the 32-byte seed (by SHA-256) agree in the SDK, xrpl.js and xrpld (wallet_propose, validation_create): 577 comparisons. xrpl.js keeps its private key as F0 01 ‖ the seed (34 bytes), xrpld and the SDK the bare 32-byte seed: local only, not on the wire
+STOP  FAIL stopped
+      UX2: expected PQKeySet across the libraries: all 12 comparisons agree (disagreements: ['the PQPublicKey entry: xrpl.js\'s decoding of its bytes = xrpld\'s JSON: xrpld = {"Flags": 0, "LedgerEntryType": "PQPUBLICKEY", "Owner": "RWQV2X3AWPQBHVEWYNZEMTFASTFWNMUAQ; xrpl.js = {"LedgerEntryType": "PQPUBLICKEY", "Flags": 0, "PreviousTxnLgrSeq": 8, "OwnerNode": "00000'])
+== its sockets after the run:
+tcp   LISTEN    0      4096                                127.0.0.1:15905                  0.0.0.0:*     users:(("xrpld-main",pid=3371585,fd=13))   
+referee xrpld (pid 3371585) stopped
+lock holder 3371573 released 17:33:01

@@ -278,7 +278,16 @@ FUND_ROLE = {"a": "the ML-DSA-44 account under test", "d": "the ML-DSA-44 accoun
              ("F7", 1): "the Falcon master's SetManifest account (the account ID of its 897-byte key)",
              ("F7", 2): "the second Falcon master's account (the manifest with a domain)",
              ("F7", 3): "the secp256k1 master's account", ("F7", 4): "the Ed25519 master's account",
-             ("F7", 5): "the Falcon master's account (Falcon + UOV)"}
+             ("F7", 5): "the Falcon master's account (Falcon + UOV)",
+             # the xrpl.js cross-checks (referee.py --uovx / --falconx)
+             ("UX2", 1): "the UOV account xrpl.js drew (A)", ("UX2", 2): "the UOV account our SDK drew (B)",
+             ("UX2", 3): "a UOV account, the payments' destination (D)", ("UX2", 4): "the UOV account of xrpld's own seed (X)",
+             ("UX2", 5): "a secp256k1 account (our SDK's proof (b))", ("UX4", 1): "the multi-sign account (secp256k1)",
+             ("UX5", 1): "a UOV account xrpl.js drew, its key never published (Y)",
+             ("FX2", 1): "the Falcon account xrpl.js drew (A)", ("FX2", 2): "the Falcon account our SDK drew (B)",
+             ("FX2", 3): "a Falcon account, the payments' destination (D)", ("FX2", 4): "the Falcon account of xrpld's own seed (X)",
+             ("FX3", 1): "the UOV signer xrpl.js drew", ("FX3", 2): "the UOV signer our SDK drew",
+             ("FX3", 3): "the multi-sign account (secp256k1)"}
 # (check, n-th submission in the check that is not a genesis funding) -> (expected type, intent)
 INTENTS = {
     ("b", 1): ("Payment", "ML-DSA-44 Payment signed by {T}"),
@@ -357,13 +366,53 @@ INTENTS = {
     ("F7", 6): ("SetManifest", "submit {{manifest}}: a secp256k1 master + Falcon signing manifest made by {T}"),
     ("F7", 7): ("SetManifest", "submit {{manifest}}: an Ed25519 master + Falcon signing manifest made by {T}"),
     ("F7", 8): ("SetManifest", "submit {{manifest}}: a Falcon master + UOV signing manifest made by {T}"),
+    # the UOV cross-check with xrpl.js xrplf/alphanet-quantum-uov (referee.py --uovx)
+    ("UX2", 1): ("PQKeySet", "PQKeySet (242) built by xrpl.js, one drop under the fee; our SDK verifies it first"),
+    ("UX2", 2): ("PQKeySet", "PQKeySet (242) proof (a), one salt given to both: our SDK and xrpl.js built the same bytes"),
+    ("UX2", 3): ("PQKeySet", "PQKeySet proof (a) built by our SDK; xrpl.js verifies it first"),
+    ("UX2", 4): ("PQKeySet", "PQKeySet proof (a) built by xrpl.js for the key of xrpld's seed; our SDK verifies it first"),
+    ("UX2", 5): ("PQKeySet", "PQKeySet proof (b) by our SDK; xrpl.js re-encodes it and checks the secp256k1 signature"),
+    ("UX3", 1): ("Payment", "Payment by UOV F1, one salt given to both: our SDK and xrpl.js signed the same bytes"),
+    ("UX3", 2): ("Payment", "Payment by UOV F1 signed by our SDK; xrpl.js verifies it with xrpld's entry"),
+    ("UX3", 3): ("Payment", "Payment by UOV F1 signed by xrpl.js; our SDK verifies it with xrpld's entry"),
+    ("UX3", 4): ("Payment", "Payment signed by xrpld `sign` (key_type uov); our SDK and xrpl.js verify it first"),
+    ("UX4", 1): ("SignerListSet", "SignerListSet: two UOV signers (one for xrpl.js, one for our SDK), quorum 2"),
+    ("UX4", 2): ("Payment", "multi-signed Payment: one UOV signer signed by xrpl.js, one by our SDK (submit_multisigned)"),
+    ("UX4", 3): ("Payment", "multi-signed Payment: the two libraries' UOV signers, combined by xrpl.js `multisign`"),
+    ("UX4", 4): ("Batch", "Batch: outer signature by xrpl.js (UOV F1), BatchSigner by our SDK (UOV F1)"),
+    ("UX5", 1): ("Payment", "forgery: xrpl.js's UOV F1 Payment with one signature byte flipped"),
+    ("UX5", 2): ("Payment", "forgery: our SDK's UOV F1 Payment with one salt byte flipped"),
+    ("UX5", 3): ("Payment", "forgery: xrpl.js's signature under another published UOV key's F1 reference"),
+    ("UX5", 4): ("PQKeySet", "forgery: xrpl.js's PQKeySet proof (a) with one signature byte flipped"),
+    ("UX5", 5): ("Payment", "Payment signed by xrpl.js by the F1 reference of a UOV key no entry holds"),
+    # the Falcon-512 cross-check with xrpl.js xrplf/falcon (referee.py --falconx)
+    ("FX2", 1): ("Payment", "Falcon-512 Payment, the same 88 random bytes given to both: our SDK (PQClean) and xrpl.js (noble) signed the same bytes"),
+    ("FX2", 2): ("Payment", "Falcon-512 Payment signed by our SDK; xrpl.js verifies it first"),
+    ("FX2", 3): ("Payment", "Falcon-512 Payment signed by xrpl.js (Wallet.sign); our SDK verifies it first"),
+    ("FX2", 4): ("Payment", "Payment signed by xrpld `sign` (key_type falcon); our SDK and xrpl.js verify it first"),
+    ("FX3", 1): ("PQKeySet", "PQKeySet proof (a) built by xrpl.js for its UOV signer's key"),
+    ("FX3", 2): ("PQKeySet", "PQKeySet proof (a) built by our SDK for its UOV signer's key"),
+    ("FX3", 3): ("SignerListSet", "SignerListSet: two Falcon and two UOV signers (two per library), quorum 4"),
+    ("FX3", 4): ("Payment", "multi-signed Payment: Falcon and UOV signers, two signed by xrpl.js and two by our SDK (submit_multisigned)"),
+    ("FX3", 5): ("Payment", "multi-signed Payment: the same four kinds of signers, combined by xrpl.js `multisign`"),
+    ("FX4", 1): ("Batch", "Batch: outer Falcon signature by xrpl.js, Falcon BatchSigner by our SDK"),
+    ("FX4", 2): ("Batch", "Batch: outer Falcon signature by our SDK, Falcon BatchSigner by xrpl.js"),
+    ("FX5", 1): ("PaymentChannelCreate", "PaymentChannelCreate signed by xrpl.js, the 897-byte Falcon key as the channel key"),
+    ("FX5", 2): ("PaymentChannelClaim", "forgery: PaymentChannelClaim with xrpl.js's Falcon claim signature, one byte flipped"),
+    ("FX5", 3): ("PaymentChannelClaim", "PaymentChannelClaim with xrpl.js's 666-byte Falcon claim signature, signed by xrpl.js"),
+    ("FX6", 1): ("Payment", "forgery: xrpl.js's Falcon Payment, one signature bit flipped"),
+    ("FX6", 2): ("Payment", "forgery: xrpl.js's Falcon Payment, signature cut to the compressed form (padding removed)"),
+    ("FX6", 3): ("Payment", "forgery: xrpl.js's Falcon Payment, a padding byte that is not zero"),
+    ("FX6", 4): ("Payment", "forgery: xrpl.js's Falcon Payment, the signature's header byte changed"),
+    ("FX6", 5): ("Payment", "xrpl.js's genuine Falcon Payment, after its four forgeries"),
 }
 FORGE_WHAT = {"flip": "one bit in the middle of its TxnSignature flipped",
               "unpadded": "its TxnSignature cut to the compressed form (the zero padding removed)",
               "nonzero-padding": "the last padding byte of its TxnSignature set to 0x01",
               "header": "its TxnSignature's header byte (0x39) changed"}
 MANIFEST_TOOLS = ("manifest", "uov-manifest", "uov-revoke", "falcon-manifest", "falcon-revoke")
-LEDGER_STEPS = ("j", "U7", "F8")   # the checks that read every ledger of the run
+LEDGER_STEPS = ("j", "U7", "F8", "UX6", "FX7")   # the checks that read every ledger of the run
+NOT_SIGNING = ("uov-verify", "uov-encode", "falcon-encode")   # answers with a blob that sign nothing
 
 
 def inflate(v, blobs):
@@ -398,7 +447,7 @@ def referee_rows(path):
     for s in log:
         if s["kind"] == "xrpld" and s.get("method") == "server_info" and not build:
             build = s["response"]["info"]["build_version"].split("+")[-1]
-        if s["kind"] == "xrpld" and s.get("method") == "feature" and s["step"] in ("0", "U0", "F0"):
+        if s["kind"] == "xrpld" and s.get("method") == "feature" and s["step"] in ("0", "U0", "F0", "UX0", "FX0"):
             amend += [v["name"] for v in s["response"].values() if isinstance(v, dict) and v.get("enabled") is True]
         if s["kind"] not in ("xrpld", "expect") and under_test is None:
             under_test = s["kind"]
@@ -414,9 +463,24 @@ def referee_rows(path):
             for t in s["response"].get("ledger", {}).get("transactions") or []:
                 in_j[t["hash"].upper()] = int(s["request"]["ledger_index"])
     tools = [(i, s) for i, s in enumerate(log) if s["kind"] not in ("xrpld", "expect")]
-    # uov-verify echoes the blob it checked: it names a refused blob's ID, but it signed nothing
+    # uov-verify echoes the blob it checked: it names a refused blob's ID, but it signed nothing; the cross-checks'
+    # *-encode steps encode another tool's JSON again (the same bytes), and sign nothing either
     signed = [(i, s["kind"], s["command"][1], s["output"]) for i, s in tools
-              if isinstance(s["output"], dict) and s["output"].get("tx_blob") and s["command"][1] != "uov-verify"]
+              if isinstance(s["output"], dict) and s["output"].get("tx_blob") and s["command"][1] not in NOT_SIGNING]
+
+    def made_by(entry, key, before):
+        """The tool step (k, kind, command) that made this Signers or BatchSigners entry, before log[before]: one
+        that answers with the entry itself, or lists it without having signed an outer transaction (a step that
+        signed the outer transaction only carries the entries others made)."""
+        inner = entry.get(key) if isinstance(entry, dict) else None
+        for k, s2 in tools[::-1]:
+            out = s2["output"]
+            if k >= before or not isinstance(out, dict):
+                continue
+            listed = (out.get("tx_json") or {}).get(key + "s") or [] if not out.get("tx_blob") else []
+            if out == entry or (inner is not None and out.get(key) == inner) or entry in listed:
+                return k, s2["kind"], s2["command"][1]
+        return None
     signed += [(i, "xrpld", "sign", s["response"]) for i, s in enumerate(log)
                if s["kind"] == "xrpld" and s.get("method") == "sign" and s["response"].get("tx_blob")]
 
@@ -469,6 +533,9 @@ def referee_rows(path):
                     s2["output"] == sg or (isinstance(s2["output"], dict)
                                            and sg in ((s2["output"].get("tx_json") or {}).get("Signers") or [])))),
                          None)
+                if m is None:   # an answer that holds the entry beside other fields (falcon-msign: "numbering")
+                    m = next(((s2["kind"], s2["command"][1]) for k, s2 in tools[::-1] if k < i
+                              and isinstance(s2["output"], dict) and s2["output"].get("Signer") == sg.get("Signer")), None)
                 who.append(m)
             tool = " + ".join(sorted({TOOL_NAMES.get(m[0], m[0]) for m in who if m})) or ""
             detail = "Signers from " + ", ".join(f"{TOOL_NAMES.get(m[0], m[0])} `{m[1]}`" if m else "?" for m in who)
@@ -484,23 +551,60 @@ def referee_rows(path):
                     if k < i and len(ob) == len(bb) and sum(x != y for x, y in zip(ob, bb)) == 1:
                         origin, forged = (k, kind, cmd, out), next(n for n, (x, y) in enumerate(zip(ob, bb)) if x != y)
                         break
-            if origin and origin[2] == "falcon-forge":   # the SDK broke a signature it made, one of four ways
+            if origin and origin[2] == "falcon-forge":   # the SDK broke a signature, one of four ways
                 fcmd = log[origin[0]]["command"]
                 way, src_blob = fcmd[3] if len(fcmd) > 3 else "?", str(fcmd[2]).upper()
                 made = next(((k, kind, cmd) for k, kind, cmd, out in signed[::-1]
                              if k < origin[0] and cmd != "falcon-forge" and out["tx_blob"].upper() == src_blob), None)
                 kind, cmd, out = origin[1], origin[2], origin[3]
-                tool = TOOL_NAMES.get(kind, kind)
-                detail = (f"{tool} `{made[2]}` (log[{made[0]}]), then `falcon-forge {way}`" if made
+                forger = TOOL_NAMES.get(kind, kind)
+                # the tool that signed the blob (in the cross-checks, xrpl.js's blobs are broken by the SDK)
+                tool = TOOL_NAMES.get(made[1], made[1]) if made else forger
+                by = f"{forger} " if tool != forger else ""
+                detail = (f"{tool} `{made[2]}` (log[{made[0]}]), then {by}`falcon-forge {way}`" if made
                           else f"{tool} `falcon-forge {way}`")
                 tx_type = tx_type or (out.get("tx_json") or {}).get("TransactionType", "")
                 note.append(f"forgery: the blob {tool} signed" + (f" at log[{made[0]}]" if made else "")
                             + f", with {FORGE_WHAT.get(way, way)} (`falcon-forge {way}`, log[{origin[0]}])")
+            elif origin and origin[2] == "uov-forge-ref" and origin[1] != (next(
+                    (kind for k, kind, cmd, out in signed[::-1] if k < origin[0] and cmd != "uov-forge-ref"
+                     and out["tx_blob"].upper() == str(log[origin[0]]["command"][2]).upper()), origin[1])):
+                # the cross-check: the SDK put another key's F1 on a blob xrpl.js signed
+                src_blob = str(log[origin[0]]["command"][2]).upper()
+                made = next((k, kind, cmd) for k, kind, cmd, out in signed[::-1]
+                            if k < origin[0] and cmd != "uov-forge-ref" and out["tx_blob"].upper() == src_blob)
+                kind, cmd, out = origin[1], origin[2], origin[3]
+                tool = TOOL_NAMES.get(made[1], made[1])
+                detail = f"{tool} `{made[2]}` (log[{made[0]}]), then {TOOL_NAMES.get(kind, kind)} `uov-forge-ref`"
+                tx_type = tx_type or (out.get("tx_json") or {}).get("TransactionType", "")
+                note.append(f"forgery: the blob {tool} signed at log[{made[0]}], its SigningPubKey swapped for another "
+                            f"published key's F1 reference, the signature kept (`uov-forge-ref`, log[{origin[0]}])")
             elif origin:
                 kind, cmd, out = origin[1], origin[2], origin[3]
                 tool = "xrpld `sign`" if kind == "xrpld" else TOOL_NAMES.get(kind, kind)
                 detail = f"{tool} `{cmd}`" if kind != "xrpld" else "xrpld `sign` (seed from wallet_propose)"
                 tx_type = tx_type or (out.get("tx_json") or {}).get("TransactionType", "")
+                # The cross-checks: each tool's latest step that made exactly these bytes (one salt, or the same
+                # random bytes, given to both libraries)
+                twins = {}
+                for k, kd, cm, ot in signed:
+                    if k < i and kd != "xrpld" and ot["tx_blob"].upper() == blob and forged is None:
+                        twins[kd] = (k, cm)
+                if len(twins) > 1:
+                    tool = " and ".join(sorted(TOOL_NAMES.get(kd, kd) for kd in twins)) + " (the same bytes)"
+                    detail = ", ".join(f"{TOOL_NAMES.get(kd, kd)} `{cm}` (log[{k}])"
+                                       for kd, (k, cm) in sorted(twins.items(), key=lambda t: t[1][0]))
+                    detail += ": byte for byte the same blob"
+                if cmd in ("uov-combine", "falcon-combine"):   # xrpl.js's `multisign` of entries both tools made
+                    who = [made_by(sg, "Signer", origin[0]) for sg in (out.get("tx_json") or {}).get("Signers", [])]
+                    tool = " + ".join(sorted({TOOL_NAMES.get(m[1], m[1]) for m in who if m})) or tool
+                    detail = ("Signers from " + ", ".join(f"{TOOL_NAMES.get(m[1], m[1])} `{m[2]}`" if m else "?" for m in who)
+                              + f", combined by xrpl.js `multisign` (`{cmd}`)")
+                bsig = [made_by(b, "BatchSigner", origin[0]) for b in (out.get("tx_json") or {}).get("BatchSigners") or []]
+                if any(m and m[1] != kind for m in bsig):   # a BatchSigner from the other tool
+                    tool = " + ".join(sorted({tool} | {TOOL_NAMES.get(m[1], m[1]) for m in bsig if m}))
+                    detail += "; BatchSigners from " + ", ".join(
+                        f"{TOOL_NAMES.get(m[1], m[1])} `{m[2]}`" if m else "?" for m in bsig)
                 if forged is not None:
                     which = ""
                     try:
@@ -1069,6 +1173,20 @@ NOTABLE = [
      "Mempool drill: a UOV + UOV SetManifest; the engine's envelope check, priced from the live FeeSettings, agrees"),
     ("drill-2026-12-08-mempool-off#O3",
      "Mempool drill, amendments off: a UOV PQKeySet refused before QuantumUOV by xrpld and the engine alike"),
+    ("referee-sdk-x-uov-8b755ae-alphanet-2026-12-08#UX2.6",
+     "xrpl.js cross-check: a UOV PQKeySet (242) our SDK and xrpl.js built byte for byte the same from one salt"),
+    ("referee-sdk-x-uov-8b755ae-alphanet-2026-12-08#UX3.1",
+     "xrpl.js cross-check: a UOV F1 payment our SDK and xrpl.js signed byte for byte the same (one salt)"),
+    ("referee-sdk-x-uov-8b755ae-alphanet-2026-12-08#UX4.5",
+     "xrpl.js cross-check: a Batch with xrpl.js's outer UOV signature and our SDK's UOV BatchSigner"),
+    ("referee-sdk-x-falcon-8b755ae-alphanet-2026-12-08#FX2.5",
+     "xrpl.js cross-check: a Falcon-512 payment our SDK (PQClean) and xrpl.js (noble) signed byte for byte the same "
+     "from the same 88 random bytes"),
+    ("referee-sdk-x-falcon-8b755ae-alphanet-2026-12-08#FX3.7",
+     "xrpl.js cross-check: multi-signed by two Falcon and two UOV signers, two signed by xrpl.js and two by our SDK"),
+    ("referee-sdk-x-falcon-8b755ae-alphanet-2026-12-08#FX6.3",
+     "xrpl.js cross-check: xrpl.js's Falcon signature with a padding byte that is not zero, refused by both "
+     "libraries and by xrpld"),
 ]
 
 
