@@ -40,6 +40,11 @@ Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
 - XRPLF's xrpld was rebuilt at d3b91dc310, and every run above was repeated against it: the referee with our SDK, with xrpl.js, and the cross-check; the private network with our engine listening; and the brand-new ML-DSA-44 network with `Quantum` off and on. **All pass, with the same outcomes as before.**
 - Full log: [`referee/catchup-2026-12-04.md`](referee/catchup-2026-12-04.md).
 
+**Catch-up #2.** On 4–6 December, XRPLF pushed 67 more commits to `xrplf/quantum` (@d3b91dc310 → @683bd971f0). They add new protocol on top of the Dilithium code: the `WitnessSeparation` and `OnChainManifests` amendments, `PQKeySet` (publish an ML-DSA-44 key once, then sign by a 21-byte reference), 33-byte validator references, and `SetManifest`. The library they use did not change.
+- Every change was read against our SDK and engine. The review lists what we will need to add for networks that turn the new amendments on. Both amendments are off by default.
+- XRPLF's xrpld was rebuilt at 683bd971f0, and every run above was repeated against it. **All pass, with the same outcomes as before:** with the new amendments off, the server treats our SDK, xrpl.js and our engine exactly as it did at d3b91dc310.
+- Full log: [`referee/catchup-2026-12-07.md`](referee/catchup-2026-12-07.md).
+
 ## What's here
 
 - [`research/rippled-dilithium-spec.md`](research/rippled-dilithium-spec.md): exactly what XRPLF's code does with ML-DSA-44, byte for byte, with `file:line` citations at pinned commits. It covers which FIPS 204 variant, the key and signature encodings, seed → key derivation, what gets signed on each surface, and where the XLS draft text and the code differ.

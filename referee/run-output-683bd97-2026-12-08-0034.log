@@ -1,0 +1,56 @@
+== xrpld xrpld version 0.0.0-dev+683bd97, pid 1454502
+== its sockets (expect only the 127.0.0.1:15905 listener, no outbound):
+tcp   LISTEN    0      4096           127.0.0.1:15905        0.0.0.0:*     users:(("xrpld-main",pid=1454502,fd=13))  
+0     PASS Quantum enabled on the standalone referee
+      feature → 8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B enabled:True, supported:True; build_version 0.0.0-dev+683bd97; peers 0
+a     PASS Genesis (secp256k1) funds a dilithium account made by the SDK from a random seed
+      rLAUYmEvNEEKVakjfuinmbW98tNMk62w11: funding C3213CFBFD554AC9AB76B373DD44790BEF2D5C41ED90D9E327D63B8A002C1F75 tesSUCCESS, validated; balance 1000000000 drops; xrpld wallet_propose(seed, dilithium) gives the same address and key
+b     PASS SDK-signed dilithium Payment accepted and validated
+      submit → tesSUCCESS; hash C4F70512A66E9BB7E205F756D5005B386D4FF70034E9B4094DD454D19812B544; validated in a closed ledger, meta tesSUCCESS; balances 1000000000→899999988 (−100000000−12), dest 0→100000000
+c     PASS Second SDK payment accepted; a copy with one signature byte flipped refused
+      tampered (signature byte 1000 XOR 0x01) → invalidTransaction: fails local checks: Invalid signature.; SDK verify of it: false; genuine → tesSUCCESS, validated, hash 9E927557C6359E7AB473C7FAF50592769E652006873AA733AD2C4EA5845F78EC
+d     PASS xrpld-signed dilithium Payment verified by the SDK
+      wallet_propose(dilithium) seed → SDK derives rapun2ozegc4NpYLyYTHTpGmybeSapHHAD and the same key; xrpld sign → SDK decode/verify true, re-encodes byte-exact, same hash D5B93B3723B7B48F133FE4AD6705831454D1D64DB49984D1639D86D9B1A5DC01; flipped byte → SDK verify false; blob then submitted → tesSUCCESS, validated
+e     PASS Multisigned Payment with one dilithium signer (SDK) accepted
+      r9VdJvCZbf7MtXYdo5f3orgU1V3wX2Wqe5 SignerList [rLAUYmEvNEEKVakjfuinmbW98tNMk62w11 weight 1, quorum 1]; submit_multisigned → tesSUCCESS, validated, hash 4450FBE5CCEA6DF2A1956345F789961AE6AAEE6D1E1037BD71262F89337E81E6; SDK verifies the ledger's blob
+== its sockets after the run:
+tcp   LISTEN    0      4096           127.0.0.1:15905        0.0.0.0:*     users:(("xrpld-main",pid=1454502,fd=13))  
+referee xrpld (pid 1454502) stopped
+== xrpld xrpld version 0.0.0-dev+683bd97, pid 1454609
+== its sockets (expect only the 127.0.0.1:15905 listener, no outbound):
+tcp   LISTEN    0      4096           127.0.0.1:15905        0.0.0.0:*     users:(("xrpld-main",pid=1454609,fd=13))  
+0     PASS Quantum enabled on the standalone referee
+      feature → 8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B enabled:True, supported:True; build_version 0.0.0-dev+683bd97; peers 0
+a     PASS Genesis (secp256k1) funds a dilithium account made by the xrpl.js from a random seed
+      rfDryDQqoKZRecPVRhyikTmRU8ich6bV5q: funding FD90D9FC8BA35568D303701B4CA530EAAA4509436166339098975DF5E4A0FC74 tesSUCCESS, validated; balance 1000000000 drops; xrpld wallet_propose(seed, dilithium) gives the same address and key
+b     PASS xrpl.js-signed dilithium Payment accepted and validated
+      submit → tesSUCCESS; hash FB63180E0D091B74A1CD8BC8B51C69E40D43BBBED0AAE1F5012107E907C04B93; validated in a closed ledger, meta tesSUCCESS; balances 1000000000→899999988 (−100000000−12), dest 0→100000000
+c     PASS Second xrpl.js payment accepted; a copy with one signature byte flipped refused
+      tampered (signature byte 1000 XOR 0x01) → invalidTransaction: fails local checks: Invalid signature.; xrpl.js verify of it: false; genuine → tesSUCCESS, validated, hash 87674CA82078B650494C56872C950B21AEEA4F1391501F19E8A0B8243FC09E28
+d     PASS xrpld-signed dilithium Payment verified by the xrpl.js
+      wallet_propose(dilithium) seed → xrpl.js derives r4mFYEyLyFypsoKWZkYxbVmGAYYSgveZek and the same key; xrpld sign → xrpl.js decode/verify true, re-encodes byte-exact, same hash ED2FC6FF760D74792A88C4E8F38B3333B635A6B12B30C4970A81E7E827923967; flipped byte → xrpl.js verify false; blob then submitted → tesSUCCESS, validated
+e     PASS Multisigned Payment with one dilithium signer (xrpl.js) accepted
+      rPunyYFuL7DVNVAu6RkAWBMFd6tCjKqfBt SignerList [rfDryDQqoKZRecPVRhyikTmRU8ich6bV5q weight 1, quorum 1]; submit_multisigned → tesSUCCESS, validated, hash 85A19587AC463838E721C86F51042EDF218B028E2FF2D500CE57396E20556EE1; xrpl.js verifies the ledger's blob
+== its sockets after the run:
+tcp   LISTEN    0      4096           127.0.0.1:15905        0.0.0.0:*     users:(("xrpld-main",pid=1454609,fd=13))  
+referee xrpld (pid 1454609) stopped
+== xrpld xrpld version 0.0.0-dev+683bd97, pid 1454759
+== its sockets (expect only the 127.0.0.1:15905 listener, no outbound):
+tcp   LISTEN    0      4096           127.0.0.1:15905        0.0.0.0:*     users:(("xrpld-main",pid=1454759,fd=13))  
+0     PASS Quantum enabled on the standalone referee
+      feature → 8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B enabled:True, supported:True; build_version 0.0.0-dev+683bd97; peers 0
+a     PASS Genesis (secp256k1) funds a dilithium account made by the SDK from a random seed
+      r3B55FW5t5SpP19QzATFhKxiuNctDPgfyq: funding B662FCF3AB97889E2B23A9C4F82D93F86573CB9193801FF83129F99183CD4BEC tesSUCCESS, validated; balance 1000000000 drops; xrpld wallet_propose(seed, dilithium) gives the same address and key
+b     PASS SDK-signed dilithium Payment accepted and validated
+      submit → tesSUCCESS; hash 8A96FE525B65493E6DD8E9D49A2BDDB71D7EBD6039AEDCA9CB83748F0F708470; validated in a closed ledger, meta tesSUCCESS; balances 1000000000→899999988 (−100000000−12), dest 0→100000000
+c     PASS Second SDK payment accepted; a copy with one signature byte flipped refused
+      tampered (signature byte 1000 XOR 0x01) → invalidTransaction: fails local checks: Invalid signature.; SDK verify of it: false; genuine → tesSUCCESS, validated, hash D8D21D21D822B98B2020F44A3798FAB02B41A93909CD224544F851D5525A722D
+d     PASS xrpld-signed dilithium Payment verified by the SDK
+      wallet_propose(dilithium) seed → SDK derives r3cgAUvfmyzMW7i2s4Fij1TQsFKjPKoMkb and the same key; xrpld sign → SDK decode/verify true, re-encodes byte-exact, same hash 9EAEB66624854E22E0D9C98FFCB98D666610F491C4482F253533CE9562FCE115; flipped byte → SDK verify false; blob then submitted → tesSUCCESS, validated
+e     PASS Multisigned Payment with one dilithium signer (SDK) accepted
+      rKNwXF5M9FxvwVnBmExfrh6hP3YcmCPjPU SignerList [r3B55FW5t5SpP19QzATFhKxiuNctDPgfyq weight 1, quorum 1]; submit_multisigned → tesSUCCESS, validated, hash 49569C8420A7004721334EFF6319000686D4C6EA3CE7FF6CF4DF7F3BECE8D470; SDK verifies the ledger's blob
+x     PASS SDK and xrpl.js agree both ways on the same dilithium account
+      xrpl.js derives r3B55FW5t5SpP19QzATFhKxiuNctDPgfyq and the same key from SDK's seed; xrpl.js verifies SDK's payment (b) and multisign (e), rejects the tampered copy (c); SDK verifies xrpl.js's payment 73888A2D60E142A441997416DA6A2C0CCEDEC73474A538A3B86488EE975EE2E9, which xrpld then applies: tesSUCCESS, validated
+== its sockets after the run:
+tcp   LISTEN    0      4096           127.0.0.1:15905        0.0.0.0:*     users:(("xrpld-main",pid=1454759,fd=13))  
+referee xrpld (pid 1454759) stopped

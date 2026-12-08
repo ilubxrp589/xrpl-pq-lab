@@ -1,0 +1,145 @@
+== catch-up 2026-12-08-0034 against xrpld version 0.0.0-dev+683bd97
+=== 1. referee: our SDK (checks 0, a-e)
+== xrpld xrpld version 0.0.0-dev+683bd97, pid 1454502
+== its sockets (expect only the 127.0.0.1:15905 listener, no outbound):
+0     PASS Quantum enabled on the standalone referee
+a     PASS Genesis (secp256k1) funds a dilithium account made by the SDK from a random seed
+b     PASS SDK-signed dilithium Payment accepted and validated
+c     PASS Second SDK payment accepted; a copy with one signature byte flipped refused
+d     PASS xrpld-signed dilithium Payment verified by the SDK
+e     PASS Multisigned Payment with one dilithium signer (SDK) accepted
+== its sockets after the run:
+=== 2. referee: xrpl.js (checks 0, a-e)
+== xrpld xrpld version 0.0.0-dev+683bd97, pid 1454609
+== its sockets (expect only the 127.0.0.1:15905 listener, no outbound):
+0     PASS Quantum enabled on the standalone referee
+a     PASS Genesis (secp256k1) funds a dilithium account made by the xrpl.js from a random seed
+b     PASS xrpl.js-signed dilithium Payment accepted and validated
+c     PASS Second xrpl.js payment accepted; a copy with one signature byte flipped refused
+d     PASS xrpld-signed dilithium Payment verified by the xrpl.js
+e     PASS Multisigned Payment with one dilithium signer (xrpl.js) accepted
+== its sockets after the run:
+=== 3. referee: our SDK + cross-check x with xrpl.js
+== xrpld xrpld version 0.0.0-dev+683bd97, pid 1454759
+== its sockets (expect only the 127.0.0.1:15905 listener, no outbound):
+0     PASS Quantum enabled on the standalone referee
+a     PASS Genesis (secp256k1) funds a dilithium account made by the SDK from a random seed
+b     PASS SDK-signed dilithium Payment accepted and validated
+c     PASS Second SDK payment accepted; a copy with one signature byte flipped refused
+d     PASS xrpld-signed dilithium Payment verified by the SDK
+e     PASS Multisigned Payment with one dilithium signer (SDK) accepted
+x     PASS SDK and xrpl.js agree both ways on the same dilithium account
+== its sockets after the run:
+=== 4. build the engine's listener
+    Finished `dev` profile [unoptimized] target(s) in 14.17s
+=== 5. rolling switch network (A-E), the engine listening after C
+  ok    n3: trusts all 6 listed keys
+  info  n3: peer identity (pubkey_node) 52 chars 'n…' (kept from the node's first start; the validator key is separate)
+  ok    10 ledgers validated while recording (19 ledgerClosed events)
+  ok    9 of 10 validated ledgers carry a validation from each of n1d, n2d, n3d
+  ok    all 29 validations are from n1d, n2d, n3d
+  ok    every validation signature is exactly 2420 bytes
+  ok    every validation carries our network_id
+  ok    for each ledger, all validations name the same ledger hash
+PASS: 29 validations over 10 ledgers, 0 manifests → ~/pq-work/privnet/privnet-capture-2026-12-08-0035.json
+   sockets at the end of C:
+== C2. a listen-only peer joins the all-Dilithium network: ~/pq-work/vtest-target/debug/examples/pq_peer_listen --peer 127.0.0.1:15911 --network-id 24199 --secs 60 --out ~/pq-work/privnet/pq-peer-capture-683bd97-rolling-2026-12-08-0034.json
+connected to 127.0.0.1:15911 (network 24199) through the engine's handshake; the peer's identity is classic 030B420AEEB0… (33 bytes)
+what arrived in 60 s, as the engine judged it:
+  proposal   ML-DSA-44 87141885FC19…  Valid       20
+  proposal   ML-DSA-44 8C931527B787…  Valid       20
+  proposal   ML-DSA-44 A9E98AC51A0B…  Valid       22
+  validation ML-DSA-44 87141885FC19…  Valid       20
+  validation ML-DSA-44 8C931527B787…  Valid       20
+  validation ML-DSA-44 A9E98AC51A0B…  Valid       20
+  other messages: {"GetLedger": 40, "StatusChange": 40}
+  ok   every ML-DSA-44 proposal and validation verified (0 did not)
+  ok   proposals from 3 ML-DSA-44 keys (want 3)
+  ok   validations from 3 ML-DSA-44 keys (want 3)
+  ok   a proposal with one signature byte flipped: Some(Invalid)
+  ok   a validation with one signature byte flipped: Some(Invalid)
+PASS: 62 distinct proposals, 60 distinct validations → ~/pq-work/privnet/pq-peer-capture-683bd97-rolling-2026-12-08-0034.json
+   listener exit: 0
+== D. full restart of the all-Dilithium network: all three stop, then start together
+   n1: proposing, 2 peers, validated 52 (39s)
+   -> D1 (full restart, n1 with --load, no [features]): ok
+   n2: proposing, 1 peers, validated 52 (1s)
+   -> D2 (full restart, n2 with --load, no [features]): ok
+   n3: proposing, 1 peers, validated 52 (1s)
+   -> D3 (full restart, n3 with --load, no [features]): ok
+   n1: proposing, 2 peers, validated 52 (27s)
+   -> D1f (full restart, n1 with --load, with [features] Quantum): ok
+   n2: proposing, 1 peers, validated 52 (1s)
+   -> D2f (full restart, n2 with --load, with [features] Quantum): ok
+   n3: proposing, 1 peers, validated 52 (1s)
+   -> D3f (full restart, n3 with --load, with [features] Quantum): ok
+== E. a brand-new tracking node (n4, empty database, no validator key) joins
+   n4: TIMEOUT at connected, 1 peers, validated 0
+     n4 log: 150 x 'Dilithium key before featureQuantum', 150 x 'Proposal: malformed', 0 x 'Unsupported public key type'
+   -> E (brand-new tracking node n4, no [features]): stuck
+   n4: full, 1 peers, validated 105 (5s)
+   -> Ef (brand-new tracking node n4, with [features] Quantum): ok
+== Results
+B1=ok | switch n1 while a secp256k1 validator is still up
+B2=ok | switch n2 while a secp256k1 validator is still up
+B3f=ok | switch n3 last, with [features] Quantum
+B3=stuck | switch n3 last, no [features]
+D1f=ok | full restart, n1 with --load, with [features] Quantum
+D1=ok | full restart, n1 with --load, no [features]
+D2f=ok | full restart, n2 with --load, with [features] Quantum
+D2=ok | full restart, n2 with --load, no [features]
+D3f=ok | full restart, n3 with --load, with [features] Quantum
+D3=ok | full restart, n3 with --load, no [features]
+Ef=ok | brand-new tracking node n4, with [features] Quantum
+E=stuck | brand-new tracking node n4, no [features]
+all xrpld stopped
+rolling exit=0
+=== 6. brand-new all-ML-DSA-44 network, the engine with Quantum off then on
+  ok    n1: its validator key is a 1799-char Dilithium node key (n1d)
+  ok    n1: trusts all 6 listed keys
+  info  n1: peer identity (pubkey_node) 1799 chars 'p…' (kept from the node's first start; the validator key is separate)
+  ok    n2: network_id 24199
+  ok    n2: server_state proposing (a validator taking part in consensus)
+  ok    n2: 1 peer(s), all local
+  ok    n2: Quantum enabled
+  ok    n2: its validator key is a 1799-char Dilithium node key (n2d)
+  ok    n2: trusts all 6 listed keys
+  info  n2: peer identity (pubkey_node) 1799 chars 'p…' (kept from the node's first start; the validator key is separate)
+  ok    n3: network_id 24199
+  ok    n3: server_state proposing (a validator taking part in consensus)
+  ok    n3: 1 peer(s), all local
+  ok    n3: Quantum enabled
+  ok    n3: its validator key is a 1799-char Dilithium node key (n3d)
+  ok    n3: trusts all 6 listed keys
+  info  n3: peer identity (pubkey_node) 1799 chars 'p…' (kept from the node's first start; the validator key is separate)
+  ok    10 ledgers validated while recording (10 ledgerClosed events)
+  ok    10 of 10 validated ledgers carry a validation from each of n1d, n2d, n3d
+  ok    all 30 validations are from n1d, n2d, n3d
+  ok    every validation signature is exactly 2420 bytes
+  ok    every validation carries our network_id
+  ok    for each ledger, all validations name the same ledger hash
+PASS: 30 validations over 10 ledgers, 0 manifests → ~/pq-work/privnet/privnet-capture-fresh-2026-12-08-0046.json
+== F2. a listen-only peer joins it: ~/pq-work/vtest-target/debug/examples/pq_peer_listen --peer 127.0.0.1:15911 --network-id 24199 --quantum off --secs 5 --out /dev/null > ~/pq-work/privnet/run/listen-quantum-off-683bd97.txt 2>&1; grep -h 'before Quantum' ~/pq-work/privnet/run/listen-quantum-off-683bd97.txt | head -1; grep -q 'node identity before Quantum' ~/pq-work/privnet/run/listen-quantum-off-683bd97.txt && echo '   ok    with Quantum off the engine refuses the Dilithium peer identity' && ~/pq-work/vtest-target/debug/examples/pq_peer_listen --peer 127.0.0.1:15911 --network-id 24199 --secs 60 --want-pq-identity --out ~/pq-work/privnet/pq-peer-capture-683bd97-fresh-2026-12-08-0034.json
+Error: HandshakeFailed("ML-DSA-44 (dilithium) node identity before Quantum")
+   ok    with Quantum off the engine refuses the Dilithium peer identity
+connected to 127.0.0.1:15911 (network 24199) through the engine's handshake; the peer's identity is ML-DSA-44 174697657081… (1312 bytes)
+what arrived in 60 s, as the engine judged it:
+  proposal   ML-DSA-44 850F1F6EE34A…  Valid       20
+  proposal   ML-DSA-44 D035764902E5…  Valid       20
+  proposal   ML-DSA-44 D48998A963AA…  Valid       20
+  validation ML-DSA-44 850F1F6EE34A…  Valid       20
+  validation ML-DSA-44 D035764902E5…  Valid       20
+  validation ML-DSA-44 D48998A963AA…  Valid       20
+  other messages: {"StatusChange": 40}
+  ok   every ML-DSA-44 proposal and validation verified (0 did not)
+  ok   proposals from 3 ML-DSA-44 keys (want 3)
+  ok   validations from 3 ML-DSA-44 keys (want 3)
+  ok   a proposal with one signature byte flipped: Some(Invalid)
+  ok   a validation with one signature byte flipped: Some(Invalid)
+  ok   the peer's own identity is ML-DSA-44, and its session signature verified (ML-DSA-44 174697657081…)
+PASS: 60 distinct proposals, 60 distinct validations → ~/pq-work/privnet/pq-peer-capture-683bd97-fresh-2026-12-08-0034.json
+   listener exit: 0
+all xrpld stopped
+fresh exit=0
+no xrpld left running
+== done 2026-12-08T00:48:52-05:00
