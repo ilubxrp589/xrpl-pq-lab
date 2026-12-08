@@ -1,0 +1,132 @@
+# xrpld (xrplf/alphanet-uov-falcon @8b755aec22) log lines from the Falcon private-network runs of 2026-12-08 (UTC).
+# From each node's debug.log: for each kind of line, how many, then the first and the last. Keys shortened, ephemeral ports
+# and the build machine's home path removed. The full logs stay in the lab's git-ignored evidence folder.
+
+## X1, a brand-new all-Falcon network without QuantumFalcon (18:42-18:43)
+### n1
+  1 x Not validating: the
+    18:42:03 UTC LedgerConsensus:WRN Not validating: the Dilithium validator key hf… waits for Quantum
+  4 x fails handshake \(Unsupported public key type\)
+    18:42:04 UTC Peer:DBG [002] Peer 127.0.0.1:<port> fails handshake (Unsupported public key type)
+    18:43:05 UTC Peer:DBG [006] Peer 127.0.0.1:<port> fails handshake (Unsupported public key type)
+  2 x Unable to upgrade to peer protocol
+    18:42:04 UTC Peer:NFO [001] Unable to upgrade to peer protocol: Bad Request (Bad Request (Unsupported public key type))
+    18:43:05 UTC Peer:NFO [004] Unable to upgrade to peer protocol: Bad Request (Bad Request (Unsupported public key type))
+  1 x listed validators eligible
+    18:42:03 UTC ValidatorList:DBG 3  of 6 listed validators eligible for inclusion in the trusted set
+### n2
+  1 x Not validating: the
+    18:42:03 UTC LedgerConsensus:WRN Not validating: the Dilithium validator key hf… waits for Quantum
+  2 x fails handshake \(Unsupported public key type\)
+    18:42:04 UTC Peer:DBG [001] Peer 127.0.0.1:<port> fails handshake (Unsupported public key type)
+    18:43:05 UTC Peer:DBG [003] Peer 127.0.0.1:<port> fails handshake (Unsupported public key type)
+  2 x Unable to upgrade to peer protocol
+    18:42:04 UTC Peer:NFO [002] Unable to upgrade to peer protocol: Bad Request (Bad Request (Unsupported public key type))
+    18:43:05 UTC Peer:NFO [004] Unable to upgrade to peer protocol: Bad Request (Bad Request (Unsupported public key type))
+  1 x listed validators eligible
+    18:42:03 UTC ValidatorList:DBG 3  of 6 listed validators eligible for inclusion in the trusted set
+### n3
+  1 x Not validating: the
+    18:42:03 UTC LedgerConsensus:WRN Not validating: the Dilithium validator key hf… waits for Quantum
+  2 x Unable to upgrade to peer protocol
+    18:42:04 UTC Peer:NFO [001] Unable to upgrade to peer protocol: Bad Request (Bad Request (Unsupported public key type))
+    18:43:05 UTC Peer:NFO [002] Unable to upgrade to peer protocol: Bad Request (Bad Request (Unsupported public key type))
+  1 x listed validators eligible
+    18:42:03 UTC ValidatorList:DBG 3  of 6 listed validators eligible for inclusion in the trusted set
+
+## X2, secp256k1 validators without QuantumFalcon; n1 switches to its Falcon key (18:44), then n1 again with [features] QuantumFalcon (18:46), then n2 switches (18:47)
+### n1
+  1 x Not validating: the
+    18:44:47 UTC LedgerConsensus:WRN Not validating: the Dilithium validator key hf… waits for Quantum
+  19 x listed validators eligible
+    18:43:38 UTC ValidatorList:DBG 3  of 6 listed validators eligible for inclusion in the trusted set
+    18:47:59 UTC ValidatorList:DBG 6  of 6 listed validators eligible for inclusion in the trusted set
+  3 x Advancing accepted ledger
+    18:44:22 UTC LedgerMaster:NFO Advancing accepted ledger to 4 with >= 2 validations
+    18:47:08 UTC LedgerMaster:NFO Advancing accepted ledger to 15 with >= 2 validations
+### n2
+  1 x Not validating: the
+    18:48:05 UTC LedgerConsensus:WRN Not validating: the Dilithium validator key hf… waits for Quantum
+  10 x Proposal: malformed
+    18:46:52 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 3] Proposal: malformed
+    18:48:00 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 1] Proposal: malformed
+  5 x Dilithium key before featureQuantum
+    18:46:54 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 3] Validation: Dilithium key before featureQuantum
+    18:47:59 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 1] Validation: Dilithium key before featureQuantum
+  16 x listed validators eligible
+    18:43:38 UTC ValidatorList:DBG 3  of 6 listed validators eligible for inclusion in the trusted set
+    18:48:05 UTC ValidatorList:DBG 3  of 6 listed validators eligible for inclusion in the trusted set
+  2 x Advancing accepted ledger
+    18:44:22 UTC LedgerMaster:NFO Advancing accepted ledger to 4 with >= 2 validations
+    18:44:25 UTC LedgerMaster:NFO Advancing accepted ledger to 5 with >= 2 validations
+### n3
+  4 x Proposal: malformed
+    18:47:40 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 3] Proposal: malformed
+    18:48:00 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 3] Proposal: malformed
+  2 x Dilithium key before featureQuantum
+    18:47:43 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 3] Validation: Dilithium key before featureQuantum
+    18:47:59 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 3] Validation: Dilithium key before featureQuantum
+  10 x listed validators eligible
+    18:43:38 UTC ValidatorList:DBG 3  of 6 listed validators eligible for inclusion in the trusted set
+    18:47:45 UTC ValidatorList:DBG 3  of 6 listed validators eligible for inclusion in the trusted set
+  2 x Advancing accepted ledger
+    18:44:22 UTC LedgerMaster:NFO Advancing accepted ledger to 4 with >= 2 validations
+    18:44:25 UTC LedgerMaster:NFO Advancing accepted ledger to 5 with >= 2 validations
+
+## rolling switch with QuantumFalcon in genesis; B3 = n3 switched last without [features] (18:37-18:39)
+### n1
+  69 x listed validators eligible
+    18:33:10 UTC ValidatorList:DBG 6  of 6 listed validators eligible for inclusion in the trusted set
+    18:41:22 UTC ValidatorList:DBG 6  of 6 listed validators eligible for inclusion in the trusted set
+  55 x Advancing accepted ledger
+    18:33:52 UTC LedgerMaster:NFO Advancing accepted ledger to 4 with >= 2 validations
+    18:41:22 UTC LedgerMaster:NFO Advancing accepted ledger to 69 with >= 2 validations
+### n2
+  11 x Proposal: malformed
+    18:34:36 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 1] Proposal: malformed
+    18:35:56 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 1] Proposal: malformed
+  5 x Dilithium key before featureQuantum
+    18:34:51 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 1] Validation: Dilithium key before featureQuantum
+    18:35:55 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 1] Validation: Dilithium key before featureQuantum
+  72 x listed validators eligible
+    18:33:10 UTC ValidatorList:DBG 6  of 6 listed validators eligible for inclusion in the trusted set
+    18:41:22 UTC ValidatorList:DBG 6  of 6 listed validators eligible for inclusion in the trusted set
+  55 x Advancing accepted ledger
+    18:33:52 UTC LedgerMaster:NFO Advancing accepted ledger to 4 with >= 2 validations
+    18:41:22 UTC LedgerMaster:NFO Advancing accepted ledger to 69 with >= 2 validations
+### n3
+  12 x Proposal: malformed
+    18:36:08 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 1] Proposal: malformed
+    18:38:02 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 1] Proposal: malformed
+  7 x Dilithium key before featureQuantum
+    18:36:15 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 1] Validation: Dilithium key before featureQuantum
+    18:37:51 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9…, Id: 1] Validation: Dilithium key before featureQuantum
+  67 x listed validators eligible
+    18:33:10 UTC ValidatorList:DBG 6  of 6 listed validators eligible for inclusion in the trusted set
+    18:41:22 UTC ValidatorList:DBG 6  of 6 listed validators eligible for inclusion in the trusted set
+  54 x Advancing accepted ledger
+    18:33:52 UTC LedgerMaster:NFO Advancing accepted ledger to 4 with >= 2 validations
+    18:41:22 UTC LedgerMaster:NFO Advancing accepted ledger to 69 with >= 2 validations
+
+## brand-new all-Falcon network, QuantumFalcon in genesis and [features]
+### n1
+  34 x listed validators eligible
+    18:30:41 UTC ValidatorList:DBG 6  of 6 listed validators eligible for inclusion in the trusted set
+    18:32:55 UTC ValidatorList:DBG 6  of 6 listed validators eligible for inclusion in the trusted set
+  32 x Advancing accepted ledger
+    18:31:22 UTC LedgerMaster:NFO Advancing accepted ledger to 4 with >= 2 validations
+    18:32:56 UTC LedgerMaster:NFO Advancing accepted ledger to 35 with >= 2 validations
+### n2
+  34 x listed validators eligible
+    18:30:41 UTC ValidatorList:DBG 6  of 6 listed validators eligible for inclusion in the trusted set
+    18:32:56 UTC ValidatorList:DBG 6  of 6 listed validators eligible for inclusion in the trusted set
+  32 x Advancing accepted ledger
+    18:31:22 UTC LedgerMaster:NFO Advancing accepted ledger to 4 with >= 2 validations
+    18:32:56 UTC LedgerMaster:NFO Advancing accepted ledger to 35 with >= 2 validations
+### n3
+  34 x listed validators eligible
+    18:30:41 UTC ValidatorList:DBG 6  of 6 listed validators eligible for inclusion in the trusted set
+    18:32:56 UTC ValidatorList:DBG 6  of 6 listed validators eligible for inclusion in the trusted set
+  32 x Advancing accepted ledger
+    18:31:22 UTC LedgerMaster:NFO Advancing accepted ledger to 4 with >= 2 validations
+    18:32:56 UTC LedgerMaster:NFO Advancing accepted ledger to 35 with >= 2 validations

@@ -1,0 +1,90 @@
+lock holder 2858899 waiting 13:30:37
+lock holder 2858899 owns the lock 13:30:37
+== falcon 2026-12-08-1330, mode fresh
+   xrpld xrpld version 0.0.0-dev+8b755ae, sha256 e9f62ece04bfceb9…
+   pq_peer_listen_falcon sha256 35d9fed73e680935…
+== validator keys (validation_create, standalone xrpld)
+keys: n1f hfauJZ3R… (1232 chars), n1s n9KRJzp2… (52 chars), n2f hfakdpVD… (1232 chars), n2s n9Lsv3bX… (52 chars), n3f hfa1Appm… (1232 chars), n3s n9MfqJ8b… (52 chars)
+validation_create with key_type ed25519: badKeyType - Bad key type.
+== F. a brand-new all-Falcon network: QuantumFalcon in genesis and [features] QuantumFalcon in every config
+   sockets at start (expect only 127.0.0.1):
+     tcp   LISTEN    0      4096           127.0.0.1:15913        0.0.0.0:*     users:(("xrpld-main",pid=2859136,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:15923        0.0.0.0:*     users:(("xrpld-main",pid=2859136,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15933        0.0.0.0:*     users:(("xrpld-main",pid=2859136,fd=23))  
+     tcp   LISTEN    0      4096           127.0.0.1:15912        0.0.0.0:*     users:(("xrpld-main",pid=2859112,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:15922        0.0.0.0:*     users:(("xrpld-main",pid=2859112,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15932        0.0.0.0:*     users:(("xrpld-main",pid=2859112,fd=23))  
+     tcp   LISTEN    0      4096           127.0.0.1:15911        0.0.0.0:*     users:(("xrpld-main",pid=2859092,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:15921        0.0.0.0:*     users:(("xrpld-main",pid=2859092,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15931        0.0.0.0:*     users:(("xrpld-main",pid=2859092,fd=23))  
+   n1: proposing, 2 peers, validated 5 (44s)
+   n2: proposing, 1 peers, validated 5 (1s)
+   n3: proposing, 1 peers, validated 5 (1s)
+   n1: proposing | identity 1232 chars hf… | validator key 1232 chars hf…
+   n2: proposing | identity 1232 chars hf… | validator key 1232 chars hf…
+   n3: proposing | identity 1232 chars hf… | validator key 1232 chars hf…
+   QuantumFalcon enabled (n1): True; n1 trusts 6 trusted: hf… (1232 chars), n9… (52 chars), n9… (52 chars), hf… (1232 chars), hf… (1232 chars), n9… (52 chars)
+     [start] n1:proposing/peers 2/val 5  n2:proposing/peers 1/val 5  n3:proposing/peers 1/val 5
+   ..........
+     [end] n1:proposing/peers 2/val 15  n2:proposing/peers 1/val 15  n3:proposing/peers 1/val 15
+     ok    n1: network_id 24199
+     ok    n1: server_state proposing (a validator taking part in consensus)
+     ok    n1: 2 peer(s), all local
+     ok    n1: QuantumFalcon enabled
+     ok    n1: its validator key is a 1232-char Falcon-512 node key (n1f)
+     ok    n1: trusts all 6 listed keys
+     info  n1: peer identity (pubkey_node) 1232 chars 'h…' (kept from the node's first start; the validator key is separate)
+     ok    n2: network_id 24199
+     ok    n2: server_state proposing (a validator taking part in consensus)
+     ok    n2: 1 peer(s), all local
+     ok    n2: QuantumFalcon enabled
+     ok    n2: its validator key is a 1232-char Falcon-512 node key (n2f)
+     ok    n2: trusts all 6 listed keys
+     info  n2: peer identity (pubkey_node) 1232 chars 'h…' (kept from the node's first start; the validator key is separate)
+     ok    n3: network_id 24199
+     ok    n3: server_state proposing (a validator taking part in consensus)
+     ok    n3: 1 peer(s), all local
+     ok    n3: QuantumFalcon enabled
+     ok    n3: its validator key is a 1232-char Falcon-512 node key (n3f)
+     ok    n3: trusts all 6 listed keys
+     info  n3: peer identity (pubkey_node) 1232 chars 'h…' (kept from the node's first start; the validator key is separate)
+     ok    10 ledgers validated while recording (10 ledgerClosed events)
+     ok    10 of 10 validated ledgers carry a validation from each of n1f, n2f, n3f
+     ok    all 30 validations are from n1f, n2f, n3f
+     ok    every validation signature is exactly 666 bytes
+     ok    every validation carries our network_id
+     ok    for each ledger, all validations name the same ledger hash
+   
+   PASS: 30 validations over 10 ledgers, 0 manifests → ~/pq-work/privnet/falcon-out/2026-12-08-1330-fresh/privnet-capture-fresh.json
+== listener: fresh-quantum-falcon-off (--quantum-falcon off --expect-refused --secs 10)
+   the engine's handshake refused 127.0.0.1:15911: handshake failed: Falcon-512 (falcon) node identity before QuantumFalcon
+     ok   the peer's Falcon-512 identity refused before QuantumFalcon, as xrpld refuses it
+   PASS: handshake refused → ~/pq-work/privnet/falcon-out/2026-12-08-1330-fresh/pq-peer-capture-fresh-quantum-falcon-off.json
+   listener exit: 0
+== listener: fresh (--secs 60 --want-pq-identity)
+   connected to 127.0.0.1:15911 (network 24199) through the engine's handshake; the peer's identity is Falcon-512 0922E5CF3526… (897 bytes)
+     proposal   Falcon-512    Falcon-512 0987B4CA96E3… Valid       20
+     proposal   Falcon-512    Falcon-512 099DE075D7F0… Valid       20
+     proposal   Falcon-512    Falcon-512 09A20926EB96… Valid       21
+     validation Falcon-512    Falcon-512 0987B4CA96E3… Valid       20
+     validation Falcon-512    Falcon-512 099DE075D7F0… Valid       20
+     validation Falcon-512    Falcon-512 09A20926EB96… Valid       20
+     ok   every Falcon-512 proposal and validation Valid (121 arrived, 0 were not)
+     ok   proposals from 3 Falcon-512 keys, Valid (want 3)
+     ok   validations from 3 Falcon-512 keys, Valid (want 3)
+     ok   a Falcon proposal with one signature byte flipped: Some(Invalid)
+     ok   a Falcon validation with one signature byte flipped: Some(Invalid)
+     ok   a Falcon proposal with its signature's unpadded (compressed) form: Some(Invalid)
+     ok   the same Falcon proposal judged with QuantumFalcon off: Some(Unsupported)
+     ok   the same Falcon validation judged with QuantumFalcon off: Some(Unsupported)
+     ok   the same Falcon proposal with only Quantum (ML-DSA-44) on: Some(Unsupported)
+     ok   the same Falcon validation with only Quantum (ML-DSA-44) on: Some(Unsupported)
+     ok   the peer's own identity is Falcon-512, and its session signature verified (Falcon-512 0922E5CF3526…)
+   PASS: 61 distinct proposals, 60 distinct validations → ~/pq-work/privnet/falcon-out/2026-12-08-1330-fresh/pq-peer-capture-fresh.json
+   listener exit: 0
+n1 log: 0 x 'Not validating', 0 x 'Unsupported public key type', 0 x 'Dilithium key before featureQuantum' (AUF's label for a Falcon validation), 0 x 'Proposal: malformed', 0 ERR/FTL
+n2 log: 0 x 'Not validating', 0 x 'Unsupported public key type', 0 x 'Dilithium key before featureQuantum' (AUF's label for a Falcon validation), 0 x 'Proposal: malformed', 0 ERR/FTL
+n3 log: 0 x 'Not validating', 0 x 'Unsupported public key type', 0 x 'Dilithium key before featureQuantum' (AUF's label for a Falcon validation), 0 x 'Proposal: malformed', 0 ERR/FTL
+== falcon fresh rc 0, out ~/pq-work/privnet/falcon-out/2026-12-08-1330-fresh
+all xrpld stopped
+lock holder 2858899 released 13:33:02

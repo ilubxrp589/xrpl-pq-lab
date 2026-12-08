@@ -1,0 +1,66 @@
+lock holder 2890697 waiting 13:42:01
+lock holder 2890697 owns the lock 13:42:01
+== falcon 2026-12-08-1342, mode off
+   xrpld xrpld version 0.0.0-dev+8b755ae, sha256 e9f62ece04bfceb9…
+   pq_peer_listen_falcon sha256 35d9fed73e680935…
+== X1. a brand-new all-Falcon network WITHOUT QuantumFalcon (not in genesis, no [features]), 90 s
+   sockets at start (expect only 127.0.0.1):
+     tcp   LISTEN    0      4096           127.0.0.1:15913        0.0.0.0:*     users:(("xrpld-main",pid=2890783,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:15923        0.0.0.0:*     users:(("xrpld-main",pid=2890783,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15933        0.0.0.0:*     users:(("xrpld-main",pid=2890783,fd=23))  
+     tcp   LISTEN    0      4096           127.0.0.1:15912        0.0.0.0:*     users:(("xrpld-main",pid=2890762,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:15922        0.0.0.0:*     users:(("xrpld-main",pid=2890762,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15932        0.0.0.0:*     users:(("xrpld-main",pid=2890762,fd=23))  
+     tcp   LISTEN    0      4096           127.0.0.1:15911        0.0.0.0:*     users:(("xrpld-main",pid=2890742,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:15921        0.0.0.0:*     users:(("xrpld-main",pid=2890742,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15931        0.0.0.0:*     users:(("xrpld-main",pid=2890742,fd=23))  
+   n1: disconnected, 0 peers, validated 0
+   n1: disconnected | identity 1232 chars hf… | validator key 1232 chars hf…
+   n2: disconnected, 0 peers, validated 0
+   n2: disconnected | identity 1232 chars hf… | validator key 1232 chars hf…
+   n3: disconnected, 0 peers, validated 0
+   n3: disconnected | identity 1232 chars hf… | validator key 1232 chars hf…
+   QuantumFalcon enabled (n1): False; n1 trusts 3 trusted: n9… (52 chars), n9… (52 chars), n9… (52 chars)
+n1 log: 1 x 'Not validating: … waits for Quantum' (AUF's signing gate, its label for a Falcon key too), 0 x 'Not validating incompatible …' (an ordinary rejoin), 6 x 'Unsupported public key type', 0 x 'Dilithium key before featureQuantum' (AUF's label for a Falcon validation), 0 x 'Proposal: malformed', 0 ERR/FTL
+            1 Not validating: the Dilithium validator key hf… waits for Quantum
+n2 log: 1 x 'Not validating: … waits for Quantum' (AUF's signing gate, its label for a Falcon key too), 0 x 'Not validating incompatible …' (an ordinary rejoin), 4 x 'Unsupported public key type', 0 x 'Dilithium key before featureQuantum' (AUF's label for a Falcon validation), 0 x 'Proposal: malformed', 0 ERR/FTL
+            1 Not validating: the Dilithium validator key hf… waits for Quantum
+n3 log: 1 x 'Not validating: … waits for Quantum' (AUF's signing gate, its label for a Falcon key too), 0 x 'Not validating incompatible …' (an ordinary rejoin), 2 x 'Unsupported public key type', 0 x 'Dilithium key before featureQuantum' (AUF's label for a Falcon validation), 0 x 'Proposal: malformed', 0 ERR/FTL
+            1 Not validating: the Dilithium validator key hf… waits for Quantum
+== listener: off-fresh (--quantum-falcon off --expect-refused --secs 10)
+   the engine's handshake refused 127.0.0.1:15911: handshake failed: Falcon-512 (falcon) node identity before QuantumFalcon
+     ok   the peer's Falcon-512 identity refused before QuantumFalcon, as xrpld refuses it
+   PASS: handshake refused → ~/pq-work/privnet/falcon-out/2026-12-08-1342-off/pq-peer-capture-off-fresh.json
+   listener exit: 0
+== X2. three secp256k1 validators WITHOUT QuantumFalcon; then n1 switches to its Falcon key
+   n1: proposing, 2 peers, validated 5 (47s)
+   n2: proposing, 1 peers, validated 5 (1s)
+   n3: proposing, 1 peers, validated 5 (1s)
+   QuantumFalcon enabled: False
+   X2a: n1 on its Falcon key, no [features], 90 s:
+   n1: TIMEOUT at full, 2 peers, validated 0
+   n1: full, 2 peers, validated 0; n2 validated 5
+   n1: full | identity 52 chars n9… | validator key 1232 chars hf…
+   n2 trusts 3 trusted: n9… (52 chars), n9… (52 chars), n9… (52 chars)
+n1 log: 1 x 'Not validating: … waits for Quantum' (AUF's signing gate, its label for a Falcon key too), 0 x 'Not validating incompatible …' (an ordinary rejoin), 0 x 'Unsupported public key type', 0 x 'Dilithium key before featureQuantum' (AUF's label for a Falcon validation), 0 x 'Proposal: malformed', 0 ERR/FTL
+            1 Not validating: the Dilithium validator key hf… waits for Quantum
+== listener: off-rolling-n1 (--quantum-falcon off --secs 30 --expect-no-falcon)
+   connected to 127.0.0.1:15911 (network 24199) through the engine's handshake; the peer's identity is classic 029C5E0753B0… (33 bytes)
+     proposal   classic       classic 02C67E6DDE95…    Valid       2
+     validation classic       classic 02C67E6DDE95…    Valid       2
+     validation classic       classic 03531565BE26…    Valid       2
+     ok   no Falcon-512 proposal or validation arrived (0 did; 6 classic messages did)
+   PASS: 2 distinct proposals, 4 distinct validations → ~/pq-work/privnet/falcon-out/2026-12-08-1342-off/pq-peer-capture-off-rolling-n1.json
+   listener exit: 0
+   X2b: n1 on its Falcon key WITH [features] QuantumFalcon (genesis still without it), 90 s:
+   n1: proposing, 1 peers, validated 15 (36s)
+   n1: proposing, 1 peers, validated 15
+n1 log: 1 x 'Not validating: … waits for Quantum' (AUF's signing gate, its label for a Falcon key too), 0 x 'Not validating incompatible …' (an ordinary rejoin), 0 x 'Unsupported public key type', 0 x 'Dilithium key before featureQuantum' (AUF's label for a Falcon validation), 0 x 'Proposal: malformed', 0 ERR/FTL
+            1 Not validating: the Dilithium validator key hf… waits for Quantum
+   X2c: n2 switches too (only n3 still signs, quorum 2), 60 s:
+   n3: proposing, validated 5 -> 5
+n2 log: 1 x 'Not validating: … waits for Quantum' (AUF's signing gate, its label for a Falcon key too), 0 x 'Not validating incompatible …' (an ordinary rejoin), 0 x 'Unsupported public key type', 5 x 'Dilithium key before featureQuantum' (AUF's label for a Falcon validation), 10 x 'Proposal: malformed', 0 ERR/FTL
+            1 Not validating: the Dilithium validator key hf… waits for Quantum
+== falcon off rc 0, out ~/pq-work/privnet/falcon-out/2026-12-08-1342-off
+all xrpld stopped
+lock holder 2890697 released 13:48:15

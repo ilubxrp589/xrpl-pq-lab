@@ -10,6 +10,7 @@ This file logs everything: setup, every run in order (the failed ones too), what
 
 - **Summary of the findings:** [`results-2026-12-04.md`](results-2026-12-04.md).
 - **The transaction drill (2026-12-08, `xrplf/quantum` @683bd971f0):** [`drill-2026-12-08.md`](drill-2026-12-08.md). Validators on ML-DSA-44 validator tokens, manifests on the ledger and 33-byte validator references, 73 transactions (`PQKeySet`, signing by account reference, `Batch`, forgeries, `AccountDelete`), WitnessSeparation checked by the SDK and the engine. Scripts: [`drill.sh`](drill.sh), [`drill.py`](drill.py), [`with-lock.sh`](with-lock.sh).
+- **Falcon-512 (2026-12-08, `xrplf/alphanet-uov-falcon` @8b755aec22):** [`falcon-2026-12-08.md`](falcon-2026-12-08.md). Validators signing with Falcon keys, a brand-new all-Falcon network and a rolling switch, our engine verifying every message with `QuantumFalcon` on and refusing as `xrpld` does with it off, and what `xrpld` does without the amendment. Script: [`falcon.sh`](falcon.sh).
 - **Scripts:** [`run.sh`](run.sh) (the network) and [`capture.cjs`](capture.cjs) (records it).
 - **Our engine's side of it** (the code that checks these signatures): branch [`pq/verify-dilithium`](https://github.com/ilubxrp589/xrpl-validator/tree/pq/verify-dilithium) of our validator, with its own full log in `docs/post-quantum/dilithium-2026-12-04.md`.
 

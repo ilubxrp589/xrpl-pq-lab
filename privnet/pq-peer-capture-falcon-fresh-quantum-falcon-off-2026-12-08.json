@@ -1,0 +1,11 @@
+{
+  "algo": "falcon",
+  "expect_refused": true,
+  "failed_checks": 0,
+  "handshake_refused": "handshake failed: Falcon-512 (falcon) node identity before QuantumFalcon",
+  "network_id": 24199,
+  "peer": "127.0.0.1:15911",
+  "quantum": true,
+  "quantum_falcon": false,
+  "what": "the engine's own handshake with XRPLF's xrpld (xrplf/alphanet-uov-falcon @8b755aec22) on the private network"
+}
