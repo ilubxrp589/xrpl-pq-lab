@@ -245,8 +245,17 @@ def check_hash(h, blob, where):
             problems.append(f"{where}: recorded hash {h} is not the ID of the recorded blob ({txid(blob)})")
 
 
+def instance(row):
+    """The ledger a row's transaction went to: AlphaNet is one network; every referee run and every private-network
+    record starts a ledger of its own (a brand-new standalone xrpld or private network), so the same transaction ID in
+    two of them is two submissions, not a resend (a canonical SetManifest has one ID per manifest and fee, on any
+    network with the same base fee and network ID)."""
+    return "AlphaNet" if row["network"] == "AlphaNet" else row["run"]
+
+
 def outcome(row, first_seen):
-    if row["hash"] and row["hash"] in first_seen and first_seen[row["hash"]] != row["id"]:
+    key = (instance(row), row["hash"])
+    if row["hash"] and key in first_seen and first_seen[key] != row["id"]:
         return "resend of an earlier submission (same ID)"
     if row["validated"] == "yes":
         f = row["final_result"]
@@ -1066,11 +1075,12 @@ def build():
              for p in sorted(glob.glob(os.path.join(ROOT, "referee", "falcon-sdk-drill-*.json")))]
     runs += [drill_rows(p) for p in sorted(glob.glob(os.path.join(ROOT, "privnet", "drill-transactions-*.json")))]
     runs.sort(key=lambda r: (r["start"], r["run"]))
-    rows, first = [], {}
+    rows, first, first_anywhere = [], {}, {}
     for r in runs:
         for row in r["rows"]:
             if row["hash"]:
-                first.setdefault(row["hash"], row["id"])
+                first.setdefault((instance(row), row["hash"]), row["id"])
+                first_anywhere.setdefault(row["hash"], row["id"])
             rows.append(row)
     ids = Counter(row["id"] for row in rows)
     for k, v in ids.items():
@@ -1079,12 +1089,19 @@ def build():
     for n, row in enumerate(rows, 1):
         row["n"] = n
         row["outcome"] = outcome(row, first)
-    dup = Counter(row["hash"] for row in rows if row["hash"])
-    for hh, c in sorted(dup.items()):
+    dup = Counter((instance(row), row["hash"]) for row in rows if row["hash"])
+    for (inst, hh), c in sorted(dup.items()):
         if c > 1:
-            same = [r["id"] for r in rows if r["hash"] == hh]
+            same = [r["id"] for r in rows if r["hash"] == hh and instance(r) == inst]
             problems.append(f"{', '.join(same[1:])} carries the same transaction ID as {same[0]} ({hh[:16]}…): "
                             f"a byte-identical resend; see the row's note")
+    elsewhere = [r for r in rows if r["hash"] and first_anywhere[r["hash"]] != r["id"]
+                 and first[(instance(r), r["hash"])] == r["id"]]
+    if elsewhere:
+        runs_named = sorted({r["run"] for r in elsewhere})
+        problems.append(f"{len(elsewhere)} rows carry the ID of a row of an earlier run on another ledger (the same "
+                        f"keys on a brand-new private network give the same fundings and the same canonical SetManifest "
+                        f"envelopes): {', '.join(runs_named)}; each is its own submission, not a resend")
     return runs, [OrderedDict((c, row.get(c)) for c in COLUMNS) for row in rows]
 
 

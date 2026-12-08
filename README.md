@@ -81,6 +81,17 @@ Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
   - What xrpl.js lacks is listed with the code: Falcon key tokens, `PQKeySignature`, on-chain manifests, and one branch with both algorithms.
   - Full log: [`referee/xrpljs-crosscheck-2026-12-08.md`](referee/xrpljs-crosscheck-2026-12-08.md). All 67 transactions are in [`tx-log/`](tx-log/), each with its screenshot.
 
+**Our engine listens to the public AlphaNet (8 December).** Our validator engine's own peer code joined XRPLF's public AlphaNet as a listen-only peer for 45 minutes (James's go: it answers pings and sends nothing else, and asks the hub to keep its address out of its public `/crawl`). AlphaNet's six validators sign with Falcon-512.
+  - **10,798 proposals and validations, all from the six validators, all valid**; a flipped byte in any of them is refused (checked offline on the whole capture).
+  - AlphaNet's validator list (Falcon-signed) verified in the engine; the engine's own tally reached quorum on **883 ledgers, and all 883 are the hashes AlphaNet's public RPC calls validated**.
+  - Also received: the hub's 36 cached manifests (ML-DSA-44, UOV and classic ones of keys no longer listed among them, all verified), its list again, relayed transactions, and requests for ledgers we did not answer.
+  - Full log: [`alphanet/live-listen-2026-12-08.md`](alphanet/live-listen-2026-12-08.md).
+
+**Our engine learns UOV validators' manifests by itself (8 December).** No validator list carries a UOV manifest: peers gossip it and the ledger stores it (`SetManifest`). The engine now keeps manifests as xrpld does, from the list, from peers and from the ledger (the highest sequence wins, whatever the source), and on a private network of XRPLF validators whose signing keys are UOV it was given **no manifest file**:
+  - with peers only, it resolved all three validators within 2 seconds; with the **ledger only**, within 18 seconds (read below quorum, as XRPLF's newest UOV branch does); every message it could resolve was valid;
+  - when one validator **rotated** its key (the validators put the new manifest on the ledger themselves) and another's master key was **revoked** on the ledger, it followed both, ending with exactly what xrpld held.
+  - Full log: [`privnet/uov-learn-2026-12-08.md`](privnet/uov-learn-2026-12-08.md). All 22 transactions of its three attempts are in [`tx-log/`](tx-log/), each with its screenshot.
+
 ## What's here
 
 - [`research/rippled-dilithium-spec.md`](research/rippled-dilithium-spec.md): exactly what XRPLF's code does with ML-DSA-44, byte for byte, with `file:line` citations at pinned commits. It covers which FIPS 204 variant, the key and signature encodings, seed → key derivation, what gets signed on each surface, and where the XLS draft text and the code differ.
@@ -89,6 +100,7 @@ Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
 - [`research/alphanet-build-plan.md`](research/alphanet-build-plan.md): what AlphaNet actually runs (one branch carries ML-DSA-44, UOV and Falcon), the wire numbers it uses against XRPLF's development branches, and which xrpld builds our referee uses.
 - [`referee/`](referee/): the referee harness (`run.sh`, `referee.py` with its ML-DSA-44, UOV and Falcon suites and their xrpl.js cross-checks, `xrpld.cfg`, `xrpld-alphanet.cfg`), the xrpl.js driver (`xrpljs_tool.cjs`, ML-DSA-44, UOV and Falcon-512), the AlphaNet scripts (`alphanet_proof.py`, `alphanet_drill.py`) and the full request/response transcripts of every run. Throwaway test secrets are redacted; everything needed to check the signatures is kept.
 - [`tx-log/`](tx-log/): every transaction the lab has submitted (referee runs, AlphaNet, the private-network drill), one row per submission, refused ones included, with its hash, signer, key types, results and source record, as CSV and JSON, and a picture of each (and of each AlphaNet transaction's page on the public explorer). `build_log.py` rebuilds it from the records.
+- [`alphanet/`](alphanet/): our engine listening to the public AlphaNet (`listen.sh`, `compare_ledgers.py`, the run's summary and log).
 - [`privnet/`](privnet/): the private post-quantum network: `run.sh` (rolling switch, restart, join, and brand-new-network modes, localhost only), `capture.cjs`, every run's log, the recorded validations and proposals, and the [full log](privnet/README.md).
 - [`sdk-test-build/PLAN.md`](sdk-test-build/PLAN.md): the byte rules, the libraries (RustCrypto `ml-dsa` 0.1.2, cross-checked against `fips204` 0.5.0) and the four proofs.
 

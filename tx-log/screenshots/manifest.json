@@ -758,6 +758,94 @@
    "row": "drill-2026-12-08-reference#I5",
    "card_sha256": "2a953be36cc1c6ca5f5108b2c6d6e4e2471c449cb369511878e5f324907dd131"
   },
+  "drill-2026-12-08-uov-learn-a1/A1-1E428D62389C.png": {
+   "row": "drill-2026-12-08-uov-learn-a1#A1",
+   "card_sha256": "26fb52f57d3080312299730416cec28c7335a9b9b17a8026fb767a5200212d46"
+  },
+  "drill-2026-12-08-uov-learn-a1/A2-09BC4FB1B97F.png": {
+   "row": "drill-2026-12-08-uov-learn-a1#A2",
+   "card_sha256": "a876ffc6c68bd396b3487f822af03d2e9395b86e2d231d1922f220bad7fbe0a9"
+  },
+  "drill-2026-12-08-uov-learn-a1/A3-E91C50E4E506.png": {
+   "row": "drill-2026-12-08-uov-learn-a1#A3",
+   "card_sha256": "69342d261c17cd15f6c59914308ff4ce2b0b95bd894d3a4cb5db4d0eca01bd1e"
+  },
+  "drill-2026-12-08-uov-learn-a1/B1-31FCF9E1D1FF.png": {
+   "row": "drill-2026-12-08-uov-learn-a1#B1",
+   "card_sha256": "cef09c0dd58bf6f6b489184b8275f5e9760b61641ba8ad15c02d52b9316c1d27"
+  },
+  "drill-2026-12-08-uov-learn-a1/B2-891E5E701378.png": {
+   "row": "drill-2026-12-08-uov-learn-a1#B2",
+   "card_sha256": "35081dd638d5b27fd7665a42eed666b929174a22c90785959387284c106e0258"
+  },
+  "drill-2026-12-08-uov-learn-a1/B3-E38B7D69D314.png": {
+   "row": "drill-2026-12-08-uov-learn-a1#B3",
+   "card_sha256": "edcbe96f12397e752c94c3a5978628001db453cf707ddf0e2f1a0b98c98c756a"
+  },
+  "drill-2026-12-08-uov-learn-a2/A1-1E428D62389C.png": {
+   "row": "drill-2026-12-08-uov-learn-a2#A1",
+   "card_sha256": "4fa190c12abd0088ad3e663a9eea39a47edbb81ded09d2be80207f9e7db8c0d0"
+  },
+  "drill-2026-12-08-uov-learn-a2/A2-09BC4FB1B97F.png": {
+   "row": "drill-2026-12-08-uov-learn-a2#A2",
+   "card_sha256": "d7109342d1d0f400755898504644ae9a9f5a4597ff890685ac20452396aa5aae"
+  },
+  "drill-2026-12-08-uov-learn-a2/A3-E91C50E4E506.png": {
+   "row": "drill-2026-12-08-uov-learn-a2#A3",
+   "card_sha256": "741fa010923fd592410446f9cf9132fbd45a9a8359acfd47f90f45a1327aab55"
+  },
+  "drill-2026-12-08-uov-learn-a2/B1-31FCF9E1D1FF.png": {
+   "row": "drill-2026-12-08-uov-learn-a2#B1",
+   "card_sha256": "5414adcd329e9ef35789d48b75842d8e79247c93b9e656704cde23ff79908563"
+  },
+  "drill-2026-12-08-uov-learn-a2/B2-891E5E701378.png": {
+   "row": "drill-2026-12-08-uov-learn-a2#B2",
+   "card_sha256": "c8f7ded9f26ab08fd4f2c4469354fd102e1dde5776e9fdfab875f173fd568a1b"
+  },
+  "drill-2026-12-08-uov-learn-a2/B3-E38B7D69D314.png": {
+   "row": "drill-2026-12-08-uov-learn-a2#B3",
+   "card_sha256": "590a67f4a5fffaffa01c5d6859eec501d83b7de1ed6a05f9c1f54ba6a7208d2c"
+  },
+  "drill-2026-12-08-uov-learn/A1-1E428D62389C.png": {
+   "row": "drill-2026-12-08-uov-learn#A1",
+   "card_sha256": "936e4659a79b09a04547786617b6a8eea07909137b4d96cdf179b1a74c07d26c"
+  },
+  "drill-2026-12-08-uov-learn/A2-09BC4FB1B97F.png": {
+   "row": "drill-2026-12-08-uov-learn#A2",
+   "card_sha256": "4be4b28e76450e92894a4cbdd7c54cc8661ad71aa06ad5bd418f1e7e29aa5bef"
+  },
+  "drill-2026-12-08-uov-learn/A3-E91C50E4E506.png": {
+   "row": "drill-2026-12-08-uov-learn#A3",
+   "card_sha256": "c5d08835ef6ab1c6c199b296896db5f2890a2703e9fbb7f50c089901010d6844"
+  },
+  "drill-2026-12-08-uov-learn/B1-31FCF9E1D1FF.png": {
+   "row": "drill-2026-12-08-uov-learn#B1",
+   "card_sha256": "22d874ba82582ab9ccef82bad160373e07956b1c5055947aa23d95133c71835b"
+  },
+  "drill-2026-12-08-uov-learn/B2-891E5E701378.png": {
+   "row": "drill-2026-12-08-uov-learn#B2",
+   "card_sha256": "50c10059150151073535e41b87775ed67b2e8600e373fb1f3b52c678f629166c"
+  },
+  "drill-2026-12-08-uov-learn/B3-E38B7D69D314.png": {
+   "row": "drill-2026-12-08-uov-learn#B3",
+   "card_sha256": "2597bd981add3cf98665ef9ae9c7a91efb7fe0d083f7240a8bbae4c672904b7a"
+  },
+  "drill-2026-12-08-uov-rotation-a2/R1-06A2D43E5123.png": {
+   "row": "drill-2026-12-08-uov-rotation-a2#R1",
+   "card_sha256": "b135684344c486bdfae0f8848b0e8b00b15f09851fca8d428ad7e73c4929d77d"
+  },
+  "drill-2026-12-08-uov-rotation-a2/R2-7B09784C77EE.png": {
+   "row": "drill-2026-12-08-uov-rotation-a2#R2",
+   "card_sha256": "7d9f91c13b81de744cc856adb18c448354d6a1db9a646b6cfa0ff915b680b861"
+  },
+  "drill-2026-12-08-uov-rotation/R1-A5093CE6E9BA.png": {
+   "row": "drill-2026-12-08-uov-rotation#R1",
+   "card_sha256": "6d80821bb164e3048a991d93619592b9f5d2ec326b4eb797859527e3ffd5ee2d"
+  },
+  "drill-2026-12-08-uov-rotation/R2-7B09784C77EE.png": {
+   "row": "drill-2026-12-08-uov-rotation#R2",
+   "card_sha256": "ae8b723171294ef91c09643cdccc493d4713c8bba2c3e72ae7be40d076ab5189"
+  },
   "drill-2026-12-08-uov/A1-1E428D62389C.png": {
    "row": "drill-2026-12-08-uov#A1",
    "card_sha256": "ab418c17aa04e566d13001027d1fee5962f86f21a87538b1e6a8ba13dab68fa9"

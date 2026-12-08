@@ -1,0 +1,166 @@
+lock holder 3385682 waiting 17:43:58
+lock holder 3385682 owns the lock 17:43:58
+== uov 2026-12-08-1743, mode learn
+   xrpld xrpld version 0.0.0-dev+8b755ae, sha256 e9f62ece04bfceb9…
+   pq_peer_listen_uov sha256 beb439e8839bb5ed…; pq_referee_algos sha256 135ce0691d0dfc1a…
+   trusted masters (as [validators] names them, hex): F27126D1E94C007A97BE5D67825C95827FBDF31F9EE0AD2FA9B57612B4187AFEBA ED07844C3382A0C61081EB309825146E5779FFCC39367DDACC832…
+== L1. a brand-new network of UOV validators: QuantumUOV and OnChainManifests in genesis, [features] QuantumUOV
+   sockets at start (expect only 127.0.0.1):
+     tcp   LISTEN    0      4096                                127.0.0.1:15913                  0.0.0.0:*     users:(("xrpld-main",pid=3385789,fd=20))   
+     tcp   LISTEN    0      4096                                127.0.0.1:15923                  0.0.0.0:*     users:(("xrpld-main",pid=3385789,fd=21))   
+     tcp   LISTEN    0      4096                                127.0.0.1:15933                  0.0.0.0:*     users:(("xrpld-main",pid=3385789,fd=23))   
+     tcp   LISTEN    0      4096                                127.0.0.1:15912                  0.0.0.0:*     users:(("xrpld-main",pid=3385761,fd=20))   
+     tcp   LISTEN    0      4096                                127.0.0.1:15922                  0.0.0.0:*     users:(("xrpld-main",pid=3385761,fd=21))   
+     tcp   LISTEN    0      4096                                127.0.0.1:15932                  0.0.0.0:*     users:(("xrpld-main",pid=3385761,fd=23))   
+     tcp   ESTAB     0      0                                   127.0.0.1:15912                127.0.0.1:47140 users:(("xrpld-main",pid=3385761,fd=22))   
+     tcp   LISTEN    0      4096                                127.0.0.1:15911                  0.0.0.0:*     users:(("xrpld-main",pid=3385736,fd=20))   
+     tcp   LISTEN    0      4096                                127.0.0.1:15921                  0.0.0.0:*     users:(("xrpld-main",pid=3385736,fd=21))   
+     tcp   LISTEN    0      4096                                127.0.0.1:15931                  0.0.0.0:*     users:(("xrpld-main",pid=3385736,fd=23))   
+     tcp   ESTAB     0      0                                   127.0.0.1:47140                127.0.0.1:15912 users:(("xrpld-main",pid=3385736,fd=22))   
+   n1: proposing, 2 peers, validated 5 (45s)
+   n2: proposing, 1 peers, validated 5 (1s)
+   n3: proposing, 1 peers, validated 5 (1s)
+   QuantumUOV enabled (n1): True; OnChainManifests: True; n1 trusts 3 trusted: F27126… (66 chars), nHBQkL… (52 chars), n9L2qi… (52 chars)
+== listener: learn-gossip (--algo uov --on-chain-manifests on --trusted ~/pq-work/privnet/uov-out/2026-12-08-1743-learn/trusted.hex --gossip on --ledger-manifests off --expect-source gossip --secs 60)
+   the tally: 3 trusted validators, quorum 3
+   connected to 127.0.0.1:15911 (network 24199) through the engine's handshake; the peer's identity is classic 03306CC3527E… (33 bytes)
+   [0 s] TMManifests: 3 received, 3 accepted [("F27126D1E94C…", "Accepted"), ("ED07844C3382…", "Accepted"), ("030CB7330B7A…", "Accepted")]
+     proposal   UOV F2 reference UOV 27EE0E4FE639…        Valid       20
+     proposal   UOV F2 reference UOV 7AA0D91F39BA…        Valid       19
+     proposal   UOV F2 reference UOV 8134BEA048DB…        Valid       20
+     validation UOV F2 reference UOV 27EE0E4FE639…        Valid       20
+     validation UOV F2 reference UOV 7AA0D91F39BA…        Valid       20
+     validation UOV F2 reference UOV 8134BEA048DB…        Valid       20
+       {"bytes":93474,"master":"F27126D1E94C…","revoked":false,"sequence":1,"signing":"F27AA0D91F39BA…","source":"gossip"}
+       {"bytes":46841,"master":"ED07844C3382…","revoked":false,"sequence":1,"signing":"F227EE0E4FE639…","source":"gossip"}
+       {"bytes":46847,"master":"030CB7330B7A…","revoked":false,"sequence":1,"signing":"F28134BEA048DB…","source":"gossip"}
+     ok   every UOV proposal and validation whose reference resolved is Valid (119 resolved, 0 were not; 0 arrived before their manifest, Unsupported as xrpld drops them)
+     ok   no UOV message Invalid (0)
+     ok   proposals from 3 UOV validators, Valid (want 3)
+     ok   validations from 3 UOV validators, Valid (want 3)
+     ok   a UOV proposal with one signature byte flipped: Some(Invalid)
+     ok   a UOV validation with one signature byte flipped: Some(Invalid)
+     ok   a UOV proposal with its signature cut to 134 bytes: Some(Invalid)
+     ok   a UOV validation with one byte of its reference flipped (names no manifest we hold): Some(Unsupported)
+     ok   a UOV proposal with its validator's manifest left out: Some(Unsupported)
+     ok   a UOV validation with its validator's manifest left out: Some(Unsupported)
+     ok   the same UOV proposal judged with QuantumUOV off: Some(Unsupported)
+     ok   the same UOV validation judged with QuantumUOV off: Some(Unsupported)
+     ok   the same UOV proposal under the quantum profile (an F2 names an ML-DSA-44 key there): Some(Unsupported)
+     ok   the same UOV validation under the quantum profile: Some(Unsupported)
+     ok   the peer's own identity is a 33-byte classic key (classic 03306CC3527E…)
+     ok   every proposal and validation from the trusted validators Valid (0 were not)
+     ok   Valid validations from 3 of the 3 trusted validators
+     ok   every trusted validator's manifest held, from gossip (["gossip", "gossip", "gossip"])
+     ok   every trusted validator resolved (3 of 3), the last at 1991 ms
+     ok   the tally reached quorum on 20 ledgers after every validator resolved
+   PASS: 59 distinct proposals, 60 distinct validations (59 and 60 kept) → ~/pq-work/privnet/uov-out/2026-12-08-1743-learn/pq-peer-capture-learn-gossip.json
+   listener exit: 0
+== L3. the manifests on the ledger (AlphaNet's rule): fund the masters' accounts, then SetManifest 253 for each
+     A1: fund n1's master account (uov master) with 100 XRP: tesSUCCESS -> tesSUCCESS in ledger 27 (1E428D62389C0569…)
+     A2: fund n2's master account (ed25519 master) with 100 XRP: tesSUCCESS -> tesSUCCESS in ledger 27 (09BC4FB1B97FED34…)
+     A3: fund n3's master account (secp256k1 master) with 100 XRP: tesSUCCESS -> tesSUCCESS in ledger 27 (E91C50E4E5065C67…)
+     B1: put n1's manifest (uov master + UOV signing key, 93474 bytes) on the ledger: tesSUCCESS -> tesSUCCESS in ledger 28 (31FCF9E1D1FF7423…)
+     B2: put n2's manifest (ed25519 master + UOV signing key, 46841 bytes) on the ledger: tesSUCCESS -> tesSUCCESS in ledger 28 (891E5E701378B842…)
+     B3: put n3's manifest (secp256k1 master + UOV signing key, 46847 bytes) on the ledger: tesSUCCESS -> tesSUCCESS in ledger 28 (E38B7D69D3149AB1…)
+     Manifest entry (n1, master key): index 4857EB4AD4434D5A… = the SDK keylet, Account rn2y3rCbP6QCLRZ9xatr7Y1Dir5gJDR4Si, PublicKey 46593 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n1, signing key): index DBCB00DA50F103D2… = the SDK keylet, Account rn2y3rCbP6QCLRZ9xatr7Y1Dir5gJDR4Si, PublicKey 46593 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n2, master key): index E3CF51F6AB96AC4A… = the SDK keylet, Account rPqY5fdHqQSpHj31dVbxfvB9m9La22u3Zt, PublicKey 33 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n2, signing key): index 327DF520938E1C78… = the SDK keylet, Account rPqY5fdHqQSpHj31dVbxfvB9m9La22u3Zt, PublicKey 33 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n3, master key): index B0B8E620AFCC791B… = the SDK keylet, Account r4CTz996XGGHLmNVRTWTux92w5Ne8kGibf, PublicKey 33 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n3, signing key): index F9CCA474911D46CA… = the SDK keylet, Account r4CTz996XGGHLmNVRTWTux92w5Ne8kGibf, PublicKey 33 bytes, SigningPubKey 46593 bytes
+   PASS: 6 transactions, all as expected: True
+Traceback (most recent call last):
+  File "~/pq-work/privnet/uov_rr.py", line 38, in <module>
+    rot = json.load(open(os.path.join(KEYS, "rotation-public.json")))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/pq-work/privnet/uov-keys/rotation-public.json'
+== listener: learn-ledger (--algo uov --on-chain-manifests on --trusted ~/pq-work/privnet/uov-out/2026-12-08-1743-learn/trusted.hex --gossip off --ledger-manifests on --bootstrap-after 15 --expect-source ledger --secs 90)
+   the tally: 3 trusted validators, quorum 3
+   connected to 127.0.0.1:15911 (network 24199) through the engine's handshake; the peer's identity is classic 03306CC3527E… (33 bytes)
+   [0 s] TMManifests: 3 received, 0 accepted, all dropped (gossip off) []
+   [15 s] ledger 33 (below quorum, no validated ledger (xrplf/uov readManifestsBelowQuorum)): 3 Manifest entries of 3 trusted masters, 3 applied ["F27126D1E94C…", "ED07844C3382…", "030CB7330B7A…"], 0 not newer, 0 refused []
+   [26 s] ledger 37 (every few validated ledgers (round start)): 3 Manifest entries of 3 trusted masters, 0 applied [], 3 not newer, 0 refused []
+   [38 s] ledger 41 (every few validated ledgers (round start)): 3 Manifest entries of 3 trusted masters, 0 applied [], 3 not newer, 0 refused []
+   [50 s] ledger 45 (every few validated ledgers (round start)): 3 Manifest entries of 3 trusted masters, 0 applied [], 3 not newer, 0 refused []
+   [62 s] ledger 49 (every few validated ledgers (round start)): 3 Manifest entries of 3 trusted masters, 0 applied [], 3 not newer, 0 refused []
+   [74 s] ledger 53 (every few validated ledgers (round start)): 3 Manifest entries of 3 trusted masters, 0 applied [], 3 not newer, 0 refused []
+   [86 s] ledger 57 (every few validated ledgers (round start)): 3 Manifest entries of 3 trusted masters, 0 applied [], 3 not newer, 0 refused []
+     proposal   UOV F2 reference UOV 27EE0E4FE639…        Valid       25
+     proposal   UOV F2 reference UOV 7AA0D91F39BA…        Valid       24
+     proposal   UOV F2 reference UOV 8134BEA048DB…        Valid       27
+     proposal   F2 unresolved ref 27EE0E4FE639…        Unsupported 5
+     proposal   F2 unresolved ref 7AA0D91F39BA…        Unsupported 6
+     proposal   F2 unresolved ref 8134BEA048DB…        Unsupported 6
+     validation UOV F2 reference UOV 27EE0E4FE639…        Valid       25
+     validation UOV F2 reference UOV 7AA0D91F39BA…        Valid       25
+     validation UOV F2 reference UOV 8134BEA048DB…        Valid       25
+     validation F2 unresolved ref 27EE0E4FE639…        Unsupported 5
+     validation F2 unresolved ref 7AA0D91F39BA…        Unsupported 5
+     validation F2 unresolved ref 8134BEA048DB…        Unsupported 5
+       {"bytes":93474,"master":"F27126D1E94C…","revoked":false,"sequence":1,"signing":"F27AA0D91F39BA…","source":"ledger"}
+       {"bytes":46841,"master":"ED07844C3382…","revoked":false,"sequence":1,"signing":"F227EE0E4FE639…","source":"ledger"}
+       {"bytes":46847,"master":"030CB7330B7A…","revoked":false,"sequence":1,"signing":"F28134BEA048DB…","source":"ledger"}
+     ok   every UOV proposal and validation whose reference resolved is Valid (151 resolved, 0 were not; 32 arrived before their manifest, Unsupported as xrpld drops them)
+     ok   no UOV message Invalid (0)
+     ok   proposals from 3 UOV validators, Valid (want 3)
+     ok   validations from 3 UOV validators, Valid (want 3)
+     ok   a UOV proposal with one signature byte flipped: Some(Invalid)
+     ok   a UOV validation with one signature byte flipped: Some(Invalid)
+     ok   a UOV proposal with its signature cut to 134 bytes: Some(Invalid)
+     ok   a UOV validation with one byte of its reference flipped (names no manifest we hold): Some(Unsupported)
+     ok   a UOV proposal with its validator's manifest left out: Some(Unsupported)
+     ok   a UOV validation with its validator's manifest left out: Some(Unsupported)
+     ok   the same UOV proposal judged with QuantumUOV off: Some(Unsupported)
+     ok   the same UOV validation judged with QuantumUOV off: Some(Unsupported)
+     ok   the same UOV proposal under the quantum profile (an F2 names an ML-DSA-44 key there): Some(Unsupported)
+     ok   the same UOV validation under the quantum profile: Some(Unsupported)
+     ok   the peer's own identity is a 33-byte classic key (classic 03306CC3527E…)
+     ok   every proposal and validation from the trusted validators Valid (0 were not)
+     ok   Valid validations from 3 of the 3 trusted validators
+     ok   every trusted validator's manifest held, from ledger (["ledger", "ledger", "ledger"])
+     ok   every trusted validator resolved (3 of 3), the last at 17668 ms
+     ok   the tally reached quorum on 25 ledgers after every validator resolved
+   PASS: 93 distinct proposals, 90 distinct validations (93 and 90 kept) → ~/pq-work/privnet/uov-out/2026-12-08-1743-learn/pq-peer-capture-learn-ledger.json
+   listener exit: 0
+== L5. a rotation and a revocation while the engine listens (gossip and the ledger both on)
+   n2: a new UOV signing key F2596063587A… (was F227EE0E4FE6…), manifest sequence 2, 46841 bytes, token 83416 characters
+   n3: the revocation of 030CB7330B7A…, 114 bytes
+   [17:48:05] n2: restart with its rotated token (manifest sequence 2, a new UOV signing key)
+uov-learn.sh: line 69: $2: unbound variable
+uov-learn.sh: line 52: wait_for: No record of process 3397297
+all xrpld stopped
+   n2 did not come back up
+   n2: TIMEOUT at down, 0 peers, validated 0
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+   n2 trusts ; n1 trusts 
+all xrpld stopped
+Terminated
+lock holder 3385682 released 17:52:27
