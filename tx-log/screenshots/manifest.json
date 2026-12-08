@@ -474,6 +474,30 @@
    "row": "drill-2026-12-08-reference#I5",
    "card_sha256": "2a953be36cc1c6ca5f5108b2c6d6e4e2471c449cb369511878e5f324907dd131"
   },
+  "drill-2026-12-08-uov/A1-1E428D62389C.png": {
+   "row": "drill-2026-12-08-uov#A1",
+   "card_sha256": "ab418c17aa04e566d13001027d1fee5962f86f21a87538b1e6a8ba13dab68fa9"
+  },
+  "drill-2026-12-08-uov/A2-09BC4FB1B97F.png": {
+   "row": "drill-2026-12-08-uov#A2",
+   "card_sha256": "7cc25bb7aad036dade72ebe52c1ec4ac94428dfc78b8ddfc726de5a4ee5020a4"
+  },
+  "drill-2026-12-08-uov/A3-E91C50E4E506.png": {
+   "row": "drill-2026-12-08-uov#A3",
+   "card_sha256": "fa835e976577cf08fdbf14c7a6e00d49dbae0ec152a703590cc633c8a08eb084"
+  },
+  "drill-2026-12-08-uov/B1-31FCF9E1D1FF.png": {
+   "row": "drill-2026-12-08-uov#B1",
+   "card_sha256": "b554b270e16f7759a0c41abcea325a104a4a5f9bc5dc33018b1069f561b84057"
+  },
+  "drill-2026-12-08-uov/B2-891E5E701378.png": {
+   "row": "drill-2026-12-08-uov#B2",
+   "card_sha256": "1d349520f53db5f9e895bd2dac7a5adfd236188cd6f1991d2bc5ae768b731d71"
+  },
+  "drill-2026-12-08-uov/B3-E38B7D69D314.png": {
+   "row": "drill-2026-12-08-uov#B3",
+   "card_sha256": "375b6fffaa2b947c838914369881bb491564aaba1efaffdf6ed2c00dde940fd7"
+  },
   "falcon-sdk-drill-2026-12-08/fund-41EC1CD47669.png": {
    "row": "falcon-sdk-drill-2026-12-08#fund",
    "card_sha256": "86f7be238d5bd9b933c8e6037ef92726ed375264402b27641610d2db9787aa36"

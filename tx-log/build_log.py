@@ -17,7 +17,9 @@ Sources, found by name, so a new run only needs its record added:
     referee/falcon-sdk-drill-*.json       the first Falcon submissions, from xrpld's own log of that run
                                           (referee/falcon_sdk_drill_record.py)
     privnet/drill-transactions-*.json     private-network drills (privnet/drill.py), with the matching
-                                          privnet/drill-ledgers-*.json for ledger close times
+                                          privnet/drill-ledgers-*.json for ledger close times; the UOV
+                                          network's setup (privnet/uov_onchain.py) writes the same format, with
+                                          its own label and, per row, how it was submitted and signed
 
 Nothing is invented: every hash, result, ledger index and time is read from a record; a cell stays empty when no
 record holds the value. Key types are read from the submitted blob itself (its SigningPubKey, Signers,
@@ -899,6 +901,8 @@ def drill_rows(path):
             as_, tool = "submit {manifest}", "none on the envelope (xrpld builds SetManifest)"
         else:
             as_, tool = "submit (tx_blob)", "our SDK"
+        # A record may say how a row was submitted and signed (the UOV run: xrpld signs its fundings on submit).
+        as_, tool = t.get("submitted_as") or as_, t.get("signing_tool") or tool
         keys, tx_type = blob_info(blob, t.get("tx_type", ""), rid)
         if inner and keys == "none":
             keys = "none (inner transaction of a Batch)"
@@ -936,7 +940,7 @@ def drill_rows(path):
             problems.append(f"{run}: ledger {li} holds {hh}, which no row names")
     start = min(closes.values()) if closes else date
     return {"run": run, "start": start, "rows": rows,
-            "label": f"private-network drill ({mode}), 3 ML-DSA-44 validators, network 24199"}
+            "label": d.get("label") or f"private-network drill ({mode}), 3 ML-DSA-44 validators, network 24199"}
 
 
 # ---- the log ------------------------------------------------------------------------------------------------------
