@@ -1,0 +1,1198 @@
+{
+ "what": "one screenshot per transaction-log row; card_sha256 = SHA-256 of the shot settings and the card render_cards.py drew (a changed card is shot again)",
+ "shot": {
+  "viewport_css_px": 632,
+  "device_scale_factor": 1.5,
+  "png": "quantized to at most 128 colours (libimagequant, no dithering), zlib level 9"
+ },
+ "cards": {
+  "alphanet-2026-12-04/p1-1B42FEC9084C.png": {
+   "row": "alphanet-2026-12-04#p1",
+   "card_sha256": "5d8067cda0f5636c458fb56ffc82f971738381db9e0c7bf531ed3c5b431c42fa"
+  },
+  "alphanet-2026-12-04/p2-AA3DBFE37DDD.png": {
+   "row": "alphanet-2026-12-04#p2",
+   "card_sha256": "9138d1f74490671be7df336d3995c3fc6ad16741d105e133f75832daca310b6a"
+  },
+  "drill-2026-12-08-control/A1-8A5FCB778184.png": {
+   "row": "drill-2026-12-08-control#A1",
+   "card_sha256": "741ad62c483bf795f40823bb0501a7e38d4a717868ff650818cc2de1e772c0de"
+  },
+  "drill-2026-12-08-control/A2-307396999E67.png": {
+   "row": "drill-2026-12-08-control#A2",
+   "card_sha256": "8634b88bfefb435dd5f636805f6e9eaf83a7d17f315e8bd5b2a8c1987c78de23"
+  },
+  "drill-2026-12-08-control/A3-A20438CA92A9.png": {
+   "row": "drill-2026-12-08-control#A3",
+   "card_sha256": "47ec3f37b490c9ce985937355ee355884aec1d95396ea398a7925fe2a9b2b2f3"
+  },
+  "drill-2026-12-08-control/A4-14C5BA3D8573.png": {
+   "row": "drill-2026-12-08-control#A4",
+   "card_sha256": "2aa6eaee170331c6de20249bc1242d9557eb5cace6a9e0ad19d31d54320c641b"
+  },
+  "drill-2026-12-08-control/A5-074C0C98173B.png": {
+   "row": "drill-2026-12-08-control#A5",
+   "card_sha256": "f00df985a9d3bf3405402bf1219875fbf6fab6036c2c94e362e8a7f7245f7830"
+  },
+  "drill-2026-12-08-control/R1-33A8966CF8A6.png": {
+   "row": "drill-2026-12-08-control#R1",
+   "card_sha256": "80d4fa427b96b7e601309b8bb77c8cb2156678ac819a67363dba03153f796fc5"
+  },
+  "drill-2026-12-08-control/R2-0D62B16FAD73.png": {
+   "row": "drill-2026-12-08-control#R2",
+   "card_sha256": "471f1b9e64b1ebf588cd45bb4c69ad2af21367aa3087af13d88dc643c9c21fb6"
+  },
+  "drill-2026-12-08-control/manifest-v1-nohash.png": {
+   "row": "drill-2026-12-08-control#manifest-v1",
+   "card_sha256": "b32b821bfe3098e6bebfb862694bf52c23ff26ec587409a20321e05f49c01b77"
+  },
+  "drill-2026-12-08-control/manifest-v2-nohash.png": {
+   "row": "drill-2026-12-08-control#manifest-v2",
+   "card_sha256": "e386fd5bb82c0a27f3097638c4dcfaa156b8d3ed42880ed15ea4cfc6fefbd6b9"
+  },
+  "drill-2026-12-08-control/manifest-v3-nohash.png": {
+   "row": "drill-2026-12-08-control#manifest-v3",
+   "card_sha256": "8591377832283be4cb37555b1420ed36a72754a5e5aea39f617612196a44b0ea"
+  },
+  "drill-2026-12-08-reference/A1-ABE00D0D085C.png": {
+   "row": "drill-2026-12-08-reference#A1",
+   "card_sha256": "3ab8fe0f0dccc1769f60e2c6d8f46ec5f0d68b9f77644247892e7cbb9eaf69d1"
+  },
+  "drill-2026-12-08-reference/A10-5351AD930842.png": {
+   "row": "drill-2026-12-08-reference#A10",
+   "card_sha256": "f19d00cd51753db51c0992ed8f3de360bbac8eddbbe78e59cbdecf0c9de3f232"
+  },
+  "drill-2026-12-08-reference/A11-531AD00ABE67.png": {
+   "row": "drill-2026-12-08-reference#A11",
+   "card_sha256": "32c1d0594f3fd47885a8f52c68b75611cf3697c65b964103d5c96a6cda01f26d"
+  },
+  "drill-2026-12-08-reference/A12-0ED884B6163C.png": {
+   "row": "drill-2026-12-08-reference#A12",
+   "card_sha256": "613cfdaaf98e7140e2412e855eb7853dc37aff68e290744d5bae310b4fa7468d"
+  },
+  "drill-2026-12-08-reference/A13-E07686562DA3.png": {
+   "row": "drill-2026-12-08-reference#A13",
+   "card_sha256": "91bacc043ddda06b19eb1a55fe53cbbc7526d3ba4c130819101e81a7c0f82ae4"
+  },
+  "drill-2026-12-08-reference/A14-513F81158BF2.png": {
+   "row": "drill-2026-12-08-reference#A14",
+   "card_sha256": "a5dc2b820973e0d2c025ec03684fec29d64011a8d543fb7ea3cae11424cb731b"
+  },
+  "drill-2026-12-08-reference/A15-508CD89932A2.png": {
+   "row": "drill-2026-12-08-reference#A15",
+   "card_sha256": "3d9db3ecfcf079af3990ab919d01d770f3b2b151bebd06db8f01604656ca2cb5"
+  },
+  "drill-2026-12-08-reference/A2-4C38B29DA86A.png": {
+   "row": "drill-2026-12-08-reference#A2",
+   "card_sha256": "fb7d8365a361add3cb7ef6e560a4b84d15ca6986e5e54d5f0448bf7bc6683441"
+  },
+  "drill-2026-12-08-reference/A3-57F9E57664BF.png": {
+   "row": "drill-2026-12-08-reference#A3",
+   "card_sha256": "24dfa47fe4e508c597388661c9da4ed3b396167de653a39ceddd8e59bdf1299d"
+  },
+  "drill-2026-12-08-reference/A4-E25F43432477.png": {
+   "row": "drill-2026-12-08-reference#A4",
+   "card_sha256": "5be3692e9b8904744dca05e75c0d265db23955929d3a38b9d90ee61f96d072af"
+  },
+  "drill-2026-12-08-reference/A5-A996AE6505B9.png": {
+   "row": "drill-2026-12-08-reference#A5",
+   "card_sha256": "f03380d6d3ff9f6d7f431917aa0c048be18965554b1022122d38c699f62d4979"
+  },
+  "drill-2026-12-08-reference/A6-45A069E9E273.png": {
+   "row": "drill-2026-12-08-reference#A6",
+   "card_sha256": "f39ccc37ff23d33e10dc2f36263c1e48bc40123e07726a1dfee0b28d7c4c5c3e"
+  },
+  "drill-2026-12-08-reference/A7-1E58803D8099.png": {
+   "row": "drill-2026-12-08-reference#A7",
+   "card_sha256": "9e26ccd7d4d0645020069fcd4cab83a10e1df54493e83ae8684d2666e38a196e"
+  },
+  "drill-2026-12-08-reference/A8-A2C82D17A297.png": {
+   "row": "drill-2026-12-08-reference#A8",
+   "card_sha256": "d16cffb535e38bdd6ce85cfc82206f49f377cc7015075e9787c69bc6feeb523b"
+  },
+  "drill-2026-12-08-reference/A9-940E6926764A.png": {
+   "row": "drill-2026-12-08-reference#A9",
+   "card_sha256": "9509c78d26cc363a5d632f08fef718ce8e16223ee78b91adf8fa22b7136d43c7"
+  },
+  "drill-2026-12-08-reference/B1-5F806A49CC9E.png": {
+   "row": "drill-2026-12-08-reference#B1",
+   "card_sha256": "c5f0d15c8bed3e2e0910600ca032cac2b1fe855599dcc409e608e374005eeb21"
+  },
+  "drill-2026-12-08-reference/B2-712E88E0A43D.png": {
+   "row": "drill-2026-12-08-reference#B2",
+   "card_sha256": "25786592c1d092d554a3692361e0e7b3538d7c4162ee201adf0232ca9e846a3c"
+  },
+  "drill-2026-12-08-reference/B3-083AB51F7DED.png": {
+   "row": "drill-2026-12-08-reference#B3",
+   "card_sha256": "1f3950a76f704fb8f9ff6e1c042f98c65aeaec05fe277f8e7b0812f38c0c86e3"
+  },
+  "drill-2026-12-08-reference/C1-523AD836FFFF.png": {
+   "row": "drill-2026-12-08-reference#C1",
+   "card_sha256": "265349faf07311627e2ee59861221d6a9edc2df75d5b74bc5ee0b9fadf4b8279"
+  },
+  "drill-2026-12-08-reference/C2-376FD140F1C4.png": {
+   "row": "drill-2026-12-08-reference#C2",
+   "card_sha256": "67382c179bfa8e5fc86613d1ec343bfff1f7b7f9742796d919c82f31f429ca0b"
+  },
+  "drill-2026-12-08-reference/C3-8E226CE828DE.png": {
+   "row": "drill-2026-12-08-reference#C3",
+   "card_sha256": "25cf5dbd2be02d8c234812785c43f2e8913f2428b3ce0cdab50867b095bc079a"
+  },
+  "drill-2026-12-08-reference/C4-523AD836FFFF.png": {
+   "row": "drill-2026-12-08-reference#C4",
+   "card_sha256": "06463bf76cf636efb9cbae7a1abe7ad6627dfcf947757d110b0245e0303fa3a8"
+  },
+  "drill-2026-12-08-reference/C5-603988B7A11A.png": {
+   "row": "drill-2026-12-08-reference#C5",
+   "card_sha256": "62fb5dc1cac80574465f7ebe2a2eb8292b7775cc1c801716186c9f0a50571cb5"
+  },
+  "drill-2026-12-08-reference/C6-70142A28838E.png": {
+   "row": "drill-2026-12-08-reference#C6",
+   "card_sha256": "387eb15ff1f18fc6d1a6e7a98d7a68371f9f6a81aada5da1ab03191b761836a6"
+  },
+  "drill-2026-12-08-reference/C7-B8D9B80EFF4B.png": {
+   "row": "drill-2026-12-08-reference#C7",
+   "card_sha256": "2c568f018ea3240bbe64dee5d42d208bf51e54a7697eeb0320740a1089c13dd3"
+  },
+  "drill-2026-12-08-reference/C8-53B839B8B865.png": {
+   "row": "drill-2026-12-08-reference#C8",
+   "card_sha256": "de4eebf8131331967883695a494674cec44df733e0f2cb450795642dfd5df3dd"
+  },
+  "drill-2026-12-08-reference/C9-C3479AB2B2C8.png": {
+   "row": "drill-2026-12-08-reference#C9",
+   "card_sha256": "0143e7be2afa66e653d933460d9a10d08bb624ea1b79e426e9e81841136a793f"
+  },
+  "drill-2026-12-08-reference/D1-665F8644723C.png": {
+   "row": "drill-2026-12-08-reference#D1",
+   "card_sha256": "b36fd37cee75f7ddac14685f1cfc92fdbf0be46e6fba87cfd56b77b6133ef863"
+  },
+  "drill-2026-12-08-reference/D10-C748B0D98A50.png": {
+   "row": "drill-2026-12-08-reference#D10",
+   "card_sha256": "6601870b435ec5f4988362d0c8276b8b1f1e214ab3df1c4c26a50a4b4ab9f927"
+  },
+  "drill-2026-12-08-reference/D11-4C4C5B175C35.png": {
+   "row": "drill-2026-12-08-reference#D11",
+   "card_sha256": "435540730fb5902bcc1ddf0de65ceb6d953aee3430d1e23b252b1dc9889456a7"
+  },
+  "drill-2026-12-08-reference/D2-D1AD89A07E32.png": {
+   "row": "drill-2026-12-08-reference#D2",
+   "card_sha256": "4169e500f0b16689b128534674f14a2a79cc5b9c356d24957afc9efe783ef1a2"
+  },
+  "drill-2026-12-08-reference/D3-419CB0685202.png": {
+   "row": "drill-2026-12-08-reference#D3",
+   "card_sha256": "4d0fbe9f663243d185dc245fd32eeb43e90cf578f954cf7b2cbfafc2ec1c66fa"
+  },
+  "drill-2026-12-08-reference/D4-8EFFFA66CF29.png": {
+   "row": "drill-2026-12-08-reference#D4",
+   "card_sha256": "5208273a78d9dfc05e272504b60706573bae930ad3c639478c77525597caaaab"
+  },
+  "drill-2026-12-08-reference/D5-E4D83EE92271.png": {
+   "row": "drill-2026-12-08-reference#D5",
+   "card_sha256": "51dd5d39862f7169e618ad2294ff6f12eeab1c6651e92aec03771f8a177c4070"
+  },
+  "drill-2026-12-08-reference/D6-53C5C44046BD.png": {
+   "row": "drill-2026-12-08-reference#D6",
+   "card_sha256": "fba821f60c04f4d42fab462bdef456847ac428e806d026f73793cd91e9591218"
+  },
+  "drill-2026-12-08-reference/D7-CAABEA3A9FD9.png": {
+   "row": "drill-2026-12-08-reference#D7",
+   "card_sha256": "3452c80b48c9f1abcfd8665bf944c2e1c6c506381d05f4ff1bca6c8dd102a206"
+  },
+  "drill-2026-12-08-reference/D8-A4BA7BE76355.png": {
+   "row": "drill-2026-12-08-reference#D8",
+   "card_sha256": "e30549548d68c792bd83da79dc83afb069fb514ac0b2929a0083e501a60fbfe5"
+  },
+  "drill-2026-12-08-reference/D9-C21FEA84C1D3.png": {
+   "row": "drill-2026-12-08-reference#D9",
+   "card_sha256": "ca0e12c22c902fde34be839754c5fcf035dbeba40a69688d7517fafa2cf907ca"
+  },
+  "drill-2026-12-08-reference/E1-E42E320C9DAF.png": {
+   "row": "drill-2026-12-08-reference#E1",
+   "card_sha256": "b05ef1f6127286118bb786c3efc5dcc59517cf21d8c7580aa9accf553bd261a0"
+  },
+  "drill-2026-12-08-reference/E2-43346EFC9A47.png": {
+   "row": "drill-2026-12-08-reference#E2",
+   "card_sha256": "81cd546bac15dd25bde1168319a29e21b22fdfd09e2c7b57e6aa6b5e8e430154"
+  },
+  "drill-2026-12-08-reference/E3-A3266B31714A.png": {
+   "row": "drill-2026-12-08-reference#E3",
+   "card_sha256": "0f8c172e13d61ca244a903f498c0761cd0c112ec7991cc4f99b4133611e6ae64"
+  },
+  "drill-2026-12-08-reference/E4-71582C0936F1.png": {
+   "row": "drill-2026-12-08-reference#E4",
+   "card_sha256": "d87d48b61ebaaeb18b077c51ff0b6812820c4860af6dfd336519516d3015d837"
+  },
+  "drill-2026-12-08-reference/E5-7366172F831C.png": {
+   "row": "drill-2026-12-08-reference#E5",
+   "card_sha256": "3ed85f0666bfd30f21295858ff45fec98737ef5b6a1809a2fa4040993918876c"
+  },
+  "drill-2026-12-08-reference/E6-5B86373C0C5C.png": {
+   "row": "drill-2026-12-08-reference#E6",
+   "card_sha256": "65e1f9660e7c0694c7e2b3409c85acf66a49867c6a8ef9a15d35d30e78a086bd"
+  },
+  "drill-2026-12-08-reference/E7-726151E1D5F1.png": {
+   "row": "drill-2026-12-08-reference#E7",
+   "card_sha256": "44bd73e7ca6f2e864d665aa9d41052b925a09fa4b036272b11d1cc22c74f2f2e"
+  },
+  "drill-2026-12-08-reference/E7.1-13B6F028D55F.png": {
+   "row": "drill-2026-12-08-reference#E7.1",
+   "card_sha256": "536dd79180f368c8cfe3ef464c2d70f2e172521619302f8a6eec7dfbe01c8d0b"
+  },
+  "drill-2026-12-08-reference/E7.2-5508FAB5B2C7.png": {
+   "row": "drill-2026-12-08-reference#E7.2",
+   "card_sha256": "2cec160ff57b0d8597681cd15373875f7ff99af3d18389285e4abbde936486db"
+  },
+  "drill-2026-12-08-reference/E7.3-CA5DB76FAB4A.png": {
+   "row": "drill-2026-12-08-reference#E7.3",
+   "card_sha256": "79f4525cea154a8e3ae3eec9d3d30433128249904ffbd046239f5be4aaf2a959"
+  },
+  "drill-2026-12-08-reference/E8-93B91A8E268E.png": {
+   "row": "drill-2026-12-08-reference#E8",
+   "card_sha256": "00156ef5ae102c1e011c68d9df2abc8b8174aebf79790a51dd4c0456792aa62a"
+  },
+  "drill-2026-12-08-reference/E9-9A36FAB9197F.png": {
+   "row": "drill-2026-12-08-reference#E9",
+   "card_sha256": "1c97b8d171693f69d0656cb6827d2e121b35d54c65f10943f9ec8b1832c3cc37"
+  },
+  "drill-2026-12-08-reference/F1-D8664EBE6152.png": {
+   "row": "drill-2026-12-08-reference#F1",
+   "card_sha256": "62527c0bb3648a42a1ba17617064a0dd18897be17d69d62631473d0503c75531"
+  },
+  "drill-2026-12-08-reference/F10-74888198974C.png": {
+   "row": "drill-2026-12-08-reference#F10",
+   "card_sha256": "cc807a6bc687782ed182af2caf8e1060e6299a6dc26a91736f96a423e0dc121c"
+  },
+  "drill-2026-12-08-reference/F11-FDDB04F6B6FA.png": {
+   "row": "drill-2026-12-08-reference#F11",
+   "card_sha256": "aec2a57188df414a431f31838e744ba7a2bdcf5b2f3ac52a7ef21ab6d94850bd"
+  },
+  "drill-2026-12-08-reference/F2-92FB59FC444F.png": {
+   "row": "drill-2026-12-08-reference#F2",
+   "card_sha256": "413c3fbc9993eee07a28929709aea2bd7c8d0dfe1ee2d490a73be4f566f6a460"
+  },
+  "drill-2026-12-08-reference/F3-E0A43BA9987B.png": {
+   "row": "drill-2026-12-08-reference#F3",
+   "card_sha256": "6774662fbb4a068ae7391ea94a4afd2112082cdcccfc26bfbef8b4bbc74f0ea0"
+  },
+  "drill-2026-12-08-reference/F4-AABD59204B5A.png": {
+   "row": "drill-2026-12-08-reference#F4",
+   "card_sha256": "72c1abe71688de04d92bfdc74f11d88491562f82d1e873e34e99a4642c3514cc"
+  },
+  "drill-2026-12-08-reference/F5-45DB131FA363.png": {
+   "row": "drill-2026-12-08-reference#F5",
+   "card_sha256": "5dc6548dcad8c2b2b8aa3b445bb411628dad2ec9c369141b5b5545ae455bb2ba"
+  },
+  "drill-2026-12-08-reference/F6-66DFFDC32621.png": {
+   "row": "drill-2026-12-08-reference#F6",
+   "card_sha256": "384bf31868750597524160942e710df6dc7226c6dc0847a7bee53d158cb319e9"
+  },
+  "drill-2026-12-08-reference/F7-FD6F440E211E.png": {
+   "row": "drill-2026-12-08-reference#F7",
+   "card_sha256": "74a151d3d016c72c7256eaa2b4382009a8357812379f8c799ee74f2b03b18546"
+  },
+  "drill-2026-12-08-reference/F8-7BA22D8BB23E.png": {
+   "row": "drill-2026-12-08-reference#F8",
+   "card_sha256": "f3c974eb0ec9f6b4b94188504f540002743be321d9775e9523f3df6431c009c8"
+  },
+  "drill-2026-12-08-reference/F9-53CEB97F7293.png": {
+   "row": "drill-2026-12-08-reference#F9",
+   "card_sha256": "3df4ffab0a72b96f9e50e080f6465b0574cfc5feefc01516000eff3008969ccb"
+  },
+  "drill-2026-12-08-reference/G1-ECDD08211707.png": {
+   "row": "drill-2026-12-08-reference#G1",
+   "card_sha256": "fe71ba5decc9b7d2b68cca5a4ace27b64d0add1e3bcef33f22e9f2314bd7c2d6"
+  },
+  "drill-2026-12-08-reference/G2-61865946FCE0.png": {
+   "row": "drill-2026-12-08-reference#G2",
+   "card_sha256": "06daa51bd2463f4e3c0cd791ef2749597a77fdc030547cd561e2d80d26f50507"
+  },
+  "drill-2026-12-08-reference/G3-77157F984B1C.png": {
+   "row": "drill-2026-12-08-reference#G3",
+   "card_sha256": "65d97f62c1f9935feb4a190408ae5ccf2b37705fecef834f87fb1b23f35e755a"
+  },
+  "drill-2026-12-08-reference/H1-71D4B0F357E3.png": {
+   "row": "drill-2026-12-08-reference#H1",
+   "card_sha256": "387d7e8224ea15dab67fe2179ce95bdcfe159dfbe474f1f1e853f9375b89b897"
+  },
+  "drill-2026-12-08-reference/H2-550EA877C1FB.png": {
+   "row": "drill-2026-12-08-reference#H2",
+   "card_sha256": "207b2185244e882a10cc3ab6599e56af53d4d9accfdf2410e0166af8a1899957"
+  },
+  "drill-2026-12-08-reference/H3-38EA831BD998.png": {
+   "row": "drill-2026-12-08-reference#H3",
+   "card_sha256": "2fd9730ebaa15fe9b2300e1ffd8704b0ce5025836abe7d4b9a0241018adeb344"
+  },
+  "drill-2026-12-08-reference/H4-29008B3CF7EE.png": {
+   "row": "drill-2026-12-08-reference#H4",
+   "card_sha256": "ab8d848e96169c3cd9fc4d879cc3c214df1bc65cc861eeeff4c2dc4a24606238"
+  },
+  "drill-2026-12-08-reference/I1-77E9A70C9D1D.png": {
+   "row": "drill-2026-12-08-reference#I1",
+   "card_sha256": "cd862b64d1b7e37163fa65b24433d8e95dc68ebb15d780b764763677af3b9b0d"
+  },
+  "drill-2026-12-08-reference/I2-2ECB5C3FC0E2.png": {
+   "row": "drill-2026-12-08-reference#I2",
+   "card_sha256": "85a1ed9f5d4f66cf0df52825025dc1c008e9e669801fcfc06f4f6c43fbe120ab"
+  },
+  "drill-2026-12-08-reference/I3-3B237711760D.png": {
+   "row": "drill-2026-12-08-reference#I3",
+   "card_sha256": "e5629b6703daddf7246c4d2e121d2e54f171b3230c254228deaeae9f7e8eb6a8"
+  },
+  "drill-2026-12-08-reference/I4-81C188738E1C.png": {
+   "row": "drill-2026-12-08-reference#I4",
+   "card_sha256": "4a67194b77086e90a767ab06b976dc3da211ae508d2f3faa2604fe816d800209"
+  },
+  "drill-2026-12-08-reference/I5-59181B59E4E3.png": {
+   "row": "drill-2026-12-08-reference#I5",
+   "card_sha256": "2a953be36cc1c6ca5f5108b2c6d6e4e2471c449cb369511878e5f324907dd131"
+  },
+  "referee-2026-12-03/a.1-04D5514022C2.png": {
+   "row": "referee-2026-12-03#a.1",
+   "card_sha256": "8297adb5e58cd7686c05f5f560889e4f5675182e851bc0ee6edaffb28190baf0"
+  },
+  "referee-2026-12-03/b.1-3E5755C4A167.png": {
+   "row": "referee-2026-12-03#b.1",
+   "card_sha256": "6f05cc19241ecd7f2737e02560af9328ba6ae0dfa41bf6d8613e529897fe2f9a"
+  },
+  "referee-2026-12-03/c.1-64CAF8611B95.png": {
+   "row": "referee-2026-12-03#c.1",
+   "card_sha256": "09c7fdb79ab95ec91554df0e535307541a94543cc914c399a43b7c09f36b8774"
+  },
+  "referee-2026-12-03/c.2-5D8EA1ED8996.png": {
+   "row": "referee-2026-12-03#c.2",
+   "card_sha256": "396529880916c83165a2ecac21f2c52505cac618a4f72ced94f285f9b8e61c2a"
+  },
+  "referee-2026-12-03/d.1-5C118AD3963C.png": {
+   "row": "referee-2026-12-03#d.1",
+   "card_sha256": "1e52ab2712e9344fe57f913f0368df9341385076f85116555cb444070a0ba922"
+  },
+  "referee-2026-12-03/d.2-3670277A366D.png": {
+   "row": "referee-2026-12-03#d.2",
+   "card_sha256": "9c2d1eec56c2742363d1eb8cae8589b70da888d2fb3898bcce0cc7d00146a094"
+  },
+  "referee-2026-12-03/e.1-1B9BBB636263.png": {
+   "row": "referee-2026-12-03#e.1",
+   "card_sha256": "8d1dbf837a405b99be45dbadb073b0dba00bd60091b229cf03a33d5b79f3dd24"
+  },
+  "referee-2026-12-03/e.2-50B37281897A.png": {
+   "row": "referee-2026-12-03#e.2",
+   "card_sha256": "f5b1d9b451adf7bb4ab2518f02e9f609dbdb275715f5e0328cccc4d9e91f0b87"
+  },
+  "referee-2026-12-03/e.3-6D103C6E7F4D.png": {
+   "row": "referee-2026-12-03#e.3",
+   "card_sha256": "3154ab64eed27e6c0af9969e712fb7e47183f36437c8e6fea290e920c3400dd8"
+  },
+  "referee-sdk-683bd97-2026-12-08/a.1-C3213CFBFD55.png": {
+   "row": "referee-sdk-683bd97-2026-12-08#a.1",
+   "card_sha256": "8e153d475b94318ead3bad01a06785565a539fa3ab7a373266d8d93c6e20bf2f"
+  },
+  "referee-sdk-683bd97-2026-12-08/b.1-C4F70512A66E.png": {
+   "row": "referee-sdk-683bd97-2026-12-08#b.1",
+   "card_sha256": "512f75ce84e4443708dcda5670511f815030a431f6d8a537d8331359db38f62a"
+  },
+  "referee-sdk-683bd97-2026-12-08/c.1-3A3B86683C52.png": {
+   "row": "referee-sdk-683bd97-2026-12-08#c.1",
+   "card_sha256": "9cff668b2fe83043756b90cc97568c46948af8c532f4c889c30265e8e6eac9f6"
+  },
+  "referee-sdk-683bd97-2026-12-08/c.2-9E927557C635.png": {
+   "row": "referee-sdk-683bd97-2026-12-08#c.2",
+   "card_sha256": "ed3551513e871295c9bda5f5c1edb1a0508f13b8b4ac9976f6245586ae9afd75"
+  },
+  "referee-sdk-683bd97-2026-12-08/d.1-6704A73790C6.png": {
+   "row": "referee-sdk-683bd97-2026-12-08#d.1",
+   "card_sha256": "cb520489aa884a825439f4e33e10a7f67031b9bed711d9c76180a2f4e8819e40"
+  },
+  "referee-sdk-683bd97-2026-12-08/d.2-D5B93B3723B7.png": {
+   "row": "referee-sdk-683bd97-2026-12-08#d.2",
+   "card_sha256": "0ae525204ace5154c347b4941ce65a9d48a9d8238a249c61aca064fda072a53c"
+  },
+  "referee-sdk-683bd97-2026-12-08/e.1-37482E05947A.png": {
+   "row": "referee-sdk-683bd97-2026-12-08#e.1",
+   "card_sha256": "a46684576bf9921cf5a13dc811d7fe75ebb939f3edf4db9d5ef109d57c443123"
+  },
+  "referee-sdk-683bd97-2026-12-08/e.2-867D26F9ABA9.png": {
+   "row": "referee-sdk-683bd97-2026-12-08#e.2",
+   "card_sha256": "36c310dcb3904607071fddc117e88c527439f84113db6a6e01a9f650ec19d328"
+  },
+  "referee-sdk-683bd97-2026-12-08/e.3-4450FBE5CCEA.png": {
+   "row": "referee-sdk-683bd97-2026-12-08#e.3",
+   "card_sha256": "db0a8e04714e3914954c50fa87a66ad52f16c3117de5bc2cb734864d79c7ba2d"
+  },
+  "referee-sdk-8b755ae-alphanet-2026-12-08/a.1-57E42CCA84BC.png": {
+   "row": "referee-sdk-8b755ae-alphanet-2026-12-08#a.1",
+   "card_sha256": "cdd4fb1130751cfc72e16f80a439e50d592d62db9053c8d2f28e045be6f75420"
+  },
+  "referee-sdk-8b755ae-alphanet-2026-12-08/b.1-35D174B5E30E.png": {
+   "row": "referee-sdk-8b755ae-alphanet-2026-12-08#b.1",
+   "card_sha256": "4a61857dc50427df1dc615317e1d6ce03b8bde3e5eda7e66ad968bec5761f739"
+  },
+  "referee-sdk-8b755ae-alphanet-2026-12-08/c.1-F224EB51568E.png": {
+   "row": "referee-sdk-8b755ae-alphanet-2026-12-08#c.1",
+   "card_sha256": "bc48dce76344860fc0508c1c34eb20a33ed934c8aa840e076594593c29528887"
+  },
+  "referee-sdk-8b755ae-alphanet-2026-12-08/c.2-6FCC900A1DCF.png": {
+   "row": "referee-sdk-8b755ae-alphanet-2026-12-08#c.2",
+   "card_sha256": "b1db7507306f141c3178896d1f57c7515470f49dde507f5e325692daab2ecc40"
+  },
+  "referee-sdk-8b755ae-alphanet-2026-12-08/d.1-CF54279BB11A.png": {
+   "row": "referee-sdk-8b755ae-alphanet-2026-12-08#d.1",
+   "card_sha256": "efa39a459174fbfd6ae1b9b7559f5d6e5e9cd51096c1aee621439b39d4ef96bf"
+  },
+  "referee-sdk-8b755ae-alphanet-2026-12-08/d.2-324F9B40C8A1.png": {
+   "row": "referee-sdk-8b755ae-alphanet-2026-12-08#d.2",
+   "card_sha256": "a0b9544f58d177007d2697996fc8d9cb2f599bb455bf483de82e9480cd34b4a0"
+  },
+  "referee-sdk-8b755ae-alphanet-2026-12-08/e.1-06F56339810A.png": {
+   "row": "referee-sdk-8b755ae-alphanet-2026-12-08#e.1",
+   "card_sha256": "0b2ce2718efa6d4b89fbfafd89a55d4b2182c3cd471191dafa8ff4df93c41383"
+  },
+  "referee-sdk-8b755ae-alphanet-2026-12-08/e.2-3D3F8AD73372.png": {
+   "row": "referee-sdk-8b755ae-alphanet-2026-12-08#e.2",
+   "card_sha256": "0c77ef1d792ff1a294b7c797c0dc3accc687853f4adec4a920a4e3cc63f174f4"
+  },
+  "referee-sdk-8b755ae-alphanet-2026-12-08/e.3-BF3EEA9508A2.png": {
+   "row": "referee-sdk-8b755ae-alphanet-2026-12-08#e.3",
+   "card_sha256": "ebde602f583ad616d30fc550cb83c2c4081823d9ad1866eef04470207b3630bf"
+  },
+  "referee-sdk-8b755ae-quantum-2026-12-08/a.1-3A9D86CB34E0.png": {
+   "row": "referee-sdk-8b755ae-quantum-2026-12-08#a.1",
+   "card_sha256": "a401001bd98184a5c28b5f49025906090eb6d8a6a241667b995fa8150f2da630"
+  },
+  "referee-sdk-8b755ae-quantum-2026-12-08/b.1-1AB565B0B2B8.png": {
+   "row": "referee-sdk-8b755ae-quantum-2026-12-08#b.1",
+   "card_sha256": "886638259672e3df1c520e1e6ceef35f680fc00e5a393cf876c114abac5e709c"
+  },
+  "referee-sdk-8b755ae-quantum-2026-12-08/c.1-355DF5C05E28.png": {
+   "row": "referee-sdk-8b755ae-quantum-2026-12-08#c.1",
+   "card_sha256": "9cb48c6892a194dcdd4ed5b7a7e0ba33191d2ca7141a39393f24ec0ae000f82d"
+  },
+  "referee-sdk-8b755ae-quantum-2026-12-08/c.2-6078924702E8.png": {
+   "row": "referee-sdk-8b755ae-quantum-2026-12-08#c.2",
+   "card_sha256": "19a02dce121460f3f5ff2c384f58489c63ac73bf9e8bbe4e3a00853a9999150b"
+  },
+  "referee-sdk-8b755ae-quantum-2026-12-08/d.1-A270AF7C7326.png": {
+   "row": "referee-sdk-8b755ae-quantum-2026-12-08#d.1",
+   "card_sha256": "2936716d48df59a63b2b5301b41e2f8f53707d87c0a3cff3be9a1de25d5c2d46"
+  },
+  "referee-sdk-8b755ae-quantum-2026-12-08/d.2-B43D64B55365.png": {
+   "row": "referee-sdk-8b755ae-quantum-2026-12-08#d.2",
+   "card_sha256": "bd5cebd11c345e490c8ce43d5ef8ba358d392c2265ffcc5b039722d2fbc77ea4"
+  },
+  "referee-sdk-8b755ae-quantum-2026-12-08/e.1-0CEFB0117217.png": {
+   "row": "referee-sdk-8b755ae-quantum-2026-12-08#e.1",
+   "card_sha256": "d624a501d262b056dbaea5a46edaf2fb476150db02f5a9ca1aad72da0676a2d2"
+  },
+  "referee-sdk-8b755ae-quantum-2026-12-08/e.2-DF10FE4012CE.png": {
+   "row": "referee-sdk-8b755ae-quantum-2026-12-08#e.2",
+   "card_sha256": "4e5fa23e7e59cc05c2af6e392f025a45069c6fca7e2e434da1fac8afff9cd0ef"
+  },
+  "referee-sdk-8b755ae-quantum-2026-12-08/e.3-2C1BBFFD625B.png": {
+   "row": "referee-sdk-8b755ae-quantum-2026-12-08#e.3",
+   "card_sha256": "12d29edc465a35dad83827e52719634fdb7bda27ddbb529d5dde545b3a1916bd"
+  },
+  "referee-sdk-d3b91dc-2026-12-05/a.1-03CDF156D916.png": {
+   "row": "referee-sdk-d3b91dc-2026-12-05#a.1",
+   "card_sha256": "82cef50dc4352d8df4b9345bbc6327b7298cd45088486174e4a3f6661fe5d208"
+  },
+  "referee-sdk-d3b91dc-2026-12-05/b.1-20BC89D9222C.png": {
+   "row": "referee-sdk-d3b91dc-2026-12-05#b.1",
+   "card_sha256": "b72db6d752a5d603badccc77a04e3b8e2a2ba0df87b8b2f0a7341ec1c2c02f15"
+  },
+  "referee-sdk-d3b91dc-2026-12-05/c.1-A6044489CC08.png": {
+   "row": "referee-sdk-d3b91dc-2026-12-05#c.1",
+   "card_sha256": "6b532f64b0fc0491a97331cbc8f256948dc74e4d107cf4a9ab04903700144817"
+  },
+  "referee-sdk-d3b91dc-2026-12-05/c.2-2D668DB64898.png": {
+   "row": "referee-sdk-d3b91dc-2026-12-05#c.2",
+   "card_sha256": "d892acda10c3d6f9b43102527bd69c56625583718e5227b77c537be3a008fd0e"
+  },
+  "referee-sdk-d3b91dc-2026-12-05/d.1-0C732C640DE8.png": {
+   "row": "referee-sdk-d3b91dc-2026-12-05#d.1",
+   "card_sha256": "76763507a09705d85b8b32b4e4f628479e274b9369775f639d8c7d8d6497ee09"
+  },
+  "referee-sdk-d3b91dc-2026-12-05/d.2-A497D144A78F.png": {
+   "row": "referee-sdk-d3b91dc-2026-12-05#d.2",
+   "card_sha256": "8dcff86ac4042bd58cbd163d415f42c778fa34807d5966cef6b427474453e2c0"
+  },
+  "referee-sdk-d3b91dc-2026-12-05/e.1-752B7C4399A9.png": {
+   "row": "referee-sdk-d3b91dc-2026-12-05#e.1",
+   "card_sha256": "e4ecde83f7043c7b4de5d05102eb039aecb8757f94c1229708d71c13b8ffabe1"
+  },
+  "referee-sdk-d3b91dc-2026-12-05/e.2-76207B8C645C.png": {
+   "row": "referee-sdk-d3b91dc-2026-12-05#e.2",
+   "card_sha256": "5bc71e94f59a6d22736b5354e35628abb6669f3a10f6314e13343a0754bf39e1"
+  },
+  "referee-sdk-d3b91dc-2026-12-05/e.3-9E688A883961.png": {
+   "row": "referee-sdk-d3b91dc-2026-12-05#e.3",
+   "card_sha256": "a4cdf08c8c472a581e436fe49ce05924bb5699686ce2b9b9da33e4ffa126f673"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/a.1-515E35CE0DF3.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#a.1",
+   "card_sha256": "f1a4edabba15dcf2aada331877a3734c627d5f048d1501340c9366d998fe7bfd"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/b.1-314D92322C31.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#b.1",
+   "card_sha256": "4282e5dd88815a38fc49047d5352a64927519173bc4186709fd947e525e34858"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/c.1-30BD80468F47.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#c.1",
+   "card_sha256": "e75822392ac6e88ef49c45bdbe88e61fa8cbd1aae5a2b57f8ea42f1e289e043e"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/c.2-D44B9FA3F58B.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#c.2",
+   "card_sha256": "54e09ecc69d28517a9dec793a7f8c70af8da3a7446d8c08aa20d35898a0b06cd"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/d.1-AF1CE7ABE4E4.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#d.1",
+   "card_sha256": "ceefe9576aece83fd2adc1b00a5bef6114f15970b35b03f5eec6c7493f1a8b86"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/d.2-A454CD157876.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#d.2",
+   "card_sha256": "7c291fee36a7d95372480170afb03a966f75b6ef31f98d6f538bc60d2aac9a47"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/e.1-1A645FB7C8CF.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#e.1",
+   "card_sha256": "b72cb3c1a381cc25e13640f307dfaa63154be450788db0305f72215a400543d5"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/e.2-E1240D3790E9.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#e.2",
+   "card_sha256": "8e463a6c79af778a7b20c69d8f28ba503721dd038e1c3aecafbcc2b4f86509ba"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/e.3-5E0D362EDE4C.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#e.3",
+   "card_sha256": "0fdd3c5576ee3bc1f3bda02594381b817d186107ca3cd3fde50c26c2263484f5"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/f.1-8BA25D60F649.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#f.1",
+   "card_sha256": "03a5adaf6119606ae94203c0cf2643239e3f1a05d4db5e7c94385959961c216b"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/f.2-75CDD0A2D731.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#f.2",
+   "card_sha256": "9665243284bbbf84b57e1f31554fac8a92086e58f39a80d90cc902ddaf3e9f60"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/f.3-50882BB7DD36.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#f.3",
+   "card_sha256": "c3d8600bcc206f0b3234f346ec642b1c13100bfa1b4aab6b565d3cb7c96e2b5f"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/f.4-AF226ACD0E2F.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#f.4",
+   "card_sha256": "f6e4bca8b6442509f6c478e6e2a65b2470463f83c78ff9467818fdec63e11557"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/g.1-E5607503BFB3.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#g.1",
+   "card_sha256": "98c5d378d1ebefb10389615bd4e7989fe5ae0041b08312eaaef381b88bd0bb16"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/g.2-D54D37EACDF6.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#g.2",
+   "card_sha256": "0ea10878ad1d21988e08dabaeb43af2c442ef494be1805a3c54a30a0d43a8e0b"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/g.3-C3FC377AEF0D.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#g.3",
+   "card_sha256": "f83fb3c3cf134aa9650fc8a6010c7f043c71d842dc0209edd69fc8933d2d6ecf"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/g.4-99BAE1AF3162.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#g.4",
+   "card_sha256": "9659a0fbd290537ec58bffe8fbed30d0d76429b00826c26f1d6c5e099f8e2a87"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/h.1-BEAC9A5AEB13.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#h.1",
+   "card_sha256": "ac6f21edfef40268d16856491da1facc8d62597589a55a158219f419c6d80ada"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/h.2-nohash.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#h.2",
+   "card_sha256": "1a9f5448b1e80379798f9627794fabff3defead5fac056c1793e4cbe63e78bd5"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/h.3-30BECFB0F4ED.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#h.3",
+   "card_sha256": "a081f810c12758b1517e5ba1494b51dc340ebb9762fae71b87eb2b495777ef53"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/h.4-C63B8329AFB0.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#h.4",
+   "card_sha256": "5eac4fb3b863ac85f5e57c960133e2714c90ff75a92676716173ba9883d803c5"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/i.1-1BAAD705296B.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#i.1",
+   "card_sha256": "a333ea632101b05a0344f239b15653c7319df7356c828fbe19fa06a43f01131a"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/i.2-4EB84EA9F99C.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#i.2",
+   "card_sha256": "8bd2ef09da26d2052a20e1bd5fbb88465bd02e9609fd3ad8f4c3cf7a3b9aa5bc"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/i.3-040EC370A09E.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#i.3",
+   "card_sha256": "a3fd49cfdff1ba030999c240367afc25bce481153aeeca935f901e7aa71d5ce0"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/k.1-90AB41E364E9.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#k.1",
+   "card_sha256": "87ad224ef5fb8a0fc006f449f2781a766e1491b2ee4413edb72523977998029f"
+  },
+  "referee-sdk-new-683bd97-features-2026-12-08/k.2-991727F36E34.png": {
+   "row": "referee-sdk-new-683bd97-features-2026-12-08#k.2",
+   "card_sha256": "322f86dd76b4aa094bc12ce028f05b5041381a5974507451d87458c74344c22f"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/a.1-63F850E476C1.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#a.1",
+   "card_sha256": "e6660acdf512a78d14247c65b0bca043442412c128eeeecb9eb8f0e588dcfb97"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/b.1-22B465C57063.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#b.1",
+   "card_sha256": "736d6a4be1b886e36a42b26af4157526c4676ab1941f9c2ea400df7c57d40d37"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/c.1-41E9FF68F325.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#c.1",
+   "card_sha256": "b172baccc47979994a0a30128127aa6fbeae33922101d5cc490f36581f5180df"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/c.2-4B9B5C6F947C.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#c.2",
+   "card_sha256": "ef66c8eb0f61dad297b7e4620785636117189aca21d3cd3215f73d9fc6aac8ff"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/d.1-00E5DAC0532D.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#d.1",
+   "card_sha256": "222b03cfb1ed3eeafaf4d4e62da8cc01564dc4e84ae54a4735ea8b8b8718735b"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/d.2-EE5A180405D4.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#d.2",
+   "card_sha256": "72273f667f04ec094a3c6ae673e786c8f2fe6934cb18a18824883be8da583199"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/e.1-FBA3C4935493.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#e.1",
+   "card_sha256": "72f0e07d66075535980b14357191527bfeb44a0e11b23e0cd3b861913cfd6411"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/e.2-B0BD48122BC8.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#e.2",
+   "card_sha256": "7986434e0f02dc3e6c5310c2f37859ce525f7a3ef5e0f502324e6d1a63569eb5"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/e.3-3F745835CEDD.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#e.3",
+   "card_sha256": "cd02cf7949921d36ed58c73cd9897a3805e2a26c252cf3e38cad8a6b8d8fcc61"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/f.1-9661275049B0.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#f.1",
+   "card_sha256": "dc26c7cb2ee3f3d03983954088caa5c5b17d6ac0ae08846441d6ec0735d43ed0"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/f.2-3385ADA6C749.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#f.2",
+   "card_sha256": "8cc4f388498d44939b97fdadcdc529867ed15662b3efc287c1bd3ae3607204eb"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/f.3-F5DDE6164335.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#f.3",
+   "card_sha256": "37fd9f5d712845527f5f87445a6f90a20031c6ba6ebc1e6dab4e38a25ba62abf"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/f.4-8143BB55B90C.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#f.4",
+   "card_sha256": "373f3479479f327baebaaa1b9628fd2f29c7702776262b8df070cd0b67fc3168"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/g.1-5E6CF1910918.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#g.1",
+   "card_sha256": "f42779dccb01e0fb3c735f1631f18c1cadfeca543bbf4848935f61b442a9c31a"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/g.2-738D038313D0.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#g.2",
+   "card_sha256": "d06fc9f439f98b8cdffc98e7f8b700ce4b6e4a3e4ed83017ce12a9fc5aac9fbe"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/g.3-C2300073F1E1.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#g.3",
+   "card_sha256": "657d4085cf294639db6562ef0a068ba50be964b73f4f59cd4f5fdf622e12a332"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/g.4-C93545C5B36C.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#g.4",
+   "card_sha256": "371fc64afdd8a599515b1c48c858b4eefdd22ba19c73cebfef259ef85d5b4277"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/h.1-CF51EA41FF71.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#h.1",
+   "card_sha256": "8bbb475d15e7a394096d5f1e2946a41a80f6482fa240348af9b4ba8b1e882d20"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/h.2-nohash.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#h.2",
+   "card_sha256": "459381890bf623f4fb111f5913bcbe9650fa5af17b9371750f2083b28a6ee574"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/h.3-1961714B8A94.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#h.3",
+   "card_sha256": "7b5870a74429b5cb57c3b54089fdcf3064cf4700035cb46463dcac02fff79bec"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/h.4-B6EAF28E6371.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#h.4",
+   "card_sha256": "c37c03fa533d1079f89b99a4a020b871d49899171613c2627bc60b3d457b62c6"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/i.1-CEF5F7553A02.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#i.1",
+   "card_sha256": "063be4fbb473ca66390cfe51a8d8a82c09be3bee936cadcc1484bfc723c1f2cb"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/i.2-CC56AC00FE08.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#i.2",
+   "card_sha256": "f5decf663d4d78e77a97b3a7195984b4f8adac7f7f9ab2c23f0920c1177506e0"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/i.3-2C91D255265E.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#i.3",
+   "card_sha256": "6307793ab26527bb8ed8015ccadd0b8b3ee420642ef21d015222cb74003c3bde"
+  },
+  "referee-sdk-new-683bd97-quantum-2026-12-08/k.1-nohash.png": {
+   "row": "referee-sdk-new-683bd97-quantum-2026-12-08#k.1",
+   "card_sha256": "7e9167d5d58a34b1b07f1ed23bd53a6b19be5f72caf28218dce478182a347e0b"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U2.1-15A39065BD6E.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U2.1",
+   "card_sha256": "49c5ab0b604c3ebe01cb5c0114654a17e7b3d11ea0ac7c5ac51cad148d14e461"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U2.2-2BF38EA3F6C6.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U2.2",
+   "card_sha256": "8b0d75bef9534f0ae3d124cb071766c98a5911047d6fa2881ca9b0ed7d9fc4c7"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U2.3-9B3301D01FA5.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U2.3",
+   "card_sha256": "24cbcae0a4dd2981e7363fe0324d4d9940cd58268dcd521fcd91199512b9ba20"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U2.4-89E3946CA7D1.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U2.4",
+   "card_sha256": "76fdb5a7f2e1b9ece4056f53358af26db797d77c790a014907c1b8e41312d170"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U2.5-A0073C7C7196.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U2.5",
+   "card_sha256": "8bbe0a709b82578506e59d2783a4a63e8c7dd6471b6436b3817ad2d77dcbf520"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U2.6-3F4FC97C568A.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U2.6",
+   "card_sha256": "5611cfd5d8ea133fbcee57e5bd66b12a76379ec8907cdeb437d6db3887cafabe"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U2.7-EAFD834E84F8.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U2.7",
+   "card_sha256": "3d01eb9b70b9569e5dc25bb3c31a2938a43b4731ff3803bc6fa5d6c41184608f"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U3.1-62C3E8F92344.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.1",
+   "card_sha256": "ec44e981afcdf90fbc7443060a4e9b0b9fd139b28e1192a7e90a5c681b3415e3"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U3.10-7C61F81B310C.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.10",
+   "card_sha256": "a89360a9eb10524f1691353265eabee3106e6fc900727e0f0403061295f4bc0a"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U3.10.inner1-0B9FCE97A068.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.10.inner1",
+   "card_sha256": "0d088bf58a58293506df797fcd8f496e10a646865727d356e9dd8d45c9914fcf"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U3.10.inner2-577E82DEDEA8.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.10.inner2",
+   "card_sha256": "d3e1ed00c3b71fc8c3b17ce52389f094fb1b8ec83b58aee344cd4c6fdac03716"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U3.2-645AA1473A49.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.2",
+   "card_sha256": "ff888a9b10e30ab67b7abfd027cc344666cbb9309b8b045d06dcf24f8206ebb7"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U3.3-C5E7E339287D.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.3",
+   "card_sha256": "096b38dc511f6a724a9959b085d0a318fc1e88b5d151e5c7c5436f9e7eb96e00"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U3.4-FC68072EA492.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.4",
+   "card_sha256": "b3906e96fca55e33636e4eb3e77ef564a24a4c920d0aac40b1456f5b6b9c4801"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U3.5-495B08124E56.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.5",
+   "card_sha256": "e146ec3b85f337d56f063020f5b75037a48e15d7a4adc2944c5314b5a3008173"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U3.6-AE4E9866F61D.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.6",
+   "card_sha256": "d78612e26d4e8c8269ed6854f7c44590b49421bf6b856a0d21c5758ccf2093aa"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U3.7-D023852B569F.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.7",
+   "card_sha256": "8c097841385e24a8a0075d14327440181b3090569dca87302c704aab5c29f7b8"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U3.8-E1FEA93EFB64.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.8",
+   "card_sha256": "21613e8354409cbf20df6046d293f792988d1acb044ebfa2f793a6324be73560"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U3.9-22D6AACE27CE.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.9",
+   "card_sha256": "95c004e1edb2129b734ac42ee45ecb62077eb0604cb1b91e206b993e2970357a"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U4.1-8561CF3842D8.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U4.1",
+   "card_sha256": "3af651f3ff67bcd66fd9298caa00c49ceb0cad380e85bb0858c5744ae82f0f5c"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U4.2-BCF3E3CE6F84.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U4.2",
+   "card_sha256": "fb35f0acd51cf03c97c91fe2d7a67200fb89dad27e65250e108a6cbf5a7c14a7"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U4.3-FA3456961D6C.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U4.3",
+   "card_sha256": "c36fd44a053024d28d4daadb351cc82de697587cfc3809dc995070b29662ec7f"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U4.4-9928BEB56E8A.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U4.4",
+   "card_sha256": "cac6a50bc48e4d561f3c4b5726d5994c99a0dcb39b76d5def62c22a66d5a9224"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U4.5-44A947E9F8C9.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U4.5",
+   "card_sha256": "0881f537c086d5f3cbcdd9b5f85dc1d771b8ac1a81dddf06f5079e3917b960ac"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U5.1-7DD560040CA3.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U5.1",
+   "card_sha256": "eecbb32a7e1f7d91a5c3212cbd0b5cc19197dced790a00173b4de322f6ff388a"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U5.2-B11F0D3272EF.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U5.2",
+   "card_sha256": "099a37082de76936bb75fa323b18aab61af339dcfbfef87849d9596a16866788"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U5.3-7ADF484E76FF.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U5.3",
+   "card_sha256": "db5d60dbb03b61631e037094a7f6134e0689d9d3806a7bd5d61e1fade08b7b7d"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U5.4-390E15F0E3EA.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U5.4",
+   "card_sha256": "f3e8582dd5f45a7f41388f89d359d127df951abb45154ef06ef5498875b1dd5b"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U5.5-B73C28F58B02.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U5.5",
+   "card_sha256": "53d69b7d5611695a1ac16e6f260b5b5e4609b1b40732f5bcad7b893d0ff6dcd6"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U5.6-56A7D90A53B6.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U5.6",
+   "card_sha256": "f1590a0d130b9e1d46179b64fa0bfc8bb3f9332dc3163a48eb523c46030b352b"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U5.7-CF3319200EF6.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U5.7",
+   "card_sha256": "6ec98a09dfbdf8a0c2b84efe352873e60222147cd4ad55cfef2d49457ff05870"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U6.1-09351349DBED.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U6.1",
+   "card_sha256": "7b53422795348ada4027ff7804448f1ed43fe638b74120834f3c5a8a06d254fc"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U6.2-nohash.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U6.2",
+   "card_sha256": "d91dbf2a613903769aed5c2e1f49980c22d5cd9cf3641f657e90982336738899"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U6.3-DE2437E97276.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U6.3",
+   "card_sha256": "026e164dc1abc80ce7438621b14b9d54bd37e14f51f5ffe70e2b1ed42b1fba4e"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U6.4-1A2CC46F0DAA.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U6.4",
+   "card_sha256": "25a0ab0db7f167b331c2370cbd6ff9a63b134f73308de022750dbcd724ce4fbd"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U6.5-B7060E3F50E4.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U6.5",
+   "card_sha256": "1aba5fac853aaeebdfd8aa5ac40abc9554094103b381440cfa083f281a161030"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U6.6-9BE1CBB945CA.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U6.6",
+   "card_sha256": "62c0d224e6c4f48c94ca0d8233b547dc508c8461c99455005a9c4c7056b10efa"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U6.7-535B62DE0EE6.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U6.7",
+   "card_sha256": "5337763a74e3a8ce135d2cb0f369e04ceb3a28b377ea999dbd27907dbc2c7bb9"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U6.8-7E5919FD2DEF.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U6.8",
+   "card_sha256": "2a77266acada4c7dcde650809cd6a3c3e5485fb59b063c4d15049adc64f8b865"
+  },
+  "referee-sdk-uov-8b755ae-alphanet-2026-12-08/U6.9-9333EDA1F067.png": {
+   "row": "referee-sdk-uov-8b755ae-alphanet-2026-12-08#U6.9",
+   "card_sha256": "a0b1e098f1c28551e9c889244908e47e9527f88f7c830fd9650cb2c7972ece87"
+  },
+  "referee-sdk-x-2026-12-04/a.1-6B85603E32C4.png": {
+   "row": "referee-sdk-x-2026-12-04#a.1",
+   "card_sha256": "dc1e7992686b1d5d06576215a72354e5deb53de279b36b4fc8ac27fa982ed3cb"
+  },
+  "referee-sdk-x-2026-12-04/b.1-97C24F9A2CA6.png": {
+   "row": "referee-sdk-x-2026-12-04#b.1",
+   "card_sha256": "de85b0d2a8b918cf6a209d39fd68865fa180755d5ccc0d386958d57f194e8c7c"
+  },
+  "referee-sdk-x-2026-12-04/c.1-B892666569B8.png": {
+   "row": "referee-sdk-x-2026-12-04#c.1",
+   "card_sha256": "3e1ae03f7647b6b86451bc4817624865a3f87f754191b8dc959167dbdaef7231"
+  },
+  "referee-sdk-x-2026-12-04/c.2-6B113B040BAA.png": {
+   "row": "referee-sdk-x-2026-12-04#c.2",
+   "card_sha256": "6339067fc3d7bfaa16b6f4d1061dfbfe72add09da506de885d002549136f76ae"
+  },
+  "referee-sdk-x-2026-12-04/d.1-2FA007F6A08A.png": {
+   "row": "referee-sdk-x-2026-12-04#d.1",
+   "card_sha256": "d5a3d036f83e5edf86a108609e6c325dfae7c5888ac90ddfb95c25bdf08f627c"
+  },
+  "referee-sdk-x-2026-12-04/d.2-CE6B2B257EB1.png": {
+   "row": "referee-sdk-x-2026-12-04#d.2",
+   "card_sha256": "399e0ab0a0409050048a5450ff30b2a1eee87b083ad176b3caaaba60630ad844"
+  },
+  "referee-sdk-x-2026-12-04/e.1-1859BEBED6F7.png": {
+   "row": "referee-sdk-x-2026-12-04#e.1",
+   "card_sha256": "de0cc450cbf6076ff3d65c8e69f19ff5b0d2eb7f27478edbc6157fad9aacb095"
+  },
+  "referee-sdk-x-2026-12-04/e.2-A353D7941DB7.png": {
+   "row": "referee-sdk-x-2026-12-04#e.2",
+   "card_sha256": "18c1b5d96036852a8a1ce2933e205da5cd4e079bb00170a9da68fc66962189a9"
+  },
+  "referee-sdk-x-2026-12-04/e.3-E182794D851C.png": {
+   "row": "referee-sdk-x-2026-12-04#e.3",
+   "card_sha256": "61e5b1f926ac3c62b34d9b59ccf24b5a124a465bfd3fdfc766cb47abf914148b"
+  },
+  "referee-sdk-x-2026-12-04/x.1-B85F44F761D9.png": {
+   "row": "referee-sdk-x-2026-12-04#x.1",
+   "card_sha256": "80e616d317bb91a0a118b93ebef7d4c08a7a341d2574256bb118a325360c0fc2"
+  },
+  "referee-sdk-x-683bd97-2026-12-08/a.1-B662FCF3AB97.png": {
+   "row": "referee-sdk-x-683bd97-2026-12-08#a.1",
+   "card_sha256": "3f1932ff007d096deafb81354cda615c6b832b741822daf2545a8e0214a8fdf8"
+  },
+  "referee-sdk-x-683bd97-2026-12-08/b.1-8A96FE525B65.png": {
+   "row": "referee-sdk-x-683bd97-2026-12-08#b.1",
+   "card_sha256": "25cf43df2b512f362b30ecc1a4f5656ddb52c61717c281bf46be686a6f7cfa62"
+  },
+  "referee-sdk-x-683bd97-2026-12-08/c.1-414617FC4FA8.png": {
+   "row": "referee-sdk-x-683bd97-2026-12-08#c.1",
+   "card_sha256": "c8cc368c7e9968e6d433084fcf5728e9c163de6d54beae540bc593df02a0893b"
+  },
+  "referee-sdk-x-683bd97-2026-12-08/c.2-D8D21D21D822.png": {
+   "row": "referee-sdk-x-683bd97-2026-12-08#c.2",
+   "card_sha256": "0411ab4225f6567b21a31021eccfe1dc4017c0352cf007c55af8692e59c6636f"
+  },
+  "referee-sdk-x-683bd97-2026-12-08/d.1-E825102CC8C5.png": {
+   "row": "referee-sdk-x-683bd97-2026-12-08#d.1",
+   "card_sha256": "5b51da1aefba71ddc4f43e305fcdd61a90b02a151b50fb0775d614ba3e220c3f"
+  },
+  "referee-sdk-x-683bd97-2026-12-08/d.2-9EAEB6662485.png": {
+   "row": "referee-sdk-x-683bd97-2026-12-08#d.2",
+   "card_sha256": "2d852ea1517277cf11e56da25d8ac9f73967516aeded6a8adaafd1f1a4488dc5"
+  },
+  "referee-sdk-x-683bd97-2026-12-08/e.1-448D3312847F.png": {
+   "row": "referee-sdk-x-683bd97-2026-12-08#e.1",
+   "card_sha256": "5d4ff405fb0be14fbd434516e4650c4694de87cc205ed764bf4023f39e444fc4"
+  },
+  "referee-sdk-x-683bd97-2026-12-08/e.2-2B9A54EE1DA5.png": {
+   "row": "referee-sdk-x-683bd97-2026-12-08#e.2",
+   "card_sha256": "06cd79b36041501c8e9b32f40aad550855e8ff59fc4954e49c5fa4ea6d1e01fa"
+  },
+  "referee-sdk-x-683bd97-2026-12-08/e.3-49569C8420A7.png": {
+   "row": "referee-sdk-x-683bd97-2026-12-08#e.3",
+   "card_sha256": "cc79770aee3bf39c0d3478b541e474614657236f2152fe851de22349b9d3f09f"
+  },
+  "referee-sdk-x-683bd97-2026-12-08/x.1-73888A2D60E1.png": {
+   "row": "referee-sdk-x-683bd97-2026-12-08#x.1",
+   "card_sha256": "b95492c76607f054f00e5d4af4e8cb979a24660db93df444fddea1fe0043ab97"
+  },
+  "referee-sdk-x-683bd97-features-2026-12-08/a.1-ED571A825D09.png": {
+   "row": "referee-sdk-x-683bd97-features-2026-12-08#a.1",
+   "card_sha256": "a4aceeed1090331f40a38ae93959ac6c3074c03fa473cacf174ea38e97bdbcdf"
+  },
+  "referee-sdk-x-683bd97-features-2026-12-08/b.1-EED6A19321F2.png": {
+   "row": "referee-sdk-x-683bd97-features-2026-12-08#b.1",
+   "card_sha256": "ada3d77c25e92a092d45cb2700a13515578504396e780e582931362e35e2e8e2"
+  },
+  "referee-sdk-x-683bd97-features-2026-12-08/c.1-DB54B48792CB.png": {
+   "row": "referee-sdk-x-683bd97-features-2026-12-08#c.1",
+   "card_sha256": "f13704c02016b1204719fe41a580506fff34799c7ef7ac931c49ea48d18ca1dc"
+  },
+  "referee-sdk-x-683bd97-features-2026-12-08/c.2-6A725ED0B5C9.png": {
+   "row": "referee-sdk-x-683bd97-features-2026-12-08#c.2",
+   "card_sha256": "6cd02c690b5a1d8570f2a64d07a72e5cc589fdc86dd210dd3cc051327537fe33"
+  },
+  "referee-sdk-x-683bd97-features-2026-12-08/d.1-78259AE8BBF3.png": {
+   "row": "referee-sdk-x-683bd97-features-2026-12-08#d.1",
+   "card_sha256": "fe6ecf457ce74c840d9e66685bece9bd22725807cb5abee3786ffb9dc7ce2924"
+  },
+  "referee-sdk-x-683bd97-features-2026-12-08/d.2-57200582CB75.png": {
+   "row": "referee-sdk-x-683bd97-features-2026-12-08#d.2",
+   "card_sha256": "e115aed3be4b7b1d7d0e8f9fe468f254ad586dd283d60e487b0e8cad8585c20d"
+  },
+  "referee-sdk-x-683bd97-features-2026-12-08/e.1-129202D1BB40.png": {
+   "row": "referee-sdk-x-683bd97-features-2026-12-08#e.1",
+   "card_sha256": "71c015fc19f0fa9f2b91d868ebd6051ffa8e3fd86f243f11a5fc81834978026a"
+  },
+  "referee-sdk-x-683bd97-features-2026-12-08/e.2-D0466FBB8743.png": {
+   "row": "referee-sdk-x-683bd97-features-2026-12-08#e.2",
+   "card_sha256": "ac2796c8460fdd5dadfb2373dfbf2017054743597a271ec574c26426dfffa31b"
+  },
+  "referee-sdk-x-683bd97-features-2026-12-08/e.3-E89D2F45FA7D.png": {
+   "row": "referee-sdk-x-683bd97-features-2026-12-08#e.3",
+   "card_sha256": "7fa9b7394b0b5ffafcbbb456564f1aea90e2d8e926acead287f8bace981ba2e8"
+  },
+  "referee-sdk-x-683bd97-features-2026-12-08/x.1-1427CEF66DC3.png": {
+   "row": "referee-sdk-x-683bd97-features-2026-12-08#x.1",
+   "card_sha256": "0bda96f6944b0b13cb45e9015619a1d4afba9fe4d05a8db050d7091c43b84366"
+  },
+  "referee-sdk-x-d3b91dc-2026-12-05/a.1-3BA9A5AB93D0.png": {
+   "row": "referee-sdk-x-d3b91dc-2026-12-05#a.1",
+   "card_sha256": "5905a99d3326ada0fad9a90565afbc52e6ae48abb5c97c86a012aee4a749f306"
+  },
+  "referee-sdk-x-d3b91dc-2026-12-05/b.1-14F412E0ACA0.png": {
+   "row": "referee-sdk-x-d3b91dc-2026-12-05#b.1",
+   "card_sha256": "3455e4e967862ac7795f73f793a8f31f951bc8cd6ab8c5c80897f7e826488196"
+  },
+  "referee-sdk-x-d3b91dc-2026-12-05/c.1-5418DB7FDD16.png": {
+   "row": "referee-sdk-x-d3b91dc-2026-12-05#c.1",
+   "card_sha256": "b4e98128c93f1987a3912198f3fd28210a163eb6b8e1873272828b03b339e051"
+  },
+  "referee-sdk-x-d3b91dc-2026-12-05/c.2-EC9CE226F0B2.png": {
+   "row": "referee-sdk-x-d3b91dc-2026-12-05#c.2",
+   "card_sha256": "60edba3bd69c0098fc5e2e5a543d0f93c562b66d8c00aa47f5082963000ca510"
+  },
+  "referee-sdk-x-d3b91dc-2026-12-05/d.1-1B6876EBD746.png": {
+   "row": "referee-sdk-x-d3b91dc-2026-12-05#d.1",
+   "card_sha256": "8ca713def432bec278a7195ba87d5c075796ddf22be0409ce10435f340bec40b"
+  },
+  "referee-sdk-x-d3b91dc-2026-12-05/d.2-738F7519C476.png": {
+   "row": "referee-sdk-x-d3b91dc-2026-12-05#d.2",
+   "card_sha256": "8ffba43e62d75667dc8ba2e7bd74736efb1c3ebe2a2d8d5d38bfc9f53e62a90b"
+  },
+  "referee-sdk-x-d3b91dc-2026-12-05/e.1-FC977B5F9FED.png": {
+   "row": "referee-sdk-x-d3b91dc-2026-12-05#e.1",
+   "card_sha256": "3a5d3932954b92095db4a4fa7de867a283751511f8fc9ae46a3aa4053f242dc9"
+  },
+  "referee-sdk-x-d3b91dc-2026-12-05/e.2-F564273F98A5.png": {
+   "row": "referee-sdk-x-d3b91dc-2026-12-05#e.2",
+   "card_sha256": "c339ed110d4c2ce08414a193cb6e8d9a94c6e4906b2fcd4ef001d4ed4fffe727"
+  },
+  "referee-sdk-x-d3b91dc-2026-12-05/e.3-1D3735C6D0FA.png": {
+   "row": "referee-sdk-x-d3b91dc-2026-12-05#e.3",
+   "card_sha256": "ff747c126098b439962f1ec8f1376e656f5fb367384c9c81be711d40d567752d"
+  },
+  "referee-sdk-x-d3b91dc-2026-12-05/x.1-17780BB00D3F.png": {
+   "row": "referee-sdk-x-d3b91dc-2026-12-05#x.1",
+   "card_sha256": "cad1daecb3fc895e5deb660c0a56851ab0cb3f426ffb7f5dee002062c2bb9dee"
+  },
+  "referee-xrpljs-2026-12-04/a.1-D2E4FE662C5D.png": {
+   "row": "referee-xrpljs-2026-12-04#a.1",
+   "card_sha256": "439cde99a76737bac2a48af00ccf9cc75fb9bd00730b8b46bab8da26bc2bac05"
+  },
+  "referee-xrpljs-2026-12-04/b.1-DE9DB1AA1FCC.png": {
+   "row": "referee-xrpljs-2026-12-04#b.1",
+   "card_sha256": "666684f7433569b320461071d9dcd607c41519270acda25d0ef5f972cb2bc2e3"
+  },
+  "referee-xrpljs-2026-12-04/c.1-368216BA2052.png": {
+   "row": "referee-xrpljs-2026-12-04#c.1",
+   "card_sha256": "6a69b19df2ee441010ffc18d0d38c614066e02fba79298fe4887d6693426f9cc"
+  },
+  "referee-xrpljs-2026-12-04/c.2-D17461ED1C96.png": {
+   "row": "referee-xrpljs-2026-12-04#c.2",
+   "card_sha256": "bb599e834cdef2103b879bc9e09414776209c273c4bd425a6493f0f7c8676bb3"
+  },
+  "referee-xrpljs-2026-12-04/d.1-B3DC3F0C1F81.png": {
+   "row": "referee-xrpljs-2026-12-04#d.1",
+   "card_sha256": "b206565ad1fe6a433019d55c88dd5143c1c5faae1a9c04a503ea18b95708a860"
+  },
+  "referee-xrpljs-2026-12-04/d.2-A2B99464E602.png": {
+   "row": "referee-xrpljs-2026-12-04#d.2",
+   "card_sha256": "f0206c0a4655331f3c815d169b55e2a9ea5a4bf02977a386a31b04d9ecda2fab"
+  },
+  "referee-xrpljs-2026-12-04/e.1-464D3DD8F797.png": {
+   "row": "referee-xrpljs-2026-12-04#e.1",
+   "card_sha256": "d5e3db851af5634358543b5e487b2803c8de3ac9f78a8c3e226db5cc56a4ccb6"
+  },
+  "referee-xrpljs-2026-12-04/e.2-0BDDE5600E75.png": {
+   "row": "referee-xrpljs-2026-12-04#e.2",
+   "card_sha256": "6ecf4edfa2170c6df70c04e20678645df77fcdbcbd647c2441079d39bc4b0c27"
+  },
+  "referee-xrpljs-2026-12-04/e.3-D6D13B3CC812.png": {
+   "row": "referee-xrpljs-2026-12-04#e.3",
+   "card_sha256": "0836d8f9f0a4aed57cdccf17a178762593c311d5f3dc11ac792cc3d924170430"
+  },
+  "referee-xrpljs-683bd97-2026-12-08/a.1-FD90D9FC8BA3.png": {
+   "row": "referee-xrpljs-683bd97-2026-12-08#a.1",
+   "card_sha256": "acb5f6c6bd94c639728b8ee07a2d9071f33819a8585481247b8531361407f40b"
+  },
+  "referee-xrpljs-683bd97-2026-12-08/b.1-FB63180E0D09.png": {
+   "row": "referee-xrpljs-683bd97-2026-12-08#b.1",
+   "card_sha256": "96daa3431d9b489a08c9e22f13622f208400b43e40ec428c584e86ff9fa05636"
+  },
+  "referee-xrpljs-683bd97-2026-12-08/c.1-3271957006B4.png": {
+   "row": "referee-xrpljs-683bd97-2026-12-08#c.1",
+   "card_sha256": "1424843be4059aeebe4c80c4e0224794c34af759ed3a99830bb24e3760ec30a1"
+  },
+  "referee-xrpljs-683bd97-2026-12-08/c.2-87674CA82078.png": {
+   "row": "referee-xrpljs-683bd97-2026-12-08#c.2",
+   "card_sha256": "bca65e69b92e6feb84698315e05e1d67b1f69b293a5388a5b8fa02e228c090a4"
+  },
+  "referee-xrpljs-683bd97-2026-12-08/d.1-FD6C5F337996.png": {
+   "row": "referee-xrpljs-683bd97-2026-12-08#d.1",
+   "card_sha256": "69ebf4d583cfe041ba927c71d0f5b9167be14e11ccf8c2df33d9cf03c6e7963f"
+  },
+  "referee-xrpljs-683bd97-2026-12-08/d.2-ED2FC6FF760D.png": {
+   "row": "referee-xrpljs-683bd97-2026-12-08#d.2",
+   "card_sha256": "bce6249171b721ae94926f461f5168a568711677f724ea461b306add9e48810a"
+  },
+  "referee-xrpljs-683bd97-2026-12-08/e.1-68489B33D80F.png": {
+   "row": "referee-xrpljs-683bd97-2026-12-08#e.1",
+   "card_sha256": "22a11206d1ed47ff1fd1343632af3bb962b0e0130ce0d129ef7149099759a86a"
+  },
+  "referee-xrpljs-683bd97-2026-12-08/e.2-CCDD8E3A3211.png": {
+   "row": "referee-xrpljs-683bd97-2026-12-08#e.2",
+   "card_sha256": "d318141a94ef90528ea6134e5ca770f547d1dfc6ec64762f0de5975019a713d1"
+  },
+  "referee-xrpljs-683bd97-2026-12-08/e.3-85A19587AC46.png": {
+   "row": "referee-xrpljs-683bd97-2026-12-08#e.3",
+   "card_sha256": "321195660623678fb3288d3b1d173a51cc7e886da18e6dd806c12f6d30bfa8c9"
+  },
+  "referee-xrpljs-683bd97-features-2026-12-08/a.1-962366B56A5D.png": {
+   "row": "referee-xrpljs-683bd97-features-2026-12-08#a.1",
+   "card_sha256": "89a7feee95ffe86d575ba927c10a0b6d5c63c0ed75d113cb5351ccf1a535fc3d"
+  },
+  "referee-xrpljs-683bd97-features-2026-12-08/b.1-7AEE93958B50.png": {
+   "row": "referee-xrpljs-683bd97-features-2026-12-08#b.1",
+   "card_sha256": "a6002a961125babd33467c32a10dc715017cac4c69ddcaef74f02c699bb04d95"
+  },
+  "referee-xrpljs-683bd97-features-2026-12-08/c.1-EAF93F8D1558.png": {
+   "row": "referee-xrpljs-683bd97-features-2026-12-08#c.1",
+   "card_sha256": "98158b4bd2ec64d650ceb249b52529bf287ee487deb1152a8623aec3fa6bda31"
+  },
+  "referee-xrpljs-683bd97-features-2026-12-08/c.2-D57FB7A71AE1.png": {
+   "row": "referee-xrpljs-683bd97-features-2026-12-08#c.2",
+   "card_sha256": "f461a633d7b76c0a3efcf33e39a9474e0d6dfc0ae7eed16b9a41d0a8f7e6ab21"
+  },
+  "referee-xrpljs-683bd97-features-2026-12-08/d.1-A8189BCCF55B.png": {
+   "row": "referee-xrpljs-683bd97-features-2026-12-08#d.1",
+   "card_sha256": "b2af8880831b63aff77a216494ebb1125466ff3e5b66d06028efe706d691cd61"
+  },
+  "referee-xrpljs-683bd97-features-2026-12-08/d.2-8DF483CCD310.png": {
+   "row": "referee-xrpljs-683bd97-features-2026-12-08#d.2",
+   "card_sha256": "f7564910b5b159db3f7c5a4a6c5f38ce5fe00d2dd323ac80469c76cfd8834cc4"
+  },
+  "referee-xrpljs-683bd97-features-2026-12-08/e.1-67616C086CE8.png": {
+   "row": "referee-xrpljs-683bd97-features-2026-12-08#e.1",
+   "card_sha256": "79c3aef787a39eb6dc73158c1bb70c69497ed9620b2c2867b4919eb0fd33b81c"
+  },
+  "referee-xrpljs-683bd97-features-2026-12-08/e.2-B1DFA406E200.png": {
+   "row": "referee-xrpljs-683bd97-features-2026-12-08#e.2",
+   "card_sha256": "4f1e733ef92821ef5fc161e7f130f46e2faf60c6a9054b5ac17bd71704ff665f"
+  },
+  "referee-xrpljs-683bd97-features-2026-12-08/e.3-4A4E293C80FD.png": {
+   "row": "referee-xrpljs-683bd97-features-2026-12-08#e.3",
+   "card_sha256": "c0ad4cd5cf7e99f20bd3daab5bda172fd5bd99f17ef5c3e34c00aa64a6ea2c85"
+  },
+  "referee-xrpljs-d3b91dc-2026-12-05/a.1-702B1F39A9FD.png": {
+   "row": "referee-xrpljs-d3b91dc-2026-12-05#a.1",
+   "card_sha256": "d33f3e0540ac9d8fb94a0f0afb47ef20e68662a0b432da1b78caf981b6d83a55"
+  },
+  "referee-xrpljs-d3b91dc-2026-12-05/b.1-B8538266404E.png": {
+   "row": "referee-xrpljs-d3b91dc-2026-12-05#b.1",
+   "card_sha256": "39060963dafb872b7aee8fa330c660fea0e1c0fcc5b06e04f5d584b946920faa"
+  },
+  "referee-xrpljs-d3b91dc-2026-12-05/c.1-88C3FFEE0849.png": {
+   "row": "referee-xrpljs-d3b91dc-2026-12-05#c.1",
+   "card_sha256": "5a83a163db400c594480edb8072d223f69b4c58b59d333a0f2d5f97165794ded"
+  },
+  "referee-xrpljs-d3b91dc-2026-12-05/c.2-81D8C0ECBDED.png": {
+   "row": "referee-xrpljs-d3b91dc-2026-12-05#c.2",
+   "card_sha256": "0ebe5607795343a0220fb5db55a48bae906c2f2160d5d3c960ebe14d5db1acf6"
+  },
+  "referee-xrpljs-d3b91dc-2026-12-05/d.1-BDC2FE753E05.png": {
+   "row": "referee-xrpljs-d3b91dc-2026-12-05#d.1",
+   "card_sha256": "e8173596e0d8ae6668c83ed6fb1993fb1e89d87ab9cc3b33ee3432cf2c169432"
+  },
+  "referee-xrpljs-d3b91dc-2026-12-05/d.2-39797FFB0BBA.png": {
+   "row": "referee-xrpljs-d3b91dc-2026-12-05#d.2",
+   "card_sha256": "fa891a2da2536106b8d3738e2bad4bd3c77bf8b32eec58998fced31b7a899180"
+  },
+  "referee-xrpljs-d3b91dc-2026-12-05/e.1-9F259764E36C.png": {
+   "row": "referee-xrpljs-d3b91dc-2026-12-05#e.1",
+   "card_sha256": "86e4e3c2b3c54856a2d96c865d4b6874c7c48e366199b7fb403be670813394af"
+  },
+  "referee-xrpljs-d3b91dc-2026-12-05/e.2-C895A37C02CD.png": {
+   "row": "referee-xrpljs-d3b91dc-2026-12-05#e.2",
+   "card_sha256": "e7584a6b81199c03f6343ac9778233814526567418c84af8846ae7641e15dfe2"
+  },
+  "referee-xrpljs-d3b91dc-2026-12-05/e.3-C5EF2AD35ECF.png": {
+   "row": "referee-xrpljs-d3b91dc-2026-12-05#e.3",
+   "card_sha256": "2e58c3da70746a7df112880c98ae986b342ff0ccaf3a12080a6a7bce75d3c191"
+  }
+ }
+}

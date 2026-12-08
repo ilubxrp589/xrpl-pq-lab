@@ -9,3 +9,6 @@ __pycache__/
 /tools/
 post-quantum-plan.*
 /validator-tests/
+# The transaction cards render_cards.py draws (rebuilt on every run) and the local name of the render host.
+/tx-log/cards/
+/tx-log/screenshots.local

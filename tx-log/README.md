@@ -9,6 +9,8 @@ The rows are not typed by hand. [`build_log.py`](build_log.py) reads them from t
 | [`transactions.csv`](transactions.csv) | the log, one row per submission |
 | [`transactions.json`](transactions.json) | the same rows as JSON (`null` for an empty cell) |
 | [`build_log.py`](build_log.py) | rebuilds both files and the totals below from the records (Python standard library only) |
+| [`screenshots/`](screenshots/README.md) | a picture of every row, grouped by run ([Screenshots](#screenshots) below) |
+| [`render_cards.py`](render_cards.py), [`screenshots.sh`](screenshots.sh), [`shoot_cards.cjs`](shoot_cards.cjs) | draw each row as a card and photograph it |
 
 ## Totals
 
@@ -234,7 +236,7 @@ python3 -I tx-log/build_log.py --check   # change nothing; exit 1 if any of the 
 
 The output is deterministic: a re-run on the same records gives byte-identical files.
 
-To add a run, publish its record where the script looks, and rebuild:
+To add a run, publish its record where the script looks, rebuild, and take the new rows' screenshots ([below](#screenshots)) for the same commit:
 
 | Run | Record |
 |---|---|
@@ -245,6 +247,46 @@ To add a run, publish its record where the script looks, and rebuild:
 A new algorithm (Falcon-512 is next) also needs its key length in `key_kind()` and its signature length in `sig_kind()`; until then its rows read `unknown (N-byte key)`. A new referee check needs its intents in `INTENTS`; until then its rows read `<type> in check <id>`.
 
 A UOV transcript keeps each long hex string (a 46,593-byte key form, a 46,800-byte `PQKeySet` blob, a 93,474-byte manifest) once, in its `hex_blobs` table under the SHA-256 of its bytes, and writes `hex-blob:sha256:<digest>` where it occurred; `build_log.py` puts them back (checking each digest) before reading the log.
+
+## Screenshots
+
+Every row also has a picture, in [`screenshots/`](screenshots/README.md) (the gallery, grouped by run):
+`screenshots/<run>/<step>-<first 12 hex digits of the ID>.png`, or `<step>-nohash.png` where no record names an ID. Each
+is a photograph of a card drawn from the row and its record. The gallery says what a card shows.
+
+**A run's commit carries its rows and their screenshots.** Every referee run, drill or AlphaNet run is committed
+together with the rebuilt log and the rebuilt screenshots:
+
+```sh
+python3 -I tx-log/build_log.py              # the log
+tx-log/screenshots.sh                       # the cards, and a screenshot of each new or changed one
+python3 -I tx-log/render_cards.py --check   # exit 1 if a screenshot is missing, stale or orphaned
+git add tx-log/                             # transactions.*, README.md and screenshots/ in one commit
+```
+
+| File | What |
+|---|---|
+| [`render_cards.py`](render_cards.py) | draws each row as one self-contained HTML card (in `tx-log/cards/`, not committed) and lists the cards whose screenshot is missing or stale; `--record` files the screenshots and rewrites `screenshots/manifest.json` and the gallery's generated part; Python standard library only |
+| [`screenshots.sh`](screenshots.sh) | the round trip: sends the pending cards to the render host, photographs them there, compresses the PNGs and brings them back |
+| [`shoot_cards.cjs`](shoot_cards.cjs) | the browser driver `screenshots.sh` runs on the render host (node; Chrome over `--remote-debugging-pipe`) |
+
+- **Incremental.** [`screenshots/manifest.json`](screenshots/manifest.json) keeps, for each PNG, the SHA-256 of the
+  card it was taken from and of the shot settings. A card that has not changed is not shot again, so a new run costs
+  only its own rows (58 cards, about a minute, for the UOV run). A card holds nothing from other rows, not even its
+  row number. A PNG whose row is gone, or whose ID changed, is removed.
+- **The render host.** The cards are photographed on a separate machine with headless Chrome, rendering on the CPU (no
+  GPU process) and without network; each card is loaded from a local file. `tx-log/screenshots.local` (not committed)
+  names that machine: see the top of `screenshots.sh`. There the script touches only its own job folder and the
+  browser it started, and removes both when it ends. The compression needs Pillow there (libimagequant); without it
+  the PNGs stay as Chrome wrote them, about three times larger.
+- **Decoding.** Where a record keeps only the blob, `render_cards.py` decodes it. It names fields as `xrpld` 683bd97
+  numbers them, with AlphaNet's numbers on top for a record marked `"numbering": "AlphaNet"`. A field it does not know
+  shows as `Field<type>_<nth>`: add it to `FIELD_NAMES`, or to `NUMBERINGS` for a branch that numbers fields its own
+  way. Each run checks the decoder against `xrpld`'s own JSON on every row whose record keeps both, and prints any
+  difference as a finding.
+- **AlphaNet.** AlphaNet keeps about a day of history. For a run on the public AlphaNet, take a screenshot of each
+  transaction's explorer page (`https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/<hash>`) the same day, and
+  label it as the live explorer. The 4 December payments were already gone on 8 December ([gallery](screenshots/README.md)).
 
 ## What the log does not hold
 
