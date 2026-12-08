@@ -8,6 +8,13 @@
                                                      or the gallery is out of date
     python3 -I tx-log/render_cards.py --record DIR  take the screenshots in DIR (<run>/<card>.png, from screenshots.sh)
                                                      into tx-log/screenshots/, update manifest.json and the gallery
+    python3 -I tx-log/render_cards.py --explorer-jobs FILE
+                                                     list in FILE the validated rows of a run on a public network
+                                                     (the AlphaNet drill) whose live explorer page has no screenshot yet
+    python3 -I tx-log/render_cards.py --record-explorer DIR
+                                                     take the explorer screenshots in DIR (from explorer_shots.sh) that
+                                                     show their transaction loaded: <run>/<step>-<id12>-explorer.png,
+                                                     beside the card; manifest.json lists each with its URL and time
 
 A card is one self-contained HTML file: inline CSS, no script, no font or image fetched (its Content-Security-Policy
 allows none). It shows the row's network, build, run and step; what the submission tests; who signed it, with each
@@ -198,6 +205,8 @@ def record(path):
             d = json.load(f)
         if "hex_blobs" in d and "log" in d:
             d["log"] = inflate(d["log"], d["hex_blobs"])
+        if "hex_blobs" in d and "transactions" in d:
+            d["transactions"] = inflate(d["transactions"], d["hex_blobs"])
         _records[path] = d
     return _records[path]
 
@@ -289,6 +298,38 @@ def evidence(row):
         ev["meta"], ev["meta_from"] = p["tx_json"].get("meta"), "xrpld's `tx` answer on AlphaNet"
         ev["network_id"] = d.get("network_id")
         check_decoder(ev["blob"], ev["tx"], row["id"])
+    elif src.startswith("referee/alphanet-drill-"):
+        ev["network_id"] = d.get("network_id")
+        t = d["transactions"][int(re.search(r"transactions\[(\d+)\]", ref).group(1))]
+        km = re.search(r"inner_transactions\[(\d+)\]", ref)
+        if km:
+            inner = t["inner_transactions"][int(km.group(1))]
+            if inner.get("tx"):
+                ev["tx"], ev["tx_from"] = inner["tx"], "xrpld's `tx` answer on AlphaNet (validated), as recorded"
+                ev["meta"], ev["meta_from"] = inner["tx"].get("meta"), "xrpld's `tx` answer on AlphaNet"
+        else:
+            ev["blob"] = (t.get("blob") or "").upper()
+            if t.get("tx"):
+                ev["tx"], ev["tx_from"] = t["tx"], "xrpld's `tx` answer on AlphaNet (validated), as recorded"
+                ev["meta"], ev["meta_from"] = t["tx"].get("meta"), "xrpld's `tx` answer on AlphaNet"
+                check_decoder(ev["blob"], ev["tx"], row["id"])
+            elif ev["blob"]:
+                ev["tx"], ev["tx_from"] = decode(ev["blob"]), ("decoded from the submitted blob (AlphaNet refused it, "
+                                                                "so no answer echoes it)")
+    elif src.startswith("referee/falcon-sdk-drill-"):
+        reps = d["replies"]
+        rp = reps[int(re.search(r"replies\[(\d+)\]", ref).group(1))]["reply"]
+        ev["blob"] = (rp.get("tx_blob") or (rp.get("request") or {}).get("tx_blob") or "").upper()
+        txr = next((r["reply"] for r in reps if r["method"] == "tx"), {})
+        if row["hash"] and str(txr.get("hash", "")).upper() == row["hash"].upper() and txr.get("validated"):
+            ev["tx"], ev["tx_from"] = txr, "xrpld's `tx` answer for this ID (validated), from its log"
+            ev["meta"], ev["meta_from"] = txr.get("meta"), "xrpld's `tx` answer"
+        elif rp.get("tx_json"):
+            ev["tx"], ev["tx_from"] = rp["tx_json"], "xrpld's `submit` answer (tx_json), from its log"
+        if ev["tx"] is not None:
+            check_decoder(ev["blob"], ev["tx"], row["id"])
+        elif ev["blob"]:
+            ev["tx"], ev["tx_from"] = decode(ev["blob"]), "decoded from the submitted blob (xrpld refused it; its log echoes the request)"
     elif src.startswith("privnet/drill-transactions-"):
         ev["network_id"] = d.get("network_id")
         m = re.search(r"transactions\[(\d+)\]", ref)
@@ -689,6 +730,9 @@ def card_html(row, ev):
                         "entry; the signature is made with that key.")
         if any(kk.startswith("F2 ") for _, kk, _, _, _ in srows):
             foot.append("F2: a 33-byte validator reference.")
+        if any(kk == "Falcon-512" or sk == "Falcon-512" for _, kk, _, sk, _ in srows):
+            foot.append("Falcon-512: the whole 897-byte key travels in the transaction; a signature is exactly 666 "
+                        "bytes.")
         H.append('<section><h2>Signing</h2><table><tr><th>Role</th><th>Key type</th><th class="num">Key size</th>'
                  f'<th>Signature</th><th class="num">Sig. size</th></tr>{body}</table>'
                  + (f'<p class="cap" style="margin:6px 0 0">{esc(" ".join(foot))}</p>' if foot else "") + '</section>')
@@ -738,7 +782,9 @@ def card_html(row, ev):
     if row["note"]:
         notes.append(row["note"])
     if notes:
-        H.append('<section><h2>Notes</h2>' + "".join(f'<p class="note">{esc(n)}</p>' for n in notes) + "</section>")
+        H.append('<section><h2>Notes</h2>' + "".join(
+            f'<p class="note"{" style=\"overflow-wrap:anywhere\"" if "https://" in n else ""}>{esc(n)}</p>'
+            for n in notes) + "</section>")
     # the transaction itself
     if tx is not None:
         H.append(f'<section><h2>Transaction JSON</h2><p class="cap">{esc(ev["tx_from"])}. '
@@ -821,12 +867,21 @@ drawn from the recorded `xrpld` responses, not block-explorer pages.
 """   # used only when the gallery does not exist yet; the text above the generated block is kept as written
 
 
-def gallery(rows, cards, present):
+def gallery(rows, cards, present, explorer=None):
+    explorer = explorer or {}
     by_id = {r["id"]: r for r in rows}
     L = [BEGIN, ""]
     total = sum(os.path.getsize(os.path.join(SHOTS, png)) for png in present.values())
     L.append(f"**{len(rows)} cards**, {len(present)} shot ({total / 1e6:.1f} MB). The file name is the step and the "
              "first 12 hex digits of the transaction ID (`nohash` where no record names one).")
+    if explorer:
+        etotal = sum(os.path.getsize(os.path.join(SHOTS, png)) for png in explorer.values())
+        runs_e = sorted({by_id[rid]["run"] for rid in explorer if rid in by_id})
+        L.append("")
+        L.append(f"**{len(explorer)} live explorer screenshots** ({etotal / 1e6:.1f} MB), of the public explorer's page "
+                 f"for each transaction of {', '.join(f'`{r}`' for r in runs_e)} that reached a validated ledger, "
+                 "taken the same day: `<step>-<id12>-explorer.png`, beside the transaction's card, and linked in the "
+                 "Explorer column below. `manifest.json` gives each one's URL and the time it was taken.")
     missing = [r["id"] for r in rows if r["id"] not in present]
     if missing:
         L.append("")
@@ -849,24 +904,46 @@ def gallery(rows, cards, present):
         runs.setdefault(r["run"], []).append(r)
     for run, rr in runs.items():
         f = rr[0]
+        with_e = any(r["id"] in explorer for r in rr)
         L.append(f"### `{run}`")
         L.append("")
         L.append(f"{f['network']} · xrpld `{f['xrpld_build']}` · amendments: {f['amendments_on'] or 'not recorded'} · "
                  f"{(f['date_time_utc'] or '')[:16].replace('T', ' ')}{' UTC' if 'T' in (f['date_time_utc'] or '') else ''} · "
                  f"{len(rr)} rows")
         L.append("")
-        L.append("| Step | Type | What it tests | Result | Card |")
-        L.append("|---|---|---|---|---|")
+        L.append("| Step | Type | What it tests | Result | Card |" + (" Explorer |" if with_e else ""))
+        L.append("|---|---|---|---|---|" + ("---|" if with_e else ""))
         for r in rr:
             cls, label, line = verdict(r)
             link = f"[png]({present[r['id']]})" if r["id"] in present else "not shot yet"
             code = (r["final_result"] if r["validated"] == "yes" and not r["outcome"].startswith("resend")
                     else r["preliminary_result"])
+            ecell = ""
+            if with_e:
+                ecell = (f" [live]({explorer[r['id']]}) |" if r["id"] in explorer else
+                         (" — |" if r["validated"] != "yes" else " not shot |"))
             L.append(f"| `{r['id'].split('#', 1)[1]}` | {md_cell(r['tx_type'] or '—')} | {md_cell(r['intent'])} | "
-                     f"{md_cell(label.lower())} · `{md_cell(code)}` | {link} |")
+                     f"{md_cell(label.lower())} · `{md_cell(code)}` | {link} |" + ecell)
         L.append("")
     L.append(END)
     return "\n".join(L)
+
+
+EXPLORER_SUFFIX = "-explorer.png"
+PUBLIC_RUNS = ("alphanet-drill-",)   # runs on a public network whose explorer pages are photographed the same day
+
+
+def explorer_url(row):
+    m = re.search(r"explorer: (https://\S+)", row["note"] or "")
+    return m.group(1) if m else ""
+
+
+def browser_url(url):
+    """The explorer URL a browser opens. Given a custom host without a port, the explorer app (v1.5.0) connects to
+    both wss://<host>:51233 and wss://<host> and waits on the first, which AlphaNet does not answer: the page spins for
+    minutes or for good. With the port written out (:443) it opens only the endpoint that answers. Same explorer,
+    same network, same page."""
+    return url.replace("/alphanet.ws.xrplf.org/", "/alphanet.ws.xrplf.org:443/")
 
 
 def build():
@@ -889,6 +966,50 @@ def main():
         raise SystemExit("two rows map to the same card name")
     man = load_json(MANIFEST, OrderedDict([("cards", OrderedDict())]))
     shots = man.setdefault("cards", OrderedDict())
+    eshots = man.setdefault("explorer", OrderedDict())
+    by_id = {r["id"]: r for r in rows}
+
+    if "--explorer-jobs" in args:
+        out = args[args.index("--explorer-jobs") + 1]
+        jobs = []
+        for r in rows:
+            name = cards[r["id"]][0] + EXPLORER_SUFFIX[:-4]
+            if (r["run"].startswith(PUBLIC_RUNS) and r["validated"] == "yes" and r["hash"] and explorer_url(r)
+                    and name + ".png" not in eshots):
+                jobs.append(OrderedDict([("row", r["id"]), ("name", name), ("url", browser_url(explorer_url(r))),
+                                         ("hash", r["hash"])]))
+        write(out, json.dumps(jobs, indent=1) + "\n")
+        print(f"{len(jobs)} explorer page(s) to shoot")
+        return
+
+    if "--record-explorer" in args:
+        src = args[args.index("--record-explorer") + 1]
+        results = load_json(os.path.join(src, "results.json"), [])
+        took, refused = 0, []
+        for res in results:
+            got = os.path.join(src, res["name"] + ".png")
+            row = next((r for r in rows if cards[r["id"]][0] + EXPLORER_SUFFIX[:-4] == res["name"]), None)
+            if row is None or not os.path.exists(got):
+                continue
+            if not (res.get("ready") and res.get("shows_hash") and not res.get("still_loading")):
+                refused.append(res["name"])
+                continue
+            dst = os.path.join(SHOTS, res["name"] + ".png")
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.move(got, dst)
+            with open(dst, "rb") as f:
+                digest = hashlib.sha256(f.read()).hexdigest()
+            eshots[res["name"] + ".png"] = OrderedDict([
+                ("row", row["id"]), ("url", explorer_url(row)), ("opened", res["url"]),
+                ("browser", res.get("browser")), ("taken_utc", res.get("shot")),
+                ("page_showed", OrderedDict([("transaction_id", res.get("shows_hash")),
+                                             ("success", res.get("shows_success")),
+                                             ("result_text", res.get("result_text")),
+                                             ("still_loading", res.get("still_loading"))])),
+                ("waited_ms", res.get("waited_ms")), ("png_sha256", digest)])
+            took += 1
+        print(f"recorded {took} of {len(results)} explorer screenshots"
+              + (f"; not loaded, not kept: {', '.join(refused)}" if refused else ""))
 
     if "--record" in args:
         src = args[args.index("--record") + 1]
@@ -914,12 +1035,22 @@ def main():
                for rid, (name, page, key) in cards.items() if name + ".png" not in fresh]
     on_disk = sorted(os.path.relpath(os.path.join(dp, f), SHOTS).replace(os.sep, "/")
                      for dp, _, fs in os.walk(SHOTS) for f in fs if f.endswith(".png"))
-    orphans = [png for png in on_disk if png not in want]
+    # an explorer screenshot stays while its row exists and manifest.json lists it
+    efresh = OrderedDict((png, v) for png, v in sorted(eshots.items()) if v.get("row") in by_id
+                         and os.path.exists(os.path.join(SHOTS, png)))
+    orphans = [png for png in on_disk if png not in want and png not in efresh]
     present = {want[png][0]: png for png in fresh}
+    explorer = {v["row"]: png for png, v in efresh.items()}
     man_new = OrderedDict([
         ("what", "one screenshot per transaction-log row; card_sha256 = SHA-256 of the shot settings and the card "
                  "render_cards.py drew (a changed card is shot again)"),
         ("shot", SHOT), ("cards", OrderedDict((png, fresh[png]) for png in sorted(fresh)))])
+    if efresh:
+        man_new["explorer_what"] = ("live block-explorer pages of the transactions of a public-network run that "
+                                    "reached a validated ledger, photographed the same day by explorer_shots.sh "
+                                    "(headless Chrome on the CPU, network on); page_showed is what the page's text "
+                                    "showed when it was taken")
+        man_new["explorer"] = efresh
     head = GALLERY_HEAD
     if os.path.exists(GALLERY):
         with open(GALLERY, encoding="utf-8") as f:
@@ -927,13 +1058,14 @@ def main():
         head, tail = (old[:old.index(BEGIN)], old[old.index(END) + len(END):]) if BEGIN in old and END in old else (old + "\n", "\n")
     else:
         tail = "\n"
-    gal = head + gallery(rows, cards, present) + tail
+    gal = head + gallery(rows, cards, present, explorer) + tail
     for t in (gal,):
         m = INTERNAL.search(t)
         if m:
             raise SystemExit(f"the gallery would name an internal host, address or path ({m.group(0)[:6]}…)")
 
-    print(f"{len(cards)} cards: {len(fresh)} screenshots up to date, {len(pending)} to shoot, {len(orphans)} orphaned")
+    print(f"{len(cards)} cards: {len(fresh)} screenshots up to date, {len(pending)} to shoot, {len(orphans)} orphaned"
+          + (f"; {len(efresh)} explorer screenshots" if efresh else ""))
     for k, v in sorted(decode_checked.items()):
         print(f"  check: {k}: {v}")
     for p in decode_problems:

@@ -8,11 +8,11 @@
  "cards": {
   "alphanet-2026-12-04/p1-1B42FEC9084C.png": {
    "row": "alphanet-2026-12-04#p1",
-   "card_sha256": "5d8067cda0f5636c458fb56ffc82f971738381db9e0c7bf531ed3c5b431c42fa"
+   "card_sha256": "368b3146539f5b09793c27d773921c727209bbeef82f8a62252e6890c32abbc3"
   },
   "alphanet-2026-12-04/p2-AA3DBFE37DDD.png": {
    "row": "alphanet-2026-12-04#p2",
-   "card_sha256": "9138d1f74490671be7df336d3995c3fc6ad16741d105e133f75832daca310b6a"
+   "card_sha256": "e541917b1c2ef265714f7d4fbd6d93019acbf155b672b112e95bd3ee0115f14e"
   },
   "drill-2026-12-08-control/A1-8A5FCB778184.png": {
    "row": "drill-2026-12-08-control#A1",
@@ -346,6 +346,18 @@
    "row": "drill-2026-12-08-reference#I5",
    "card_sha256": "2a953be36cc1c6ca5f5108b2c6d6e4e2471c449cb369511878e5f324907dd131"
   },
+  "falcon-sdk-drill-2026-12-08/fund-41EC1CD47669.png": {
+   "row": "falcon-sdk-drill-2026-12-08#fund",
+   "card_sha256": "86f7be238d5bd9b933c8e6037ef92726ed375264402b27641610d2db9787aa36"
+  },
+  "falcon-sdk-drill-2026-12-08/genuine-606ABE1916C5.png": {
+   "row": "falcon-sdk-drill-2026-12-08#genuine",
+   "card_sha256": "02be69b18656404dc37288547dffbbed2f626421d33f86debfa93c4a92e528d4"
+  },
+  "falcon-sdk-drill-2026-12-08/tampered-nohash.png": {
+   "row": "falcon-sdk-drill-2026-12-08#tampered",
+   "card_sha256": "76edf8a40fb1b351542531aad4ad2cb7868d5d8ada236538e133b8172b5951df"
+  },
   "referee-2026-12-03/a.1-04D5514022C2.png": {
    "row": "referee-2026-12-03#a.1",
    "card_sha256": "8297adb5e58cd7686c05f5f560889e4f5675182e851bc0ee6edaffb28190baf0"
@@ -525,6 +537,282 @@
   "referee-sdk-d3b91dc-2026-12-05/e.3-9E688A883961.png": {
    "row": "referee-sdk-d3b91dc-2026-12-05#e.3",
    "card_sha256": "a4cdf08c8c472a581e436fe49ce05924bb5699686ce2b9b9da33e4ffa126f673"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F2.1-9FB71D1CA6A1.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F2.1",
+   "card_sha256": "db82dbd39005354edcf2471fbf6c435dd2fb56fc91ced0e34e37b07ef3189f52"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F2.2-59270FC2E204.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F2.2",
+   "card_sha256": "81492f176013b7e4f5c730649ec173d31db6938f5f083409af48b199b8d4aa0a"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F2.3-9F506580E66C.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F2.3",
+   "card_sha256": "452227cbd704d49982e4898a868c64e42ab3bd03c614f6a90aae4f98e9e1a6d5"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F2.4-303D42857CA0.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F2.4",
+   "card_sha256": "7f234276c3a13edf1417f5aec48d2cabd997ecae2bfcb3823ec9b455cf67c09e"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F2.5-426593BF1BAC.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F2.5",
+   "card_sha256": "40788d02ef58f6812d10e9cdbe5dcb33f3786829ed1382a208234cd08e89a54e"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F2.6-54D6A718B5F2.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F2.6",
+   "card_sha256": "a8a43618d1de045c938aa06dcdc112f810f6a347d776f864a1affca5545eecd7"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F3.1-717CB65764C0.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F3.1",
+   "card_sha256": "c1c4e7b2bb5d910bdf658dec8263fe8b912e4ca123b3cc1de0fb7ce93f4f832e"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F3.2-444378CDB18E.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F3.2",
+   "card_sha256": "344bb6b62c8ffdbd69a0d5987e00d829702a52ea85b5d5c47cc8731336d6aa76"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F3.3-73F3E74196C6.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F3.3",
+   "card_sha256": "a45f09e7b09bbb3a27729d31bb48042ea97bfe45d52b742d6d220e5a53ae265f"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F3.4-49AC765F3BBA.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F3.4",
+   "card_sha256": "5525b7ab84e5380d41ed50621adbc559f67a8d34eb6168c28bcc7426c92b5596"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F3.5-8470C8A2DA52.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F3.5",
+   "card_sha256": "5ae5cc391e10961f7dbca253d26b06b3790c5212f7b6b6bb60f2de6fcef192c4"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F3.6-5BB6904C5DF2.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F3.6",
+   "card_sha256": "7dfd9e35f7691a3683e97b8024b7a7313e2dc7d90c4a96df71de5232c5906bd0"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F4.1-C237ED073B75.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F4.1",
+   "card_sha256": "58f77e68bb33a468b3d2405d89284a2d703878ed046a46cfd988c2e23ddab01e"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F4.2-B7BF67DA1F96.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F4.2",
+   "card_sha256": "e10d75c0d22d1e1b59161a19e8a01332251138682882e839f68702bef71c2f42"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F4.3-B4FA6F824FA9.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F4.3",
+   "card_sha256": "e047487d9cd3e3f03b0c40d6401e11e6db778610f0cecd4ac27fd38e6bd124b9"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F4.3.inner1-437D5A326A2F.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F4.3.inner1",
+   "card_sha256": "69cbcac2045e317f108c53289dd2c70ef27762dd453b8b52c908f10f4424fd2b"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F4.3.inner2-4E5B0407BFA9.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F4.3.inner2",
+   "card_sha256": "5a29eed35dc4786bf12c1f4abe22366ac2a2029c1e0bef997682758066cef7d3"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F4.3.inner3-199A24677859.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F4.3.inner3",
+   "card_sha256": "acbca13612ffb2e63c77bd4c718c4350d24fceef99706bfc2cd220a4cd7b7565"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F5.1-EDBE93E2ABBE.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F5.1",
+   "card_sha256": "e4996ff8ce543c01e037fbfb01d95b4a94d6db41c1bd775b248c42762162b5f4"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F5.2-93C34A95BF87.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F5.2",
+   "card_sha256": "a451c07ebad019ead1e59f64b32436cc0257c45a27a023cac92d6bb2468d4a41"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F5.3-FC415383E4D4.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F5.3",
+   "card_sha256": "b99ea7b87e14ae15f3c77940559783b4426e57a0d4bb717d7b2332a31a20be39"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F6.1-F361ACAB87D4.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F6.1",
+   "card_sha256": "976228c38411f403a861321038dece9735015140de076a5de7babe1bf31c7c5c"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F6.2-0D1795E877E8.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F6.2",
+   "card_sha256": "64b784450ecdd7367175967060b55b6a70b7660c7ffb5a8fcd33670ec981d2cb"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F6.3-473FD4C1E265.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F6.3",
+   "card_sha256": "4ed47526892cfe4786080139c65cdb29e903f74860f93b44cf39491508b4f9b4"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F6.4-38E177B4E0E0.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F6.4",
+   "card_sha256": "3b68542cfb85bda3869945819d0a1dceab7c33fab020da22794904077875ade0"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F6.5-68BC0DF98D04.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F6.5",
+   "card_sha256": "28654c86c91a39e026f17f20ae27c1c9e2c037eb6c785b37b17bcf8a6d651aac"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F7.1-A1AE6BC8B98A.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F7.1",
+   "card_sha256": "f0e998ee476f5c04f4f8942841c7ae744f365fb63bc4af9b4f993ad9cbf1c066"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F7.2-nohash.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F7.2",
+   "card_sha256": "c30d424a8b59eda52f386fa1307ff184fdeee44e333f3bc535140015c4c427b2"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F7.3-1136034ABD9E.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F7.3",
+   "card_sha256": "28d2f86c359e1ee078eb3a83d892207219f4dbb3a82854cb9fd9dd216af26744"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429/F7.4-0FE5F499FF28.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08-1429#F7.4",
+   "card_sha256": "12cf3772ce9b934a06e7e284e8b7b3175103afb64cced7109dca32a58e61a021"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F2.1-2A23D5A0B9C5.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F2.1",
+   "card_sha256": "169d40d8c8881a04a133d8399beb9df75c6910e2f1740c2d64452e11f43bea85"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F2.2-FD9FD63A3979.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F2.2",
+   "card_sha256": "37f2b83ffb9956f1ac67763ee340b096912a7b0b8fc4b6d36e6f12209d8c7a79"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F2.3-8D9F36641044.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F2.3",
+   "card_sha256": "d9efd1bcbb7de77eae619c9581e75a196a150d426819b68786c7f2744f6ef793"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F2.4-45D81CDD3B7E.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F2.4",
+   "card_sha256": "97dd753fa6e34be9a3e86f9bd68e4180be443ab4cd0e6bea7b963660f8a7e4f9"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F2.5-111796A7519A.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F2.5",
+   "card_sha256": "36185113a2d0e8478be00121cb577f6901d98d87ba656abac0b7367f9ec38e16"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F2.6-5C22D6F743F8.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F2.6",
+   "card_sha256": "d9a2947fd2c50b45ce4b092c489898d0bde0fb3be7bdc2c1ef5ebff85c4c8611"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F3.1-11D4947C5E9F.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F3.1",
+   "card_sha256": "ad6692d127871fb71307c0c875661b727418e6a26320220768e6a03695daa02f"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F3.2-CFD1E8BA1A00.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F3.2",
+   "card_sha256": "6ab37dc8d1f752a970c4d2cd00a2881644bcd5a7041d525d126fb99b74c76a1a"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F3.3-17E78797EFCC.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F3.3",
+   "card_sha256": "339c9cf3485c5b0b002e8111362e59f6a215ea8fcc0be9e2075f26f1a350ca84"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F3.4-8F1617A87906.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F3.4",
+   "card_sha256": "a044b7346ba5de0b55b6cef4ecc045b8a0a72d61b9cad0f3bb0e3cf6017e46fc"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F3.5-50170FAB183C.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F3.5",
+   "card_sha256": "693222e29366489a6ed208f75a5716df498a0d451569b143f25d3b1a2c4fea23"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F3.6-A04F1CE8C161.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F3.6",
+   "card_sha256": "fabbca8a4c474218165d2a9712862e3a811a4d5f5f2e87e271f6c2a2d26990f8"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F4.1-C8AB06856F58.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F4.1",
+   "card_sha256": "af370bcd8f98509b8cf3cb41e39df83a2439ea0c52b61f9caceeebd53bb18931"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F4.2-F83BF0AF3350.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F4.2",
+   "card_sha256": "dc209f2170b858bd411bf01b49d8055073e64d72f4e873da6f8cc6103d7267ee"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F4.3-CE8CD4A186FF.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F4.3",
+   "card_sha256": "d39780ad16a7689e32235a3e9135b76febb847c5aec7e60996449c481f85c159"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F4.3.inner1-9B99BC224CFE.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F4.3.inner1",
+   "card_sha256": "22e89a3b60ce0ccff9ea71bd7a41decc703c1610bd7df0760a006c4e6f96e886"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F4.3.inner2-1CBC35DC4FF4.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F4.3.inner2",
+   "card_sha256": "fc83bc791733544755f4a2682a6401234a46eb273b6d4c202961e731564c223c"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F4.3.inner3-E57244EE8E3B.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F4.3.inner3",
+   "card_sha256": "5166445e728bf26a6922057255523857d6f20cb167818c23999ca964de352329"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F5.1-26083E0B45EC.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F5.1",
+   "card_sha256": "97531ef2a0f96a6b48db46a06695357c97be89ac8f33d51ddd9326a8b14c31a3"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F5.2-B66D4417CC7D.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F5.2",
+   "card_sha256": "8e02ed8540f53440d477909ee2e560ea10df52d7c4d0f4ef07cdfac8e1f52b17"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F5.3-334DB1FC78AA.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F5.3",
+   "card_sha256": "fb219987b4675fda284ccc931d942882792218a3cc6af6caea357420c6c25e0c"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F6.1-039E824D7F3F.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F6.1",
+   "card_sha256": "c19cc02abb539b1b25f568d91484b5f53386f86d342b107b5684cb8a12202c93"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F6.2-A056CA793258.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F6.2",
+   "card_sha256": "07ac5128d62d12ed5766e688155ce2c5758ef0379e99987bfdc776289f40b4ac"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F6.3-B21AAE7AE56C.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F6.3",
+   "card_sha256": "a398f3fcb592e3bcb4b5a7c90082829cb9b4389c8bb782b475095986b056a06b"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F6.4-A1FB58D299A4.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F6.4",
+   "card_sha256": "89e34221442f73e814be4a143c4b6d6aa1f45c339e284967072f21cc646e44e3"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F6.5-2D9B89A0CF95.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F6.5",
+   "card_sha256": "c2bf0b79bec0e0ee4be419fc76244099ba9a96b1ef6019ccaeb3ed62be014652"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F7.1-F8DA366BD5A6.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.1",
+   "card_sha256": "d7fcb294a183c4353e42c567bd37bd9189d981944165abe4d9c675b9d80b07e7"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F7.10-F22C70296840.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.10",
+   "card_sha256": "6bb16ec30a414df5d98d87aae68d6283bb8a4c7955a93148a48e0848f99af121"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F7.11-803A46E777F4.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.11",
+   "card_sha256": "06f52ffb1c46f3855a623b998f4cf3f954e6787ec28e516e7aec66028a7f317d"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F7.12-09D92A43122A.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.12",
+   "card_sha256": "1cf0ab790927e4bacfd969ce69aa343c534906c56afe2989d3aecb3310216bd2"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F7.13-2154D27C57A0.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.13",
+   "card_sha256": "650319ba111970eff6bdee04e88e360187532f063010413566266294db5ce90e"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F7.2-nohash.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.2",
+   "card_sha256": "e78db385cd0e41859e911cfa029e868600a574047fa2b788e91041d8e08a6953"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F7.3-6FCD37E35B6E.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.3",
+   "card_sha256": "1b5b243f0d437d675846e36ac051e13be03fcb440da58928974a1665a4b86912"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F7.4-AB75935D8629.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.4",
+   "card_sha256": "ef4f55f116d8f796a21b4c62925386340da0acf125ecb479b546e28ddf57a284"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F7.5-45895A971965.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.5",
+   "card_sha256": "2a0a57bf570b605e6306e4c5005c67c6be5e31a45ec578c920c5a2c35f127dfc"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F7.6-5FFBD23B1923.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.6",
+   "card_sha256": "6d22c0914446742779cc7b74d50e84dd1447ded59fcfc6777ccb412f6056b622"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F7.7-EAC97F986BE3.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.7",
+   "card_sha256": "ba7108c74543f3c2e21655e475023f689ec4c6b67a080f82a8b26aaca9d98bcc"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F7.8-DD164A6FBD48.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.8",
+   "card_sha256": "a313948a5282f4a8ba58ee3c3eb1c359d4e39e831c4134cb6b5c79691c7d78c2"
+  },
+  "referee-sdk-falcon-8b755ae-alphanet-2026-12-08/F7.9-43D9F10123FD.png": {
+   "row": "referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.9",
+   "card_sha256": "ec6737cda360a5d1589f4b09326077f23dbb5064ec332744a47d393b18e103f8"
   },
   "referee-sdk-new-683bd97-features-2026-12-08/a.1-515E35CE0DF3.png": {
    "row": "referee-sdk-new-683bd97-features-2026-12-08#a.1",

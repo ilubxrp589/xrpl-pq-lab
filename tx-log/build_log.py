@@ -12,6 +12,10 @@ Sources, found by name, so a new run only needs its record added:
     referee/transcript-*.json             standalone referee runs (referee/referee.py); a UOV run's transcript
                                           keeps long hex strings once, in `hex_blobs`, and is read back in full
     referee/alphanet-proof-*.json         payments on XRPLF's public AlphaNet (referee/alphanet_proof.py)
+    referee/alphanet-drill-*.json         the post-quantum drill on XRPLF's public AlphaNet (referee/alphanet_drill.py);
+                                          long hex strings kept once, in `hex_blobs`
+    referee/falcon-sdk-drill-*.json       the first Falcon submissions, from xrpld's own log of that run
+                                          (referee/falcon_sdk_drill_record.py)
     privnet/drill-transactions-*.json     private-network drills (privnet/drill.py), with the matching
                                           privnet/drill-ledgers-*.json for ledger close times
 
@@ -172,13 +176,15 @@ def key_kind(pk):
         return "ML-DSA-44 key form (1314 bytes)"
     if n == 46_593 and pk[:2] == b"\xf0\x01":
         return "UOV key form (46,593 bytes)"
+    if n == 897 and pk[0] == 0x09:
+        return "Falcon-512"
     return f"unknown ({n}-byte key)"
 
 
 def sig_kind(sig):
     n = len(sig)
-    return ("ML-DSA-44" if n == 2420 else "UOV" if n == 135 else "ed25519" if n == 64
-            else "secp256k1" if 68 <= n <= 72 else f"{n} bytes")
+    return ("ML-DSA-44" if n == 2420 else "UOV" if n == 135 else "Falcon-512" if n == 666 and sig[0] == 0x39
+            else "ed25519" if n == 64 else "secp256k1" if 68 <= n <= 72 else f"{n} bytes")
 
 
 def signer_kind(obj):
@@ -259,7 +265,16 @@ FUND_ROLE = {"a": "the ML-DSA-44 account under test", "d": "the ML-DSA-44 accoun
              ("U3", 1): "the multi-sign account (secp256k1)", ("U3", 2): "the UOV account of xrpld's own seed",
              ("U4", 1): "a UOV account whose key is never published",
              ("U6", 1): "the UOV master's SetManifest account (the account ID of its F2 reference)",
-             ("U6", 2): "the Ed25519 master's account", ("U6", 3): "the secp256k1 master's account"}
+             ("U6", 2): "the Ed25519 master's account", ("U6", 3): "the secp256k1 master's account",
+             # the Falcon suite
+             ("F2", 1): "the Falcon account under test", ("F2", 2): "a Falcon account, the payments' destination",
+             ("F2", 3): "the Falcon account of xrpld's own seed", ("F3", 1): "the multi-sign account (secp256k1)",
+             ("F3", 2): "the UOV signer's account", ("F4", 1): "the Falcon BatchSigner's account",
+             ("F4", 2): "the ML-DSA-44 BatchSigner's account",
+             ("F7", 1): "the Falcon master's SetManifest account (the account ID of its 897-byte key)",
+             ("F7", 2): "the second Falcon master's account (the manifest with a domain)",
+             ("F7", 3): "the secp256k1 master's account", ("F7", 4): "the Ed25519 master's account",
+             ("F7", 5): "the Falcon master's account (Falcon + UOV)"}
 # (check, n-th submission in the check that is not a genesis funding) -> (expected type, intent)
 INTENTS = {
     ("b", 1): ("Payment", "ML-DSA-44 Payment signed by {T}"),
@@ -313,9 +328,38 @@ INTENTS = {
     ("U6", 4): ("SetManifest", "submit {{manifest}}: the UOV master's revocation"),
     ("U6", 5): ("SetManifest", "submit {{manifest}}: an Ed25519 master + UOV signing manifest made by {T}"),
     ("U6", 6): ("SetManifest", "submit {{manifest}}: a secp256k1 master + UOV signing manifest made by {T}"),
+    # the Falcon suite (referee.py --falcon), AlphaNet's numbers
+    ("F2", 1): ("Payment", "Falcon-512 Payment signed by {T} at the base fee"),
+    ("F2", 2): ("Payment", "Falcon-512 Payment signed by {T} from a fixed --random stream (the same bytes twice)"),
+    ("F2", 3): ("Payment", "Payment signed by xrpld `sign` (key_type falcon); {T} verifies it first"),
+    ("F3", 1): ("PQKeySet", "PQKeySet proof (a) publishing the UOV signer's key"),
+    ("F3", 2): ("SignerListSet", "SignerListSet: a Falcon, a secp256k1, an ML-DSA-44 and a UOV signer, quorum 4"),
+    ("F3", 3): ("Payment", "multi-signed Payment: Falcon, secp256k1, ML-DSA-44 and UOV (F1) signers, one blob from {T}"),
+    ("F3", 4): ("Payment", "the same four kinds of Signers through submit_multisigned"),
+    ("F4", 1): ("Batch", "Batch (all or nothing) signed with Falcon, a Falcon and an ML-DSA-44 BatchSigner"),
+    ("F5", 1): ("PaymentChannelCreate", "PaymentChannelCreate with the 897-byte Falcon key as the channel key"),
+    ("F5", 2): ("PaymentChannelClaim", "forgery: PaymentChannelClaim whose Falcon claim signature has one byte flipped"),
+    ("F5", 3): ("PaymentChannelClaim", "PaymentChannelClaim with {T}'s 666-byte Falcon claim signature"),
+    ("F6", 1): ("Payment", "forgery: Falcon Payment, one signature bit flipped"),
+    ("F6", 2): ("Payment", "forgery: Falcon Payment, signature cut to the compressed form (padding removed)"),
+    ("F6", 3): ("Payment", "forgery: Falcon Payment, a padding byte that is not zero"),
+    ("F6", 4): ("Payment", "forgery: Falcon Payment, the signature's header byte changed"),
+    ("F6", 5): ("Payment", "the genuine Falcon Payment, after its four forgeries"),
+    ("F7", 1): ("SetManifest", "submit {{manifest}}: a Falcon + Falcon validator manifest with one MasterSignature byte flipped"),
+    ("F7", 2): ("SetManifest", "a SetManifest envelope built by {T}, one drop under the canonical fee"),
+    ("F7", 3): ("SetManifest", "submit {{manifest}}: a Falcon master + Falcon signing validator manifest made by {T}"),
+    ("F7", 4): ("SetManifest", "submit {{manifest}}: the Falcon master's revocation"),
+    ("F7", 5): ("SetManifest", "submit {{manifest}}: a Falcon + Falcon manifest with a 22-byte domain"),
+    ("F7", 6): ("SetManifest", "submit {{manifest}}: a secp256k1 master + Falcon signing manifest made by {T}"),
+    ("F7", 7): ("SetManifest", "submit {{manifest}}: an Ed25519 master + Falcon signing manifest made by {T}"),
+    ("F7", 8): ("SetManifest", "submit {{manifest}}: a Falcon master + UOV signing manifest made by {T}"),
 }
-MANIFEST_TOOLS = ("manifest", "uov-manifest", "uov-revoke")
-LEDGER_STEPS = ("j", "U7")   # the checks that read every ledger of the run
+FORGE_WHAT = {"flip": "one bit in the middle of its TxnSignature flipped",
+              "unpadded": "its TxnSignature cut to the compressed form (the zero padding removed)",
+              "nonzero-padding": "the last padding byte of its TxnSignature set to 0x01",
+              "header": "its TxnSignature's header byte (0x39) changed"}
+MANIFEST_TOOLS = ("manifest", "uov-manifest", "uov-revoke", "falcon-manifest", "falcon-revoke")
+LEDGER_STEPS = ("j", "U7", "F8")   # the checks that read every ledger of the run
 
 
 def inflate(v, blobs):
@@ -350,7 +394,7 @@ def referee_rows(path):
     for s in log:
         if s["kind"] == "xrpld" and s.get("method") == "server_info" and not build:
             build = s["response"]["info"]["build_version"].split("+")[-1]
-        if s["kind"] == "xrpld" and s.get("method") == "feature" and s["step"] in ("0", "U0"):
+        if s["kind"] == "xrpld" and s.get("method") == "feature" and s["step"] in ("0", "U0", "F0"):
             amend += [v["name"] for v in s["response"].values() if isinstance(v, dict) and v.get("enabled") is True]
         if s["kind"] not in ("xrpld", "expect") and under_test is None:
             under_test = s["kind"]
@@ -405,9 +449,11 @@ def referee_rows(path):
                         at = next(n for n, (x, y) in enumerate(zip(ob, mb)) if x != y)
                         detail = (f"a manifest {TOOL_NAMES.get(s2['kind'], s2['kind'])} `{s2['command'][1]}` "
                                   f"signed, with one byte changed")
+                        ms = fields(s2["output"]["manifest"]).get((7, 18), b"")   # MasterSignature, the last field
+                        in_ms = bool(ms) and len(ob) - len(ms) <= at
                         note.append(f"forgery: referee.py flipped byte {at} of {len(ob)} (in the MasterSignature, "
                                     f"the manifest's last field) of the manifest made at log[{k}]"
-                                    if at >= len(ob) - 135 else
+                                    if in_ms else
                                     f"forgery: referee.py flipped byte {at} of the manifest made at log[{k}]")
                         break
             tx_type = tx_type or "SetManifest"
@@ -415,7 +461,10 @@ def referee_rows(path):
             as_ = "submit_multisigned (xrpld assembles the Signers)"
             who = []
             for sg in (req.get("tx_json") or {}).get("Signers", []):
-                m = next(((s2["kind"], s2["command"][1]) for k, s2 in tools if k < i and s2["output"] == sg), None)
+                m = next(((s2["kind"], s2["command"][1]) for k, s2 in tools if k < i and (
+                    s2["output"] == sg or (isinstance(s2["output"], dict)
+                                           and sg in ((s2["output"].get("tx_json") or {}).get("Signers") or [])))),
+                         None)
                 who.append(m)
             tool = " + ".join(sorted({TOOL_NAMES.get(m[0], m[0]) for m in who if m})) or ""
             detail = "Signers from " + ", ".join(f"{TOOL_NAMES.get(m[0], m[0])} `{m[1]}`" if m else "?" for m in who)
@@ -431,7 +480,19 @@ def referee_rows(path):
                     if k < i and len(ob) == len(bb) and sum(x != y for x, y in zip(ob, bb)) == 1:
                         origin, forged = (k, kind, cmd, out), next(n for n, (x, y) in enumerate(zip(ob, bb)) if x != y)
                         break
-            if origin:
+            if origin and origin[2] == "falcon-forge":   # the SDK broke a signature it made, one of four ways
+                fcmd = log[origin[0]]["command"]
+                way, src_blob = fcmd[3] if len(fcmd) > 3 else "?", str(fcmd[2]).upper()
+                made = next(((k, kind, cmd) for k, kind, cmd, out in signed[::-1]
+                             if k < origin[0] and cmd != "falcon-forge" and out["tx_blob"].upper() == src_blob), None)
+                kind, cmd, out = origin[1], origin[2], origin[3]
+                tool = TOOL_NAMES.get(kind, kind)
+                detail = (f"{tool} `{made[2]}` (log[{made[0]}]), then `falcon-forge {way}`" if made
+                          else f"{tool} `falcon-forge {way}`")
+                tx_type = tx_type or (out.get("tx_json") or {}).get("TransactionType", "")
+                note.append(f"forgery: the blob {tool} signed" + (f" at log[{made[0]}]" if made else "")
+                            + f", with {FORGE_WHAT.get(way, way)} (`falcon-forge {way}`, log[{origin[0]}])")
+            elif origin:
                 kind, cmd, out = origin[1], origin[2], origin[3]
                 tool = "xrpld `sign`" if kind == "xrpld" else TOOL_NAMES.get(kind, kind)
                 detail = f"{tool} `{cmd}`" if kind != "xrpld" else "xrpld `sign` (seed from wallet_propose)"
@@ -619,6 +680,164 @@ def alphanet_rows(path):
     return {"run": run, "start": when_utc(d["when"]), "rows": rows, "label": "XRPLF AlphaNet, public network"}
 
 
+def alphanet_drill_rows(path):
+    """The post-quantum drill on AlphaNet (referee/alphanet_drill.py): one row per submission, in order, and one per
+    inner transaction of a Batch."""
+    d = load(path)
+    if "hex_blobs" in d:
+        checked["AlphaNet drill: hex blob hashes to its name"] += len(d["hex_blobs"])
+        d["transactions"] = inflate(d["transactions"], d["hex_blobs"])
+    NUMBERING[0] = d.get("numbering")
+    src, date = rel(path), re.search(r"(\d{4}-\d\d-\d\d)", os.path.basename(path)).group(1)
+    run = f"alphanet-drill-{date}"
+    build = str(d.get("server", "")).split("+")[-1]
+    amend = ", ".join(k for k, v in (d.get("amendments") or {}).items() if v)
+    base = {"network": "AlphaNet", "public": "yes", "xrpld_build": build, "amendments_on": amend, "run": run,
+            "source": src}
+    rows = []
+    for n, t in enumerate(d["transactions"]):
+        rid = f"{run}#{t['id']}"
+        h, blob = (t.get("hash") or "").upper(), (t.get("blob") or "").upper()
+        check_hash(h, blob, rid)
+        keys, tx_type = blob_info(blob, t.get("tx_type", ""), rid)
+        tx = t.get("tx") or {}
+        validated = "yes" if t.get("validated") else "no"
+        li = t.get("ledger_index")
+        note = [t["note"]] if t.get("note") else []
+        if validated == "yes":
+            hdr = t.get("ledger_header") or {}
+            checked["AlphaNet drill: tx date = its ledger header's close time"] += 1
+            if int(hdr.get("ledger_index", -1)) != int(li) or hdr.get("close_time") != tx.get("date"):
+                problems.append(f"{rid}: ledger header does not match the transaction's ledger and date")
+            checked["AlphaNet drill: the ledger holds the submitted blob"] += 1
+            if t.get("ledger_blob_equal") is not True:
+                problems.append(f"{rid}: the ledger's copy of the transaction is not the submitted blob")
+            if str(tx.get("hash", "")).upper() != h:
+                problems.append(f"{rid}: the tx answer names {tx.get('hash')}, not {h}")
+        elif h:
+            checked["AlphaNet drill: refused row not in a validated ledger afterwards"] += 1
+            if t.get("tx_status") is None or t.get("tx_status") == "validated":
+                problems.append(f"{rid}: no later tx lookup shows it absent ({t.get('tx_status')})")
+            else:
+                note.append(f"tx lookup after every LastLedgerSequence had passed: {t['tx_status']}")
+        if t.get("explorer") and validated == "yes":
+            note.append("explorer: " + t["explorer"])
+        ep, ef = t.get("expected_prelim"), t.get("expected_final")
+        ep = " or ".join(ep) if isinstance(ep, list) else ep
+        row = dict(base, **{
+            "id": rid, "date_time_utc": ripple_time(tx["date"]) if validated == "yes" and "date" in tx else date,
+            "time_source": "ledger close" if validated == "yes" and "date" in tx else "run date only (no ledger)",
+            "step": t["id"], "intent": t.get("intent", ""), "tx_type": tx_type, "submitted_as": "submit (tx_blob)",
+            "signing_tool": "our SDK", "key_types": keys, "signer_detail": t.get("signed_by", ""), "hash": h,
+            "hash_source": "AlphaNet submit answer" if (t.get("submit_answer") or {}).get("engine_result") else
+                           ("our SDK's output for this blob" if h else ""),
+            "preliminary_result": t.get("prelim", ""), "preliminary_detail": t.get("prelim_detail", ""),
+            "final_result": t.get("final", ""), "validated": validated, "ledger_index": li,
+            "expected_result": f"{ep} / {ef}", "as_expected": "yes" if t.get("match") else "no",
+            "source_ref": f"transactions[{n}] ({t['id']})", "note": "; ".join(note)})
+        rows.append(row)
+        for k, inner in enumerate(t.get("inner_transactions") or [], 1):
+            it = inner.get("tx") or {}
+            ih = inner["hash"].upper()
+            ok = bool(inner.get("validated")) and inner.get("final") == "tesSUCCESS"
+            amt = it.get("Amount") or it.get("DeliverMax")
+            rows.append(dict(base, **{
+                "id": f"{rid}.inner{k}", "date_time_utc": ripple_time(it["date"]) if it.get("date") else date,
+                "time_source": "ledger close" if it.get("date") else "run date only (no ledger)", "step": t["id"],
+                "intent": f"inner transaction {k} of the Batch {rid}: a {it.get('TransactionType', '?')}"
+                          + (f" ({xrp(amt)})" if isinstance(amt, str) else ""),
+                "tx_type": it.get("TransactionType", ""), "submitted_as": f"inner transaction of {rid} (Batch)",
+                "signing_tool": "none (inner; the Batch's signers cover it)",
+                "key_types": "none (inner transaction of a Batch)", "signer_detail": "none (the Batch's signers)",
+                "hash": ih, "hash_source": "our SDK's Batch output (inner_transactions)",
+                "preliminary_result": "(inside the Batch)", "preliminary_detail": "",
+                "final_result": inner.get("final") or "", "validated": "yes" if inner.get("validated") else "",
+                "ledger_index": int(inner["ledger_index"]) if inner.get("ledger_index") else None,
+                "expected_result": "tesSUCCESS in the Batch's ledger", "as_expected": "yes" if ok else "no",
+                "source_ref": f"transactions[{n}] ({t['id']}), inner_transactions[{k - 1}]",
+                "note": "explorer: " + inner["explorer"] if inner.get("explorer") else ""}))
+    start = min((r["date_time_utc"] for r in rows if "T" in r["date_time_utc"]), default=date)
+    return {"run": run, "start": start, "rows": rows,
+            "label": "XRPLF AlphaNet, public network: ML-DSA-44, UOV and Falcon-512 drill"}
+
+
+def falcon_sdk_drill_rows(path):
+    """The first Falcon submissions (referee/falcon_sdk_drill_record.py): xrpld's own replies, in the driver's order."""
+    d = load(path)
+    src, date = rel(path), re.search(r"(\d{4}-\d\d-\d\d)", os.path.basename(path)).group(1)
+    run = f"falcon-sdk-drill-{date}"
+    reps = d["replies"]
+    when = iso(datetime.strptime(reps[0]["time_utc"][:20], "%Y-%b-%d %H:%M:%S").replace(tzinfo=timezone.utc))
+    build = str(d["xrpld"]["build_version"]).split("+")[-1]
+    base = {"network": "standalone referee", "public": "no", "xrpld_build": build, "amendments_on": "QuantumFalcon",
+            "run": run, "source": src, "date_time_utc": when, "time_source": "xrpld's log (the reply's time)"}
+    txr = next(r["reply"] for r in reps if r["method"] == "tx")
+    infos = [(i, r["reply"]["account_data"]) for i, r in enumerate(reps) if r["method"] == "account_info"]
+    rows, n = [], 0
+    for i, r in enumerate(reps):
+        if r["method"] != "submit":
+            continue
+        n += 1
+        rep = r["reply"]
+        before = next((a for k, a in infos[::-1] if k < i), None)
+        after = next((a for k, a in infos if k > i), None)
+        ref = f"replies[{i}] (log line {r['log_line']})"
+        if n == 1:          # the funding: xrpld signs for the genesis account
+            tj = rep["tx_json"]
+            h, blob = tj["hash"].upper(), rep["tx_blob"].upper()
+            ok = after is not None and after.get("PreviousTxnID", "").upper() == h and after["Balance"] == tj["Amount"]
+            row = {"step": "fund", "intent": f"genesis funds our SDK's Falcon account ({tj['Destination']}) with "
+                                             f"{xrp(tj['Amount'])}",
+                   "submitted_as": "submit (secret + tx_json: xrpld signs)", "signing_tool": "xrpld (signs on submit)",
+                   "signer_detail": "xrpld signs for the genesis account (a public test vector)",
+                   "hash": h, "hash_source": "xrpld (submit answer)", "blob": blob,
+                   "final_result": "tesSUCCESS" if ok else "", "validated": "yes" if ok else "",
+                   "ledger_index": int(after["PreviousTxnLgrSeq"]) if ok else None,
+                   "expected_result": "tesSUCCESS (drill.py funds the account before anything else)",
+                   "as_expected": "yes" if ok and rep.get("engine_result") == "tesSUCCESS" else "no",
+                   "note": "the record holds no tx answer for it: the next account_info names it as the account's "
+                           f"PreviousTxnID, in ledger {after['PreviousTxnLgrSeq'] if after else '?'}, holding the "
+                           f"{xrp(tj['Amount'])} it carried"}
+        elif "error" in rep:   # the tampered copy, refused before it reached the open ledger
+            blob = rep["request"]["tx_blob"].upper()
+            same = (before and after and (before["Sequence"], before["Balance"]) == (after["Sequence"], after["Balance"]))
+            row = {"step": "tampered", "intent": "forgery: our SDK's Falcon Payment (2 XRP) with one byte in the "
+                                                 "middle of its signature flipped",
+                   "submitted_as": "submit (tx_blob)", "signing_tool": "our SDK",
+                   "signer_detail": "our SDK `sign_transaction` (a throwaway test), then one TxnSignature byte XOR 0x01",
+                   "hash": "", "hash_source": "", "blob": blob, "final_result": NOT_IN_LEDGER, "validated": "no",
+                   "ledger_index": None, "expected_result": "refused (drill.py: not tesSUCCESS)",
+                   "as_expected": "yes" if rep.get("error") and same else "no",
+                   "note": "the account's Sequence and balance were unchanged after the next ledger closed "
+                           f"(Sequence {after['Sequence']}, {xrp(after['Balance'])}); no record names this blob's ID; "
+                           "the blob itself is in the source" if same else "no record names this blob's ID"}
+        else:                  # the genuine payment
+            tj = rep["tx_json"]
+            h, blob = tj["hash"].upper(), rep["tx_blob"].upper()
+            ok = (txr.get("validated") is True and str(txr.get("hash", "")).upper() == h
+                  and txr["meta"]["TransactionResult"] == "tesSUCCESS")
+            paid = before and after and int(before["Balance"]) - int(after["Balance"]) == int(tj["Amount"]) + int(tj["Fee"])
+            row = {"step": "genuine", "intent": "Falcon-512 Payment (1 XRP) signed by our SDK: the first xrpld applied",
+                   "submitted_as": "submit (tx_blob)", "signing_tool": "our SDK",
+                   "signer_detail": "our SDK `sign_transaction` (a throwaway test; seed 42 x 16, Falcon)",
+                   "hash": h, "hash_source": "xrpld (submit answer)", "blob": blob,
+                   "final_result": txr["meta"]["TransactionResult"] if ok else "", "validated": "yes" if ok else "",
+                   "ledger_index": int(txr["ledger_index"]) if ok else None,
+                   "expected_result": "tesSUCCESS, validated, balance less 1,000,012 drops (drill.py's PASS)",
+                   "as_expected": "yes" if ok and paid and rep.get("engine_result") == "tesSUCCESS" else "no",
+                   "note": f"balance {xrp(before['Balance'])} → {xrp(after['Balance'])}" if paid else ""}
+        blob = row.pop("blob")
+        rid = f"{run}#{row['step']}"
+        check_hash(row["hash"], blob, rid)
+        keys, tx_type = blob_info(blob, "", rid)
+        rows.append(dict(base, **row, id=rid, tx_type=tx_type, key_types=keys,
+                         preliminary_result=rep.get("engine_result") or rep.get("error") or "",
+                         preliminary_detail=rep.get("engine_result_message") or rep.get("error_exception") or "",
+                         source_ref=ref))
+    return {"run": run, "start": when, "rows": rows,
+            "label": "the first Falcon submissions: a standalone xrpld of the AlphaNet code, before the referee"}
+
+
 # ---- private-network drills ---------------------------------------------------------------------------------------
 def ledger_close(ledger_data_hex):
     # header: sequence 4, coins 8, three hashes 96, parent close time 4, close time 4, resolution 1, flags 1
@@ -724,6 +943,9 @@ def drill_rows(path):
 def build():
     runs = [referee_rows(p) for p in sorted(glob.glob(os.path.join(ROOT, "referee", "transcript-*.json")))]
     runs += [alphanet_rows(p) for p in sorted(glob.glob(os.path.join(ROOT, "referee", "alphanet-proof-*.json")))]
+    runs += [alphanet_drill_rows(p) for p in sorted(glob.glob(os.path.join(ROOT, "referee", "alphanet-drill-*.json")))]
+    runs += [falcon_sdk_drill_rows(p)
+             for p in sorted(glob.glob(os.path.join(ROOT, "referee", "falcon-sdk-drill-*.json")))]
     runs += [drill_rows(p) for p in sorted(glob.glob(os.path.join(ROOT, "privnet", "drill-transactions-*.json")))]
     runs.sort(key=lambda r: (r["start"], r["run"]))
     rows, first = [], {}
@@ -799,6 +1021,27 @@ NOTABLE = [
      "terNO_PQ_KEY (-1 on AlphaNet's numbers): a reference to an unpublished UOV key, never applied"),
     ("referee-sdk-uov-8b755ae-alphanet-2026-12-08#U6.4",
      "A UOV + UOV validator manifest (93,474 bytes) on the ledger: SetManifest at 9,348,400 drops"),
+    ("falcon-sdk-drill-2026-12-08#genuine", "The first Falcon-512 payment signed by our SDK that XRPLF's xrpld applied"),
+    ("referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F2.4",
+     "A Falcon payment signed twice from one --random stream: the same bytes, applied"),
+    ("referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F3.5",
+     "Multi-signed by Falcon, secp256k1, ML-DSA-44 and UOV (F1) signers together"),
+    ("referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F6.2",
+     "Forgery refused: a Falcon signature cut to the compressed form (unpadded)"),
+    ("referee-sdk-falcon-8b755ae-alphanet-2026-12-08#F7.4",
+     "A Falcon + Falcon validator manifest (3,144 bytes) on the ledger: SetManifest at 315,400 drops"),
+    ("alphanet-drill-2026-12-08#F1",
+     "The first Falcon-512 payment signed by our SDK that a public network validated (AlphaNet)"),
+    ("alphanet-drill-2026-12-08#U1",
+     "The first UOV PQKeySet (242) on a public network, at exactly 46,603 drops"),
+    ("alphanet-drill-2026-12-08#U2", "The first payment signed by a UOV F1 reference on a public network"),
+    ("alphanet-drill-2026-12-08#M2",
+     "AlphaNet: one payment multi-signed by ML-DSA-44, Falcon-512 and UOV (F1) keys"),
+    ("alphanet-drill-2026-12-08#B1", "AlphaNet: a Batch signed by a UOV F1 reference with a Falcon BatchSigner"),
+    ("alphanet-drill-2026-12-08#C3", "AlphaNet: a payment-channel claim with a 666-byte Falcon claim signature"),
+    ("alphanet-drill-2026-12-08#X6", "AlphaNet refuses an unpadded (compressed) Falcon signature at submit"),
+    ("alphanet-drill-2026-12-08#ZUA",
+     "AlphaNet: AccountDelete (signed by UOV F1) of an account that owns a PQPublicKey entry"),
 ]
 
 
@@ -818,12 +1061,15 @@ def render_block(runs, rows):
     pq = [r for r in rows if "ML-DSA-44" in r["key_types"]
           or ("F1 reference" in r["key_types"] and "UOV" not in r["key_types"])]
     uov = [r for r in rows if "UOV" in r["key_types"]]
+    falcon = [r for r in rows if "Falcon-512" in r["key_types"]]
     L.append("")
     L.append(f"{len(pq)} rows are signed, at least in part, by an ML-DSA-44 key (directly, by F1 reference, by "
              f"PQKeySignature or in a manifest); {sum(1 for r in pq if r['outcome'].startswith('applied'))} of them "
              f"were applied. {len(uov)} rows are signed, at least in part, by a UOV key (by F1 reference, by "
              f"PQKeySignature or in a manifest); {sum(1 for r in uov if r['outcome'].startswith('applied'))} of them "
-             f"were applied.")
+             f"were applied. {len(falcon)} rows are signed, at least in part, by a Falcon-512 key (directly, as a "
+             f"signer, in a claim or in a manifest); {sum(1 for r in falcon if r['outcome'].startswith('applied'))} "
+             f"of them were applied.")
     L += ["", "### By network", ""]
     net = Counter(r["network"] for r in rows)
     L.append(table(["Network", "Public", "Rows", "Applied", "Not applied"],

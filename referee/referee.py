@@ -61,6 +61,29 @@ xrpld-alphanet.cfg): the UOV suite, under AlphaNet's numbers. Checks 0, a-e are 
 The UOV transcript keeps each long hex string (keys, blobs) once, in `hex_blobs` by the SHA-256 of its bytes, and
 writes "hex-blob:sha256:<digest>" where it occurred.
 
+With --falcon (the SDK's pq/algorithms pq_referee, feature `falcon`; the same xrpld and config as --uov): the Falcon-512
+suite, under AlphaNet's numbers. Checks 0, a-e are not run.
+  F0  Quantum, QuantumUOV, QuantumFalcon, OnChainManifests and BatchV1_1 are enabled; network 24100; no
+      WitnessSeparation.
+  F1  wallet_propose and validation_create with key_type falcon give the SDK's keys (address, the 897-byte key, its
+      ht... and hf... tokens, the L9... secret token by its SHA-256) for SDK seeds, xrpld's own seeds and rippled's
+      seeded vector (seed 00..0F, key hash 0415C929...).
+  F2  Payments signed with Falcon: the SDK's (exact base fee, the ID xrpld reports = the SDK's, the ledger's blob = the
+      SDK's); a signature made twice from the same --random stream is the same bytes and applies; xrpld signs one
+      (`sign`, key_type falcon) that the SDK verifies and re-encodes byte for byte.
+  F3  Multi-sign: Falcon, secp256k1, ML-DSA-44 (raw key) and UOV (F1 reference) signers together, as one blob from
+      the SDK and through submit_multisigned.
+  F4  Batch: a Falcon outer signature with a Falcon and an ML-DSA-44 BatchSigner; three inner payments.
+  F5  A payment channel with a Falcon key: xrpld's channel_verify of the SDK's claim signature; a flipped claim
+      signature refused; the claim applied.
+  F6  Forged Falcon signatures (flip, unpadded/compressed, nonzero padding, header) are refused and change nothing;
+      the genuine one then applies.
+  F7  submit {"manifest": hex} of validator manifests with Falcon keys (SetManifest, 253): Falcon + Falcon (3,144
+      bytes), after a forged one and the SDK's envelope one drop under the fee; the fee base x (100 + 10 x bytes);
+      both Manifest entries rebuilt by the SDK; the master's revocation; Falcon + Falcon with a 22-byte domain,
+      secp256k1 + Falcon, Ed25519 + Falcon and Falcon + UOV.
+  F8  Every ledger of the run hashes in the SDK (AlphaNet's numbers); no refused blob is in any of them.
+
 It stops at the first failed expectation and writes the transcript up to that point. Expected results are fixed
 here, before the run. The keys are throwaway test keys on a throwaway standalone ledger.
 """
@@ -81,7 +104,7 @@ class Fail(Exception):
 
 
 class Done(Exception):
-    """The UOV suite finished: skip checks 0, a-e."""
+    """The UOV or Falcon suite finished: skip checks 0, a-e."""
 
 
 def rpc(step, method, params, rpc_url):
@@ -974,6 +997,444 @@ def uov_checks(U, T, ledgers_out):
           f"SDK; every blob hashes to its ID")
 
 
+# ---- the Falcon suite (--falcon): XRPLF xrplf/alphanet-uov-falcon @8b755aec22, AlphaNet's numbers -------------------
+FALCON_KEY_LEN, FALCON_SIG_LEN, FALCON_SECRET_LEN, FALCON_TOKEN_LEN = 897, 666, 1281, 1232
+# rippled's seeded vector (Falcon.cpp; the xrpl.js fixture's seed): seed 00..0F
+FALCON_VEC_SEED_HEX = "000102030405060708090A0B0C0D0E0F"
+FALCON_VEC_KEY_HASH = "0415C929CDCA57C24F0B33C35A9B21D51EB7F524C196ED2457DA2475C823A0DE"
+FALCON_VEC_ADDRESS = "rEhdoydvjTGJ5L3UQE2vn9Du2nQDNt1gtK"
+FALCON_DOMAIN = "falcon-referee.example"   # 22 bytes, as long as each AlphaNet validator's domain
+FALCON_MANIFEST_LENS = {"falcon": (3_144,), "falcon+domain": (3_168,), "secp256k1": (1_682, 1_683, 1_684),
+                        "ed25519": (1_676,), "falcon+uov": (48_309,)}   # spec E4; the SDK's falcon_alphanet tests
+
+
+def text_sha256(s):
+    return hashlib.sha256(str(s).encode()).hexdigest().upper()
+
+
+def falcon_checks(U, T, ledgers_out):
+    # ---- F0. the referee: amendments, network
+    si = rpc("F0", "server_info", {}, U)["info"]
+    expect("F0", si.get("peers", 0) == 0, "0 peers")
+    NET[0] = int(si.get("network_id") or 0)
+    expect("F0", NET[0] == ALPHANET_NETWORK, f"network_id {ALPHANET_NETWORK}, AlphaNet's (got {NET[0]})")
+    for name, fid in UOV_AMENDMENTS.items():
+        v = rpc("F0", "feature", {"feature": name}, U).get(fid) or {}
+        expect("F0", v.get("name") == name and v.get("enabled") is True,
+               f"feature {name} ({fid[:8]}…) enabled (got {json.dumps(v)[:200]})")
+    WS["on"], _ = feature_enabled("F0", U, "WitnessSeparation")
+    WS["ocm"] = True
+    expect("F0", not WS["on"], "no WitnessSeparation (AlphaNet's build has none)")
+    st = rpc("F0", "server_state", {}, U)["state"]["validated_ledger"]
+    base_fee, reserve = int(st["base_fee"]), int(st["reserve_base"])
+    check("F0", "The referee: AlphaNet's post-quantum amendments and network",
+          f"build_version {si.get('build_version')}; peers 0; network_id {NET[0]}; enabled: "
+          f"{', '.join(UOV_AMENDMENTS)}; no WitnessSeparation; base fee {base_fee}, reserve {reserve}")
+
+    # ---- F1. key derivation, both ways
+    def same_keys(K, wp, vc, who):
+        expect("F1", wp.get("key_type") == "falcon" and wp.get("account_id") == K["address"],
+               f"{who}: wallet_propose(falcon) gives the SDK's address {K['address']}")
+        expect("F1", str(wp.get("public_key_hex", "")).upper() == K["public_key"] and K["public_key_len"] == FALCON_KEY_LEN
+               and K["public_key"].startswith("09"), f"{who}: public_key_hex = the SDK's 897-byte key (header 09)")
+        expect("F1", wp.get("public_key") == K["account_public"] and len(K["account_public"]) == FALCON_TOKEN_LEN
+               and K["account_public"].startswith("ht"), f"{who}: public_key = the SDK's ht… token (1,232 characters)")
+        expect("F1", vc.get("key_type") == "falcon" and vc.get("validation_public_key") == K["node_public"]
+               and len(K["node_public"]) == FALCON_TOKEN_LEN and K["node_public"].startswith("hf"),
+               f"{who}: validation_create(falcon) gives the SDK's hf… token (1,232 characters)")
+        expect("F1", text_sha256(vc.get("validation_private_key", "")) == K["node_private_sha256"]
+               and K["private_key_len"] == FALCON_SECRET_LEN and str(vc.get("validation_private_key", "")).startswith("L9"),
+               f"{who}: validation_create's L9… secret = the SDK's token of its 1,281-byte secret key (compared by SHA-256)")
+
+    sdk_made, xrpld_made = [], []
+    for _ in range(6):
+        K = sdk("F1", T, "falcon-keygen")
+        same_keys(K, rpc("F1", "wallet_propose", {"seed": K["seed"], "key_type": "falcon"}, U),
+                  rpc("F1", "validation_create", {"secret": K["seed"], "key_type": "falcon"}, U), "SDK seed")
+        sdk_made.append(K)
+    for _ in range(3):
+        wp = rpc("F1", "wallet_propose", {"key_type": "falcon"}, U)
+        K = sdk("F1", T, "falcon-derive", wp["master_seed"])
+        same_keys(K, wp, rpc("F1", "validation_create", {"secret": wp["master_seed"], "key_type": "falcon"}, U),
+                  "xrpld seed")
+        xrpld_made.append(K)
+    wv = rpc("F1", "wallet_propose", {"seed_hex": FALCON_VEC_SEED_HEX, "key_type": "falcon"}, U)
+    K = sdk("F1", T, "falcon-derive", wv["master_seed"])
+    same_keys(K, wv, rpc("F1", "validation_create", {"secret": wv["master_seed"], "key_type": "falcon"}, U),
+              "rippled's seeded vector")
+    expect("F1", K["seed_hex"] == FALCON_VEC_SEED_HEX and K["public_key_hash"] == FALCON_VEC_KEY_HASH
+           and K["address"] == FALCON_VEC_ADDRESS, "the seeded vector: seed 00..0F, key hash 0415C929…A0DE, "
+           f"{FALCON_VEC_ADDRESS}, as rippled and xrpl.js publish")
+    check("F1", "wallet_propose and validation_create (key_type falcon) give the SDK's keys",
+          f"{len(sdk_made)} SDK seeds, {len(xrpld_made)} xrpld seeds and rippled's seeded vector (key hash "
+          f"{FALCON_VEC_KEY_HASH[:8]}…, {FALCON_VEC_ADDRESS}): address, the 897-byte key (header 09), the ht… and hf… "
+          f"tokens (1,232 characters) and the L9… secret token (by SHA-256) equal on both sides")
+
+    # ---- F2. Falcon-signed payments
+    A, D, B, MK = sdk_made[0], sdk_made[1], sdk_made[2], sdk_made[3]
+    X = xrpld_made[0]
+    fund("F2", U, A["address"], 1000 * XRP)
+    fund("F2", U, D["address"], 1000 * XRP)
+    bal_a0, seq_a = balance("F2", U, A["address"])
+    bal_d0, _ = balance("F2", U, D["address"])
+    pay = lambda src, dst, xrp, seq, fee=None: {"TransactionType": "Payment", "Account": src, "Destination": dst,
+                                                "Amount": str(xrp * XRP), "Fee": str(fee or base_fee),
+                                                "Sequence": seq, "Flags": 0, **net()}
+    s1 = sdk("F2", T, "falcon-sign", A["seed"], json.dumps(pay(A["address"], D["address"], 10, seq_a)))
+    expect("F2", s1["verify"] is True and s1["signature_len"] == FALCON_SIG_LEN and s1["numbering"] == "alphanet"
+           and s1["signing_pub_key"] == A["public_key"], "SDK: an 897-byte SigningPubKey, a 666-byte signature that "
+           "verifies, encoded under AlphaNet's numbers")
+    r1 = submit_ok("F2", U, s1["tx_blob"], "Falcon payment signed by the SDK, base fee")
+    expect("F2", r1["tx_json"]["hash"] == s1["hash"], "xrpld's ID of the payment = the SDK's")
+    tx_validated("F2", U, s1["hash"], full=s1["tx_blob"])
+    bal_a1, seq_a1 = balance("F2", U, A["address"])
+    bal_d1, _ = balance("F2", U, D["address"])
+    expect("F2", bal_a1 == bal_a0 - 10 * XRP - base_fee and seq_a1 == seq_a + 1 and bal_d1 == bal_d0 + 10 * XRP,
+           f"sender −10 XRP −{base_fee} drops (the base fee: Falcon adds none), Sequence +1; destination +10 XRP")
+    stream = hashlib.shake_256(b"xrpl-pq-lab falcon referee F2").hexdigest(88).upper()
+    tx2 = pay(A["address"], D["address"], 2, seq_a1)
+    ra = sdk("F2", T, "falcon-sign", "--random", stream, A["seed"], json.dumps(tx2))
+    rb = sdk("F2", T, "falcon-sign", "--random", stream, A["seed"], json.dumps(tx2))
+    rc = sdk("F2", T, "falcon-sign", A["seed"], json.dumps(tx2))
+    expect("F2", ra["tx_blob"] == rb["tx_blob"] and ra["random_used"] == 88 and ra["random_left"] == 0
+           and ra["tx_json"]["TxnSignature"][2:82] == stream[:80],
+           "SDK: the same --random stream gives the same signature byte for byte (88 bytes drawn; its first 40 are "
+           "the nonce after the 0x39 header)")
+    expect("F2", rc["tx_blob"] != ra["tx_blob"] and rc["verify"] is True and ra["verify"] is True,
+           "SDK: the operating system's randomness gives another signature of the same payment; both verify")
+    submit_ok("F2", U, ra["tx_blob"], "the payment signed from the --random stream")
+    tx_validated("F2", U, ra["hash"], full=ra["tx_blob"])
+    fund("F2", U, X["address"], 1000 * XRP)
+    _, seq_x = balance("F2", U, X["address"])
+    tx3 = pay(X["address"], D["address"], 7, seq_x)
+    r3 = rpc("F2", "sign", {"tx_json": tx3, "seed": X["seed"], "key_type": "falcon"}, U)
+    expect("F2", "tx_blob" in r3, f"xrpld sign (key_type falcon) returns a blob (got {json.dumps(r3)[:300]})")
+    v3 = sdk("F2", T, "falcon-verify", r3["tx_blob"])
+    expect("F2", v3["verify"] is True and v3["is_falcon_key"] and v3["signature_len"] == FALCON_SIG_LEN
+           and v3["tx_json"]["SigningPubKey"] == X["public_key"],
+           "SDK verifies xrpld's 666-byte Falcon signature, by the key it derives from xrpld's seed")
+    expect("F2", v3["reencodes_to_same_blob"] and v3["hash"] == r3["tx_json"]["hash"],
+           "SDK decode → encode = xrpld's blob, same ID")
+    fx = sdk("F2", T, "falcon-forge", r3["tx_blob"], "flip")
+    expect("F2", fx["sdk_verify"] is False, "SDK: xrpld's blob with one signature bit flipped does not verify")
+    submit_ok("F2", U, r3["tx_blob"], "the xrpld-signed Falcon payment")
+    tx_validated("F2", U, r3["tx_json"]["hash"], full=r3["tx_blob"])
+    check("F2", "Falcon payments: the SDK's (base fee) and xrpld's, both verified the other way, applied",
+          f"SDK-signed {s1['hash']}: tesSUCCESS, xrpld's ID = the SDK's, the ledger holds the SDK's blob, charged "
+          f"10 XRP + {base_fee} drops; from a fixed --random stream {ra['hash']}: the same bytes twice, the OS's "
+          f"randomness another signature, applied; xrpld `sign` (key_type falcon, its own seed) "
+          f"{r3['tx_json']['hash']}: the SDK verifies it, re-encodes it byte for byte, refuses it with a bit flipped; applied")
+
+    # ---- F3. multi-sign: Falcon with secp256k1, ML-DSA-44 (raw) and UOV (F1)
+    wpm = rpc("F3", "wallet_propose", {"key_type": "secp256k1"}, U)
+    M = wpm["account_id"]
+    fund("F3", U, M, 1000 * XRP)
+    wps = rpc("F3", "wallet_propose", {"key_type": "secp256k1"}, U)
+    E = sdk("F3", T, "keygen")
+    Q = sdk("F3", T, "uov-keygen")
+    fund("F3", U, Q["address"], 1000 * XRP)
+    fee_q = base_fee + UOV_FORM_LEN
+    _, seq_q = balance("F3", U, Q["address"])
+    pq = sdk("F3", T, "uov-pqkeyset-a", Q["seed"], json.dumps(
+        {"Account": Q["address"], "Sequence": seq_q, "Fee": str(fee_q), "Flags": 0, **net()}))
+    submit_ok("F3", U, pq["tx_blob"], "PQKeySet publishing the UOV signer's key")
+    tx_validated("F3", U, pq["hash"], full=pq["tx_blob"])
+    node_q = entry("F3", U, {"pq_public_key": Q["key_id"]})
+    expect("F3", node_q is not None and node_q.get("Owner") == Q["address"], "the UOV signer's PQPublicKey entry")
+    signers = [A["address"], wps["account_id"], E["address"], Q["address"]]
+    rsl = rpc("F3", "submit", {"secret": wpm["master_seed"], "tx_json": {
+        "TransactionType": "SignerListSet", "Account": M, "SignerQuorum": 4,
+        "SignerEntries": [{"SignerEntry": {"Account": a, "SignerWeight": 1}} for a in signers]}}, U)
+    expect("F3", rsl.get("engine_result") == "tesSUCCESS",
+           f"SignerListSet [Falcon, secp256k1, ML-DSA-44, UOV], quorum 4 (got {rsl.get('engine_result')})")
+    accept("F3", U)
+    tx_validated("F3", U, rsl["tx_json"]["hash"])
+    bal_m0, seq_m = balance("F3", U, M)
+    bal_d2, _ = balance("F3", U, D["address"])
+    specs = [f"{A['seed']}:falcon", f"{wps['master_seed']}:secp256k1", f"{E['seed']}:dilithium", f"{Q['seed']}:uov"]
+    fee_ms = base_fee * (1 + len(specs))
+    ms = sdk("F3", T, "falcon-multisign", json.dumps(dict(pay(M, D["address"], 3, seq_m, fee_ms))), *specs)
+    kinds = sorted(len(e["Signer"]["SigningPubKey"]) // 2 for e in ms["tx_json"]["Signers"])
+    expect("F3", kinds == [21, 33, FALCON_KEY_LEN, 1312] and ms["check_with_own_key"] == "Valid",
+           f"SDK: four Signers (a 21-byte F1 reference, a 33-byte secp256k1 key, the 897-byte Falcon key, the "
+           f"1,312-byte ML-DSA-44 key), valid once the UOV key is known (got {kinds}, {ms['check_with_own_key']})")
+    vq = sdk("F3", T, "uov-verify", ms["tx_blob"], json.dumps(node_q))
+    expect("F3", vq["check"] == "Valid", "SDK verifies the multi-signed blob with xrpld's own PQPublicKey entry")
+    rm = submit_ok("F3", U, ms["tx_blob"], "the four-signer payment, one blob from the SDK")
+    expect("F3", rm["tx_json"]["hash"] == ms["hash"], "xrpld's ID = the SDK's")
+    tx_validated("F3", U, ms["hash"], full=ms["tx_blob"])
+    bal_m1, seq_m1 = balance("F3", U, M)
+    expect("F3", bal_m1 == bal_m0 - 3 * XRP - fee_ms, f"the account paid 3 XRP + {fee_ms} drops (base x 5)")
+    ms2 = sdk("F3", T, "falcon-multisign", json.dumps(pay(M, D["address"], 4, seq_m1, fee_ms)), *specs)
+    tx5 = dict(pay(M, D["address"], 4, seq_m1, fee_ms), SigningPubKey="", Signers=ms2["tx_json"]["Signers"])
+    r5 = rpc("F3", "submit_multisigned", {"tx_json": tx5}, U)
+    expect("F3", r5.get("engine_result") == "tesSUCCESS" and r5["tx_json"]["hash"] == ms2["hash"],
+           f"submit_multisigned with the same four kinds of Signers: tesSUCCESS, the SDK's ID (got {json.dumps(r5)[:300]})")
+    accept("F3", U)
+    tx_validated("F3", U, ms2["hash"], full=r5.get("tx_blob"))
+    bal_d3, _ = balance("F3", U, D["address"])
+    expect("F3", bal_d3 == bal_d2 + 7 * XRP, "destination +3 XRP and +4 XRP")
+    check("F3", "Multi-sign: Falcon, secp256k1, ML-DSA-44 and UOV signers on one transaction",
+          f"{M} SignerList [{', '.join(signers)}], quorum 4; one blob from the SDK {ms['hash']}: tesSUCCESS (fee "
+          f"{fee_ms}), the SDK verifies it with xrpld's UOV entry; the same Signers through submit_multisigned "
+          f"{ms2['hash']}: tesSUCCESS, the SDK's ID")
+
+    # ---- F4. Batch: Falcon outer signature, Falcon and ML-DSA-44 BatchSigners
+    fund("F4", U, B["address"], 1000 * XRP)
+    fund("F4", U, E["address"], 1000 * XRP)
+    _, seq_a = balance("F4", U, A["address"])
+    _, seq_b = balance("F4", U, B["address"])
+    _, seq_e = balance("F4", U, E["address"])
+    bal_d4, _ = balance("F4", U, D["address"])
+    inner = lambda src, seq: {"RawTransaction": {"TransactionType": "Payment", "Account": src, "Destination": D["address"],
+                                                 "Amount": str(XRP), "Sequence": seq, "Fee": "0", "SigningPubKey": "",
+                                                 "Flags": TF_INNER_BATCH_TXN, **net()}}
+    outer = {"TransactionType": "Batch", "Account": A["address"], "Sequence": seq_a, "Flags": TF_ALL_OR_NOTHING,
+             "Fee": str(base_fee * (2 + 3 + 2)), **net(),
+             "RawTransactions": [inner(A["address"], seq_a + 1), inner(B["address"], seq_b), inner(E["address"], seq_e)]}
+    bt = sdk("F4", T, "falcon-batch", A["seed"], "falcon", json.dumps(outer),
+             f"{B['seed']}:falcon:{B['address']}", f"{E['seed']}:dilithium:{E['address']}")
+    bsk = {e["BatchSigner"]["Account"]: len(e["BatchSigner"]["SigningPubKey"]) // 2 for e in bt["tx_json"]["BatchSigners"]}
+    expect("F4", bt["verify"] is True and bt["batch_signers_verify"] is True and bt["signing_pub_key"] == A["public_key"]
+           and bsk == {B["address"]: FALCON_KEY_LEN, E["address"]: 1312},
+           f"SDK: the outer Falcon signature and both BatchSigners (Falcon 897 bytes, ML-DSA-44 1,312) verify (got {bsk})")
+    expect("F4", [i["hash"] for i in bt["inner_transactions"]] == bt["inner_transaction_ids"],
+           "SDK: the inner transactions' IDs two ways agree")
+    submit_ok("F4", U, bt["tx_blob"], "Batch signed with Falcon, a Falcon and an ML-DSA-44 BatchSigner")
+    tx_validated("F4", U, bt["hash"], full=bt["tx_blob"])
+    for i in bt["inner_transactions"]:
+        tx_validated("F4", U, i["hash"])
+    bal_d5, _ = balance("F4", U, D["address"])
+    expect("F4", bal_d5 == bal_d4 + 3 * XRP, "the three inner payments applied: destination +3 XRP")
+    check("F4", "Batch: a Falcon outer signature, Falcon and ML-DSA-44 BatchSigners",
+          f"Batch {bt['hash']} (all or nothing, fee {base_fee * 7}) from {A['address']}, BatchSigners {B['address']} "
+          f"(Falcon) and {E['address']} (ML-DSA-44): tesSUCCESS; inner "
+          f"{', '.join(i['hash'][:16] + '…' for i in bt['inner_transactions'])} tesSUCCESS")
+
+    # ---- F5. a payment channel with a Falcon key
+    _, seq_a = balance("F5", U, A["address"])
+    pc = sdk("F5", T, "falcon-sign", A["seed"], json.dumps({
+        "TransactionType": "PaymentChannelCreate", "Account": A["address"], "Destination": D["address"],
+        "Amount": str(10 * XRP), "SettleDelay": 86400, "PublicKey": A["public_key"], "Fee": str(base_fee),
+        "Sequence": seq_a, "Flags": 0, **net()}))
+    submit_ok("F5", U, pc["tx_blob"], "PaymentChannelCreate with the 897-byte Falcon PublicKey")
+    tc, _ = tx_validated("F5", U, pc["hash"], full=pc["tx_blob"])
+    chan = next((n["CreatedNode"]["LedgerIndex"] for n in tc["meta"]["AffectedNodes"]
+                 if n.get("CreatedNode", {}).get("LedgerEntryType") == "PayChannel"), None)
+    expect("F5", chan is not None, "the metadata creates a PayChannel")
+    node_c = entry("F5", U, {"payment_channel": chan})
+    expect("F5", node_c is not None and str(node_c.get("PublicKey", "")).upper() == A["public_key"],
+           "the channel holds the 897-byte Falcon key")
+    cl = sdk("F5", T, "falcon-claim", A["seed"], chan, str(3 * XRP))
+    expect("F5", cl["verify"] is True and cl["signature_len"] == FALCON_SIG_LEN, "SDK: a 666-byte claim signature that verifies")
+    cv = rpc("F5", "channel_verify", {"channel_id": chan, "amount": str(3 * XRP), "public_key": A["public_key"],
+                                      "signature": cl["signature"]}, U)
+    expect("F5", cv.get("signature_verified") is True, f"xrpld channel_verify: the SDK's claim signature verifies (got {json.dumps(cv)[:300]})")
+    bad_sig = cl["signature"][:666] + f"{int(cl['signature'][666:668], 16) ^ 1:02X}" + cl["signature"][668:]
+    cvb = rpc("F5", "channel_verify", {"channel_id": chan, "amount": str(3 * XRP), "public_key": A["public_key"],
+                                       "signature": bad_sig}, U)
+    expect("F5", cvb.get("signature_verified") is not True, "xrpld channel_verify: the claim signature with one byte flipped does not")
+    _, seq_d = balance("F5", U, D["address"])
+    claim = lambda sig, seq: {"TransactionType": "PaymentChannelClaim", "Account": D["address"], "Channel": chan,
+                              "Balance": str(3 * XRP), "Amount": str(3 * XRP), "Signature": sig,
+                              "PublicKey": A["public_key"], "Fee": str(base_fee), "Sequence": seq, "Flags": 0, **net()}
+    cb = sdk("F5", T, "falcon-sign", D["seed"], json.dumps(claim(bad_sig, seq_d)))
+    _, got_c, msg_c = refused("F5", U, cb["tx_blob"], "a claim with one claim-signature byte flipped", D["address"])
+    expect("F5", int(entry("F5", U, {"payment_channel": chan}).get("Balance", 0)) == 0, "the channel paid nothing")
+    bal_d6, _ = balance("F5", U, D["address"])
+    cg = sdk("F5", T, "falcon-sign", D["seed"], json.dumps(claim(cl["signature"], seq_d)))
+    submit_ok("F5", U, cg["tx_blob"], "PaymentChannelClaim with the SDK's Falcon claim signature")
+    tx_validated("F5", U, cg["hash"], full=cg["tx_blob"])
+    bal_d7, _ = balance("F5", U, D["address"])
+    node_c2 = entry("F5", U, {"payment_channel": chan})
+    expect("F5", int(node_c2.get("Balance", 0)) == 3 * XRP and bal_d7 == bal_d6 + 3 * XRP - base_fee,
+           "the channel's Balance is 3 XRP; the destination +3 XRP less its fee")
+    check("F5", "A payment channel with a Falcon key: claim signature checked both ways, a forged claim refused",
+          f"PaymentChannelCreate {pc['hash']} (PublicKey the 897-byte Falcon key) → channel {chan[:16]}…; the SDK's "
+          f"666-byte claim signature: xrpld channel_verify true, with a byte flipped false; the claim with the flipped "
+          f"signature → {got_c}: {msg_c}, nothing changed; the claim {cg['hash']} → tesSUCCESS, channel Balance 3 XRP")
+
+    # ---- F6. forged Falcon signatures
+    _, seq_a = balance("F6", U, A["address"])
+    txf = pay(A["address"], D["address"], 1, seq_a)
+    g = None
+    for _ in range(8):   # a signature that ends in padding, so the unpadded and nonzero-padding forgeries exist
+        g = sdk("F6", T, "falcon-sign", A["seed"], json.dumps(txf))
+        if g["tx_json"]["TxnSignature"].endswith("00"):
+            break
+    expect("F6", g["tx_json"]["TxnSignature"].endswith("00"), "a genuine signature with zero padding at its end")
+    forged = []
+    for kind in ("flip", "unpadded", "nonzero-padding", "header"):
+        fg = sdk("F6", T, "falcon-forge", g["tx_blob"], kind)
+        expect("F6", fg["sdk_verify"] is not True and fg["hash"] != g["hash"],
+               f"SDK: the {kind} forgery does not verify (got {fg['sdk_verify']})")
+        _, got, msg = refused("F6", U, fg["tx_blob"], f"Falcon signature forged ({kind})", A["address"])
+        forged.append((kind, fg["signature_len"], got, msg, fg["hash"]))
+    submit_ok("F6", U, g["tx_blob"], "the genuine payment, after its four forgeries")
+    tx_validated("F6", U, g["hash"], full=g["tx_blob"])
+    check("F6", "Forged Falcon signatures (flip, unpadded, nonzero padding, header) are refused and change nothing",
+          "; ".join(f"{k} ({n} bytes) → {got}: {msg}" for k, n, got, msg, _ in forged)
+          + f"; each changed nothing; the genuine payment {g['hash']} then applied")
+
+    # ---- F7. validator manifests with Falcon keys on the ledger (SetManifest 253)
+    fee_of = lambda n: base_fee * (100 + 10 * n)
+    SK = sdk("F7", T, "falcon-keygen")
+    mf = sdk("F7", T, "falcon-manifest", MK["seed"], "falcon", SK["seed"], "1")
+    want_fee = fee_of(mf["manifest_len"])
+    expect("F7", mf["verify"] and mf["manifest_len"] in FALCON_MANIFEST_LENS["falcon"]
+           and mf["master_public_key"] == MK["public_key"] and mf["signing_public_key"] == SK["public_key"]
+           and mf["master_account"] == MK["address"],
+           f"SDK: a Falcon + Falcon manifest of 3,144 bytes that verifies, paid by the master's account (got {mf['manifest_len']})")
+    expect("F7", mf["fee_at_base_10"] == 315_400 and (base_fee != 10 or want_fee == 315_400),
+           f"fee base x (100 + 10 x 3,144) = {want_fee} drops (the SDK: 315,400 at base 10)")
+    MA = mf["master_account"]
+    fund("F7", U, MA, 1000 * XRP)
+    raw = mf["manifest"]
+    at = len(raw) // 2 - 333                       # a byte in the middle of the MasterSignature (the last field)
+    bad_m = raw[:2 * at] + f"{int(raw[2 * at:2 * at + 2], 16) ^ 1:02X}" + raw[2 * at + 2:]
+    rbad = rpc("F7", "submit", {"manifest": bad_m}, U)
+    expect("F7", rbad.get("engine_result") != "tesSUCCESS" and rbad.get("error"),
+           f"a manifest with one MasterSignature byte flipped is refused (got {json.dumps(rbad)[:300]})")
+    expect("F7", entry("F7", U, {"manifest_entry": {"public_key": MK["public_key"]}}) is None, "nothing written for it")
+    env_short = sdk("F7", T, "uov-envelope", raw, str(want_fee - 1))
+    _, got_env, msg_env = refused("F7", U, env_short["tx_blob"], "the SDK's envelope one drop under the canonical fee", MA)
+    env_ok = sdk("F7", T, "uov-envelope", raw, str(want_fee))
+    bal0, _ = balance("F7", U, MA)
+    rk = rpc("F7", "submit", {"manifest": raw}, U)
+    expect("F7", rk.get("engine_result") == "tesSUCCESS", f"submit manifest tesSUCCESS (got {json.dumps(rk)[:400]})")
+    env = rk["tx_json"]
+    expect("F7", env["TransactionType"] == "SetManifest" and env["Account"] == MA and env.get("Sequence") == 0
+           and env.get("SigningPubKey", "") == "" and env.get("TxnSignature", "") == "" and int(env["Fee"]) == want_fee
+           and int(env.get("NetworkID", 0)) == ALPHANET_NETWORK,
+           f"the envelope: SetManifest from the Falcon master's account, Sequence 0, empty SigningPubKey and "
+           f"TxnSignature, NetworkID {ALPHANET_NETWORK}, Fee {want_fee} "
+           f"(got {json.dumps({k: v for k, v in env.items() if k != 'Manifest'})[:300]})")
+    expect("F7", env["hash"] == env_ok["hash"] and str(rk.get("tx_blob", "")).upper() == env_ok["tx_blob"],
+           "xrpld's envelope = the SDK's canonical envelope, byte for byte")
+    accept("F7", U)
+    tx_validated("F7", U, env["hash"], full=rk.get("tx_blob"))
+    m1 = entry("F7", U, {"manifest_entry": {"public_key": MK["public_key"]}})
+    m2 = entry("F7", U, {"manifest_entry": {"public_key": SK["public_key"]}})
+    expect("F7", m1 is not None and m2 is not None, "both Manifest copies exist, found by the 897-byte keys")
+    # falcon-manifest carries no NetworkID, so it reports its entry indexes under develop's numbering (space 'M');
+    # uov-manifest-entry runs under AlphaNet's, where a Manifest entry is in space '&'.
+    rbs = [sdk("F7", T, "uov-manifest-entry", json.dumps(m)) for m in (m1, m2)]
+    for rb in rbs:
+        expect("F7", rb["manifest"] == raw and rb["verify"], "the SDK rebuilds the submitted manifest from the copy, byte for byte")
+    ix_m, ix_s = rbs[0]["master_entry_index"], rbs[0]["signing_entry_index"]
+    expect("F7", m1.get("index", "").upper() == ix_m and m2.get("index", "").upper() == ix_s,
+           "they sit at the SDK's keylet::manifest(key) under AlphaNet's numbers (space '&')")
+    expect("F7", mf["master_entry_index"] != ix_m, "falcon-manifest's own answer names develop's keylet (space 'M'): "
+           "it carries no NetworkID to choose AlphaNet's numbers")
+    for m in (m1, m2):
+        expect("F7", m.get("LedgerEntryType") == "Manifest" and m.get("PublicKey", "").upper() == MK["public_key"]
+               and m.get("SigningPubKey", "").upper() == SK["public_key"] and m.get("Sequence") == 1 and m.get("Account") == MA,
+               "each copy holds both 897-byte keys, the sequence and the account")
+    expect("F7", m1.get("ManifestID", "").upper() == ix_s and m2.get("ManifestID", "").upper() == ix_m,
+           "each copy's ManifestID names the other")
+    own, data = owner_count("F7", U, MA)
+    bal1 = int(data["Balance"])
+    expect("F7", str(data.get("ManifestID", "")).upper() == ix_m and own == 0,
+           f"AccountRoot.ManifestID = the master copy; OwnerCount 0 (got {data.get('ManifestID')}, {own})")
+    expect("F7", bal0 - bal1 == want_fee, f"charged {want_fee} drops (got {bal0 - bal1})")
+    rv = sdk("F7", T, "falcon-revoke", MK["seed"], "falcon")
+    rv_fee = fee_of(rv["manifest_len"])
+    expect("F7", rv["verify"] and rv["sequence"] == 4294967295 and rv["signing_public_key"] is None,
+           f"SDK: the Falcon master's revocation ({rv['manifest_len']} bytes) verifies")
+    b0, _ = balance("F7", U, MA)
+    rr = rpc("F7", "submit", {"manifest": rv["manifest"]}, U)
+    expect("F7", rr.get("engine_result") == "tesSUCCESS" and int(rr["tx_json"]["Fee"]) == rv_fee,
+           f"the revocation applies at base x (100 + 10 x {rv['manifest_len']}) = {rv_fee} drops (got {json.dumps(rr)[:300]})")
+    accept("F7", U)
+    tx_validated("F7", U, rr["tx_json"]["hash"], full=rr.get("tx_blob"))
+    m1r = entry("F7", U, {"manifest_entry": {"public_key": MK["public_key"]}})
+    m2r = entry("F7", U, {"manifest_entry": {"public_key": SK["public_key"]}})
+    expect("F7", m1r is not None and m1r.get("Sequence") == 4294967295 and "SigningPubKey" not in m1r and m2r is None,
+           "the revocation is stored once, at the master, with no signing key; the signing key's copy is gone")
+    expect("F7", sdk("F7", T, "uov-manifest-entry", json.dumps(m1r))["manifest"] == rv["manifest"],
+           "the SDK rebuilds the revocation from the ledger")
+    b1, _ = balance("F7", U, MA)
+    expect("F7", b0 - b1 == rv_fee, f"the revocation charged {rv_fee} (got {b0 - b1})")
+    sizes = []
+    MK2, SK2, SKs, SKe, MK3 = (sdk_made[4], sdk_made[5], xrpld_made[1], xrpld_made[2],
+                               sdk("F7", T, "falcon-keygen"))
+    wsec = rpc("F7", "wallet_propose", {"key_type": "secp256k1"}, U)
+    wed = rpc("F7", "wallet_propose", {"key_type": "ed25519"}, U)
+    QS = sdk("F7", T, "uov-keygen")
+    cases = [("falcon+domain", "Falcon + Falcon, 22-byte domain", ("falcon-manifest", MK2["seed"], "falcon", SK2["seed"], "1", FALCON_DOMAIN),
+              MK2["public_key"], SK2["public_key"]),
+             ("secp256k1", "secp256k1 + Falcon", ("falcon-manifest", wsec["master_seed"], "secp256k1", SKs["seed"], "1"),
+              None, SKs["public_key"]),
+             ("ed25519", "Ed25519 + Falcon", ("falcon-manifest", wed["master_seed"], "ed25519", SKe["seed"], "1"),
+              None, SKe["public_key"]),
+             ("falcon+uov", "Falcon + UOV", ("uov-manifest", MK3["seed"], "falcon", QS["seed"], "1"),
+              MK3["public_key"], QS["validator_reference"])]
+    for kind, what, cmd, master_name, signing_name in cases:
+        mk = sdk("F7", T, *cmd)
+        fk = fee_of(mk["manifest_len"])
+        expect("F7", mk["verify"] and mk["manifest_len"] in FALCON_MANIFEST_LENS[kind],
+               f"SDK: a {what} manifest of {FALCON_MANIFEST_LENS[kind]} bytes that verifies (got {mk['manifest_len']})")
+        fund("F7", U, mk["master_account"], 1000 * XRP)
+        b0, _ = balance("F7", U, mk["master_account"])
+        rk2 = rpc("F7", "submit", {"manifest": mk["manifest"]}, U)
+        expect("F7", rk2.get("engine_result") == "tesSUCCESS" and int(rk2["tx_json"]["Fee"]) == fk,
+               f"{what}: tesSUCCESS at {fk} drops (got {json.dumps(rk2)[:300]})")
+        accept("F7", U)
+        tx_validated("F7", U, rk2["tx_json"]["hash"], full=rk2.get("tx_blob"))
+        c1 = entry("F7", U, {"manifest_entry": {"public_key": master_name or mk["master_public_key"]}})
+        c2 = entry("F7", U, {"manifest_entry": {"public_key": signing_name}})
+        expect("F7", c1 is not None and c2 is not None, f"{what}: both copies exist")
+        rc2 = sdk("F7", T, "uov-manifest-entry", json.dumps(c2))
+        expect("F7", rc2["manifest"] == mk["manifest"] and rc2["verify"],
+               f"{what}: the SDK rebuilds the manifest from the signing key's copy")
+        expect("F7", c1.get("index", "").upper() == rc2["master_entry_index"]
+               and c2.get("index", "").upper() == rc2["signing_entry_index"],
+               f"{what}: both copies at the SDK's keylets under AlphaNet's numbers")
+        b1, _ = balance("F7", U, mk["master_account"])
+        expect("F7", b0 - b1 == fk, f"{what}: charged {fk} (got {b0 - b1})")
+        sizes.append(f"{what} {mk['manifest_len']:,} bytes, fee {fk:,}, {rk2['tx_json']['hash']}")
+    check("F7", "submit {manifest}: validator manifests with Falcon keys on the ledger, the fee base x (100 + 10 x bytes)",
+          f"Falcon + Falcon manifest, {mf['manifest_len']:,} bytes, master {MK['address']}: a forged copy → "
+          f"{rbad.get('error')}: {rbad.get('error_message')}; the SDK's envelope at {want_fee - 1} drops → {got_env}: "
+          f"{msg_env}; submit → SetManifest {env['hash']} tesSUCCESS = the SDK's envelope byte for byte, fee {want_fee:,}, "
+          f"Sequence 0, NetworkID {ALPHANET_NETWORK}; both copies at the SDK's keylets, each naming the other, each "
+          f"rebuilding the manifest; AccountRoot.ManifestID set, OwnerCount 0; the revocation ({rv['manifest_len']:,} "
+          f"bytes, fee {rv_fee:,}, {rr['tx_json']['hash']}) leaves one copy at the master; " + "; ".join(sizes))
+
+    # ---- F8. every ledger of the run in the SDK; no refused blob in any of them
+    refused_ids = {s["output"].get("hash", "").upper() for s in log
+                   if s.get("kind") == LABELS[0] and isinstance(s.get("output"), dict) and s["command"][1] == "falcon-forge"}
+    refused_ids |= {cb["hash"].upper(), env_short["hash"].upper()}   # the forged claim; the envelope one drop under
+    last = int(rpc("F8", "ledger", {"ledger_index": "validated"}, U)["ledger_index"])
+    keep, n_ledgers, n_txs, types, seen = [], 0, 0, set(), set()
+    tmp = tempfile.mkdtemp(prefix="referee-ledgers-")
+    for i in range(2, last + 1):
+        lg = rpc("F8", "ledger", {"ledger_index": i, "binary": True, "transactions": True, "expand": True,
+                                  "api_version": 2}, U)
+        if not lg.get("ledger", {}).get("transactions"):
+            continue
+        path = os.path.join(tmp, f"ledger-{i}.json")
+        with open(path, "w") as fh:
+            json.dump(lg, fh)
+        vr = sdk("F8", T, "uov-ledger-verify", path)
+        expect("F8", vr.get("verified") and all(t["blob_hashes_to_id"] for t in vr["transactions"]),
+               f"ledger {i}: the SDK rebuilds its hashes, every blob hashes to its ID")
+        n_ledgers += 1
+        n_txs += len(vr["transactions"])
+        types |= {t["type"] for t in vr["transactions"]}
+        seen |= {t["id"].upper() for t in vr["transactions"]}
+        keep.append(lg)
+    expect("F8", not (refused_ids & seen), "no forged blob's ID is in any ledger of the run")
+    if ledgers_out:
+        with open(ledgers_out, "w") as fh:
+            json.dump({"source": "xrpld xrplf/alphanet-uov-falcon @8b755aec22, standalone referee (Falcon suite), "
+                                 "`ledger` binary expand api_version 2", "ledgers": keep}, fh)
+    check("F8", "Every ledger of the run hashes in the SDK under AlphaNet's numbers; no forgery in any of them",
+          f"{n_ledgers} ledgers with transactions, {n_txs} transactions ({', '.join(sorted(types))}): each header "
+          f"hashes to its ledger_hash and the transactions with their metadata rebuild its transaction_hash in the "
+          f"SDK; every blob hashes to its ID; none of the {len(refused_ids)} forged blobs' IDs is among them")
+
+
 HEX = re.compile(r"[0-9A-F]+")
 
 
@@ -1001,6 +1462,7 @@ def main():
     ap.add_argument("--new", action="store_true", help="also run checks f-k (the SDK's pq_referee only)")
     ap.add_argument("--ledgers-out", help="write the binary ledgers check j (or U7) read to this file")
     ap.add_argument("--uov", action="store_true", help="run the UOV suite U0-U7 instead (the SDK's pq_referee only)")
+    ap.add_argument("--falcon", action="store_true", help="run the Falcon suite F0-F8 instead (pq_referee, feature falcon)")
     a = ap.parse_args()
     LABELS[:] = [a.label, a.label2]
     U, T = a.rpc, a.tool
@@ -1010,6 +1472,9 @@ def main():
         if a.uov:
             uov_checks(U, T, a.ledgers_out)
             raise Done   # the UOV suite replaces checks 0, a-e
+        if a.falcon:
+            falcon_checks(U, T, a.ledgers_out)
+            raise Done   # so does the Falcon suite
 
         # ---- 0. the referee itself
         si = rpc("0", "server_info", {}, U)["info"]
@@ -1186,7 +1651,7 @@ def main():
         checks.append({"id": "STOP", "check": "error", "verdict": "FAIL", "detail": f"{type(e).__name__}: {e}"})
     record = {"when": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "ok": ok, "witness_separation": WS["on"],
               "on_chain_manifests": WS["ocm"], "tx_binary_forms": FORMS, "checks": checks, "log": log}
-    if a.uov:
+    if a.uov or a.falcon:
         blobs = {}
         record = dict(record, numbering="AlphaNet", network_id=NET[0], log=compact(log, blobs), hex_blobs=blobs)
     with open(a.out, "w") as fh:

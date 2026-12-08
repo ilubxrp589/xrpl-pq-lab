@@ -57,6 +57,11 @@ Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
   - The ML-DSA-44 checks pass on the same binary, so AlphaNet's ML-DSA-44 behaves as the 5 December results showed.
   - Full log: [`referee/uov-auf-2026-12-08.md`](referee/uov-auf-2026-12-08.md). All 40 transactions of the run are in [`tx-log/`](tx-log/).
 
+**Falcon-512 against the code AlphaNet runs (8 December).** The same xrpld, offline, judged our SDK's Falcon-512 (897-byte keys, 666-byte signatures).
+  - **All nine Falcon checks pass**: keys and tokens derived the same way on both sides (rippled's seeded vector included); payments at the base fee, among them one signed twice from the same random stream to the same bytes, and one xrpld signed that our SDK verified; a payment multi-signed by Falcon, secp256k1, ML-DSA-44 and UOV keys together; a `Batch` with Falcon and ML-DSA-44 signers; a payment channel with a Falcon key; four kinds of forged Falcon signature refused; Falcon validator manifests written to the ledger (3,144 bytes for 315,400 drops, xrpld's envelope equal to the SDK's byte for byte), with secp256k1, Ed25519 and UOV keys mixed in.
+  - The first run stopped on a check of the referee itself (a manifest's ledger address, reported by the SDK's tool under the wrong numbering), not on xrpld or the SDK's library; the second passed.
+  - Full log: [`referee/falcon-auf-2026-12-08.md`](referee/falcon-auf-2026-12-08.md).
+
 ## What's here
 
 - [`research/rippled-dilithium-spec.md`](research/rippled-dilithium-spec.md): exactly what XRPLF's code does with ML-DSA-44, byte for byte, with `file:line` citations at pinned commits. It covers which FIPS 204 variant, the key and signature encodings, seed → key derivation, what gets signed on each surface, and where the XLS draft text and the code differ.

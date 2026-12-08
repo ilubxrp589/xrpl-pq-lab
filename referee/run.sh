@@ -34,9 +34,11 @@ ss -tunap 2>/dev/null | grep "pid=$PID," | tee "$R/sockets-$NAME-$STAMP.txt"
 # NEW=1 adds checks f–k (the SDK only); LEDGERS=<file> keeps the binary ledgers check j (or U7) read.
 # UOV=1 runs the UOV suite U0–U7 instead (the SDK's pq/uov pq_referee; XRPLD=…/xrpld-auf-8b755ae
 # CONF=xrpld-alphanet.cfg).
+# FALCON=1 runs the Falcon suite F0–F8 instead (the SDK's pq/algorithms pq_referee built with --features falcon; the
+# same XRPLD and CONF as UOV=1).
 echo "== record: $R/$NAME-$STAMP.json"
 python3 -I "$R/referee.py" --rpc $RPC --tool "$TOOL" --label "${LABEL:-SDK}" --out "$R/$NAME-$STAMP.json" \
-  ${TOOL2:+--tool2 "$TOOL2" --label2 "${LABEL2:-xrpl.js}"} ${NEW:+--new} ${UOV:+--uov} ${LEDGERS:+--ledgers-out "$LEDGERS"}
+  ${TOOL2:+--tool2 "$TOOL2" --label2 "${LABEL2:-xrpl.js}"} ${NEW:+--new} ${UOV:+--uov} ${FALCON:+--falcon} ${LEDGERS:+--ledgers-out "$LEDGERS"}
 rc=$?
 echo "== its sockets after the run:"
 ss -tunap 2>/dev/null | grep "pid=$PID," | tee -a "$R/sockets-$NAME-$STAMP.txt"
