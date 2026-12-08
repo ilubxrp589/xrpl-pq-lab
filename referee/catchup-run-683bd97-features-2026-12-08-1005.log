@@ -1,0 +1,71 @@
+== 2026-12-08T10:05:03-05:00 referee runs against xrpld version 0.0.0-dev+683bd97; tool e3c9bae82100529b
+=== 1. Quantum only: SDK 0, a-e, f-k
+run 1 exit 1
+0     PASS Quantum enabled on the standalone referee
+a     PASS Genesis (secp256k1) funds a dilithium account made by the SDK from a random seed
+b     PASS SDK-signed dilithium Payment accepted and validated
+c     PASS Second SDK payment accepted; a copy with one signature byte flipped refused
+d     PASS xrpld-signed dilithium Payment verified by the SDK
+e     PASS Multisigned Payment with one dilithium signer (SDK) accepted
+f     PASS PQKeySet: proof (a) by reference and proof (b) by PQKeySignature; fee base + floor(base x 1314 / 10)
+STOP  FAIL stopped
+=== 2. + WitnessSeparation, OnChainManifests: SDK 0, a-e, f-k
+run 2 exit 1
+0     PASS Quantum enabled on the standalone referee
+a     PASS Genesis (secp256k1) funds a dilithium account made by the SDK from a random seed
+b     PASS SDK-signed dilithium Payment accepted and validated
+c     PASS Second SDK payment accepted; a copy with one signature byte flipped refused
+d     PASS xrpld-signed dilithium Payment verified by the SDK
+e     PASS Multisigned Payment with one dilithium signer (SDK) accepted
+f     PASS PQKeySet: proof (a) by reference and proof (b) by PQKeySignature; fee base + floor(base x 1314 / 10)
+STOP  FAIL stopped
+=== 3. features: SDK + cross-check x with xrpl.js
+run 3 exit 0
+0     PASS Quantum enabled on the standalone referee
+a     PASS Genesis (secp256k1) funds a dilithium account made by the SDK from a random seed
+b     PASS SDK-signed dilithium Payment accepted and validated
+c     PASS Second SDK payment accepted; a copy with one signature byte flipped refused
+d     PASS xrpld-signed dilithium Payment verified by the SDK
+e     PASS Multisigned Payment with one dilithium signer (SDK) accepted
+x     PASS SDK and xrpl.js agree both ways on the same dilithium account
+=== 4. features: xrpl.js 0, a-e
+run 4 exit 0
+0     PASS Quantum enabled on the standalone referee
+a     PASS Genesis (secp256k1) funds a dilithium account made by the xrpl.js from a random seed
+b     PASS xrpl.js-signed dilithium Payment accepted and validated
+c     PASS Second xrpl.js payment accepted; a copy with one signature byte flipped refused
+d     PASS xrpld-signed dilithium Payment verified by the xrpl.js
+e     PASS Multisigned Payment with one dilithium signer (xrpl.js) accepted
+no xrpld left running
+== done 2026-12-08T10:05:24-05:00; output in ~/pq-work/tmp/features-run-2026-12-08-1005
+== 2026-12-08T10:05:45-05:00 referee runs against xrpld version 0.0.0-dev+683bd97; tool e3c9bae82100529b
+=== 1. Quantum only: SDK 0, a-e, f-k
+run 1 exit 0
+0     PASS Quantum enabled on the standalone referee
+a     PASS Genesis (secp256k1) funds a dilithium account made by the SDK from a random seed
+b     PASS SDK-signed dilithium Payment accepted and validated
+c     PASS Second SDK payment accepted; a copy with one signature byte flipped refused
+d     PASS xrpld-signed dilithium Payment verified by the SDK
+e     PASS Multisigned Payment with one dilithium signer (SDK) accepted
+f     PASS PQKeySet: proof (a) by reference and proof (b) by PQKeySignature; fee base + floor(base x 1314 / 10)
+g     PASS Payments signed by account reference (F1 + key id): master key, regular key, multi-signer
+h     PASS Forged reference signature and forged PQKeySignature refused; an unresolved reference not applied
+i     PASS PQKeySet by PQKeyID: a non-owner is refused, the owner deletes, the reference stops working
+k     PASS submit {manifest} without OnChainManifests is refused
+j     PASS Every ledger of the run rebuilds its transaction_hash in the SDK (verify_ledger_response)
+=== 2. + WitnessSeparation, OnChainManifests: SDK 0, a-e, f-k
+run 2 exit 0
+0     PASS Quantum enabled on the standalone referee
+a     PASS Genesis (secp256k1) funds a dilithium account made by the SDK from a random seed
+b     PASS SDK-signed dilithium Payment accepted and validated
+c     PASS Second SDK payment accepted; a copy with one signature byte flipped refused
+d     PASS xrpld-signed dilithium Payment verified by the SDK
+e     PASS Multisigned Payment with one dilithium signer (SDK) accepted
+f     PASS PQKeySet: proof (a) by reference and proof (b) by PQKeySignature; fee base + floor(base x 1314 / 10)
+g     PASS Payments signed by account reference (F1 + key id): master key, regular key, multi-signer
+h     PASS Forged reference signature and forged PQKeySignature refused; an unresolved reference not applied
+i     PASS PQKeySet by PQKeyID: a non-owner is refused, the owner deletes, the reference stops working
+k     PASS submit {manifest} of an SDK-made ML-DSA-44 manifest writes both Manifest copies
+j     PASS Every ledger of the run rebuilds its transaction_hash in the SDK (verify_ledger_response)
+no xrpld left running
+== done 2026-12-08T10:05:55-05:00; output in ~/pq-work/tmp/features-run-2026-12-08-1005
