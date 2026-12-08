@@ -9,7 +9,8 @@ Standard library only. The output is deterministic: rows follow the runs in time
 order, so a re-run on the same records gives byte-identical files.
 
 Sources, found by name, so a new run only needs its record added:
-    referee/transcript-*.json             standalone referee runs (referee/referee.py)
+    referee/transcript-*.json             standalone referee runs (referee/referee.py); a UOV run's transcript
+                                          keeps long hex strings once, in `hex_blobs`, and is read back in full
     referee/alphanet-proof-*.json         payments on XRPLF's public AlphaNet (referee/alphanet_proof.py)
     privnet/drill-transactions-*.json     private-network drills (privnet/drill.py), with the matching
                                           privnet/drill-ledgers-*.json for ledger close times
@@ -51,7 +52,9 @@ COLUMNS = [
 
 TOOL_NAMES = {"sdk": "our SDK", "SDK": "our SDK", "xrpl.js": "xrpl.js"}
 TX_TYPES = {0: "Payment", 5: "SetRegularKey", 12: "SignerListSet", 13: "PaymentChannelCreate",
-            15: "PaymentChannelClaim", 21: "AccountDelete", 71: "Batch", 96: "PQKeySet", 97: "SetManifest"}
+            15: "PaymentChannelClaim", 21: "AccountDelete", 71: "Batch", 96: "PQKeySet", 97: "SetManifest",
+            # AlphaNet's numbers (xrplf/alphanet-uov-falcon @8b755aec22): no develop transaction uses them
+            242: "PQKeySet", 253: "SetManifest"}
 
 problems = []   # consistency findings, printed and listed in the README block
 checked = Counter()
@@ -96,6 +99,8 @@ def xrp(drops):
 FIXED = {1: 2, 2: 4, 3: 8, 4: 16, 5: 32, 9: 12, 10: 4, 11: 8, 16: 1, 17: 20, 20: 12, 21: 24, 22: 48, 23: 64, 26: 20}
 SPK, TXNSIG, PUBKEY, SIGNATURE, PQSIG = (7, 3), (7, 4), (7, 1), (7, 6), (7, 53)
 SIGNERS, BATCHSIGNERS, MANIFEST, TTYPE = (15, 3), (15, 31), (14, 40), (1, 2)
+PQSIG_AN, MANIFEST_AN = (7, 247), (14, 240)   # PQKeySignature and Manifest on AlphaNet's numbers
+NUMBERING = [None]   # "AlphaNet" while reading a run on AlphaNet's numbers (its F1 and F2 references are UOV)
 
 
 def _vl(b, i):
@@ -156,20 +161,24 @@ def key_kind(pk):
         return "ed25519"
     if n == 33 and pk[0] in (2, 3):
         return "secp256k1"
+    uov = " (UOV)" if NUMBERING[0] == "AlphaNet" else ""
     if n == 33 and pk[0] == 0xF2:
-        return "F2 validator reference (33 bytes)"
+        return f"F2 validator reference (33 bytes){uov}"
     if n == 21 and pk[0] == 0xF1:
-        return "F1 reference"
+        return f"F1 reference{uov}"
     if n == 1312:
         return "ML-DSA-44 raw"
     if n == 1314 and pk[:2] == b"\xf0\x02":
         return "ML-DSA-44 key form (1314 bytes)"
+    if n == 46_593 and pk[:2] == b"\xf0\x01":
+        return "UOV key form (46,593 bytes)"
     return f"unknown ({n}-byte key)"
 
 
 def sig_kind(sig):
     n = len(sig)
-    return "ML-DSA-44" if n == 2420 else ("ed25519" if n == 64 else ("secp256k1" if 68 <= n <= 72 else f"{n} bytes"))
+    return ("ML-DSA-44" if n == 2420 else "UOV" if n == 135 else "ed25519" if n == 64
+            else "secp256k1" if 68 <= n <= 72 else f"{n} bytes")
 
 
 def signer_kind(obj):
@@ -185,15 +194,17 @@ def manifest_keys(m):
 
 
 def describe_keys(fs, tx_type):
+    manifest = fs.get(MANIFEST, fs.get(MANIFEST_AN))
+    pqsig = fs.get(PQSIG, fs.get(PQSIG_AN))
     if fs.get(SIGNERS):
         head = "multi-sign: " + " + ".join(signer_kind(o) for _, o in fs[SIGNERS])
     elif fs.get(SPK):
         head = key_kind(fs[SPK])
-    elif MANIFEST in fs:
-        head = "none (SetManifest envelope); " + manifest_keys(fs[MANIFEST])
+    elif manifest is not None:
+        head = "none (SetManifest envelope); " + manifest_keys(manifest)
     else:
         head = "none"
-    parts = [head + (" + PQKeySignature (" + sig_kind(fs[PQSIG]) + ")" if PQSIG in fs else "")]
+    parts = [head + (" + PQKeySignature (" + sig_kind(pqsig) + ")" if pqsig is not None else "")]
     if fs.get(BATCHSIGNERS):
         parts.append("BatchSigners: " + " + ".join(signer_kind(o) for _, o in fs[BATCHSIGNERS]))
     if tx_type == "PaymentChannelClaim" and SIGNATURE in fs:
@@ -241,7 +252,14 @@ def outcome(row, first_seen):
 # ---- referee transcripts ----------------------------------------------------------------------------------------
 FUND_ROLE = {"a": "the ML-DSA-44 account under test", "d": "the ML-DSA-44 account xrpld's wallet_propose made",
              "e": "the multi-sign account (secp256k1)", "f": "a secp256k1 account for proof (b)",
-             "h": "an ML-DSA-44 account whose key is never published", "k": "the manifest's master account"}
+             "h": "an ML-DSA-44 account whose key is never published", "k": "the manifest's master account",
+             # the UOV suite: (check, n-th funding in it)
+             ("U2", 1): "the UOV account under test", ("U2", 2): "a UOV account, the payments' destination",
+             ("U2", 3): "a secp256k1 account (proof (b), then a UOV regular key)",
+             ("U3", 1): "the multi-sign account (secp256k1)", ("U3", 2): "the UOV account of xrpld's own seed",
+             ("U4", 1): "a UOV account whose key is never published",
+             ("U6", 1): "the UOV master's SetManifest account (the account ID of its F2 reference)",
+             ("U6", 2): "the Ed25519 master's account", ("U6", 3): "the secp256k1 master's account"}
 # (check, n-th submission in the check that is not a genesis funding) -> (expected type, intent)
 INTENTS = {
     ("b", 1): ("Payment", "ML-DSA-44 Payment signed by {T}"),
@@ -265,7 +283,53 @@ INTENTS = {
     ("i", 3): ("Payment", "Payment by the deleted key's F1 reference"),
     ("k", 1): ("SetManifest", "submit {{manifest}}: an ML-DSA-44 validator manifest made by our SDK"),
     ("x", 1): ("Payment", "ML-DSA-44 Payment signed by xrpl.js from the same account; our SDK verifies it first"),
+    # the UOV suite (referee.py --uov), AlphaNet's numbers
+    ("U2", 1): ("PQKeySet", "PQKeySet (242) proof (a): a UOV key signed by its own F1 reference, fee one drop under"),
+    ("U2", 2): ("PQKeySet", "PQKeySet (242) proof (a): a UOV key signed by its own F1 reference, exact fee"),
+    ("U2", 3): ("PQKeySet", "the same UOV key published a second time"),
+    ("U2", 4): ("PQKeySet", "PQKeySet proof (b): a secp256k1 account publishes a UOV key with a 135-byte PQKeySignature"),
+    ("U3", 1): ("Payment", "Payment signed by a UOV F1 reference as the master key"),
+    ("U3", 2): ("SetRegularKey", "SetRegularKey to a published UOV key's account (its key id)"),
+    ("U3", 3): ("Payment", "Payment signed by a UOV F1 reference as the regular key"),
+    ("U3", 4): ("SignerListSet", "SignerListSet: one UOV signer (the account under test), quorum 1"),
+    ("U3", 5): ("Payment", "multi-signed Payment, the signer by UOV F1 reference"),
+    ("U3", 6): ("PQKeySet", "PQKeySet proof (a) for the UOV key of xrpld's own seed"),
+    ("U3", 7): ("Payment", "Payment signed by xrpld `sign` (key_type uov, F1 reference); {T} verifies it first"),
+    ("U3", 8): ("Batch", "Batch (all or nothing) signed by a UOV F1 reference, with a UOV F1 BatchSigner"),
+    ("U4", 1): ("Payment", "forgery: Payment by UOV F1 reference with one signature byte flipped"),
+    ("U4", 2): ("Payment", "forgery: that Payment naming another published UOV key's F1 reference"),
+    ("U4", 3): ("PQKeySet", "forgery: PQKeySet proof (b) with one PQKeySignature byte flipped"),
+    ("U4", 4): ("Payment", "Payment by the F1 reference of a UOV key no entry holds"),
+    ("U5", 1): ("PQKeySet", "PQKeySet delete by PQKeyID from an account that does not own the entry"),
+    ("U5", 2): ("PQKeySet", "PQKeySet delete by PQKeyID from its owner"),
+    ("U5", 3): ("Payment", "Payment by the deleted UOV key's F1 reference (a regular key)"),
+    ("U5", 4): ("PQKeySet", "an account deletes its own UOV key's entry, signing by that key's F1 reference"),
+    ("U5", 5): ("Payment", "that account's Payment while its key is unpublished"),
+    ("U5", 6): ("PQKeySet", "PQKeySet proof (a): the account publishes its UOV key again"),
+    ("U5", 7): ("Payment", "that account's Payment by F1 reference once more"),
+    ("U6", 1): ("SetManifest", "submit {{manifest}}: a UOV + UOV validator manifest with one MasterSignature byte flipped"),
+    ("U6", 2): ("SetManifest", "a SetManifest envelope built by {T}, one drop under the canonical fee"),
+    ("U6", 3): ("SetManifest", "submit {{manifest}}: a UOV master + UOV signing validator manifest made by {T}"),
+    ("U6", 4): ("SetManifest", "submit {{manifest}}: the UOV master's revocation"),
+    ("U6", 5): ("SetManifest", "submit {{manifest}}: an Ed25519 master + UOV signing manifest made by {T}"),
+    ("U6", 6): ("SetManifest", "submit {{manifest}}: a secp256k1 master + UOV signing manifest made by {T}"),
 }
+MANIFEST_TOOLS = ("manifest", "uov-manifest", "uov-revoke")
+LEDGER_STEPS = ("j", "U7")   # the checks that read every ledger of the run
+
+
+def inflate(v, blobs):
+    """A UOV transcript's value with each "hex-blob:sha256:<digest>" replaced by the hex it stands for."""
+    if isinstance(v, dict):
+        return {k: inflate(x, blobs) for k, x in v.items()}
+    if isinstance(v, list):
+        return [inflate(x, blobs) for x in v]
+    if isinstance(v, str) and v.startswith("hex-blob:sha256:"):
+        h = v[len("hex-blob:sha256:"):]
+        if hashlib.sha256(bytes.fromhex(blobs[h])).hexdigest().upper() != h:
+            problems.append(f"hex blob {h[:16]}… does not hash to its name")
+        return blobs[h]
+    return v
 
 
 def strip_got(what):
@@ -274,6 +338,10 @@ def strip_got(what):
 
 def referee_rows(path):
     d = load(path)
+    NUMBERING[0] = d.get("numbering")
+    if "hex_blobs" in d:
+        checked["referee: hex blob hashes to its name"] += len(d["hex_blobs"])
+        d["log"] = inflate(d["log"], d["hex_blobs"])
     log, src = d["log"], rel(path)
     stem = os.path.basename(path)[len("transcript-"):-len(".json")]
     run = "referee-" + stem
@@ -282,7 +350,7 @@ def referee_rows(path):
     for s in log:
         if s["kind"] == "xrpld" and s.get("method") == "server_info" and not build:
             build = s["response"]["info"]["build_version"].split("+")[-1]
-        if s["kind"] == "xrpld" and s.get("method") == "feature" and s["step"] == "0":
+        if s["kind"] == "xrpld" and s.get("method") == "feature" and s["step"] in ("0", "U0"):
             amend += [v["name"] for v in s["response"].values() if isinstance(v, dict) and v.get("enabled") is True]
         if s["kind"] not in ("xrpld", "expect") and under_test is None:
             under_test = s["kind"]
@@ -293,17 +361,18 @@ def referee_rows(path):
             continue
         if s["method"] == "tx" and not s["request"].get("binary") and s["response"].get("validated"):
             lookups.setdefault(s["request"]["transaction"].upper(), s["response"])
-        if s["method"] == "ledger" and s["step"] == "j" and s["request"].get("binary"):
-            j_ran = True
+        if s["method"] == "ledger" and s["step"] in LEDGER_STEPS and s["request"].get("binary"):
+            j_ran = s["step"]
             for t in s["response"].get("ledger", {}).get("transactions") or []:
                 in_j[t["hash"].upper()] = int(s["request"]["ledger_index"])
     tools = [(i, s) for i, s in enumerate(log) if s["kind"] not in ("xrpld", "expect")]
+    # uov-verify echoes the blob it checked: it names a refused blob's ID, but it signed nothing
     signed = [(i, s["kind"], s["command"][1], s["output"]) for i, s in tools
-              if isinstance(s["output"], dict) and s["output"].get("tx_blob")]
+              if isinstance(s["output"], dict) and s["output"].get("tx_blob") and s["command"][1] != "uov-verify"]
     signed += [(i, "xrpld", "sign", s["response"]) for i, s in enumerate(log)
                if s["kind"] == "xrpld" and s.get("method") == "sign" and s["response"].get("tx_blob")]
 
-    rows, per_check, non_fund = [], Counter(), Counter()
+    rows, per_check, non_fund, funds = [], Counter(), Counter(), Counter()
     for i, s in enumerate(log):
         if s["kind"] != "xrpld" or s.get("method") not in ("submit", "submit_multisigned"):
             continue
@@ -323,10 +392,24 @@ def referee_rows(path):
                       else "xrpld signs with the key its wallet_propose made")
         elif "manifest" in req:
             as_, tool = "submit {manifest}", "none on the envelope (xrpld builds SetManifest)"
-            mk = next(((k, s2) for k, s2 in tools[::-1] if k < i and s2["command"][1] == "manifest"
-                       and str(s2["output"].get("manifest", "")).upper() == req["manifest"].upper()), None)
-            detail = (f"manifest made and signed by {TOOL_NAMES.get(mk[1]['kind'], mk[1]['kind'])} `manifest`"
-                      if mk else "manifest from the record")
+            made = [(k, s2) for k, s2 in tools[::-1] if k < i and s2["command"][1] in MANIFEST_TOOLS]
+            mk = next(((k, s2) for k, s2 in made
+                       if str(s2["output"].get("manifest", "")).upper() == req["manifest"].upper()), None)
+            detail = (f"manifest made and signed by {TOOL_NAMES.get(mk[1]['kind'], mk[1]['kind'])} "
+                      f"`{mk[1]['command'][1]}`" if mk else "manifest from the record")
+            if mk is None:   # a manifest referee.py forged: one byte off one the tool made
+                mb = bytes.fromhex(req["manifest"])
+                for k, s2 in made:
+                    ob = bytes.fromhex(str(s2["output"].get("manifest", "")))
+                    if len(ob) == len(mb) and sum(x != y for x, y in zip(ob, mb)) == 1:
+                        at = next(n for n, (x, y) in enumerate(zip(ob, mb)) if x != y)
+                        detail = (f"a manifest {TOOL_NAMES.get(s2['kind'], s2['kind'])} `{s2['command'][1]}` "
+                                  f"signed, with one byte changed")
+                        note.append(f"forgery: referee.py flipped byte {at} of {len(ob)} (in the MasterSignature, "
+                                    f"the manifest's last field) of the manifest made at log[{k}]"
+                                    if at >= len(ob) - 135 else
+                                    f"forgery: referee.py flipped byte {at} of the manifest made at log[{k}]")
+                        break
             tx_type = tx_type or "SetManifest"
         elif s["method"] == "submit_multisigned":
             as_ = "submit_multisigned (xrpld assembles the Signers)"
@@ -357,7 +440,8 @@ def referee_rows(path):
                     which = ""
                     try:
                         fs = fields(out["tx_blob"])
-                        for code, name in ((TXNSIG, "TxnSignature"), (PQSIG, "PQKeySignature")):
+                        for code, name in ((TXNSIG, "TxnSignature"), (PQSIG, "PQKeySignature"),
+                                           (PQSIG_AN, "PQKeySignature")):
                             v = fs.get(code)
                             if v:
                                 at = bytes.fromhex(out["tx_blob"]).find(v)
@@ -386,7 +470,9 @@ def referee_rows(path):
         fund = ("secret" in req and tx_type == "Payment" and (req.get("tx_json") or {}).get("Account") == GENESIS)
         if fund:
             tjr = req["tx_json"]
-            intent = f"genesis funds {FUND_ROLE.get(step, 'an account')} ({tjr.get('Destination')}) with {xrp(tjr.get('Amount'))}"
+            funds[step] += 1
+            role = FUND_ROLE.get((step, funds[step])) or FUND_ROLE.get(step, "an account")
+            intent = f"genesis funds {role} ({tjr.get('Destination')}) with {xrp(tjr.get('Amount'))}"
         else:
             non_fund[step] += 1
             want, text = INTENTS.get((step, non_fund[step]), ("", ""))
@@ -415,9 +501,9 @@ def referee_rows(path):
         if lk:
             final, validated, ledger = lk["meta"]["TransactionResult"], "yes", int(lk["ledger_index"])
             if j_ran:
-                checked["referee: validated row found in its check-j ledger"] += 1
+                checked["referee: validated row found in its check-j/U7 ledger"] += 1
                 if in_j.get(h) != ledger:
-                    problems.append(f"{rid}: tx says ledger {ledger}, check j's ledgers say {in_j.get(h)}")
+                    problems.append(f"{rid}: tx says ledger {ledger}, check {j_ran}'s ledgers say {in_j.get(h)}")
         else:
             ledger = None
             if not blob and not h:
@@ -428,8 +514,8 @@ def referee_rows(path):
                 note.append("in a ledger read by check j; no tx lookup in the record")
             elif j_ran or unchanged:
                 final, validated = NOT_IN_LEDGER, "no"
-                note.append("check j read every ledger of the run: this transaction is in none of them" if j_ran else
-                            "the account's Sequence and balance were unchanged after the next ledger closed")
+                note.append(f"check {j_ran} read every ledger of the run: this transaction is in none of them" if j_ran
+                            else "the account's Sequence and balance were unchanged after the next ledger closed")
             else:
                 final, validated = "", ""
         if not h and blob:
@@ -442,14 +528,54 @@ def referee_rows(path):
             "final_result": final, "validated": validated, "ledger_index": ledger, "expected_result": "; ".join(exp),
             "as_expected": ("yes" if all(oks) else "no") if oks else "", "source": src,
             "source_ref": f"check {step}, log[{i}]", "note": "; ".join(note)})
+        if origin and tx_type == "Batch":   # the inner transactions the signing tool listed, each a row
+            batch_row = rows[-1]
+            for k, inner in enumerate(origin[3].get("inner_transactions") or [], 1):
+                rows.append(inner_row(batch_row, inner, k, log, lookups, in_j, j_ran))
     if j_ran:   # every transaction in the run's ledgers is a row
         mine = {r["hash"] for r in rows if r["hash"]}
         for hh, led in sorted(in_j.items()):
-            checked["referee: check-j ledger transaction has a row"] += 1
+            checked["referee: check-j/U7 ledger transaction has a row"] += 1
             if hh not in mine:
                 problems.append(f"{run}: ledger {led} holds {hh}, which no submission in the record names")
     return {"run": run, "start": when, "rows": rows,
             "label": f"referee, {T} under test" + (", cross-check with xrpl.js" if "sdk-x" in stem else "")}
+
+
+def inner_row(batch, inner, k, log, lookups, in_j, j_ran):
+    """A row for the k-th inner transaction of a referee Batch, from the signing tool's `inner_transactions`."""
+    h, blob = inner["hash"].upper(), inner["tx_blob"].upper()
+    rid = f"{batch['id']}.inner{k}"
+    check_hash(h, blob, rid)
+    keys, tx_type = blob_info(blob, "", rid)
+    lk = lookups.get(h)
+    exp, oks = [], []
+    at = next((n for n, s in enumerate(log) if s["kind"] == "xrpld" and s.get("method") == "tx"
+               and not s["request"].get("binary") and str(s["request"].get("transaction", "")).upper() == h), None)
+    if at is not None:
+        n = at + 1
+        while n < len(log) and log[n]["kind"] == "expect":
+            exp.append(strip_got(log[n]["what"]))
+            oks.append(log[n]["ok"])
+            n += 1
+    if lk and j_ran:
+        checked["referee: validated row found in its check-j/U7 ledger"] += 1
+        if in_j.get(h) != int(lk["ledger_index"]):
+            problems.append(f"{rid}: tx says ledger {lk['ledger_index']}, check {j_ran}'s ledgers say {in_j.get(h)}")
+    tj = fields(blob)
+    return dict(batch, **{
+        "id": rid, "intent": f"inner transaction {k} of the Batch {batch['id']}: a {tx_type}"
+                             + (f" ({xrp(int.from_bytes(tj[(6, 1)], 'big') & ((1 << 62) - 1))})" if (6, 1) in tj else ""),
+        "tx_type": tx_type, "submitted_as": f"inner transaction of {batch['id']} (Batch)",
+        "signing_tool": "none (inner; the Batch's signers cover it)",
+        "key_types": "none (inner transaction of a Batch)" if keys == "none" else keys,
+        "signer_detail": "none (the Batch's signers)", "hash": h, "hash_source": f"{batch['signer_detail']} output (inner_transactions)",
+        "preliminary_result": "(inside the Batch)", "preliminary_detail": "",
+        "final_result": lk["meta"]["TransactionResult"] if lk else "", "validated": "yes" if lk else "",
+        "ledger_index": int(lk["ledger_index"]) if lk else None, "expected_result": "; ".join(exp),
+        "as_expected": ("yes" if all(oks) else "no") if oks else "",
+        "source_ref": f"{batch['source_ref']}, inner_transactions[{k - 1}]" + (f"; tx at log[{at}]" if at is not None else ""),
+        "note": ""})
 
 
 # ---- AlphaNet --------------------------------------------------------------------------------------------------
@@ -661,6 +787,18 @@ NOTABLE = [
     ("drill-2026-12-08-reference#G2", "Held with terNO_PQ_KEY, then applied once its key was published (G3)"),
     ("drill-2026-12-08-reference#I2", "AccountDelete of an account that owns a PQPublicKey entry: applied"),
     ("drill-2026-12-08-reference#C4", "The one unexpected row: v1's manifest resent, byte-identical to C1"),
+    ("referee-sdk-uov-8b755ae-alphanet-2026-12-08#U2.3",
+     "UOV PQKeySet (242) fee edge on AlphaNet's code: 46,602 drops, one under the fee, refused"),
+    ("referee-sdk-uov-8b755ae-alphanet-2026-12-08#U2.4",
+     "UOV PQKeySet fee edge: exactly 46,603 drops (10 + 1 per byte of the 46,593-byte key form), applied"),
+    ("referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.1",
+     "The first payment signed by a UOV F1 reference that AlphaNet's xrpld code applied"),
+    ("referee-sdk-uov-8b755ae-alphanet-2026-12-08#U3.10",
+     "A Batch signed by UOV F1 references (outer and BatchSigner); its 2 inner payments applied"),
+    ("referee-sdk-uov-8b755ae-alphanet-2026-12-08#U4.5",
+     "terNO_PQ_KEY (-1 on AlphaNet's numbers): a reference to an unpublished UOV key, never applied"),
+    ("referee-sdk-uov-8b755ae-alphanet-2026-12-08#U6.4",
+     "A UOV + UOV validator manifest (93,474 bytes) on the ledger: SetManifest at 9,348,400 drops"),
 ]
 
 
@@ -677,10 +815,14 @@ def render_block(runs, rows):
     L.append(f"**{len(rows)} rows**: {len(rows) - inner} submissions to `xrpld` and {inner} inner transactions of a "
              f"`Batch`. {with_id} rows carry a transaction ID ({len({r['hash'] for r in rows if r['hash']})} distinct); "
              f"{len(rows) - with_id} have none because no record names one.")
-    pq = [r for r in rows if "ML-DSA-44" in r["key_types"] or "F1 reference" in r["key_types"]]
+    pq = [r for r in rows if "ML-DSA-44" in r["key_types"]
+          or ("F1 reference" in r["key_types"] and "UOV" not in r["key_types"])]
+    uov = [r for r in rows if "UOV" in r["key_types"]]
     L.append("")
     L.append(f"{len(pq)} rows are signed, at least in part, by an ML-DSA-44 key (directly, by F1 reference, by "
              f"PQKeySignature or in a manifest); {sum(1 for r in pq if r['outcome'].startswith('applied'))} of them "
+             f"were applied. {len(uov)} rows are signed, at least in part, by a UOV key (by F1 reference, by "
+             f"PQKeySignature or in a manifest); {sum(1 for r in uov if r['outcome'].startswith('applied'))} of them "
              f"were applied.")
     L += ["", "### By network", ""]
     net = Counter(r["network"] for r in rows)
