@@ -67,6 +67,12 @@ Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
   - Every validated one was photographed on AlphaNet's public explorer the same day: 23 screenshots, beside the transactions' cards in [`tx-log/screenshots/`](tx-log/screenshots/README.md).
   - Full log, with every transaction and its explorer link: [`referee/alphanet-drill-2026-12-08.md`](referee/alphanet-drill-2026-12-08.md).
 
+**The mempool drill: xrpld and our engine, verdict by verdict (8 December).** The last drill of the program. On a private network of the code AlphaNet runs (three validators on UOV validator tokens, every post-quantum amendment on), 57 transactions of every algorithm, all signed by our SDK, were each checked by our validator engine's mempool against the network's state at that moment, then submitted to xrpld; a second network with the amendments off took 11 more.
+  - **Of 68 compared, 58 agree and 10 are known differences the mapping predicted (written before the run): 0 mismatches.** Every check the mempool makes agreed with xrpld: all three algorithms' signatures, valid and forged in every way (flipped byte, wrong length, swapped reference, Falcon's unpadded, non-zero-padded and wrong-header forms), `F1` references resolved from the live ledger, an unpublished one held with `terNO_PQ_KEY`, a forged `PQKeySignature`, the `SetManifest` envelope and the amendment gates.
+  - The known differences are the mempool's documented limits, measured live for the first time: it verifies no multi-signature or `BatchSigner`, it has no open ledger, and it runs no preflight, fee floor or account check.
+  - The engine gained an example that reads a live network's state over RPC for its mempool; the SDK's tool gained a UOV validator-token command (the validators ran on its tokens) and reports Falcon manifest entries under AlphaNet's numbering.
+  - Full log, every transaction with both verdicts: [`privnet/mempool-drill-2026-12-08.md`](privnet/mempool-drill-2026-12-08.md). All 71 rows are in [`tx-log/`](tx-log/), each with its screenshot.
+
 ## What's here
 
 - [`research/rippled-dilithium-spec.md`](research/rippled-dilithium-spec.md): exactly what XRPLF's code does with ML-DSA-44, byte for byte, with `file:line` citations at pinned commits. It covers which FIPS 204 variant, the key and signature encodings, seed → key derivation, what gets signed on each surface, and where the XLS draft text and the code differ.

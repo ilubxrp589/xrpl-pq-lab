@@ -18,8 +18,10 @@ Sources, found by name, so a new run only needs its record added:
                                           (referee/falcon_sdk_drill_record.py)
     privnet/drill-transactions-*.json     private-network drills (privnet/drill.py), with the matching
                                           privnet/drill-ledgers-*.json for ledger close times; the UOV
-                                          network's setup (privnet/uov_onchain.py) writes the same format, with
-                                          its own label and, per row, how it was submitted and signed
+                                          network's setup (privnet/uov_onchain.py) and the mempool drill
+                                          (privnet/mempool_drill.py) write the same format, with their own label
+                                          and, per row, how it was submitted and signed (the mempool drill also
+                                          the engine's verdict, which goes in the note)
 
 Nothing is invented: every hash, result, ledger index and time is read from a record; a cell stays empty when no
 record holds the value. Key types are read from the submitted blob itself (its SigningPubKey, Signers,
@@ -848,6 +850,9 @@ def ledger_close(ledger_data_hex):
 
 def drill_rows(path):
     d = load(path)
+    # Each record says its own numbering (the UOV and mempool runs: AlphaNet's, whose F1 and F2 references are UOV's);
+    # without this a record inherited the numbering of the run read before it.
+    NUMBERING[0] = d.get("numbering")
     src = rel(path)
     m = re.match(r"drill-transactions-(\d{4}-\d\d-\d\d)-(.+)\.json$", os.path.basename(path))
     date, mode = m.group(1), m.group(2)
@@ -920,6 +925,11 @@ def drill_rows(path):
             seen[h] = t["id"]
         if t.get("tx_status"):
             note.append(f"tx lookup afterwards: {t['tx_status']}")
+        if t.get("engine_verdict"):   # the mempool drill: the engine's verdict beside xrpld's
+            why = f" ({t['engine_reason']})" if t.get("engine_reason") else ""
+            note.append(f"engine's mempool (validated ledger): {t['engine_verdict']}{why}; open ledger: "
+                        f"{t.get('engine_current')}; against xrpld: {t.get('comparison')}"
+                        + (f", {t['comparison_note']}" if t.get("comparison_note") else ""))
         ep, ef = t.get("expected_prelim"), t.get("expected_final")
         ep = " or ".join(ep) if isinstance(ep, list) else ep
         rows.append(dict(base, **{
@@ -1046,6 +1056,19 @@ NOTABLE = [
     ("alphanet-drill-2026-12-08#X6", "AlphaNet refuses an unpadded (compressed) Falcon signature at submit"),
     ("alphanet-drill-2026-12-08#ZUA",
      "AlphaNet: AccountDelete (signed by UOV F1) of an account that owns a PQPublicKey entry"),
+    # the mempool drill: each row also judged by our engine's mempool against the network's state
+    ("drill-2026-12-08-mempool#M2",
+     "Mempool drill: multi-signed by Falcon, UOV F1, ML-DSA-44 and secp256k1; xrpld and the engine both accept"),
+    ("drill-2026-12-08-mempool#U7",
+     "Mempool drill: an unpublished UOV F1, terNO_PQ_KEY in xrpld, held by the engine"),
+    ("drill-2026-12-08-mempool#U10",
+     "Mempool drill: a UOV F1 payment whose key is only in xrpld's open ledger; the engine holds it (no open ledger)"),
+    ("drill-2026-12-08-mempool#X12",
+     "Mempool drill: an unpadded Falcon signature, refused by xrpld and by the engine"),
+    ("drill-2026-12-08-mempool#F5",
+     "Mempool drill: a UOV + UOV SetManifest; the engine's envelope check, priced from the live FeeSettings, agrees"),
+    ("drill-2026-12-08-mempool-off#O3",
+     "Mempool drill, amendments off: a UOV PQKeySet refused before QuantumUOV by xrpld and the engine alike"),
 ]
 
 

@@ -338,7 +338,10 @@ def evidence(row):
             ev["blob"] = (t.get("blob") or "").upper()
             if ev["blob"]:
                 ev["tx"], ev["tx_from"] = decode(ev["blob"]), "decoded from the submitted blob, as the drill record keeps it"
-            if t.get("meta"):
+            if isinstance(t.get("meta"), str) and t["meta"]:
+                # the mempool drill keeps xrpld's binary metadata (`tx` with binary): decoded here
+                ev["meta"], ev["meta_from"] = decode(t["meta"]), "decoded from the drill record (xrpld's binary metadata)"
+            elif t.get("meta"):
                 ev["meta"], ev["meta_from"] = t["meta"], "the drill record (xrpld's metadata)"
             elif row["validated"] == "yes" and row["hash"]:
                 lpath = src.replace("drill-transactions-", "drill-ledgers-")
