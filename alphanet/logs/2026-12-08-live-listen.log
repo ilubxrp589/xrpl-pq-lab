@@ -1,0 +1,48 @@
+== AlphaNet listen 2026-12-08-2220 (UTC), 2700 s
+   listener sha256 c421dfd63619ca7e…
+   hub: 3.5.0-alphanet.3+3d9b1ab, network 24100, full, 8 peers, validated 951921, quorum 5
+   enabled on AlphaNet: Quantum True, QuantumFalcon True, QuantumUOV True, OnChainManifests True, WitnessSeparation False
+   status feed: vnode1 validator proposing, vnode2 validator proposing, vnode3 validator proposing, vnode4 validator proposing, vnode5 validator proposing, vnode6 validator proposing, pnode1 peer full
+== the listener
+   validator list verified: publisher 094B56859869… (Falcon-512), sequence 1796668356, 6 validators, 0 manifests refused, expiration 852575556
+   the tally: 6 trusted validators, quorum 5
+   connected to alphanet.rpc.xrplf.org:51245 (network 24100) through the engine's handshake; the peer's identity is classic 025D7114B9C3… (33 bytes)
+   
+   what arrived in 2700 s, as the engine judged it:
+     proposal   Falcon-512    Falcon-512 090F1A4A516E… Valid       900
+     proposal   Falcon-512    Falcon-512 0914D44DD837… Valid       898
+     proposal   Falcon-512    Falcon-512 091F2D46C3AA… Valid       899
+     proposal   Falcon-512    Falcon-512 0937A8AB7326… Valid       898
+     proposal   Falcon-512    Falcon-512 095961C8B064… Valid       976
+     proposal   Falcon-512    Falcon-512 09B6F4AFB0C2… Valid       929
+     validation Falcon-512    Falcon-512 090F1A4A516E… Valid       883
+     validation Falcon-512    Falcon-512 0914D44DD837… Valid       883
+     validation Falcon-512    Falcon-512 091F2D46C3AA… Valid       883
+     validation Falcon-512    Falcon-512 0937A8AB7326… Valid       883
+     validation Falcon-512    Falcon-512 095961C8B064… Valid       883
+     validation Falcon-512    Falcon-512 09B6F4AFB0C2… Valid       883
+     other messages: {"Endpoints": 18, "GetLedger": 734, "HaveTransactionSet": 763, "StatusChange": 1766, "Transaction": 1482, "ValidatorListCollection": 1}
+     full validations by ledger, per validator (form: first-last):
+     by validator (the list's 6):
+     from keys the list does not name: none
+     the tally (quorum 5): 883 ledgers with trusted full validations (Some(951922)-Some(952804)), 883 reached quorum; of the 881 between the edges 881 did, 881 with all 6 validators
+     TMManifests: 1 messages, 36 manifests
+     validator list messages: 1
+     ok   every Falcon-512 proposal and validation Valid (10798 arrived, 0 were not)
+     ok   proposals from 6 Falcon-512 keys, Valid (want 6)
+     ok   validations from 6 Falcon-512 keys, Valid (want 6)
+     ok   a Falcon proposal with one signature byte flipped: Some(Invalid)
+     ok   a Falcon validation with one signature byte flipped: Some(Invalid)
+     ok   a Falcon proposal with its signature's unpadded (compressed) form: Some(Invalid)
+     ok   the same Falcon proposal judged with QuantumFalcon off: Some(Unsupported)
+     ok   the same Falcon validation judged with QuantumFalcon off: Some(Unsupported)
+     ok   the same Falcon proposal with only Quantum (ML-DSA-44) on: Some(Unsupported)
+     ok   the same Falcon validation with only Quantum (ML-DSA-44) on: Some(Unsupported)
+     ok   every proposal and validation from the list's validators Valid (0 were not)
+     ok   Valid validations from 6 of the list's 6 validators
+     ok   the tally reached quorum on every ledger between the run's edges (881 of 881)
+   PASS: 5500 distinct proposals, 5298 distinct validations (5500 and 5298 kept) → ~/pq-work/alphanet-listen/out/2026-12-08-2220/capture.json
+   listener exit: 0
+== every ledger the tally validated, against AlphaNet's RPC
+   883 ledgers (951922-952804): 883 agree with the RPC's validated hash, 0 differ, 0 unanswered
+== out ~/pq-work/alphanet-listen/out/2026-12-08-2220, listener rc 0, compare rc 0

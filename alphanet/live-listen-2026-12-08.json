@@ -1,0 +1,272 @@
+{
+ "what": "Our validator engine's listen-only peer on XRPLF's public AlphaNet (network 24100), 2026-12-08: the run's summary (the messages themselves are in the lab's ignored evidence folder; 60 validations and 30 proposals are test vectors on the engine branch)",
+ "peer": "alphanet.rpc.xrplf.org:51245",
+ "network_id": 24100,
+ "ran_secs": 2700,
+ "connections": [
+  {
+   "attempt": 1,
+   "connected_at_secs": 0,
+   "ended": "the run's time was up",
+   "ended_at_secs": 2700
+  }
+ ],
+ "crawl_private": true,
+ "our_identity": "a fresh secp256k1 key",
+ "peer_identity_bytes": 33,
+ "hub_before": {
+  "build_version": "3.5.0-alphanet.3+3d9b1ab",
+  "network_id": 24100,
+  "server_state": "full",
+  "peers": 8,
+  "validation_quorum": 5,
+  "pubkey_node": "n9KEe57EKnLfY2cJmbEP5bGuM7CbwctuoRLtBbKReRjEcmZF4uCB"
+ },
+ "deploy": {
+  "sha": "3d9b1abff87e04b5383200596623c216cc0aeaf3",
+  "image": "us-central1-docker.pkg.dev/xrplf-alphanet/xrpld/xrpld:alphanet-3d9b1abf",
+  "genesis": false,
+  "date": "2026-12-07T06:44:25Z",
+  "operator": "infinityworks",
+  "generation": 3
+ },
+ "deploy_unchanged_after": true,
+ "amendments": true,
+ "profile": "AlphaNet",
+ "list": {
+  "expiration": 852575556,
+  "manifests_rejected": 0,
+  "publisher": "094B56859869292A903E2C8A49D70D1D88D608C5DA282351AAE10620F268D62C049BAC88B20402138B5AD84D1DA4B0DF1E4A9D86F5B6055BA099721408B7684D80E8F45182205943316DB17D15D56BFE3965F710878442D0A8C1A6DC49811FB636EF9B103611A524D07600A471213F83276EC4694ACA9DCEBF88CF30DDD79176310DD1A1225D7A20996B6B85807921CF4422D32E96606680016AD7A47687738218299EEE30970154FB32916A25BC25B43B52FB4BBF148E0D1CAFB23999336C1CC95AFE6CCA40090C0856EEFD6350E184720E29AF22A196EB22C04BCE07E3A1AFA228D968B4071F2D61249334586C320732575B0B498660843AB8F2067196D21B655E4B372F49244826882010964E66794516A8095C930904F29A308A4620E9D966F8E3F781D9DB37553E6BD60DB18056DEE0D698E18DA9A415B80ED15E90F69BE2D950409DB730E6AB1A2D80F710CB6DE5790511805244119EE5A7E373606A639AAA7556A4F154D809218DDBBB53194B1952C37E8D11AB882C63B233DC2C77CE0A786198A222B5CCBC051EA893CC24814E3C49A7599DEA864E0C8A0A8291020EEA334385B25AA431553B23E0515461882C872C4C7A4901BD1FDC83D10352CCA8474A2C4EA9372D58ABCE9073AD607F8F1A8536D3E1022A0D59B6F3682D2ECA5DB7D30316938883F151536E0CF5CE76FFAB068278D00B11545129A0FD13C856CC165008F25242BE75CA278AE9CEBA50EAD793E99CAB1176550752DBFF6E744E17FD44730C00B7C35E5912353942A0C56C84091CBB51C6CD130D32AF524AC17815EEF0C2360FD3395DB71751C3425BBCE59AA16775B5EEEB0AD544A1BE6C574AE063FD19D90F09AC8A1EB700DC0A6E0DA84CA83C094B519F16DE9A94E5E75B310E5E289E68F91A08C022ABDEA02A520B0B79DD64A1D0432418DD21A4A1DE77B2613104CD5FC8FE5A44A9F9C9F7A94594498120032A2CDF6D740A362E6FDE8C857FF7136FD29BAC37295E5434080C7E844CEF644C8C7E9174AC64A6E44965708EB44DD0E2A86FDD4681863D685298428D8C8335EEDFAF464D2328A953E1567C23DACB44C078D0FB408E17A046795D96B6119A9458B322D5563175ECEBB15A0ECB3A8E9F0463A15A70F8AE56B7A798B530210886571F7E9A3D39AA1FEF2F75C009E8E9216B98EED8DB23E0816439218114510FB68FD236AF2443FCB444E687908B5CF1205B6EEE57CE1D2A4BAAA27B88E531189A5E84C47F00DE98405B2203C2DC8A9C",
+  "sequence": 1796668356
+ },
+ "by_validator": {
+  "vnode1 (090CD56B3A68\u2026)": {
+   "proposal Valid": 900,
+   "validation Valid": 883
+  },
+  "vnode2 (0917E567EA93\u2026)": {
+   "proposal Valid": 898,
+   "validation Valid": 883
+  },
+  "vnode3 (095ACC1573B9\u2026)": {
+   "proposal Valid": 899,
+   "validation Valid": 883
+  },
+  "vnode4 (0926D829A2BC\u2026)": {
+   "proposal Valid": 898,
+   "validation Valid": 883
+  },
+  "vnode5 (09BDA8D3B81C\u2026)": {
+   "proposal Valid": 976,
+   "validation Valid": 883
+  },
+  "vnode6 (091498E64532\u2026)": {
+   "proposal Valid": 929,
+   "validation Valid": 883
+  }
+ },
+ "messages_not_from_the_list": [],
+ "distinct_proposals": 5500,
+ "distinct_validations": 5298,
+ "counts": [
+  {
+   "form": "Falcon-512",
+   "key": "Falcon-512 090F1A4A516E\u2026",
+   "kind": "proposal",
+   "n": 900,
+   "outcome": "Valid"
+  },
+  {
+   "form": "Falcon-512",
+   "key": "Falcon-512 0914D44DD837\u2026",
+   "kind": "proposal",
+   "n": 898,
+   "outcome": "Valid"
+  },
+  {
+   "form": "Falcon-512",
+   "key": "Falcon-512 091F2D46C3AA\u2026",
+   "kind": "proposal",
+   "n": 899,
+   "outcome": "Valid"
+  },
+  {
+   "form": "Falcon-512",
+   "key": "Falcon-512 0937A8AB7326\u2026",
+   "kind": "proposal",
+   "n": 898,
+   "outcome": "Valid"
+  },
+  {
+   "form": "Falcon-512",
+   "key": "Falcon-512 095961C8B064\u2026",
+   "kind": "proposal",
+   "n": 976,
+   "outcome": "Valid"
+  },
+  {
+   "form": "Falcon-512",
+   "key": "Falcon-512 09B6F4AFB0C2\u2026",
+   "kind": "proposal",
+   "n": 929,
+   "outcome": "Valid"
+  },
+  {
+   "form": "Falcon-512",
+   "key": "Falcon-512 090F1A4A516E\u2026",
+   "kind": "validation",
+   "n": 883,
+   "outcome": "Valid"
+  },
+  {
+   "form": "Falcon-512",
+   "key": "Falcon-512 0914D44DD837\u2026",
+   "kind": "validation",
+   "n": 883,
+   "outcome": "Valid"
+  },
+  {
+   "form": "Falcon-512",
+   "key": "Falcon-512 091F2D46C3AA\u2026",
+   "kind": "validation",
+   "n": 883,
+   "outcome": "Valid"
+  },
+  {
+   "form": "Falcon-512",
+   "key": "Falcon-512 0937A8AB7326\u2026",
+   "kind": "validation",
+   "n": 883,
+   "outcome": "Valid"
+  },
+  {
+   "form": "Falcon-512",
+   "key": "Falcon-512 095961C8B064\u2026",
+   "kind": "validation",
+   "n": 883,
+   "outcome": "Valid"
+  },
+  {
+   "form": "Falcon-512",
+   "key": "Falcon-512 09B6F4AFB0C2\u2026",
+   "kind": "validation",
+   "n": 883,
+   "outcome": "Valid"
+  }
+ ],
+ "forgeries": {
+  "falcon_proposal_compressed_form": "Invalid",
+  "falcon_proposal_only_quantum_on": "Unsupported",
+  "falcon_proposal_quantum_falcon_off": "Unsupported",
+  "falcon_proposal_signature_flipped": "Invalid",
+  "falcon_validation_only_quantum_on": "Unsupported",
+  "falcon_validation_quantum_falcon_off": "Unsupported",
+  "falcon_validation_signature_flipped": "Invalid"
+ },
+ "tally": {
+  "unl": 6,
+  "quorum": 5,
+  "ledgers_with_trusted_validations": 883,
+  "reached_quorum": 883,
+  "between_edges": 881,
+  "between_edges_reached": 881,
+  "between_edges_with_every_validator": 881
+ },
+ "tally_short": [],
+ "tally_other_hashes": [],
+ "ledger_agreement": {
+  "rpc": "https://alphanet.rpc.xrplf.org",
+  "ledgers": 883,
+  "agree": 883,
+  "differ": 0,
+  "no_answer": 0
+ },
+ "first_and_last_ledger": [
+  951922,
+  952804
+ ],
+ "manifests_received": {
+  "UOV key form master / UOV key form signing, 93498 B, seq 2, not listed: verified": 6,
+  "secp256k1 master / secp256k1 signing, 244 B, seq 2, not listed: verified": 3,
+  "Ed25519 master / secp256k1 signing, 239 B, seq 2, not listed: verified": 3,
+  "Ed25519 master / secp256k1 signing, 238 B, seq 2, not listed: verified": 2,
+  "Falcon-512 master / Falcon-512 signing, 3168 B, seq 2, listed: verified": 6,
+  "secp256k1 master / secp256k1 signing, 246 B, seq 2, not listed: verified": 5,
+  "ML-DSA-44 master / ML-DSA-44 signing, 7506 B, seq 2, not listed: verified": 6,
+  "secp256k1 master / secp256k1 signing, 245 B, seq 2, not listed: verified": 4,
+  "Ed25519 master / secp256k1 signing, 237 B, seq 2, not listed: verified": 1
+ },
+ "manifest_messages": 1,
+ "list_messages": [
+  {
+   "message": "ValidatorListCollection",
+   "publisher": "094B56859869\u2026",
+   "sequence": 1796668356,
+   "validators": 6,
+   "verified": true,
+   "version": 2
+  }
+ ],
+ "other_messages": {
+  "Endpoints": 18,
+  "GetLedger": 734,
+  "HaveTransactionSet": 763,
+  "StatusChange": 1766,
+  "Transaction": 1482,
+  "ValidatorListCollection": 1
+ },
+ "checks": [
+  {
+   "ok": true,
+   "what": "every Falcon-512 proposal and validation Valid (10798 arrived, 0 were not)"
+  },
+  {
+   "ok": true,
+   "what": "proposals from 6 Falcon-512 keys, Valid (want 6)"
+  },
+  {
+   "ok": true,
+   "what": "validations from 6 Falcon-512 keys, Valid (want 6)"
+  },
+  {
+   "ok": true,
+   "what": "a Falcon proposal with one signature byte flipped: Some(Invalid)"
+  },
+  {
+   "ok": true,
+   "what": "a Falcon validation with one signature byte flipped: Some(Invalid)"
+  },
+  {
+   "ok": true,
+   "what": "a Falcon proposal with its signature's unpadded (compressed) form: Some(Invalid)"
+  },
+  {
+   "ok": true,
+   "what": "the same Falcon proposal judged with QuantumFalcon off: Some(Unsupported)"
+  },
+  {
+   "ok": true,
+   "what": "the same Falcon validation judged with QuantumFalcon off: Some(Unsupported)"
+  },
+  {
+   "ok": true,
+   "what": "the same Falcon proposal with only Quantum (ML-DSA-44) on: Some(Unsupported)"
+  },
+  {
+   "ok": true,
+   "what": "the same Falcon validation with only Quantum (ML-DSA-44) on: Some(Unsupported)"
+  },
+  {
+   "ok": true,
+   "what": "every proposal and validation from the list's validators Valid (0 were not)"
+  },
+  {
+   "ok": true,
+   "what": "Valid validations from 6 of the list's 6 validators"
+  },
+  {
+   "ok": true,
+   "what": "the tally reached quorum on every ledger between the run's edges (881 of 881)"
+  }
+ ]
+}
