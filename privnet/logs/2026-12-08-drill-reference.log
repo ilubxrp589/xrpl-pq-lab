@@ -1,0 +1,255 @@
+== drill 2026-12-08-1034, mode reference
+   xrpld xrpld version 0.0.0-dev+683bd97, sha256 bab56ce04ff159c9…
+   pq_referee sha256 8fd15d98a1b000a1…
+   pq_peer_listen sha256 114722add122f3db…
+   pq_tx_tree_check sha256 15304783cb499267…
+== validator tokens (the SDK's manifest code)
+  v1: master dilithium p3RPMzTBRb… (account r9Cy5CPAHVbwdK3Hs8PqPcL4JFBx2F5QDM), signing ML-DSA-44 31072E565323…, manifest 7482 bytes, reference F2CEAFF031A7…
+  v2: master secp256k1 n9LLLGxj6V… (account rGSxFhwWFMy13nDofgxmoQstnimbsKZ6hD), signing ML-DSA-44 6B37DD8285B2…, manifest 3852 bytes, reference F235C12EF9FB…
+  v3: master ed25519 nHDhhfdViK… (account rJ6CKE2FinbRigvxK37dJLhugDV1ttZBCM), signing ML-DSA-44 58ED3506E78E…, manifest 3845 bytes, reference F2745D44DB69…
+== 1. a validator on a token with an ML-DSA-44 signing key, WITHOUT [features] Quantum
+  configs for n1: [validator_token] (ML-DSA-44 signing key), no [features], [amendments] Quantum WitnessSeparation OnChainManifests BatchV1_1
+   still running after 40 s: disconnected 0 0
+   2026-Dec-08 15:34:47.135449494 UTC Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)
+   2026-Dec-08 15:34:47.151113888 UTC Amendments:DBG Amendment 68348F3451254D4AB206603B962241ADCFC1B22E945B59B5474F5DFBE3A5DE7C (OnChainManifests) is supported and will be down voted by default if not enabled on the ledger.
+   2026-Dec-08 15:34:47.161621604 UTC Amendments:DBG Amendment {OnChainManifests, 68348F3451254D4AB206603B962241ADCFC1B22E945B59B5474F5DFBE3A5DE7C} is upvoted.
+   2026-Dec-08 15:34:47.161995524 UTC Amendments:NFO Voting for amendment OnChainManifests
+   2026-Dec-08 15:34:47.289099708 UTC ManifestCache:NFO Manifest: AcceptedNew;Pk: p3RPMzTBRbXLAC6dys2rKTiPcUZW73jKBtseaZ7snpoRMG2rFxN8gpx6s5yZmUZnWoaxzywaKjTEJGCkKJ8gQ7tNtaF8S1mujSWZWB69h2eYmb6MDGEcfFyKGL8kYgJUTmHDVw5zxqtQV
+== 2. the network: three validators on tokens, [features] Quantum, fresh genesis (--start)
+  configs for n1,n2,n3: [validator_token] (ML-DSA-44 signing key), [features] Quantum, [amendments] Quantum WitnessSeparation OnChainManifests BatchV1_1
+   sockets at start (expect only 127.0.0.1):
+     tcp   LISTEN    0      4096           127.0.0.1:15913        0.0.0.0:*     users:(("xrpld-main",pid=2142977,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15923        0.0.0.0:*     users:(("xrpld-main",pid=2142977,fd=22))  
+     tcp   LISTEN    0      4096           127.0.0.1:15933        0.0.0.0:*     users:(("xrpld-main",pid=2142977,fd=24))  
+     tcp   LISTEN    0      4096           127.0.0.1:15912        0.0.0.0:*     users:(("xrpld-main",pid=2142976,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15922        0.0.0.0:*     users:(("xrpld-main",pid=2142976,fd=22))  
+     tcp   LISTEN    0      4096           127.0.0.1:15932        0.0.0.0:*     users:(("xrpld-main",pid=2142976,fd=24))  
+     tcp   LISTEN    0      4096           127.0.0.1:15911        0.0.0.0:*     users:(("xrpld-main",pid=2142975,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15921        0.0.0.0:*     users:(("xrpld-main",pid=2142975,fd=22))  
+     tcp   LISTEN    0      4096           127.0.0.1:15931        0.0.0.0:*     users:(("xrpld-main",pid=2142975,fd=24))  
+   n1: proposing, 2 peers, validated 4 (42s)
+   n2: proposing, 1 peers, validated 4 (1s)
+   n3: proposing, 1 peers, validated 4 (1s)
+   n1: 0.0.0-dev+683bd97 | identity 1799 chars | validator (master) p3RPMzTBRb… 1799 chars
+   n2: 0.0.0-dev+683bd97 | identity 1799 chars | validator (master) n9LLLGxj6V… 52 chars
+   n3: 0.0.0-dev+683bd97 | identity 1799 chars | validator (master) nHDhhfdViK… 52 chars
+== the engine joins as a listen-only peer (manifests loaded, --expect-f2 yes)
+   manifest verified: master 50C1AA8C427F (1312 bytes), sequence 1, signing key 31072E565323 (1312 bytes), reference F2CEAFF031A796
+   manifest verified: master 02EBC4DF868E (33 bytes), sequence 1, signing key 6B37DD8285B2 (1312 bytes), reference F235C12EF9FBE8
+   manifest verified: master EDDFEC059D7B (33 bytes), sequence 1, signing key 58ED3506E78E (1312 bytes), reference F2745D44DB698F
+   validator references held: 3 (from 3 manifests in ~/pq-work/privnet/drill-out/2026-12-08-1034-reference/manifests.hex)
+   connected to 127.0.0.1:15911 (network 24199) through the engine's handshake; the peer's identity is ML-DSA-44 9D819287105F… (1312 bytes)
+== 3. the transaction drill
+  fees: base 10 drops, reserve 1000000 + 200000 per object
+  enabled: {'Quantum': True, 'WitnessSeparation': True, 'OnChainManifests': True, 'BatchV1_1': True}
+== A. accounts
+  A1     fund v1m (dilithium) with 1000 XRP                                     -> tesSUCCESS
+  A2     fund v2m (secp256k1) with 1000 XRP                                     -> tesSUCCESS
+  A3     fund v3m (ed25519) with 1000 XRP                                       -> tesSUCCESS
+  A4     fund S (secp256k1) with 1000 XRP                                       -> tesSUCCESS
+  A5     fund E (ed25519) with 1000 XRP                                         -> tesSUCCESS
+  A6     fund D1 (dilithium) with 1000 XRP                                      -> tesSUCCESS
+  A7     fund B (dilithium) with 1000 XRP                                       -> tesSUCCESS
+  A8     fund C (dilithium) with 1000 XRP                                       -> tesSUCCESS
+  A9     fund M (secp256k1) with 1000 XRP                                       -> tesSUCCESS
+  A10    fund W (dilithium) with 1000 XRP                                       -> tesSUCCESS
+  A11    fund X (dilithium) with 1000 XRP                                       -> tesSUCCESS
+  A12    fund Y (dilithium) with 1000 XRP                                       -> tesSUCCESS
+  A13    fund Q (dilithium) with 1000 XRP                                       -> tesSUCCESS
+  A14    fund Q2 (dilithium) with 1000 XRP                                      -> tesSUCCESS
+  A15    fund Z with the base reserve + 5000 drops (too little for one more obj -> tesSUCCESS
+  ok  A1     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A2     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A3     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A4     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A5     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A6     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A7     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A8     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A9     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A10    prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A11    prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A12    prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A13    prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A14    prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A15    prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+== B. one payment per key type
+  B1     S pays G 1000000 drops                                                 -> tesSUCCESS
+  B2     E pays G 1000000 drops                                                 -> tesSUCCESS
+  B3     D1 pays G 1000000 drops                                                -> tesSUCCESS
+  ok  B1     prelim tesSUCCESS           final tesSUCCESS                 ledger 8
+  ok  B2     prelim tesSUCCESS           final tesSUCCESS                 ledger 8
+  ok  B3     prelim tesSUCCESS           final tesSUCCESS                 ledger 8
+== C. validator manifests (SetManifest through submit {manifest})
+  C1     publish v1's manifest (dilithium master, ML-DSA-44 signing key, 7482 b -> tesSUCCESS
+  C2     publish v2's manifest (secp256k1 master, ML-DSA-44 signing key, 3852 b -> tesSUCCESS
+  C3     publish v3's manifest (ed25519 master, ML-DSA-44 signing key, 3845 byt -> tesSUCCESS
+  ok  C1     prelim tesSUCCESS           final tesSUCCESS                 ledger 9
+  ok  C2     prelim tesSUCCESS           final tesSUCCESS                 ledger 9
+  ok  C3     prelim tesSUCCESS           final tesSUCCESS                 ledger 9
+  ok  v1: both Manifest entries in the validated ledger, each naming the other; account OwnerCount 2
+  ok  v2: both Manifest entries in the validated ledger, each naming the other; account OwnerCount 2
+  ok  v3: both Manifest entries in the validated ledger, each naming the other; account OwnerCount 2
+  C4     publish v1's manifest again (same sequence)                            -> tefPAST_MANIFEST_SEQ
+  C5     a new master Q claims v1's signing key                                 -> tefMANIFEST_KEY_IN_USE
+  C6     a manifest whose master's account does not exist                       -> terNO_ACCOUNT
+  C7     master Q2 (not a validator) publishes a manifest                       -> tesSUCCESS
+  MISMATCH C4     prelim tefPAST_MANIFEST_SEQ final tesSUCCESS                 ledger 9
+  ok  C5     prelim tefMANIFEST_KEY_IN_USE final not in a validated ledger  ledger None
+  ok  C6     prelim terNO_ACCOUNT        final not in a validated ledger  ledger None
+  ok  C7     prelim tesSUCCESS           final tesSUCCESS                 ledger 10
+  C8     master Q2 revokes itself (sequence 2^32-1)                             -> tesSUCCESS
+  ok  C8     prelim tesSUCCESS           final tesSUCCESS                 ledger 20
+  C9     AccountDelete of Q2, whose manifest is a revocation                    -> tecHAS_OBLIGATIONS
+  ok  C9     prelim tecHAS_OBLIGATIONS   final tecHAS_OBLIGATIONS         ledger 21
+== D. PQKeySet
+  D1     D1 publishes its own key, proof (a) self-reference, fee 1323 (one drop -> telINSUF_FEE_P
+  ok  D1     prelim telINSUF_FEE_P       final not in a validated ledger  ledger None
+  D2     D1 publishes its own key, proof (a) self-reference, fee 1324 (exact)   -> tesSUCCESS
+  ok  D2     prelim tesSUCCESS           final tesSUCCESS                 ledger 30
+  D3     S publishes key K2, proof (b) PQKeySignature, fee 1323 (one drop under -> telINSUF_FEE_P
+  ok  D3     prelim telINSUF_FEE_P       final not in a validated ledger  ledger None
+  D4     S publishes key K2, proof (b) PQKeySignature, fee 1324 (exact)         -> tesSUCCESS
+  ok  D4     prelim tesSUCCESS           final tesSUCCESS                 ledger 39
+  D5     S publishes D1's key again (an entry exists)                           -> tecDUPLICATE
+  D6     PQKeySet with both PQPublicKey and PQKeyID                             -> temMALFORMED
+  D7     PQKeySet with a type-01 (UOV) key form                                 -> temMALFORMED
+  D8     Z publishes key KZ with too little XRP for one more owner reserve      -> tecINSUFFICIENT_RESERVE
+  D9     C publishes its own key, proof (a)                                     -> tesSUCCESS
+  D10    W publishes its own key, proof (a)                                     -> tesSUCCESS
+  D11    M publishes key K3 (for its signer list), proof (b)                    -> tesSUCCESS
+  ok  D5     prelim tecDUPLICATE         final tecDUPLICATE               ledger 40
+  ok  D6     prelim temMALFORMED         final not in a validated ledger  ledger None
+  ok  D7     prelim temMALFORMED         final not in a validated ledger  ledger None
+  ok  D8     prelim tecINSUFFICIENT_RESERVE final tecINSUFFICIENT_RESERVE    ledger 40
+  ok  D9     prelim tesSUCCESS           final tesSUCCESS                 ledger 40
+  ok  D10    prelim tesSUCCESS           final tesSUCCESS                 ledger 40
+  ok  D11    prelim tesSUCCESS           final tesSUCCESS                 ledger 40
+  ok  PQPublicKey entry of D1: owner D1, type 2, 1312-byte key
+  ok  PQPublicKey entry of K2: owner S, type 2, 1312-byte key
+== E. signing by reference
+  E1     D1 pays G 1000000 drops                                                -> tesSUCCESS
+  ok  E1     prelim tesSUCCESS           final tesSUCCESS                 ledger 48
+  E2     D1 pays G 1000000 drops                                                -> tesSUCCESS
+  E3     E sets its regular key to K2's account (K2's key id)                   -> tesSUCCESS
+  E4     M sets a signer list: K3 (by reference), K4 (plain ML-DSA-44), S (secp -> tesSUCCESS
+  ok  E2     prelim tesSUCCESS           final tesSUCCESS                 ledger 49
+  ok  E3     prelim tesSUCCESS           final tesSUCCESS                 ledger 49
+  ok  E4     prelim tesSUCCESS           final tesSUCCESS                 ledger 49
+  E5     E pays, signed by K2's F1 reference as its regular key                 -> tesSUCCESS
+  E6     M pays, multi-signed by K3 (F1 reference), K4 (plain ML-DSA-44) and S  -> tesSUCCESS
+  ok  E5     prelim tesSUCCESS           final tesSUCCESS                 ledger 50
+  ok  E6     prelim tesSUCCESS           final tesSUCCESS                 ledger 50
+  E7     Batch (all or nothing) from D1: D1, B and C each pay S 1 XRP; BatchSig -> tesSUCCESS
+  ok  E7     prelim tesSUCCESS           final tesSUCCESS                 ledger 51
+  ok  E7.1   final tesSUCCESS ledger 51
+  ok  E7.2   final tesSUCCESS ledger 51
+  ok  E7.3   final tesSUCCESS ledger 51
+  E8     D1 opens a payment channel to S whose key is D1's ML-DSA-44 key (1312  -> tesSUCCESS
+  ok  E8     prelim tesSUCCESS           final tesSUCCESS                 ledger 52
+  E9     S claims 1 XRP from the channel with D1's ML-DSA-44 claim signature (2 -> tesSUCCESS
+  ok  E9     prelim tesSUCCESS           final tesSUCCESS                 ledger 53
+== F. forgeries
+  F1     a forged secp256k1 TxnSignature                                        -> invalidTransaction
+  F2     a forged Ed25519 TxnSignature                                          -> invalidTransaction
+  F3     a forged ML-DSA-44 TxnSignature (plain key)                            -> invalidTransaction
+  F4     a forged ML-DSA-44 TxnSignature by F1 reference                        -> invalidTransaction
+  F5     a forged PQKeySignature (S publishes K7)                               -> invalidTransaction
+  F6     a forged multi-signature by F1 reference (K3)                          -> invalidTransaction
+  F7     a forged BatchSigner signature by F1 reference (C)                     -> invalidTransaction
+  F8     D1's F1 reference, signed by another ML-DSA-44 key                     -> invalidTransaction
+  F9     a forged ML-DSA-44 payment-channel claim signature                     -> temBAD_SIGNATURE
+  F10    SigningPubKey = the 1314-byte key form, signed by its key              -> invalidTransaction
+  F11    SigningPubKey = a 33-byte validator reference (F2), signed by its key  -> invalidTransaction
+  ok  F1     prelim invalidTransaction   final not in a validated ledger  ledger None
+  ok  F2     prelim invalidTransaction   final not in a validated ledger  ledger None
+  ok  F3     prelim invalidTransaction   final not in a validated ledger  ledger None
+  ok  F4     prelim invalidTransaction   final not in a validated ledger  ledger None
+  ok  F5     prelim invalidTransaction   final not in a validated ledger  ledger None
+  ok  F6     prelim invalidTransaction   final not in a validated ledger  ledger None
+  ok  F7     prelim invalidTransaction   final not in a validated ledger  ledger None
+  ok  F8     prelim invalidTransaction   final not in a validated ledger  ledger None
+  ok  F9     prelim temBAD_SIGNATURE     final not in a validated ledger  ledger None
+  ok  F10    prelim invalidTransaction   final not in a validated ledger  ledger None
+  ok  F11    prelim invalidTransaction   final not in a validated ledger  ledger None
+== G. references to keys that are not on the ledger
+  G1     X pays G 1000 drops                                                    -> terNO_PQ_KEY
+  G2     Y pays G by F1 reference before its key is published; held, then the k -> terNO_PQ_KEY
+  G3     S publishes Y's key while Y's payment is held                          -> tesSUCCESS
+  ok  G1     prelim terNO_PQ_KEY         final not in a validated ledger  ledger None
+  ok  G2     prelim terNO_PQ_KEY         final tesSUCCESS                 ledger 66
+  ok  G3     prelim tesSUCCESS           final tesSUCCESS                 ledger 65
+== H. PQKeySet deletes
+  H1     E (not the owner) deletes K2's entry                                   -> tecNO_PERMISSION
+  ok  H1     prelim tecNO_PERMISSION     final tecNO_PERMISSION           ledger 70
+  H2     S (the owner) deletes K2's entry                                       -> tesSUCCESS
+  ok  H2     prelim tesSUCCESS           final tesSUCCESS                 ledger 71
+  H3     S deletes K2's entry again                                             -> tecNO_ENTRY
+  H4     E pays by K2's reference (regular key) after the entry is gone         -> terNO_PQ_KEY
+  ok  H3     prelim tecNO_ENTRY          final tecNO_ENTRY                ledger 72
+  ok  H4     prelim terNO_PQ_KEY         final not in a validated ledger  ledger None
+== I. AccountDelete
+  I1     W (owns a PQPublicKey entry) deletes itself too soon                   -> tecTOO_SOON
+  ok  I1     prelim tecTOO_SOON          final tecTOO_SOON                ledger 78
+  waiting for the open ledger to reach 265 (W sequence 9, v3 master sequence 7)
+  I2     W deletes itself; it owns a PQPublicKey entry                          -> tesSUCCESS
+  ok  I2     prelim tesSUCCESS           final tesSUCCESS                 ledger 265
+  I3     fund W again (a new account at the same address)                       -> tesSUCCESS
+  ok  I3     prelim tesSUCCESS           final tesSUCCESS                 ledger 266
+  I4     the new W pays by its old key's F1 reference (entry deleted with the o -> terNO_PQ_KEY
+  ok  I4     prelim terNO_PQ_KEY         final not in a validated ledger  ledger None
+  I5     validator v3's master account deletes itself; it holds v3's two Manife -> tesSUCCESS
+  ok  I5     prelim tesSUCCESS           final tesSUCCESS                 ledger 273
+== every ledger as binary; the SDK's verify_ledger_response
+  254 of 280 ledgers verify (0 hold transactions; 0 transactions stored without signatures; the old leaf rule matches 0 of the 0 with transactions)
+  stored blob = the submitted blob without its signatures: 52 of 52
+== 73 transactions, 72 as expected, 1 not
+  MISMATCH C4: publish v1's manifest again (same sequence): prelim tefPAST_MANIFEST_SEQ (The submitted manifest's sequence is not newer than the current.), final tesSUCCESS; expected tefPAST_MANIFEST_SEQ / not in a validated ledger
+== the listener (exit 0)
+   what arrived in 838 s (stopped by the stop file), as the engine judged it:
+     proposal   full key      ML-DSA-44 31072E565323…  Valid       5
+     proposal   full key      ML-DSA-44 58ED3506E78E…  Valid       14
+     proposal   full key      ML-DSA-44 6B37DD8285B2…  Valid       4
+     proposal   F2 reference  ML-DSA-44 31072E565323…  Valid       274
+     proposal   F2 reference  ML-DSA-44 58ED3506E78E…  Valid       264
+     proposal   F2 reference  ML-DSA-44 6B37DD8285B2…  Valid       274
+     validation full key      ML-DSA-44 31072E565323…  Valid       5
+     validation full key      ML-DSA-44 58ED3506E78E…  Valid       13
+     validation full key      ML-DSA-44 6B37DD8285B2…  Valid       5
+     validation F2 reference  ML-DSA-44 31072E565323…  Valid       272
+     validation F2 reference  ML-DSA-44 58ED3506E78E…  Valid       264
+     validation F2 reference  ML-DSA-44 6B37DD8285B2…  Valid       272
+     other messages: {"Endpoints": 5, "GetLedger": 97, "HaveTransactionSet": 25, "Manifests": 1, "StatusChange": 555, "Transaction": 49}
+     full validations by ledger, per validator (form: first-last):
+       ML-DSA-44 31072E565323…  full key: 5-9, F2 reference: 10-281
+       ML-DSA-44 58ED3506E78E…  full key: 5-9, F2 reference: 10-273, full key: 274-281
+       ML-DSA-44 6B37DD8285B2…  full key: 5-9, F2 reference: 10-281
+     ok   every ML-DSA-44 proposal and validation verified, full key or reference (0 did not)
+     ok   proposals from 3 ML-DSA-44 keys (want 3)
+     ok   validations from 3 ML-DSA-44 keys (want 3)
+     ok   a full-key proposal with one signature byte flipped: Some(Invalid)
+     ok   a full-key validation with one signature byte flipped: Some(Invalid)
+     ok   proposals by reference from 3 validators, Valid (want 3)
+     ok   validations by reference from 3 validators, Valid (want 3)
+     ok   a proposal by reference with one signature byte flipped: Some(Invalid)
+     ok   a validation by reference with one signature byte flipped: Some(Invalid)
+     ok   a validation with one byte of its reference flipped (names no manifest we hold): Some(Unsupported)
+     ok   a proposal by reference with its validator's manifest left out: Some(Unsupported)
+     ok   a validation by reference with its validator's manifest left out: Some(Unsupported)
+     ok   the peer's own identity is ML-DSA-44, and its session signature verified (ML-DSA-44 9D819287105F…)
+   PASS: 835 distinct proposals, 831 distinct validations → ~/pq-work/privnet/drill-out/2026-12-08-1034-reference/pq-peer-capture-reference.json
+== 4. the engine's own transaction-tree check on every ledger
+   engine tx-tree check: 254 ledgers pass, 24 fail, 2 unreadable, of 280
+   exit 1
+== 5. summary
+  v1 (dilithium master): full key 5-9, F2 reference 10-281
+  v2 (secp256k1 master): full key 5-9, F2 reference 10-281
+  v3 (ed25519 master): full key 5-9, F2 reference 10-273, full key 274-281
+  manifests validated in ledger 9; first validation by reference: {'v1': 10, 'v2': 10, 'v3': 10}; all after it: True
+  v3's master account deleted in ledger 273; v3 signs with its full key again from ledger 274
+  engine tree check: {'pass': 254, 'fail': 24, 'errors': 2, 'with_transactions': 24, 'with_transactions_pass': 0, 'empty_pass': 254}
+   n1 log: 0 x 'Dilithium key before featureQuantum', 0 x 'Proposal: malformed', 0 ERR/FTL lines
+   n2 log: 0 x 'Dilithium key before featureQuantum', 0 x 'Proposal: malformed', 0 ERR/FTL lines
+   n3 log: 0 x 'Dilithium key before featureQuantum', 0 x 'Proposal: malformed', 0 ERR/FTL lines
+== drill rc 1, listener rc 0, tree check rc 1 (expected non-zero: engine item 1), out ~/pq-work/privnet/drill-out/2026-12-08-1034-reference
+all xrpld and the listener stopped

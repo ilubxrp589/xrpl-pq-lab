@@ -1,0 +1,22 @@
+lock holder 2200989 waiting 10:52:15
+lock holder 2200989 owns the lock 10:52:15
+n1 standalone: validating 282
+n2 standalone: validating 282
+tcp   LISTEN    0      4096           127.0.0.1:15922        0.0.0.0:*     users:(("xrpld-main",pid=2201033,fd=20))  
+tcp   LISTEN    0      4096           127.0.0.1:15932        0.0.0.0:*     users:(("xrpld-main",pid=2201033,fd=21))  
+tcp   LISTEN    0      4096           127.0.0.1:15921        0.0.0.0:*     users:(("xrpld-main",pid=2201025,fd=20))  
+tcp   LISTEN    0      4096           127.0.0.1:15931        0.0.0.0:*     users:(("xrpld-main",pid=2201025,fd=21))  
+== every ledger as binary; the SDK's verify_ledger_response
+  278 of 280 ledgers verify (24 hold transactions; 49 transactions stored without signatures; the old leaf rule matches 0 of the 24 with transactions)
+  ledger 2: no node holds this ledger
+  ledger 3: no node holds this ledger
+  stored blob = the submitted blob without its signatures: 52 of 52 (byte-identical to the submitted blob: 3)
+engine tree check exit 1: engine tx-tree check: 254 ledgers pass, 24 fail, 2 unreadable, of 280
+  v1 (dilithium master): full key 5-9, F2 reference 10-281
+  v2 (secp256k1 master): full key 5-9, F2 reference 10-281
+  v3 (ed25519 master): full key 5-9, F2 reference 10-273, full key 274-281
+  manifests validated in ledger 9; first validation by reference: {'v1': 10, 'v2': 10, 'v3': 10}; all after it: True
+  v3's master account deleted in ledger 273; v3 signs with its full key again from ledger 274
+  engine tree check: {'pass': 254, 'fail': 24, 'errors': 2, 'with_transactions': 24, 'with_transactions_pass': 0, 'empty_pass': 254}
+replay xrpld stopped
+replay-rc=0

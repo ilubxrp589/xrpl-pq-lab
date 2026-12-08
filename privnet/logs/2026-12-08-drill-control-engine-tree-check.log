@@ -1,0 +1,21 @@
+ledger 4  0 tx  root ok    ids ok
+ledger 5  0 tx  root ok    ids ok
+ledger 6  0 tx  root ok    ids ok
+ledger 7  5 tx  root FAIL  ids FAIL
+ledger 8  2 tx  root FAIL  ids FAIL
+ledger 9  0 tx  root ok    ids ok
+ledger 10  0 tx  root ok    ids ok
+ledger 11  0 tx  root ok    ids ok
+ledger 12  0 tx  root ok    ids ok
+ledger 13  0 tx  root ok    ids ok
+ledger 14  0 tx  root ok    ids ok
+ledger 15  0 tx  root ok    ids ok
+ledger 16  0 tx  root ok    ids ok
+ledger 17  0 tx  root ok    ids ok
+ledger 18  0 tx  root ok    ids ok
+ledger 19  0 tx  root ok    ids ok
+ledger 20  0 tx  root ok    ids ok
+ledger 21  0 tx  root ok    ids ok
+ledger 22  0 tx  root ok    ids ok
+ledger 23  0 tx  root ok    ids ok
+engine tx-tree check: 18 ledgers pass, 2 fail, 0 unreadable, of 20

@@ -1,0 +1,93 @@
+== drill 2026-12-08-1052, mode control
+   xrpld xrpld version 0.0.0-dev+683bd97, sha256 bab56ce04ff159c9…
+   pq_referee sha256 8fd15d98a1b000a1…
+   pq_peer_listen sha256 114722add122f3db…
+   pq_tx_tree_check sha256 15304783cb499267…
+== 2. the network: three validators on tokens, [features] Quantum, fresh genesis (--start)
+  configs for n1,n2,n3: [validator_token] (ML-DSA-44 signing key), [features] Quantum, [amendments] Quantum WitnessSeparation BatchV1_1
+   sockets at start (expect only 127.0.0.1):
+     tcp   LISTEN    0      4096           127.0.0.1:15913        0.0.0.0:*     users:(("xrpld-main",pid=2201628,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:15923        0.0.0.0:*     users:(("xrpld-main",pid=2201628,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15933        0.0.0.0:*     users:(("xrpld-main",pid=2201628,fd=23))  
+     tcp   LISTEN    0      4096           127.0.0.1:15912        0.0.0.0:*     users:(("xrpld-main",pid=2201627,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:15922        0.0.0.0:*     users:(("xrpld-main",pid=2201627,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15932        0.0.0.0:*     users:(("xrpld-main",pid=2201627,fd=23))  
+     tcp   LISTEN    0      4096           127.0.0.1:15911        0.0.0.0:*     users:(("xrpld-main",pid=2201626,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:15921        0.0.0.0:*     users:(("xrpld-main",pid=2201626,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15931        0.0.0.0:*     users:(("xrpld-main",pid=2201626,fd=22))  
+   n1: proposing, 2 peers, validated 4 (46s)
+   n2: proposing, 1 peers, validated 4 (1s)
+   n3: proposing, 1 peers, validated 4 (1s)
+   n1: 0.0.0-dev+683bd97 | identity 1799 chars | validator (master) p3RPMzTBRb… 1799 chars
+   n2: 0.0.0-dev+683bd97 | identity 1799 chars | validator (master) n9LLLGxj6V… 52 chars
+   n3: 0.0.0-dev+683bd97 | identity 1799 chars | validator (master) nHDhhfdViK… 52 chars
+== the engine joins as a listen-only peer (manifests loaded, --expect-f2 no)
+   manifest verified: master 50C1AA8C427F (1312 bytes), sequence 1, signing key 31072E565323 (1312 bytes), reference F2CEAFF031A796
+   manifest verified: master 02EBC4DF868E (33 bytes), sequence 1, signing key 6B37DD8285B2 (1312 bytes), reference F235C12EF9FBE8
+   manifest verified: master EDDFEC059D7B (33 bytes), sequence 1, signing key 58ED3506E78E (1312 bytes), reference F2745D44DB698F
+   validator references held: 3 (from 3 manifests in ~/pq-work/privnet/drill-out/2026-12-08-1052-control/manifests.hex)
+   connected to 127.0.0.1:15911 (network 24199) through the engine's handshake; the peer's identity is ML-DSA-44 6E26A2EFF923… (1312 bytes)
+== 3. the transaction drill
+  fees: base 10 drops, reserve 1000000 + 200000 per object
+  enabled: {'Quantum': True, 'WitnessSeparation': True, 'OnChainManifests': False, 'BatchV1_1': True}
+== A. accounts
+  A1     fund v1m (dilithium) with 1000 XRP                                     -> tesSUCCESS
+  A2     fund v2m (secp256k1) with 1000 XRP                                     -> tesSUCCESS
+  A3     fund v3m (ed25519) with 1000 XRP                                       -> tesSUCCESS
+  A4     fund S (secp256k1) with 1000 XRP                                       -> tesSUCCESS
+  A5     fund D1 (dilithium) with 1000 XRP                                      -> tesSUCCESS
+  ok  A1     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A2     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A3     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A4     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+  ok  A5     prelim tesSUCCESS           final tesSUCCESS                 ledger 7
+== control: OnChainManifests is off
+  submit {manifest} for v1: notEnabled The OnChainManifests amendment is not enabled.
+  submit {manifest} for v2: notEnabled The OnChainManifests amendment is not enabled.
+  submit {manifest} for v3: notEnabled The OnChainManifests amendment is not enabled.
+  R1     S pays G 1000000 drops                                                 -> tesSUCCESS
+  R2     D1 pays G 1000000 drops                                                -> tesSUCCESS
+  ok  R1     prelim tesSUCCESS           final tesSUCCESS                 ledger 8
+  ok  R2     prelim tesSUCCESS           final tesSUCCESS                 ledger 8
+== every ledger as binary; the SDK's verify_ledger_response
+  20 of 22 ledgers verify (2 hold transactions; 7 transactions stored without signatures; the old leaf rule matches 0 of the 2 with transactions)
+  ledger 2: no node holds this ledger
+  ledger 3: no node holds this ledger
+  stored blob = the submitted blob without its signatures: 7 of 7 (byte-identical to the submitted blob: 0)
+== 7 transactions, 7 as expected, 0 not
+== the listener (exit 0)
+   what arrived in 58 s (stopped by the stop file), as the engine judged it:
+     proposal   full key      ML-DSA-44 31072E565323…  Valid       19
+     proposal   full key      ML-DSA-44 58ED3506E78E…  Valid       19
+     proposal   full key      ML-DSA-44 6B37DD8285B2…  Valid       20
+     validation full key      ML-DSA-44 31072E565323…  Valid       20
+     validation full key      ML-DSA-44 58ED3506E78E…  Valid       19
+     validation full key      ML-DSA-44 6B37DD8285B2…  Valid       19
+     other messages: {"GetLedger": 38, "HaveTransactionSet": 2, "Manifests": 1, "StatusChange": 39, "Transaction": 7}
+     full validations by ledger, per validator (form: first-last):
+       ML-DSA-44 31072E565323…  full key: 4-23
+       ML-DSA-44 58ED3506E78E…  full key: 5-23
+       ML-DSA-44 6B37DD8285B2…  full key: 5-23
+     ok   every ML-DSA-44 proposal and validation verified, full key or reference (0 did not)
+     ok   proposals from 3 ML-DSA-44 keys (want 3)
+     ok   validations from 3 ML-DSA-44 keys (want 3)
+     ok   a full-key proposal with one signature byte flipped: Some(Invalid)
+     ok   a full-key validation with one signature byte flipped: Some(Invalid)
+     ok   no proposal or validation by reference (0 arrived)
+     ok   the peer's own identity is ML-DSA-44, and its session signature verified (ML-DSA-44 6E26A2EFF923…)
+   PASS: 58 distinct proposals, 58 distinct validations → ~/pq-work/privnet/drill-out/2026-12-08-1052-control/pq-peer-capture-control.json
+== 4. the engine's own transaction-tree check on every ledger
+   engine tx-tree check: 18 ledgers pass, 2 fail, 0 unreadable, of 20
+   exit 1
+== 5. summary
+  v1 (dilithium master): full key 4-23
+  v2 (secp256k1 master): full key 5-23
+  v3 (ed25519 master): full key 5-23
+  engine tree check: {'pass': 18, 'fail': 2, 'errors': 0, 'with_transactions': 2, 'with_transactions_pass': 0, 'empty_pass': 18}
+   n1 log: 0 x 'Dilithium key before featureQuantum', 0 x 'Proposal: malformed', 0 ERR/FTL lines
+   n2 log: 0 x 'Dilithium key before featureQuantum', 0 x 'Proposal: malformed', 0 ERR/FTL lines
+   n3 log: 0 x 'Dilithium key before featureQuantum', 0 x 'Proposal: malformed', 0 ERR/FTL lines
+== drill rc 0, listener rc 0, tree check rc 1 (expected non-zero: engine item 1), out ~/pq-work/privnet/drill-out/2026-12-08-1052-control
+all xrpld and the listener stopped
+control-rc=0
+lock holder 2200989 released 10:54:16
