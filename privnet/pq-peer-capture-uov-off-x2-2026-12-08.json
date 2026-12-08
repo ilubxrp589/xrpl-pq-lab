@@ -1,0 +1,194 @@
+{
+  "algo": "uov",
+  "checks": [
+    {
+      "ok": true,
+      "what": "every UOV proposal and validation Valid (6 arrived, 0 were not)"
+    },
+    {
+      "ok": false,
+      "what": "proposals from 1 UOV validators, Valid (want 3)"
+    },
+    {
+      "ok": false,
+      "what": "validations from 1 UOV validators, Valid (want 3)"
+    },
+    {
+      "ok": true,
+      "what": "every reference resolved through the manifests we hold (0 did not)"
+    },
+    {
+      "ok": true,
+      "what": "a UOV proposal with one signature byte flipped: Some(Invalid)"
+    },
+    {
+      "ok": true,
+      "what": "a UOV validation with one signature byte flipped: Some(Invalid)"
+    },
+    {
+      "ok": true,
+      "what": "a UOV proposal with its signature cut to 134 bytes: Some(Invalid)"
+    },
+    {
+      "ok": true,
+      "what": "a UOV validation with one byte of its reference flipped (names no manifest we hold): Some(Unsupported)"
+    },
+    {
+      "ok": true,
+      "what": "a UOV proposal with its validator's manifest left out: Some(Unsupported)"
+    },
+    {
+      "ok": true,
+      "what": "a UOV validation with its validator's manifest left out: Some(Unsupported)"
+    },
+    {
+      "ok": true,
+      "what": "the same UOV proposal judged with QuantumUOV off: Some(Unsupported)"
+    },
+    {
+      "ok": true,
+      "what": "the same UOV validation judged with QuantumUOV off: Some(Unsupported)"
+    },
+    {
+      "ok": true,
+      "what": "the same UOV proposal under the quantum profile (an F2 names an ML-DSA-44 key there): Some(Unsupported)"
+    },
+    {
+      "ok": true,
+      "what": "the same UOV validation under the quantum profile: Some(Unsupported)"
+    },
+    {
+      "ok": true,
+      "what": "the peer's own identity is a 33-byte classic key (classic 02A6058B34D5…)"
+    }
+  ],
+  "counts": [
+    {
+      "form": "UOV F2 reference",
+      "key": "UOV 7AA0D91F39BA…",
+      "kind": "proposal",
+      "n": 4,
+      "outcome": "Valid"
+    },
+    {
+      "form": "UOV F2 reference",
+      "key": "UOV 7AA0D91F39BA…",
+      "kind": "validation",
+      "n": 2,
+      "outcome": "Valid"
+    }
+  ],
+  "expect_f2": "any",
+  "failed_checks": 2,
+  "forgeries": {
+    "falcon_proposal_compressed_form": null,
+    "falcon_proposal_only_quantum_on": null,
+    "falcon_proposal_quantum_falcon_off": null,
+    "falcon_proposal_signature_flipped": null,
+    "falcon_validation_only_quantum_on": null,
+    "falcon_validation_quantum_falcon_off": null,
+    "falcon_validation_signature_flipped": null,
+    "full_key_proposal_signature_flipped": null,
+    "full_key_validation_signature_flipped": null,
+    "reference_proposal_manifest_missing": null,
+    "reference_proposal_signature_flipped": null,
+    "reference_validation_manifest_missing": null,
+    "reference_validation_reference_byte_flipped": null,
+    "reference_validation_signature_flipped": null,
+    "uov_proposal_manifest_missing": "Unsupported",
+    "uov_proposal_quantum_profile": "Unsupported",
+    "uov_proposal_quantum_uov_off": "Unsupported",
+    "uov_proposal_signature_134_bytes": "Invalid",
+    "uov_proposal_signature_flipped": "Invalid",
+    "uov_validation_manifest_missing": "Unsupported",
+    "uov_validation_quantum_profile": "Unsupported",
+    "uov_validation_quantum_uov_off": "Unsupported",
+    "uov_validation_reference_byte_flipped": "Unsupported",
+    "uov_validation_signature_flipped": "Invalid"
+  },
+  "manifests": [
+    "manifest verified (93474 bytes): master F27126D1E94C00 (46593 bytes), sequence 1, signing key F00133B9FA24 (46593 bytes), reference F27AA0D91F39BA",
+    "manifest verified (46841 bytes): master ED07844C3382A0 (33 bytes), sequence 1, signing key F001D33709FE (46593 bytes), reference F227EE0E4FE639",
+    "manifest verified (46847 bytes): master 030CB7330B7AAB (33 bytes), sequence 1, signing key F0018AA1141B (46593 bytes), reference F28134BEA048DB"
+  ],
+  "network_id": 24199,
+  "peer": "127.0.0.1:15911",
+  "peer_identity": "02A6058B34D5BF946258FD82DD4014A31FFDD284F76E62D9451A2213F875B65588",
+  "profile": "AlphaNet",
+  "proposals": [
+    {
+      "close_time": 850075320,
+      "form": "UOV F2 reference",
+      "node_pub_key": "F27AA0D91F39BA8B4CE78684059832EC93E57220D5CF0ED241490831F507EB20B9",
+      "outcome": "Valid",
+      "previous_ledger": "86C02DDC56B7C07AF2F84709AC7E85284B8EDB9945FA8AFED0B2DAEEF170E4FE",
+      "propose_seq": 1,
+      "signature": "B7694AE71767F2330B750D8D7EF145092006925E5F0AE7C394FBFE08D0E4160356C10D1C0BD9C8F37CDB944DABD1990635B6FA6ACFC5B9AB54088CDD172E9D5624572859003B26030215F4DFE229E42A7C49FBA94AF65046C7A8B8BE5E2EFE99170DF8DC39739A502B306849F309DB95D3F6475A1485C8F21E86B9A7FB576DD0D8EC7125DB552A",
+      "tx_set_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "close_time": 850075334,
+      "form": "UOV F2 reference",
+      "node_pub_key": "F27AA0D91F39BA8B4CE78684059832EC93E57220D5CF0ED241490831F507EB20B9",
+      "outcome": "Valid",
+      "previous_ledger": "C2BA213E2EDFA199D7D90787120607DA9B8785AD2E551056C5ABD89BCF4BF631",
+      "propose_seq": 0,
+      "signature": "90E78960F9CD8AF44FBB459B22FF5AEA392557E160ED51CFD51D971A921289533BA7FF67C34C8C88A094DD3A173310E483B2CA9696F4CB47ECEEBDC1D4064C6F5517761A595EA2AA986E846B049A54F94D0BE3BF6B1C0C9959676C164785BB8BC9BEB097DCE34D7419F7FC81DF214B67CF6E0F37928203A86BD01B46BE03DCC54C25451F38BE16",
+      "tx_set_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "close_time": 850075330,
+      "form": "UOV F2 reference",
+      "node_pub_key": "F27AA0D91F39BA8B4CE78684059832EC93E57220D5CF0ED241490831F507EB20B9",
+      "outcome": "Valid",
+      "previous_ledger": "C2BA213E2EDFA199D7D90787120607DA9B8785AD2E551056C5ABD89BCF4BF631",
+      "propose_seq": 1,
+      "signature": "EED04F95280E0CCA45BCA6E0437573EABFD87D377447E70E151E5D0395912AD5A2035EF389D92142DBD5A60AB33645F0793EC71E35535847CB39D7C91FACB6C8FCD1A44333C81990BC2AD4B8AD5ACDE62108B4293452E9409B2901694BC0D397A55B4594860C2E782491928816B452242B66349E28AF8F455F328BEE9FF8FD383617A7F2C13472",
+      "tx_set_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "close_time": 850075350,
+      "form": "UOV F2 reference",
+      "node_pub_key": "F27AA0D91F39BA8B4CE78684059832EC93E57220D5CF0ED241490831F507EB20B9",
+      "outcome": "Valid",
+      "previous_ledger": "F5C8065CB800D6FBD5A18C1AF9D127AA59D06548EAE990183FD7BE81D74FD173",
+      "propose_seq": 0,
+      "signature": "8FD26A23CF4B75A3906CA86C5CC2208447952DC51B1E34EAA6D909DA3BC75E8D743EADF0D53E87DF25E37D064CA3B14EBFE8808FFFA11714BC502B372BD5439671BEC44E9F8B1C65D93D144ECD8D9C011EDA5A64286524CDB282120E306D07A973578EAE0E475C054067499254DB19F0E693420E8DA3A08D630FC972A1921460042B3A25B1D2B7",
+      "tx_set_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "quantum": true,
+  "quantum_falcon": true,
+  "quantum_uov": true,
+  "ran_secs": 30,
+  "references_held": 3,
+  "secs": 30,
+  "stopped_by_file": false,
+  "validations": [
+    {
+      "data": "228000000126000000072932AB1EC53A5DB7AA623C8935D351C2BA213E2EDFA199D7D90787120607DA9B8785AD2E551056C5ABD89BCF4BF631501700000000000000000000000000000000000000000000000000000000000000007321F27AA0D91F39BA8B4CE78684059832EC93E57220D5CF0ED241490831F507EB20B97687978B6717C8E85E865C35AADB0403DFC64F1438981C3DCFF724A520AC1938B713C87524002760842EC6EAAEF0430E8DDA1E75349F21789539A8374029FA5000E6226B083A66369C8C732085B547A632109622F481F3111C4BA625DF549F171195EDC91BFB1C15DCBD38DC6D6FCE615ECCA7A6AC02D9E9380777214668BD1E162C005752A0AEDE2B",
+      "form": "UOV F2 reference",
+      "ledger_seq": 7,
+      "outcome": "Valid"
+    },
+    {
+      "data": "228000000126000000082932AB1ED53A5DB7AA623C8935D351F5C8065CB800D6FBD5A18C1AF9D127AA59D06548EAE990183FD7BE81D74FD173501700000000000000000000000000000000000000000000000000000000000000007321F27AA0D91F39BA8B4CE78684059832EC93E57220D5CF0ED241490831F507EB20B976876132D58B82511BE4637475FF10BD6F4E375CC11E676C06647BFE2496CDC1B4955811554CF6BEF0EF3DB8018347214D7202E7CA645E0687C55A3ABC90B2AC353236397FD02B92D65DEF2F99190066137B9429E1B4CD1E8652FAC4130A53FE6D6E12BD07538697DC99BDA43FFAA267068E0640E8DE0CB15008C6ED931DA4B74ABE78999B5E1281DD",
+      "form": "UOV F2 reference",
+      "ledger_seq": 8,
+      "outcome": "Valid"
+    }
+  ],
+  "validator_runs": [
+    {
+      "key": "UOV 7AA0D91F39BA…",
+      "runs": [
+        {
+          "first": 7,
+          "form": "UOV F2 reference",
+          "last": 8
+        }
+      ]
+    }
+  ],
+  "what": "UOV proposals and validations (by 33-byte validator references) received by the engine's own peer code from XRPLF's xrpld (xrplf/alphanet-uov-falcon @8b755aec22) on the private network"
+}

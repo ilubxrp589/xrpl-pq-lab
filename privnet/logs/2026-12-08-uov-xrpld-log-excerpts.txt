@@ -1,0 +1,91 @@
+# xrpld (xrplf/alphanet-uov-falcon @8b755aec22) log lines from the UOV private-network runs of 2026-12-08 (UTC).
+# From each node's debug.log: for each kind of line, how many, then the first and the last. Keys shortened, ephemeral
+# ports and the build machine's home path removed. The full logs stay in the lab's git-ignored evidence folder.
+
+## U1/U2, mode on: QuantumUOV and OnChainManifests in genesis, [features] QuantumUOV (19:55-19:58)
+### n1
+  3 x Manifest: AcceptedNew
+    19:55:34 UTC ManifestCache:NFO Manifest: AcceptedNew;Pk: nHMv…;Seq: 1;
+    19:55:35 UTC ManifestCache:NFO Manifest: AcceptedNew;Pk: n9L2…;Seq: 1;
+  43 x listed validators eligible
+    19:55:34 UTC ValidatorList:DBG 3  of 3 listed validators eligible for inclusion in the trusted set
+    19:58:12 UTC ValidatorList:DBG 3  of 3 listed validators eligible for inclusion in the trusted set
+### n2
+  3 x Manifest: AcceptedNew
+    19:55:34 UTC ManifestCache:NFO Manifest: AcceptedNew;Pk: nHBQ…;Seq: 1;
+    19:55:35 UTC ManifestCache:NFO Manifest: AcceptedNew;Pk: n9L2…;Seq: 1;
+  43 x listed validators eligible
+    19:55:34 UTC ValidatorList:DBG 3  of 3 listed validators eligible for inclusion in the trusted set
+    19:58:12 UTC ValidatorList:DBG 3  of 3 listed validators eligible for inclusion in the trusted set
+### n3
+  3 x Manifest: AcceptedNew
+    19:55:34 UTC ManifestCache:NFO Manifest: AcceptedNew;Pk: n9L2…;Seq: 1;
+    19:55:35 UTC ManifestCache:NFO Manifest: AcceptedNew;Pk: nHBQ…;Seq: 1;
+  43 x listed validators eligible
+    19:55:34 UTC ValidatorList:DBG 3  of 3 listed validators eligible for inclusion in the trusted set
+    19:58:12 UTC ValidatorList:DBG 3  of 3 listed validators eligible for inclusion in the trusted set
+
+## X1: nothing in genesis, no [features] (19:58-20:00)
+### n1
+  1 x Not validating: the
+    19:58:26 UTC LedgerConsensus:WRN Not validating: the uov validator key F27A… waits for QuantumUOV
+  1 x Manifest: AcceptedNew
+    19:58:26 UTC ManifestCache:NFO Manifest: AcceptedNew;Pk: nHMv…;Seq: 1;
+  6 x listed validators eligible
+    19:58:26 UTC ValidatorList:DBG 2  of 3 listed validators eligible for inclusion in the trusted set
+    20:00:25 UTC ValidatorList:DBG 2  of 3 listed validators eligible for inclusion in the trusted set
+### n2
+  1 x Not validating: the
+    19:58:26 UTC LedgerConsensus:WRN Not validating: the uov validator key F227… waits for QuantumUOV
+  1 x Manifest: AcceptedNew
+    19:58:26 UTC ManifestCache:NFO Manifest: AcceptedNew;Pk: nHBQ…;Seq: 1;
+  6 x listed validators eligible
+    19:58:26 UTC ValidatorList:DBG 2  of 3 listed validators eligible for inclusion in the trusted set
+    20:00:25 UTC ValidatorList:DBG 2  of 3 listed validators eligible for inclusion in the trusted set
+### n3
+  1 x Not validating: the
+    19:58:26 UTC LedgerConsensus:WRN Not validating: the uov validator key F281… waits for QuantumUOV
+  1 x Manifest: AcceptedNew
+    19:58:26 UTC ManifestCache:NFO Manifest: AcceptedNew;Pk: n9L2…;Seq: 1;
+  6 x listed validators eligible
+    19:58:26 UTC ValidatorList:DBG 2  of 3 listed validators eligible for inclusion in the trusted set
+    20:00:25 UTC ValidatorList:DBG 2  of 3 listed validators eligible for inclusion in the trusted set
+
+## X2: QuantumUOV and OnChainManifests in genesis, no [features] (20:00-20:02)
+### n1
+  12 x Validation: uov reference before featureQuantumUOV
+    20:01:05 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9Kx…, Id: 1] Validation: uov reference before featureQuantumUOV
+    20:02:29 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9MF…, Id: 2] Validation: uov reference before featureQuantumUOV
+  22 x Proposal: malformed
+    20:01:10 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9Kx…, Id: 1] Proposal: malformed
+    20:02:30 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9MF…, Id: 2] Proposal: malformed
+  1 x Manifest: AcceptedNew
+    20:00:30 UTC ManifestCache:NFO Manifest: AcceptedNew;Pk: nHMv…;Seq: 1;
+  7 x listed validators eligible
+    20:00:30 UTC ValidatorList:DBG 2  of 3 listed validators eligible for inclusion in the trusted set
+    20:02:29 UTC ValidatorList:DBG 2  of 3 listed validators eligible for inclusion in the trusted set
+### n2
+  6 x Validation: uov reference before featureQuantumUOV
+    20:01:05 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9Ko…, Id: 1] Validation: uov reference before featureQuantumUOV
+    20:02:29 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9Ko…, Id: 1] Validation: uov reference before featureQuantumUOV
+  11 x Proposal: malformed
+    20:01:10 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9Ko…, Id: 1] Proposal: malformed
+    20:02:30 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9Ko…, Id: 1] Proposal: malformed
+  1 x Manifest: AcceptedNew
+    20:00:30 UTC ManifestCache:NFO Manifest: AcceptedNew;Pk: nHBQ…;Seq: 1;
+  7 x listed validators eligible
+    20:00:30 UTC ValidatorList:DBG 2  of 3 listed validators eligible for inclusion in the trusted set
+    20:02:29 UTC ValidatorList:DBG 2  of 3 listed validators eligible for inclusion in the trusted set
+### n3
+  6 x Validation: uov reference before featureQuantumUOV
+    20:01:05 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9Ko…, Id: 1] Validation: uov reference before featureQuantumUOV
+    20:02:29 UTC Protocol:DBG [IP Address: 127.0.0.1:<port>, Public Key: n9Ko…, Id: 1] Validation: uov reference before featureQuantumUOV
+  11 x Proposal: malformed
+    20:01:10 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9Ko…, Id: 1] Proposal: malformed
+    20:02:30 UTC Protocol:WRN [IP Address: 127.0.0.1:<port>, Public Key: n9Ko…, Id: 1] Proposal: malformed
+  1 x Manifest: AcceptedNew
+    20:00:30 UTC ManifestCache:NFO Manifest: AcceptedNew;Pk: n9L2…;Seq: 1;
+  7 x listed validators eligible
+    20:00:30 UTC ValidatorList:DBG 2  of 3 listed validators eligible for inclusion in the trusted set
+    20:02:29 UTC ValidatorList:DBG 2  of 3 listed validators eligible for inclusion in the trusted set
+

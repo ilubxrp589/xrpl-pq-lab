@@ -1,0 +1,58 @@
+{
+  "algo": "uov",
+  "checks": [
+    {
+      "ok": true,
+      "what": "no UOV proposal or validation arrived (0 did; 0 classic messages did)"
+    }
+  ],
+  "counts": [],
+  "expect_f2": "any",
+  "failed_checks": 0,
+  "forgeries": {
+    "falcon_proposal_compressed_form": null,
+    "falcon_proposal_only_quantum_on": null,
+    "falcon_proposal_quantum_falcon_off": null,
+    "falcon_proposal_signature_flipped": null,
+    "falcon_validation_only_quantum_on": null,
+    "falcon_validation_quantum_falcon_off": null,
+    "falcon_validation_signature_flipped": null,
+    "full_key_proposal_signature_flipped": null,
+    "full_key_validation_signature_flipped": null,
+    "reference_proposal_manifest_missing": null,
+    "reference_proposal_signature_flipped": null,
+    "reference_validation_manifest_missing": null,
+    "reference_validation_reference_byte_flipped": null,
+    "reference_validation_signature_flipped": null,
+    "uov_proposal_manifest_missing": null,
+    "uov_proposal_quantum_profile": null,
+    "uov_proposal_quantum_uov_off": null,
+    "uov_proposal_signature_134_bytes": null,
+    "uov_proposal_signature_flipped": null,
+    "uov_validation_manifest_missing": null,
+    "uov_validation_quantum_profile": null,
+    "uov_validation_quantum_uov_off": null,
+    "uov_validation_reference_byte_flipped": null,
+    "uov_validation_signature_flipped": null
+  },
+  "manifests": [
+    "manifest REFUSED (93474 bytes): manifest: master signature invalid",
+    "manifest REFUSED (46841 bytes): manifest: ephemeral signature invalid",
+    "manifest REFUSED (46847 bytes): manifest: ephemeral signature invalid"
+  ],
+  "network_id": 24199,
+  "peer": "127.0.0.1:15911",
+  "peer_identity": "02C3685181BD8EC13A14504D286F7C18C633461AB43725A440D77B105D8BFB6D80",
+  "profile": "AlphaNet",
+  "proposals": [],
+  "quantum": true,
+  "quantum_falcon": true,
+  "quantum_uov": false,
+  "ran_secs": 30,
+  "references_held": 0,
+  "secs": 30,
+  "stopped_by_file": false,
+  "validations": [],
+  "validator_runs": [],
+  "what": "UOV proposals and validations (by 33-byte validator references) received by the engine's own peer code from XRPLF's xrpld (xrplf/alphanet-uov-falcon @8b755aec22) on the private network"
+}

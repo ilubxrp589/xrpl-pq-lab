@@ -1,0 +1,137 @@
+lock holder 3242684 waiting 14:55:32
+lock holder 3242684 owns the lock 14:55:32
+== uov 2026-12-08-1455, mode on
+   xrpld xrpld version 0.0.0-dev+8b755ae, sha256 e9f62ece04bfceb9…
+   pq_peer_listen_uov sha256 633c8b69139b0967…; pq_referee_algos sha256 135ce0691d0dfc1a…
+== validator keys and tokens (pq_referee uov-keygen, keys-as, uov-manifest)
+   n1: uov master F27126D1E94C…, UOV signing key F27AA0D91F39…, manifest 93474 bytes, account rn2y3rCbP6QCLRZ9xatr7Y1Dir5gJDR4Si, token 166320 characters
+   n2: ed25519 master ED07844C3382…, UOV signing key F227EE0E4FE6…, manifest 46841 bytes, account rPqY5fdHqQSpHj31dVbxfvB9m9La22u3Zt, token 83416 characters
+   n3: secp256k1 master 030CB7330B7A…, UOV signing key F28134BEA048…, manifest 46847 bytes, account r4CTz996XGGHLmNVRTWTux92w5Ne8kGibf, token 83428 characters
+   pq_referee ~/pq-work/privnet/bin/pq_referee_algos sha256 135ce0691d0dfc1a…
+== U1. a brand-new network of UOV validators: QuantumUOV and OnChainManifests in genesis, [features] QuantumUOV
+   sockets at start (expect only 127.0.0.1):
+     tcp   LISTEN    0      4096           127.0.0.1:15913        0.0.0.0:*     users:(("xrpld-main",pid=3242803,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:15923        0.0.0.0:*     users:(("xrpld-main",pid=3242803,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15933        0.0.0.0:*     users:(("xrpld-main",pid=3242803,fd=23))  
+     tcp   LISTEN    0      4096           127.0.0.1:15912        0.0.0.0:*     users:(("xrpld-main",pid=3242778,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:15922        0.0.0.0:*     users:(("xrpld-main",pid=3242778,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15932        0.0.0.0:*     users:(("xrpld-main",pid=3242778,fd=23))  
+     tcp   LISTEN    0      4096           127.0.0.1:15911        0.0.0.0:*     users:(("xrpld-main",pid=3242753,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:15921        0.0.0.0:*     users:(("xrpld-main",pid=3242753,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:15931        0.0.0.0:*     users:(("xrpld-main",pid=3242753,fd=23))  
+   n1: proposing, 2 peers, validated 5 (41s)
+   n2: proposing, 1 peers, validated 5 (1s)
+   n3: proposing, 1 peers, validated 5 (1s)
+   n1: proposing | identity 52 chars n… | validator key 66 chars F27126…
+   n2: proposing | identity 52 chars n… | validator key 52 chars nHBQkL…
+   n3: proposing | identity 52 chars n… | validator key 52 chars n9L2qi…
+   QuantumUOV enabled (n1): True; OnChainManifests: True; n1 trusts 3 trusted: F27126… (66 chars), nHBQkL… (52 chars), n9L2qi… (52 chars)
+== listener: on-quantum-uov-off (--quantum-uov off --manifests ~/pq-work/privnet/uov-out/2026-12-08-1455-on/manifests.hex --secs 20)
+   manifest REFUSED (93474 bytes): manifest: master signature invalid
+   manifest REFUSED (46841 bytes): manifest: ephemeral signature invalid
+   manifest REFUSED (46847 bytes): manifest: ephemeral signature invalid
+   validator references held: 0 (from 3 manifests in ~/pq-work/privnet/uov-out/2026-12-08-1455-on/manifests.hex)
+   connected to 127.0.0.1:15911 (network 24199) through the engine's handshake; the peer's identity is classic 0219E8006A37… (33 bytes)
+     proposal   F2 unresolved ref 27EE0E4FE639…        Unsupported 7
+     proposal   F2 unresolved ref 7AA0D91F39BA…        Unsupported 7
+     proposal   F2 unresolved ref 8134BEA048DB…        Unsupported 7
+     validation F2 unresolved ref 27EE0E4FE639…        Unsupported 6
+     validation F2 unresolved ref 7AA0D91F39BA…        Unsupported 6
+     validation F2 unresolved ref 8134BEA048DB…        Unsupported 6
+     ok   every UOV proposal and validation Unsupported (39 arrived, 0 were not)
+     ok   proposals from 3 UOV validators, Unsupported (want 3)
+     ok   validations from 3 UOV validators, Unsupported (want 3)
+     ok   a UOV proposal with one signature byte flipped: Some(Unsupported)
+     ok   a UOV validation with one signature byte flipped: Some(Unsupported)
+     ok   a UOV proposal with its signature cut to 134 bytes: Some(Unsupported)
+     ok   a UOV validation with one byte of its reference flipped (names no manifest we hold): Some(Unsupported)
+     ok   a UOV proposal with its validator's manifest left out: Some(Unsupported)
+     ok   a UOV validation with its validator's manifest left out: Some(Unsupported)
+     ok   the same UOV proposal judged with QuantumUOV off: Some(Unsupported)
+     ok   the same UOV validation judged with QuantumUOV off: Some(Unsupported)
+     ok   the same UOV proposal under the quantum profile (an F2 names an ML-DSA-44 key there): Some(Unsupported)
+     ok   the same UOV validation under the quantum profile: Some(Unsupported)
+     ok   the peer's own identity is a 33-byte classic key (classic 0219E8006A37…)
+   PASS: 21 distinct proposals, 18 distinct validations → ~/pq-work/privnet/uov-out/2026-12-08-1455-on/pq-peer-capture-on-quantum-uov-off.json
+   listener exit: 0
+== listener: on (--manifests ~/pq-work/privnet/uov-out/2026-12-08-1455-on/manifests.hex --secs 60)
+   manifest verified (93474 bytes): master F27126D1E94C00 (46593 bytes), sequence 1, signing key F00133B9FA24 (46593 bytes), reference F27AA0D91F39BA
+   manifest verified (46841 bytes): master ED07844C3382A0 (33 bytes), sequence 1, signing key F001D33709FE (46593 bytes), reference F227EE0E4FE639
+   manifest verified (46847 bytes): master 030CB7330B7AAB (33 bytes), sequence 1, signing key F0018AA1141B (46593 bytes), reference F28134BEA048DB
+   validator references held: 3 (from 3 manifests in ~/pq-work/privnet/uov-out/2026-12-08-1455-on/manifests.hex)
+   connected to 127.0.0.1:15911 (network 24199) through the engine's handshake; the peer's identity is classic 0219E8006A37… (33 bytes)
+     proposal   UOV F2 reference UOV 27EE0E4FE639…        Valid       20
+     proposal   UOV F2 reference UOV 7AA0D91F39BA…        Valid       20
+     proposal   UOV F2 reference UOV 8134BEA048DB…        Valid       20
+     validation UOV F2 reference UOV 27EE0E4FE639…        Valid       20
+     validation UOV F2 reference UOV 7AA0D91F39BA…        Valid       20
+     validation UOV F2 reference UOV 8134BEA048DB…        Valid       20
+     ok   every UOV proposal and validation Valid (120 arrived, 0 were not)
+     ok   proposals from 3 UOV validators, Valid (want 3)
+     ok   validations from 3 UOV validators, Valid (want 3)
+     ok   every reference resolved through the manifests we hold (0 did not)
+     ok   a UOV proposal with one signature byte flipped: Some(Invalid)
+     ok   a UOV validation with one signature byte flipped: Some(Invalid)
+     ok   a UOV proposal with its signature cut to 134 bytes: Some(Invalid)
+     ok   a UOV validation with one byte of its reference flipped (names no manifest we hold): Some(Unsupported)
+     ok   a UOV proposal with its validator's manifest left out: Some(Unsupported)
+     ok   a UOV validation with its validator's manifest left out: Some(Unsupported)
+     ok   the same UOV proposal judged with QuantumUOV off: Some(Unsupported)
+     ok   the same UOV validation judged with QuantumUOV off: Some(Unsupported)
+     ok   the same UOV proposal under the quantum profile (an F2 names an ML-DSA-44 key there): Some(Unsupported)
+     ok   the same UOV validation under the quantum profile: Some(Unsupported)
+     ok   the peer's own identity is a 33-byte classic key (classic 0219E8006A37…)
+   PASS: 60 distinct proposals, 60 distinct validations → ~/pq-work/privnet/uov-out/2026-12-08-1455-on/pq-peer-capture-on.json
+   listener exit: 0
+== U2. the manifests on the ledger (AlphaNet's rule): fund the masters' accounts, then SetManifest 253 for each
+     A1: fund n1's master account (uov master) with 100 XRP: tesSUCCESS -> tesSUCCESS in ledger 33 (1E428D62389C0569…)
+     A2: fund n2's master account (ed25519 master) with 100 XRP: tesSUCCESS -> tesSUCCESS in ledger 33 (09BC4FB1B97FED34…)
+     A3: fund n3's master account (secp256k1 master) with 100 XRP: tesSUCCESS -> tesSUCCESS in ledger 33 (E91C50E4E5065C67…)
+     B1: put n1's manifest (uov master + UOV signing key, 93474 bytes) on the ledger: tesSUCCESS -> tesSUCCESS in ledger 34 (31FCF9E1D1FF7423…)
+     B2: put n2's manifest (ed25519 master + UOV signing key, 46841 bytes) on the ledger: tesSUCCESS -> tesSUCCESS in ledger 34 (891E5E701378B842…)
+     B3: put n3's manifest (secp256k1 master + UOV signing key, 46847 bytes) on the ledger: tesSUCCESS -> tesSUCCESS in ledger 34 (E38B7D69D3149AB1…)
+     Manifest entry (n1, master key): index 4857EB4AD4434D5A… = the SDK keylet, Account rn2y3rCbP6QCLRZ9xatr7Y1Dir5gJDR4Si, PublicKey 46593 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n1, signing key): index DBCB00DA50F103D2… = the SDK keylet, Account rn2y3rCbP6QCLRZ9xatr7Y1Dir5gJDR4Si, PublicKey 46593 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n2, master key): index E3CF51F6AB96AC4A… = the SDK keylet, Account rPqY5fdHqQSpHj31dVbxfvB9m9La22u3Zt, PublicKey 33 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n2, signing key): index 327DF520938E1C78… = the SDK keylet, Account rPqY5fdHqQSpHj31dVbxfvB9m9La22u3Zt, PublicKey 33 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n3, master key): index B0B8E620AFCC791B… = the SDK keylet, Account r4CTz996XGGHLmNVRTWTux92w5Ne8kGibf, PublicKey 33 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n3, signing key): index F9CCA474911D46CA… = the SDK keylet, Account r4CTz996XGGHLmNVRTWTux92w5Ne8kGibf, PublicKey 33 bytes, SigningPubKey 46593 bytes
+   PASS: 6 transactions, all as expected: True
+   n1: proposing, 2 peers, validated 34
+   n2: proposing, 1 peers, validated 34
+   n3: proposing, 1 peers, validated 34
+== listener: on-after-setmanifest (--manifests ~/pq-work/privnet/uov-out/2026-12-08-1455-on/manifests.hex --secs 30)
+   manifest verified (93474 bytes): master F27126D1E94C00 (46593 bytes), sequence 1, signing key F00133B9FA24 (46593 bytes), reference F27AA0D91F39BA
+   manifest verified (46841 bytes): master ED07844C3382A0 (33 bytes), sequence 1, signing key F001D33709FE (46593 bytes), reference F227EE0E4FE639
+   manifest verified (46847 bytes): master 030CB7330B7AAB (33 bytes), sequence 1, signing key F0018AA1141B (46593 bytes), reference F28134BEA048DB
+   validator references held: 3 (from 3 manifests in ~/pq-work/privnet/uov-out/2026-12-08-1455-on/manifests.hex)
+   connected to 127.0.0.1:15911 (network 24199) through the engine's handshake; the peer's identity is classic 0219E8006A37… (33 bytes)
+     proposal   UOV F2 reference UOV 27EE0E4FE639…        Valid       10
+     proposal   UOV F2 reference UOV 7AA0D91F39BA…        Valid       10
+     proposal   UOV F2 reference UOV 8134BEA048DB…        Valid       10
+     validation UOV F2 reference UOV 27EE0E4FE639…        Valid       10
+     validation UOV F2 reference UOV 7AA0D91F39BA…        Valid       10
+     validation UOV F2 reference UOV 8134BEA048DB…        Valid       10
+     ok   every UOV proposal and validation Valid (60 arrived, 0 were not)
+     ok   proposals from 3 UOV validators, Valid (want 3)
+     ok   validations from 3 UOV validators, Valid (want 3)
+     ok   every reference resolved through the manifests we hold (0 did not)
+     ok   a UOV proposal with one signature byte flipped: Some(Invalid)
+     ok   a UOV validation with one signature byte flipped: Some(Invalid)
+     ok   a UOV proposal with its signature cut to 134 bytes: Some(Invalid)
+     ok   a UOV validation with one byte of its reference flipped (names no manifest we hold): Some(Unsupported)
+     ok   a UOV proposal with its validator's manifest left out: Some(Unsupported)
+     ok   a UOV validation with its validator's manifest left out: Some(Unsupported)
+     ok   the same UOV proposal judged with QuantumUOV off: Some(Unsupported)
+     ok   the same UOV validation judged with QuantumUOV off: Some(Unsupported)
+     ok   the same UOV proposal under the quantum profile (an F2 names an ML-DSA-44 key there): Some(Unsupported)
+     ok   the same UOV validation under the quantum profile: Some(Unsupported)
+     ok   the peer's own identity is a 33-byte classic key (classic 0219E8006A37…)
+   PASS: 30 distinct proposals, 30 distinct validations → ~/pq-work/privnet/uov-out/2026-12-08-1455-on/pq-peer-capture-on-after-setmanifest.json
+   listener exit: 0
+n1 log: 0 x 'Not validating: … waits for QuantumUOV' (AUF's signing gate), 0 x 'Validation: uov reference before featureQuantumUOV', 0 x 'Proposal: malformed', 0 x 'no current manifest for the uov reference', 0 x 'Not validating incompatible …', 0 ERR/FTL
+n2 log: 0 x 'Not validating: … waits for QuantumUOV' (AUF's signing gate), 0 x 'Validation: uov reference before featureQuantumUOV', 0 x 'Proposal: malformed', 0 x 'no current manifest for the uov reference', 0 x 'Not validating incompatible …', 0 ERR/FTL
+n3 log: 0 x 'Not validating: … waits for QuantumUOV' (AUF's signing gate), 0 x 'Validation: uov reference before featureQuantumUOV', 0 x 'Proposal: malformed', 0 x 'no current manifest for the uov reference', 0 x 'Not validating incompatible …', 0 ERR/FTL
+== uov on rc 0, out ~/pq-work/privnet/uov-out/2026-12-08-1455-on
+all xrpld stopped
+lock holder 3242684 released 14:58:18
