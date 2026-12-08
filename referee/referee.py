@@ -33,15 +33,44 @@ With --new (the SDK only; xrplf/quantum @683bd971f0, best with xrpld-features.cf
 Under WitnessSeparation (detected in check 0), a transaction read back with `tx` binary is compared by its
 hash, and its blob is accepted as the submitted blob or as that blob without its signatures (item 4).
 
+On a server with a network ID above 1024 (xrpld-alphanet.cfg: 24100, AlphaNet's), checks a-e put that NetworkID
+into every transaction the referee builds; xrpld adds it itself to the ones it signs.
+
+With --uov (the SDK only; XRPLF xrplf/alphanet-uov-falcon @8b755aec22, the post-quantum code AlphaNet runs, with
+xrpld-alphanet.cfg): the UOV suite, under AlphaNet's numbers. Checks 0, a-e are not run.
+  U0  Quantum, QuantumUOV, QuantumFalcon, OnChainManifests and BatchV1_1 are enabled; network 24100; the SDK reads
+      xrpld's server_definitions (recomputing its hash) and holds the same post-quantum numbers as AlphaNet.
+  U1  wallet_propose and validation_create with key_type uov give the SDK's keys (address, F1, F2, key form, the
+      32-byte seed by its SHA-256) for SDK seeds, for xrpld's own seeds, and for XRPLF's published wallet vector.
+  U2  PQKeySet (242) publishing a UOV key: the fee base + 1 drop per byte of the key form, one drop under it first
+      (refused); the PQPublicKey entry at the SDK's keylet, found by key id, address and F1 reference; the key in
+      the metadata; tecDUPLICATE for a second publication; proof (b) by a secp256k1 account (135-byte
+      PQKeySignature).
+  U3  Payments signed by the 21-byte F1 reference: master key, regular key, multi-signer; one xrpld signs (`sign`,
+      key_type uov) that the SDK verifies with xrpld's entry; a Batch signed by F1 with an F1 BatchSigner.
+  U4  A forged signature, a forged reference (another published key's F1) and a forged PQKeySignature are refused
+      and change nothing; a reference to an unpublished key is terNO_PQ_KEY (-1) and is not applied.
+  U5  Delete by PQKeyID: a non-owner gets tecNO_PERMISSION; the owner deletes, then the reference is terNO_PQ_KEY;
+      an account deletes its own key (signing by it), is locked out (terNO_PQ_KEY), publishes it again with proof
+      (a) and pays again.
+  U6  submit {"manifest": hex}: a UOV master + UOV signing manifest (93,474 bytes; fee base x (100 + 10 x bytes) =
+      9,348,400 drops at base 10), after a forged one and an SDK-built envelope one drop under the fee (both refused);
+      xrpld's envelope = the SDK's byte for byte; both Manifest entries (0x021A, space '&') rebuild the manifest in the
+      SDK; the master's revocation; Ed25519 + UOV and secp256k1 + UOV manifests.
+  U7  Every ledger of the run hashes in the SDK (verify_ledger_response, AlphaNet's numbers).
+The UOV transcript keeps each long hex string (keys, blobs) once, in `hex_blobs` by the SHA-256 of its bytes, and
+writes "hex-blob:sha256:<digest>" where it occurred.
+
 It stops at the first failed expectation and writes the transcript up to that point. Expected results are fixed
 here, before the run. The keys are throwaway test keys on a throwaway standalone ledger.
 """
-import argparse, json, os, shlex, subprocess, sys, tempfile, time, urllib.request
+import argparse, hashlib, json, os, re, shlex, subprocess, sys, tempfile, time, urllib.request
 
 GENESIS = "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh"
 GENESIS_SECRET = "snoPBrXtMeMyMHUVTgbuqAfg1SUTb"  # push-guard: allow (public test vector) the well-known standalone genesis seed ("masterpassphrase")
 QUANTUM_ID = "8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B"
 XRP = 1_000_000
+NET = [0]         # the server's network ID; above 1024 every transaction carries it
 
 log = []          # every request/response, in order
 checks = []       # (id, description, verdict, detail)
@@ -49,6 +78,10 @@ checks = []       # (id, description, verdict, detail)
 
 class Fail(Exception):
     pass
+
+
+class Done(Exception):
+    """The UOV suite finished: skip checks 0, a-e."""
 
 
 def rpc(step, method, params, rpc_url):
@@ -60,10 +93,26 @@ def rpc(step, method, params, rpc_url):
     return resp.get("result", resp)
 
 
+BIG_ARG = 100_000    # longer arguments go through a file (`@path`): Linux caps one argument at 128 KiB
+ARGDIR = []
+
+
 def sdk(step, tool, *args, label=None):
-    """Runs a signing tool (the SDK's pq_referee, or xrpljs_tool.cjs; `tool` may be "node /path/x.cjs")."""
+    """Runs a signing tool (the SDK's pq_referee, or xrpljs_tool.cjs; `tool` may be "node /path/x.cjs").
+    The log keeps the arguments themselves, also those passed through a file."""
     label = label or LABELS[0]
-    p = subprocess.run([*shlex.split(tool), *args], capture_output=True, text=True, timeout=120)
+    argv = []
+    for a in args:
+        if len(a) > BIG_ARG:
+            if not ARGDIR:
+                ARGDIR.append(tempfile.mkdtemp(prefix="referee-args-"))
+            path = os.path.join(ARGDIR[0], f"arg-{len(os.listdir(ARGDIR[0]))}.txt")
+            with open(path, "w") as fh:
+                fh.write(a)
+            argv.append("@" + path)
+        else:
+            argv.append(a)
+    p = subprocess.run([*shlex.split(tool), *argv], capture_output=True, text=True, timeout=300)
     out = json.loads(p.stdout) if p.stdout.strip() else {"error": p.stderr}
     log.append({"step": step, "kind": label, "command": [label, *args], "exit": p.returncode, "output": out})
     if p.returncode != 0:
@@ -81,6 +130,11 @@ def expect(step, cond, what):
     log.append({"step": step, "kind": "expect", "what": what, "ok": bool(cond)})
     if not cond:
         raise Fail(f"{step}: expected {what}")
+
+
+def net():
+    """The NetworkID a transaction must carry on this server (none at or below 1024)."""
+    return {"NetworkID": NET[0]} if NET[0] > 1024 else {}
 
 
 def check(cid, desc, detail):
@@ -421,6 +475,521 @@ def new_checks(U, T, A, D, M, base_fee, reserve, ledgers_out):
           f"tx binary answered: {sorted({f['tx_binary'] for f in FORMS}) or 'n/a'}")
 
 
+# ---- the UOV suite (--uov): XRPLF xrplf/alphanet-uov-falcon @8b755aec22, AlphaNet's numbers ----------------------
+UOV_AMENDMENTS = {   # ID = SHA-512Half(name); AlphaNet's `feature` lists each enabled (2026-12-08)
+    "Quantum": QUANTUM_ID,
+    "QuantumUOV": "B397C96A6B1C48824278F0D850D0A8C28CFDCFB0C6CB1225E29B2853674D542C",
+    "QuantumFalcon": "8D0892BD662880DCB4ADA5A4B5D42C8CB6773E9C2A88FBBE63CBAC55B8CDA72D",
+    "OnChainManifests": "68348F3451254D4AB206603B962241ADCFC1B22E945B59B5474F5DFBE3A5DE7C",
+    "BatchV1_1": "9F287AED3CDB50A7BD1ACEC24296A30C9B5230CCD136219317AC790E3B884377",
+}
+ALPHANET_NETWORK = 24100
+ALPHANET_DEFS_HASH = "3E5A4A09365B9F7D3E2DC5186A946FF891F9E2566F2B308C769229EA1D8D8E2B"
+UOV_FORM_LEN, UOV_KEY_LEN, UOV_SIG_LEN = 46_593, 46_591, 135
+TF_INNER_BATCH_TXN, TF_ALL_OR_NOTHING = 0x40000000, 0x00010000
+# XRPLF's published UOV wallet vector (xrplf/uov UOVVectors.h:64-85 "from pqov fac2ec1"; research/rippled-uov-spec.md L4)
+VEC_SEED = "snMwVWs2hZzfDUF3p2tHZ3EgmyhFs"  # push-guard: allow (XRPLF's own public UOV test vector)
+VEC_SK = "77AAED2698D56D6676323629160F4EEF21CFD9EE3D0745CC78FA291461F98278"  # push-guard: allow (the same vector's sk_seed)
+VEC_ID = "B828679F57F8DD6C7B3AC9672C7BACF3985CD473"
+VEC_F2 = "F24F4AB92DC0CFD20EFA6E75655861C6CAF9F7DFAF444ACC7E18308A112AE1D4F4"
+
+
+def sha256_hex(hexstr):
+    return hashlib.sha256(bytes.fromhex(hexstr)).hexdigest().upper()
+
+
+def submit_tec(step, rpc_url, blob, what, result):
+    """`blob` is applied with the tec `result` (its fee charged) in the next ledger."""
+    r = rpc(step, "submit", {"tx_blob": blob}, rpc_url)
+    expect(step, r.get("engine_result") == result, f"{what}: {result} (got {r.get('engine_result')})")
+    accept(step, rpc_url)
+    return r
+
+
+def uov_checks(U, T, ledgers_out):
+    # ---- U0. the referee: amendments, network, definitions
+    si = rpc("U0", "server_info", {}, U)["info"]
+    expect("U0", si.get("peers", 0) == 0, "0 peers")
+    NET[0] = int(si.get("network_id") or 0)
+    expect("U0", NET[0] == ALPHANET_NETWORK, f"network_id {ALPHANET_NETWORK}, AlphaNet's (got {NET[0]})")
+    for name, fid in UOV_AMENDMENTS.items():
+        v = rpc("U0", "feature", {"feature": name}, U).get(fid) or {}
+        expect("U0", v.get("name") == name and v.get("enabled") is True,
+               f"feature {name} ({fid[:8]}…) enabled (got {json.dumps(v)[:200]})")
+    WS["on"], _ = feature_enabled("U0", U, "WitnessSeparation")
+    WS["ocm"] = True
+    expect("U0", not WS["on"], "no WitnessSeparation (AlphaNet's build has none)")
+    st = rpc("U0", "server_state", {}, U)["state"]["validated_ledger"]
+    base_fee, reserve = int(st["base_fee"]), int(st["reserve_base"])
+    sd = rpc("U0", "server_definitions", {}, U)
+    tmp = tempfile.mkdtemp(prefix="referee-uov-")
+    path = os.path.join(tmp, "server_definitions.json")
+    with open(path, "w") as fh:
+        json.dump(sd, fh)
+    dd = sdk("U0", T, "uov-defs", "@" + path)
+    expect("U0", dd["sdk_reads_it"] and dd["sdk_hash"] == sd.get("hash"),
+           f"the SDK reads xrpld's server_definitions and recomputes its hash (got {dd.get('sdk_hash')}, "
+           f"{dd.get('sdk_error')})")
+    expect("U0", dd["sdk_profile"] == "AlphaNet", f"the SDK reads AlphaNet's rules from it (got {dd['sdk_profile']})")
+    expect("U0", dd["post_quantum_equal"], "every post-quantum number (2 transactions, 2 entries, 7 fields, 5 results) "
+           "equals the SDK's bundled AlphaNet set (got " + json.dumps([p for p in dd["post_quantum"] if not p["equal"]])[:300] + ")")
+    sec = dd["sections"]
+    differ = {k: [x["name"] for x in v["differ"]] for k, v in sec.items() if v["differ"]}
+    check("U0", "The referee: AlphaNet's post-quantum amendments and network; its server_definitions read by the SDK",
+          f"build_version {si.get('build_version')}; peers 0; network_id {NET[0]}; enabled: "
+          f"{', '.join(UOV_AMENDMENTS)}; base fee {base_fee}, reserve {reserve}; server_definitions hash "
+          f"{sd.get('hash')} recomputed by the SDK, profile AlphaNet; the {len(dd['post_quantum'])} post-quantum items "
+          f"equal the bundled AlphaNet set; whole hash equal to AlphaNet's {ALPHANET_DEFS_HASH[:8]}…: "
+          f"{dd['whole_hash_equal']}; per section (same / differ / only here / only AlphaNet): "
+          + "; ".join(f"{k} {v['same']}/{len(v['differ'])}/{len(v['only_server'])}/{v['only_alphanet']}" for k, v in sec.items())
+          + (f"; names numbered otherwise than on AlphaNet: {differ}" if differ else "; no shared name is numbered otherwise"))
+
+    # ---- U1. key derivation, both ways
+    def same_keys(K, wp, vc, who):
+        expect("U1", wp.get("key_type") == "uov" and wp.get("account_id") == K["address"],
+               f"{who}: wallet_propose(uov) gives the SDK's address {K['address']}")
+        expect("U1", str(wp.get("public_key", "")).upper() == K["public_key"] == str(wp.get("public_key_hex", "")).upper()
+               and len(K["public_key"]) == 42 and K["public_key"].startswith("F1"), f"{who}: public_key = the SDK's F1 reference")
+        expect("U1", str(wp.get("key_form", "")).upper() == K["key_form"] and K["key_form_len"] == UOV_FORM_LEN,
+               f"{who}: key_form = the SDK's 46,593-byte key form")
+        expect("U1", str(vc.get("validation_public_key", "")).upper() == K["validator_reference"],
+               f"{who}: validation_create(uov) gives the SDK's F2 reference")
+        expect("U1", sha256_hex(vc.get("validation_private_key", "")) == K["private_key_sha256"] and K["private_key_len"] == 32,
+               f"{who}: validation_create's 32-byte UOV seed = the SDK's (compared by SHA-256)")
+        expect("U1", str(vc.get("key_form", "")).upper() == K["key_form"], f"{who}: validation_create's key form = the SDK's")
+
+    sdk_made, xrpld_made = [], []
+    for _ in range(4):
+        K = sdk("U1", T, "uov-keygen")
+        same_keys(K, rpc("U1", "wallet_propose", {"seed": K["seed"], "key_type": "uov"}, U),
+                  rpc("U1", "validation_create", {"secret": K["seed"], "key_type": "uov"}, U), "SDK seed")
+        sdk_made.append(K)
+    for _ in range(3):
+        wp = rpc("U1", "wallet_propose", {"key_type": "uov"}, U)
+        K = sdk("U1", T, "uov-derive", wp["master_seed"])
+        same_keys(K, wp, rpc("U1", "validation_create", {"secret": wp["master_seed"], "key_type": "uov"}, U), "xrpld seed")
+        xrpld_made.append(K)
+    K = sdk("U1", T, "uov-derive", VEC_SEED)
+    same_keys(K, rpc("U1", "wallet_propose", {"seed": VEC_SEED, "key_type": "uov"}, U),
+              rpc("U1", "validation_create", {"secret": VEC_SEED, "key_type": "uov"}, U), "XRPLF wallet vector")
+    expect("U1", K["key_id"] == VEC_ID and K["reference"] == "F1" + VEC_ID and K["validator_reference"] == VEC_F2
+           and K["private_key_sha256"] == sha256_hex(VEC_SK), "XRPLF's wallet vector: key id, F1, F2 and seed as published")
+    check("U1", "wallet_propose and validation_create (key_type uov) give the SDK's keys",
+          f"{len(sdk_made)} SDK seeds, {len(xrpld_made)} xrpld seeds and XRPLF's wallet vector (F1{VEC_ID[:8]}…): "
+          f"address, F1 (21 bytes), F2 (33 bytes), key form (46,593 bytes) and the 32-byte seed (by SHA-256) equal "
+          f"on both sides; the vector's published values hold")
+
+    # ---- U2. PQKeySet 242: fee, entry, proofs
+    A, D = sdk_made[0], sdk_made[1]
+    fund("U2", U, A["address"], 1000 * XRP)
+    fund("U2", U, D["address"], 1000 * XRP)
+    probe = {"TransactionType": "PQKeySet", "PQPublicKey": A["key_form"], **net()}
+    fee = sdk("U2", T, "uov-fee", str(base_fee), json.dumps(probe))["fee_drops"]
+    expect("U2", fee == base_fee + UOV_FORM_LEN, f"SDK fee of a publishing PQKeySet = base + 1 drop per byte of the "
+           f"key form = {base_fee} + {UOV_FORM_LEN} (got {fee})")
+    _, seq_a = balance("U2", U, A["address"])
+    pqf = lambda acct, seq, f: json.dumps({"Account": acct, "Sequence": seq, "Fee": str(f), "Flags": 0, **net()})
+    short = sdk("U2", T, "uov-pqkeyset-a", A["seed"], pqf(A["address"], seq_a, fee - 1))
+    expect("U2", short["check_without_keys"] == "Valid", "SDK: proof (a) verifies with the key the PQKeySet carries, no lookup")
+    expect("U2", short["signing_pub_key"] == short["reference"] == A["public_key"],
+           "SDK: proof (a) is signed by the 21-byte reference F1 + key id")
+    expect("U2", short["tx_blob"].startswith("1200F2"), "the blob starts 12 00 F2 (PQKeySet = 242)")
+    _, got_short, msg_short = refused("U2", U, short["tx_blob"], "PQKeySet one drop under the fee", A["address"],
+                                      expect_result="telINSUF_FEE_P")
+    expect("U2", entry("U2", U, {"pq_public_key": A["key_id"]}) is None, "no PQPublicKey entry after the refused one")
+    pa = sdk("U2", T, "uov-pqkeyset-a", A["seed"], pqf(A["address"], seq_a, fee))
+    bal0, _ = balance("U2", U, A["address"])
+    own0, _ = owner_count("U2", U, A["address"])
+    ra = submit_ok("U2", U, pa["tx_blob"], "PQKeySet proof (a) at the exact fee")
+    expect("U2", ra["tx_json"]["hash"] == pa["hash"], "xrpld's hash of the PQKeySet = the SDK's")
+    r, _ = tx_validated("U2", U, pa["hash"], full=pa["tx_blob"])
+    created = [n["CreatedNode"] for n in r["meta"]["AffectedNodes"]
+               if n.get("CreatedNode", {}).get("LedgerEntryType") == "PQPublicKey"]
+    expect("U2", len(created) == 1 and created[0].get("LedgerIndex", "").upper() == pa["pq_entry_index"],
+           "metadata creates one PQPublicKey entry, at the SDK's keylet (space '8')")
+    in_meta = str(created[0].get("NewFields", {}).get("PQPublicKeyData", "")).upper()
+    expect("U2", in_meta == A["key_form"][4:], "the metadata carries the whole 46,591-byte key "
+           "(PQPublicKeyData has no kSmdNever at 8b755ae, sfields.macro:340)")
+    node_a = entry("U2", U, {"pq_public_key": A["key_id"]})
+    expect("U2", node_a is not None and node_a.get("index", "").upper() == pa["pq_entry_index"],
+           "ledger_entry pq_public_key <40-hex key id> finds it at the SDK's keylet")
+    expect("U2", node_a.get("LedgerEntryType") == "PQPublicKey" and node_a.get("PQPublicKeyType") == 1
+           and node_a.get("PQPublicKeyData", "").upper() == A["key_form"][4:] and node_a.get("Owner") == A["address"],
+           "the entry holds type 1, the 46,591-byte key, Owner = the account")
+    by_addr = entry("U2", U, {"pq_public_key": A["address"]})
+    by_ref = entry("U2", U, {"pq_public_key": A["reference"]})
+    by_index = entry("U2", U, {"index": pa["pq_entry_index"]})
+    expect("U2", all(n is not None and n.get("index", "").upper() == pa["pq_entry_index"] for n in (by_addr, by_ref, by_index)),
+           "the same entry by the key id's address, by the 42-hex F1 reference and by its index")
+    r64 = rpc("U2", "ledger_entry", {"pq_public_key": pa["pq_entry_index"], "ledger_index": "validated"}, U)
+    expect("U2", "node" not in r64, f"pq_public_key with the 64-hex entry ID is not a key id: no node (got {r64.get('error')})")
+    bal1, _ = balance("U2", U, A["address"])
+    own1, _ = owner_count("U2", U, A["address"])
+    expect("U2", bal0 - bal1 == fee and own1 == own0 + 1,
+           f"charged exactly {fee} drops, OwnerCount +1 (got {bal0 - bal1}, {own0}->{own1})")
+    _, seq_a = balance("U2", U, A["address"])
+    dup = sdk("U2", T, "uov-pqkeyset-a", A["seed"], pqf(A["address"], seq_a, fee))
+    submit_tec("U2", U, dup["tx_blob"], "the same key published again", "tecDUPLICATE")
+    tx_validated("U2", U, dup["hash"], full=dup["tx_blob"], result="tecDUPLICATE")
+    bal2, _ = balance("U2", U, A["address"])
+    expect("U2", bal1 - bal2 == fee, f"tecDUPLICATE charged the fee, {fee} drops (got {bal1 - bal2})")
+    wpr = rpc("U2", "wallet_propose", {"key_type": "secp256k1"}, U)
+    R = wpr["account_id"]
+    fund("U2", U, R, 1000 * XRP)
+    K2 = sdk_made[2]
+    _, seq_r = balance("U2", U, R)
+    pb = sdk("U2", T, "uov-pqkeyset-b", K2["seed"], wpr["master_seed"], "secp256k1", pqf(R, seq_r, fee))
+    expect("U2", pb["verify"] and pb["pq_key_signature_verifies"] and pb["pq_key_signature_len"] == UOV_SIG_LEN,
+           "SDK: the sender's signature and the 135-byte PQKeySignature verify")
+    rb_ = submit_ok("U2", U, pb["tx_blob"], "PQKeySet proof (b)")
+    tx_validated("U2", U, pb["hash"], full=pb["tx_blob"])
+    node_b = entry("U2", U, {"pq_public_key": K2["key_id"]})
+    expect("U2", node_b is not None and node_b.get("Owner") == R and node_b.get("PQPublicKeyData", "").upper() == K2["key_form"][4:]
+           and node_b.get("index", "").upper() == pb["pq_entry_index"], "proof (b): the entry holds K2's key, Owner = the secp256k1 sender")
+    check("U2", "PQKeySet (242) publishes a UOV key: fee base + 1 drop per byte, both proofs, the entry",
+          f"fee {fee} drops at base {base_fee} (= {base_fee} + {UOV_FORM_LEN}); {fee - 1} drops refused ({got_short}: "
+          f"{msg_short}), nothing changed; proof (a) {pa['hash']} tesSUCCESS, charged {bal0 - bal1}, OwnerCount "
+          f"{own0}->{own1}; entry {pa['pq_entry_index']} type 1 / 46,591 bytes / Owner {A['address']}, found by key id, "
+          f"address, F1 and index (64-hex ID under pq_public_key: {r64.get('error')}); the key is in the metadata; "
+          f"a second publication tecDUPLICATE (fee charged); proof (b) {pb['hash']} by secp256k1 {R}: "
+          f"{rb_['engine_result']}, entry Owner {R}")
+
+    # ---- U3. payments by F1 reference
+    pay_fee = str(base_fee + 2)
+    _, seq_a = balance("U3", U, A["address"])
+    bal_d0, _ = balance("U3", U, D["address"])
+    txg = {"TransactionType": "Payment", "Account": A["address"], "Destination": D["address"],
+           "Amount": str(1 * XRP), "Fee": pay_fee, "Sequence": seq_a, "Flags": 0, **net()}
+    g1 = sdk("U3", T, "uov-sign", A["seed"], json.dumps(txg))
+    expect("U3", g1["signing_pub_key"] == A["reference"] and g1["signature_len"] == UOV_SIG_LEN,
+           "SDK: SigningPubKey = the 21-byte reference, a 135-byte signature")
+    expect("U3", g1["check_with_own_key"] == "Valid" and g1["check_without_keys"].startswith("Unresolved"),
+           "SDK: valid with the key, unresolved without it")
+    ve = sdk("U3", T, "uov-verify", g1["tx_blob"], json.dumps(node_a))
+    expect("U3", ve["check"] == "Valid", "SDK verifies the reference with xrpld's own PQPublicKey entry")
+    submit_ok("U3", U, g1["tx_blob"], "Payment by F1 reference, master key")
+    tx_validated("U3", U, g1["hash"], full=g1["tx_blob"])
+    bal_d1, _ = balance("U3", U, D["address"])
+    expect("U3", bal_d1 == bal_d0 + XRP, "destination +1 XRP")
+    rs = rpc("U3", "submit", {"secret": wpr["master_seed"], "tx_json": {
+        "TransactionType": "SetRegularKey", "Account": R, "RegularKey": K2["address"]}}, U)
+    expect("U3", rs.get("engine_result") == "tesSUCCESS", f"SetRegularKey to K2's address (its key id) (got {rs.get('engine_result')})")
+    accept("U3", U)
+    tx_validated("U3", U, rs["tx_json"]["hash"])
+    _, seq_r = balance("U3", U, R)
+    txr = {"TransactionType": "Payment", "Account": R, "Destination": D["address"], "Amount": str(2 * XRP),
+           "Fee": pay_fee, "Sequence": seq_r, "Flags": 0, **net()}
+    g2 = sdk("U3", T, "uov-sign", K2["seed"], json.dumps(txr))
+    expect("U3", sdk("U3", T, "uov-verify", g2["tx_blob"], json.dumps(node_b))["check"] == "Valid",
+           "SDK verifies the regular-key payment with xrpld's entry")
+    submit_ok("U3", U, g2["tx_blob"], "Payment by F1 reference, regular key")
+    tx_validated("U3", U, g2["hash"], full=g2["tx_blob"])
+    wpm = rpc("U3", "wallet_propose", {"key_type": "secp256k1"}, U)
+    M = wpm["account_id"]
+    fund("U3", U, M, 1000 * XRP)
+    rsl = rpc("U3", "submit", {"secret": wpm["master_seed"], "tx_json": {
+        "TransactionType": "SignerListSet", "Account": M, "SignerQuorum": 1,
+        "SignerEntries": [{"SignerEntry": {"Account": A["address"], "SignerWeight": 1}}]}}, U)
+    expect("U3", rsl.get("engine_result") == "tesSUCCESS", f"SignerListSet [{A['address']}] (got {rsl.get('engine_result')})")
+    accept("U3", U)
+    tx_validated("U3", U, rsl["tx_json"]["hash"])
+    _, seq_m = balance("U3", U, M)
+    fee_ms = base_fee * 2 + 4
+    tx4 = {"TransactionType": "Payment", "Account": M, "Destination": D["address"], "Amount": str(3 * XRP),
+           "Fee": str(fee_ms), "Sequence": seq_m, "Flags": 0, "SigningPubKey": "", **net()}
+    sg = sdk("U3", T, "uov-msign", A["seed"], json.dumps(tx4))
+    expect("U3", sg["Signer"]["SigningPubKey"] == A["reference"] and len(sg["Signer"]["TxnSignature"]) == 2 * UOV_SIG_LEN,
+           "SDK: the Signers entry is the F1 reference with a 135-byte signature")
+    r4 = rpc("U3", "submit_multisigned", {"tx_json": dict(tx4, Signers=[sg])}, U)
+    expect("U3", r4.get("engine_result") == "tesSUCCESS", f"submit_multisigned with an F1 signer (got {json.dumps(r4)[:300]})")
+    accept("U3", U)
+    _, blob4 = tx_validated("U3", U, r4["tx_json"]["hash"], full=r4.get("tx_blob"))
+    expect("U3", sdk("U3", T, "uov-verify", blob4, json.dumps(node_a))["check"] == "Valid",
+           "SDK verifies the multi-signed blob from the ledger with xrpld's entry")
+    X = xrpld_made[0]
+    fund("U3", U, X["address"], 1000 * XRP)
+    _, seq_x = balance("U3", U, X["address"])
+    px = sdk("U3", T, "uov-pqkeyset-a", X["seed"], pqf(X["address"], seq_x, fee))
+    submit_ok("U3", U, px["tx_blob"], "PQKeySet proof (a) for the key of xrpld's seed")
+    tx_validated("U3", U, px["hash"], full=px["tx_blob"])
+    node_x = entry("U3", U, {"pq_public_key": X["key_id"]})
+    expect("U3", node_x is not None, "the entry of xrpld's key")
+    _, seq_x = balance("U3", U, X["address"])
+    txx = {"TransactionType": "Payment", "Account": X["address"], "Destination": D["address"],
+           "Amount": str(7 * XRP), "Fee": pay_fee, "Sequence": seq_x, "Flags": 0, **net()}
+    r3 = rpc("U3", "sign", {"tx_json": txx, "seed": X["seed"], "key_type": "uov"}, U)
+    expect("U3", "tx_blob" in r3, f"xrpld sign (key_type uov) returns a blob (got {json.dumps(r3)[:300]})")
+    v3 = sdk("U3", T, "uov-verify", r3["tx_blob"], json.dumps(node_x))
+    expect("U3", v3["check"] == "Valid" and v3["tx_json"]["SigningPubKey"] == X["reference"]
+           and len(v3["tx_json"]["TxnSignature"]) == 2 * UOV_SIG_LEN,
+           "SDK verifies xrpld's 135-byte signature by xrpld's F1 reference, with xrpld's entry")
+    expect("U3", v3["reencodes_to_same_blob"] and v3["hash"] == r3["tx_json"]["hash"], "SDK decode → encode = xrpld's blob, same hash")
+    bad_x = flip_hex_field(r3["tx_blob"], r3["tx_json"]["TxnSignature"], 60)
+    expect("U3", sdk("U3", T, "uov-verify", bad_x, json.dumps(node_x))["check"] == "Invalid",
+           "SDK: xrpld's blob with one signature byte flipped is Invalid")
+    submit_ok("U3", U, r3["tx_blob"], "the xrpld-signed UOV payment")
+    tx_validated("U3", U, r3["tx_json"]["hash"], full=r3["tx_blob"])
+    _, seq_a = balance("U3", U, A["address"])
+    _, seq_x = balance("U3", U, X["address"])
+    bal_d2, _ = balance("U3", U, D["address"])
+    inner = lambda src, seq: {"TransactionType": "Payment", "Account": src, "Destination": D["address"],
+                              "Amount": str(XRP), "Sequence": seq, "Fee": "0", "SigningPubKey": "",
+                              "Flags": TF_INNER_BATCH_TXN, **net()}
+    outer = {"TransactionType": "Batch", "Account": A["address"], "Sequence": seq_a, "Flags": TF_ALL_OR_NOTHING,
+             "Fee": str(base_fee * (2 + 2 + 1)), **net(),
+             "RawTransactions": [{"RawTransaction": inner(A["address"], seq_a + 1)},
+                                 {"RawTransaction": inner(X["address"], seq_x)}]}
+    bt = sdk("U3", T, "uov-batch", A["seed"], "uov", json.dumps(outer), f"{X['seed']}:uov:{X['address']}")
+    expect("U3", bt["check_with_own_key"] == "Valid" and bt["signing_pub_key"] == A["reference"]
+           and bt["tx_json"]["BatchSigners"][0]["BatchSigner"]["SigningPubKey"] == X["reference"],
+           "SDK: the Batch is signed by A's F1 reference and its BatchSigner by X's, both valid")
+    expect("U3", [i["hash"] for i in bt["inner_transactions"]] == bt["inner_transaction_ids"],
+           "SDK: the inner transactions' IDs two ways agree")
+    submit_ok("U3", U, bt["tx_blob"], "Batch signed by F1, with an F1 BatchSigner")
+    tx_validated("U3", U, bt["hash"], full=bt["tx_blob"])
+    for i in bt["inner_transactions"]:
+        tx_validated("U3", U, i["hash"])
+    bal_d3, _ = balance("U3", U, D["address"])
+    expect("U3", bal_d3 == bal_d2 + 2 * XRP, "both inner payments applied: destination +2 XRP")
+    check("U3", "Payments signed by the 21-byte F1 reference: master, regular key, multi-signer, xrpld-signed, Batch",
+          f"master: {g1['hash']} tesSUCCESS, SDK verifies it with xrpld's entry; regular key (SetRegularKey of {R} "
+          f"to {K2['address']}): {g2['hash']} tesSUCCESS; multi-signer {A['address']} by F1 for {M}: "
+          f"{r4['tx_json']['hash']} tesSUCCESS; xrpld `sign` (key_type uov, seed from its wallet_propose) "
+          f"{r3['tx_json']['hash']}: SDK verifies it with xrpld's entry, re-encodes it byte-exact, rejects a flipped byte; "
+          f"applied; Batch {bt['hash']} (all or nothing) signed by A's F1 with BatchSigner {X['address']} by F1: "
+          f"tesSUCCESS, inner {', '.join(i['hash'][:16] + '…' for i in bt['inner_transactions'])} tesSUCCESS")
+
+    # ---- U4. forgeries and an unpublished reference
+    _, seq_a = balance("U4", U, A["address"])
+    h1 = sdk("U4", T, "uov-sign", A["seed"], json.dumps(dict(txg, Sequence=seq_a)))
+    bad1 = flip_hex_field(h1["tx_blob"], h1["tx_json"]["TxnSignature"], 60)
+    vb = sdk("U4", T, "uov-verify", bad1, json.dumps(node_a))
+    expect("U4", vb["check"] == "Invalid", "SDK: the flipped signature is Invalid with xrpld's entry")
+    _, got1, msg1 = refused("U4", U, bad1, "F1 payment with one signature byte flipped", A["address"])
+    fr = sdk("U4", T, "uov-forge-ref", h1["tx_blob"], K2["seed"])
+    vf = sdk("U4", T, "uov-verify", fr["tx_blob"], json.dumps(node_a), json.dumps(node_b))
+    expect("U4", fr["tx_json"]["SigningPubKey"] == K2["reference"] and vf["check"] == "Invalid",
+           "SDK: A's signature under K2's (published) F1 reference is Invalid with xrpld's entries")
+    _, got2, msg2 = refused("U4", U, fr["tx_blob"], "A's payment naming another published key's F1", A["address"])
+    K3 = sdk_made[3]
+    _, seq_r = balance("U4", U, R)
+    p3 = sdk("U4", T, "uov-pqkeyset-b", K3["seed"], wpr["master_seed"], "secp256k1", pqf(R, seq_r, fee))
+    bad3 = flip_hex_field(p3["tx_blob"], p3["tx_json"]["PQKeySignature"], 60)
+    _, got3, msg3 = refused("U4", U, bad3, "PQKeySignature with one byte flipped", R)
+    expect("U4", entry("U4", U, {"pq_public_key": K3["key_id"]}) is None, "no entry for the forged proof")
+    V = xrpld_made[1]
+    fund("U4", U, V["address"], 100 * XRP)
+    _, seq_v = balance("U4", U, V["address"])
+    cur = int(rpc("U4", "ledger_current", {}, U)["ledger_current_index"])
+    h3 = sdk("U4", T, "uov-sign", V["seed"], json.dumps(
+        {"TransactionType": "Payment", "Account": V["address"], "Destination": D["address"], "Amount": str(XRP),
+         "Fee": pay_fee, "Sequence": seq_v, "Flags": 0, "LastLedgerSequence": cur + 3, **net()}))
+    r4u, got4, msg4 = refused("U4", U, h3["tx_blob"], "a reference no entry holds", V["address"], expect_result="terNO_PQ_KEY")
+    expect("U4", r4u.get("engine_result_code") == -1, f"terNO_PQ_KEY is -1 on AlphaNet's numbers (got {r4u.get('engine_result_code')})")
+    check("U4", "A forged signature, a forged reference and a forged PQKeySignature are refused; an unpublished reference is terNO_PQ_KEY (-1)",
+          f"signature byte 60 flipped → {got1}: {msg1}; SDK: Invalid. A's signature under K2's F1 → {got2}: {msg2}; "
+          f"SDK: Invalid. PQKeySignature byte 60 flipped → {got3}: {msg3}; no entry. Reference to an unpublished key "
+          f"({V['address']}) → {got4} (code {r4u.get('engine_result_code')}): {msg4}. Each changed nothing")
+
+    # ---- U5. delete by PQKeyID; an account deletes its own key and publishes it again
+    _, seq_a = balance("U5", U, A["address"])
+    delf = lambda acct, seq: json.dumps({"Account": acct, "Sequence": seq, "Fee": str(base_fee + 2), "Flags": 0, **net()})
+    di = sdk("U5", T, "uov-pqdelete", A["seed"], "uov", delf(A["address"], seq_a), K2["key_id"])
+    submit_tec("U5", U, di["tx_blob"], "another account deletes R's entry", "tecNO_PERMISSION")
+    tx_validated("U5", U, di["hash"], full=di["tx_blob"], result="tecNO_PERMISSION")
+    expect("U5", entry("U5", U, {"pq_public_key": K2["key_id"]}) is not None, "the entry is still there")
+    _, seq_r = balance("U5", U, R)
+    own_r0, _ = owner_count("U5", U, R)
+    dr = sdk("U5", T, "uov-pqdelete", wpr["master_seed"], "secp256k1", delf(R, seq_r), K2["key_id"])
+    submit_ok("U5", U, dr["tx_blob"], "PQKeySet delete by its owner")
+    tx_validated("U5", U, dr["hash"], full=dr["tx_blob"])
+    expect("U5", entry("U5", U, {"pq_public_key": K2["key_id"]}) is None, "the entry is gone")
+    own_r1, _ = owner_count("U5", U, R)
+    expect("U5", own_r1 == own_r0 - 1, f"owner's OwnerCount -1 ({own_r0}->{own_r1})")
+    _, seq_r = balance("U5", U, R)
+    cur = int(rpc("U5", "ledger_current", {}, U)["ledger_current_index"])
+    i2 = sdk("U5", T, "uov-sign", K2["seed"], json.dumps(dict(txr, Sequence=seq_r, LastLedgerSequence=cur + 3)))
+    _, got_i2, _ = refused("U5", U, i2["tx_blob"], "a payment by the deleted key's reference", R, expect_result="terNO_PQ_KEY")
+    _, seq_a = balance("U5", U, A["address"])
+    own_a0, _ = owner_count("U5", U, A["address"])
+    da = sdk("U5", T, "uov-pqdelete", A["seed"], "uov", delf(A["address"], seq_a), A["key_id"])
+    expect("U5", da["signing_pub_key"] == A["reference"], "SDK: A deletes its own entry, signing by that very key's F1")
+    submit_ok("U5", U, da["tx_blob"], "A deletes its own key's entry")
+    tx_validated("U5", U, da["hash"], full=da["tx_blob"])
+    own_a1, _ = owner_count("U5", U, A["address"])
+    expect("U5", entry("U5", U, {"pq_public_key": A["key_id"]}) is None and own_a1 == own_a0 - 1,
+           f"A's entry is gone, OwnerCount {own_a0}->{own_a1}")
+    _, seq_a = balance("U5", U, A["address"])
+    cur = int(rpc("U5", "ledger_current", {}, U)["ledger_current_index"])
+    lock = sdk("U5", T, "uov-sign", A["seed"], json.dumps(dict(txg, Sequence=seq_a, LastLedgerSequence=cur + 3)))
+    _, got_lock, _ = refused("U5", U, lock["tx_blob"], "A's payment while its key is unpublished", A["address"],
+                             expect_result="terNO_PQ_KEY")
+    while int(rpc("U5", "ledger_current", {}, U)["ledger_current_index"]) <= cur + 4:   # let it expire
+        accept("U5", U)
+    lk = rpc("U5", "tx", {"transaction": lock["hash"]}, U)
+    expect("U5", lk.get("validated") is not True, "the held payment expired unapplied (LastLedgerSequence passed)")
+    _, seq_a = balance("U5", U, A["address"])
+    pa2 = sdk("U5", T, "uov-pqkeyset-a", A["seed"], pqf(A["address"], seq_a, fee))
+    submit_ok("U5", U, pa2["tx_blob"], "A publishes its key again, proof (a)")
+    tx_validated("U5", U, pa2["hash"], full=pa2["tx_blob"])
+    node_a = entry("U5", U, {"pq_public_key": A["key_id"]})
+    expect("U5", node_a is not None and node_a.get("Owner") == A["address"], "A's entry is back")
+    _, seq_a = balance("U5", U, A["address"])
+    back = sdk("U5", T, "uov-sign", A["seed"], json.dumps(dict(txg, Sequence=seq_a)))
+    submit_ok("U5", U, back["tx_blob"], "A pays again by F1")
+    tx_validated("U5", U, back["hash"], full=back["tx_blob"])
+    check("U5", "Delete by PQKeyID: non-owner refused, owner deletes, the reference stops; an account's own key deleted and published again",
+          f"{A['address']} deleting {R}'s entry → tecNO_PERMISSION (in a ledger); {R} deletes it: {dr['hash']} "
+          f"tesSUCCESS, entry gone, OwnerCount {own_r0}->{own_r1}; then a payment by K2's reference → {got_i2}. "
+          f"{A['address']} deletes its own entry signing by it ({da['hash']} tesSUCCESS); its next payment → {got_lock}, "
+          f"expired unapplied; proof (a) publishes it again ({pa2['hash']}), and the payment {back['hash']} applies")
+
+    # ---- U6. on-chain manifests with UOV keys
+    MK, SK = xrpld_made[2], sdk("U6", T, "uov-keygen")
+    mf = sdk("U6", T, "uov-manifest", MK["seed"], "uov", SK["seed"], "1")
+    want_fee = base_fee * (100 + 10 * mf["manifest_len"])
+    expect("U6", mf["verify"] and mf["manifest_len"] == 93_474, f"SDK: a UOV + UOV manifest of 93,474 bytes that verifies (got {mf['manifest_len']})")
+    expect("U6", mf["master_key_name"] == MK["validator_reference"] and mf["signing_key_name"] == SK["validator_reference"],
+           "xrpld names each UOV key by its F2 reference")
+    expect("U6", mf["fee_at_base_10"] == 9_348_400 and (base_fee != 10 or want_fee == 9_348_400),
+           f"fee base x (100 + 10 x 93,474) = {want_fee} drops (the SDK: 9,348,400 at base 10)")
+    MA = mf["master_account"]
+    fund("U6", U, MA, 1000 * XRP)
+    raw = mf["manifest"]
+    bad_m = raw[:-20] + f"{int(raw[-20:-18], 16) ^ 1:02X}" + raw[-18:]   # a byte of the master's signature
+    rbad = rpc("U6", "submit", {"manifest": bad_m}, U)
+    expect("U6", rbad.get("engine_result") != "tesSUCCESS" and rbad.get("error"),
+           f"a manifest with one MasterSignature byte flipped is refused (got {json.dumps(rbad)[:300]})")
+    expect("U6", entry("U6", U, {"manifest_entry": {"public_key": MK["validator_reference"]}}) is None, "nothing written for it")
+    env_short = sdk("U6", T, "uov-envelope", raw, str(want_fee - 1))
+    _, got_env, msg_env = refused("U6", U, env_short["tx_blob"], "the SDK's envelope one drop under the canonical fee", MA)
+    expect("U6", entry("U6", U, {"manifest_entry": {"public_key": MK["validator_reference"]}}) is None, "nothing written for it")
+    env_ok = sdk("U6", T, "uov-envelope", raw, str(want_fee))
+    bal0, _ = balance("U6", U, MA)
+    rk = rpc("U6", "submit", {"manifest": raw}, U)
+    expect("U6", rk.get("engine_result") == "tesSUCCESS", f"submit manifest tesSUCCESS (got {json.dumps(rk)[:400]})")
+    env = rk["tx_json"]
+    expect("U6", env["TransactionType"] == "SetManifest" and env["Account"] == MA and env.get("Sequence") == 0
+           and env.get("SigningPubKey", "") == "" and env.get("TxnSignature", "") == "" and int(env["Fee"]) == want_fee
+           and int(env.get("NetworkID", 0)) == ALPHANET_NETWORK,
+           f"the envelope: SetManifest from the master's F2 account, Sequence 0, empty SigningPubKey and TxnSignature, "
+           f"NetworkID {ALPHANET_NETWORK}, Fee {want_fee} (got {json.dumps({k: v for k, v in env.items() if k != 'Manifest'})[:300]})")
+    expect("U6", env["hash"] == env_ok["hash"] and str(rk.get("tx_blob", "")).upper() == env_ok["tx_blob"],
+           "xrpld's envelope = the SDK's canonical envelope, byte for byte")
+    accept("U6", U)
+    tx_validated("U6", U, env["hash"], full=rk.get("tx_blob"))
+    m1 = entry("U6", U, {"manifest_entry": {"public_key": MK["validator_reference"]}})
+    m2 = entry("U6", U, {"manifest_entry": {"public_key": SK["validator_reference"]}})
+    expect("U6", m1 is not None and m2 is not None, "both Manifest copies exist, found by their F2 references")
+    expect("U6", m1.get("index", "").upper() == mf["master_entry_index"] and m2.get("index", "").upper() == mf["signing_entry_index"],
+           "they sit at the SDK's keylet::manifest(F2) (space '&')")
+    for m in (m1, m2):
+        expect("U6", m.get("LedgerEntryType") == "Manifest" and m.get("PublicKey", "").upper() == MK["key_form"]
+               and m.get("SigningPubKey", "").upper() == SK["key_form"] and m.get("Sequence") == 1 and m.get("Account") == MA,
+               "each copy holds the full key forms (46,593 bytes each), the sequence and the account")
+    expect("U6", m1.get("ManifestID", "").upper() == mf["signing_entry_index"] and m2.get("ManifestID", "").upper() == mf["master_entry_index"],
+           "each copy's ManifestID names the other")
+    for m in (m1, m2):
+        rb = sdk("U6", T, "uov-manifest-entry", json.dumps(m))
+        expect("U6", rb["manifest"] == raw and rb["verify"], "the SDK rebuilds the submitted manifest from the copy, byte for byte")
+    own, data = owner_count("U6", U, MA)
+    bal1 = int(data["Balance"])
+    expect("U6", str(data.get("ManifestID", "")).upper() == mf["master_entry_index"] and own == 0,
+           f"AccountRoot.ManifestID = the master copy; OwnerCount 0: no reserve on AlphaNet (got {data.get('ManifestID')}, {own})")
+    expect("U6", bal0 - bal1 == want_fee, f"charged {want_fee} drops (got {bal0 - bal1})")
+    rv = sdk("U6", T, "uov-revoke", MK["seed"], "uov")
+    rv_fee = base_fee * (100 + 10 * rv["manifest_len"])
+    expect("U6", rv["verify"] and rv["sequence"] == 4294967295 and rv["signing_public_key"] is None,
+           f"SDK: the UOV master's revocation ({rv['manifest_len']} bytes) verifies")
+    rr = rpc("U6", "submit", {"manifest": rv["manifest"]}, U)
+    expect("U6", rr.get("engine_result") == "tesSUCCESS" and int(rr["tx_json"]["Fee"]) == rv_fee,
+           f"the revocation applies at base x (100 + 10 x {rv['manifest_len']}) = {rv_fee} drops (got {json.dumps(rr)[:300]})")
+    accept("U6", U)
+    tx_validated("U6", U, rr["tx_json"]["hash"], full=rr.get("tx_blob"))
+    m1r = entry("U6", U, {"manifest_entry": {"public_key": MK["validator_reference"]}})
+    m2r = entry("U6", U, {"manifest_entry": {"public_key": SK["validator_reference"]}})
+    expect("U6", m1r is not None and m1r.get("Sequence") == 4294967295 and "SigningPubKey" not in m1r
+           and "ManifestID" not in m1r and m2r is None,
+           "the revocation is stored once, at the master, with no signing key; the signing key's copy is gone")
+    rbr = sdk("U6", T, "uov-manifest-entry", json.dumps(m1r))
+    expect("U6", rbr["manifest"] == rv["manifest"], "the SDK rebuilds the revocation from the ledger")
+    sizes = []
+    for kind, lens in (("ed25519", (46_841,)), ("secp256k1", (46_847, 46_848, 46_849))):
+        wk = rpc("U6", "wallet_propose", {"key_type": kind}, U)
+        SKk = sdk("U6", T, "uov-keygen")
+        mk = sdk("U6", T, "uov-manifest", wk["master_seed"], kind, SKk["seed"], "1")
+        fk = base_fee * (100 + 10 * mk["manifest_len"])
+        expect("U6", mk["verify"] and mk["manifest_len"] in lens and mk["master_account"] == wk["account_id"],
+               f"SDK: a {kind} master + UOV signing manifest, {lens} bytes, paid by the master's own account (got {mk['manifest_len']})")
+        fund("U6", U, wk["account_id"], 1000 * XRP)
+        b0, _ = balance("U6", U, wk["account_id"])
+        rk2 = rpc("U6", "submit", {"manifest": mk["manifest"]}, U)
+        expect("U6", rk2.get("engine_result") == "tesSUCCESS" and int(rk2["tx_json"]["Fee"]) == fk,
+               f"{kind} + UOV: tesSUCCESS at {fk} drops (got {json.dumps(rk2)[:300]})")
+        accept("U6", U)
+        tx_validated("U6", U, rk2["tx_json"]["hash"], full=rk2.get("tx_blob"))
+        c1 = entry("U6", U, {"manifest_entry": {"public_key": mk["master_public_key"]}})
+        c2 = entry("U6", U, {"manifest_entry": {"public_key": SKk["validator_reference"]}})
+        expect("U6", c1 is not None and c2 is not None and c1.get("index", "").upper() == mk["master_entry_index"]
+               and c2.get("index", "").upper() == mk["signing_entry_index"] and c2.get("SigningPubKey", "").upper() == SKk["key_form"],
+               f"{kind} + UOV: both copies, at the SDK's keylets (the {kind} key, the UOV key's F2)")
+        b1, _ = balance("U6", U, wk["account_id"])
+        expect("U6", b0 - b1 == fk, f"{kind} + UOV: charged {fk} (got {b0 - b1})")
+        sizes.append(f"{kind} + UOV {mk['manifest_len']} bytes, fee {fk}, {rk2['tx_json']['hash']}")
+    check("U6", "submit {manifest}: UOV validator manifests on the ledger, the fee base x (100 + 10 x bytes)",
+          f"UOV + UOV manifest, {mf['manifest_len']} bytes, master {MK['validator_reference'][:10]}… (account {MA}): "
+          f"a forged copy → {rbad.get('error')}: {rbad.get('error_message')}; the SDK's envelope at {want_fee - 1} drops → "
+          f"{got_env}: {msg_env}; submit → SetManifest {env['hash']} tesSUCCESS = the SDK's envelope byte for byte, "
+          f"fee {want_fee}, Sequence 0, NetworkID {ALPHANET_NETWORK}; copies at {mf['master_entry_index'][:16]}… and "
+          f"{mf['signing_entry_index'][:16]}… with the full key forms, each naming the other, each rebuilding the "
+          f"manifest in the SDK; AccountRoot.ManifestID set, OwnerCount 0; the revocation ({rv['manifest_len']} bytes, "
+          f"fee {rv_fee}, {rr['tx_json']['hash']}) leaves one copy at the master; " + "; ".join(sizes))
+
+    # ---- U7. every ledger of the run in the SDK
+    last = int(rpc("U7", "ledger", {"ledger_index": "validated"}, U)["ledger_index"])
+    keep, n_ledgers, n_txs, types = [], 0, 0, set()
+    tmp = tempfile.mkdtemp(prefix="referee-ledgers-")
+    for i in range(2, last + 1):
+        lg = rpc("U7", "ledger", {"ledger_index": i, "binary": True, "transactions": True, "expand": True,
+                                  "api_version": 2}, U)
+        if not lg.get("ledger", {}).get("transactions"):
+            continue
+        path = os.path.join(tmp, f"ledger-{i}.json")
+        with open(path, "w") as fh:
+            json.dump(lg, fh)
+        vr = sdk("U7", T, "uov-ledger-verify", path)
+        expect("U7", vr.get("verified") and all(t["blob_hashes_to_id"] for t in vr["transactions"]),
+               f"ledger {i}: the SDK rebuilds its hashes, every blob hashes to its ID")
+        n_ledgers += 1
+        n_txs += len(vr["transactions"])
+        types |= {t["type"] for t in vr["transactions"]}
+        keep.append(lg)
+    if ledgers_out:
+        with open(ledgers_out, "w") as fh:
+            json.dump({"source": "xrpld xrplf/alphanet-uov-falcon @8b755aec22, standalone referee, `ledger` binary expand "
+                                 "api_version 2", "ledgers": keep}, fh)
+    check("U7", "Every ledger of the run hashes in the SDK under AlphaNet's numbers (verify_ledger_response)",
+          f"{n_ledgers} ledgers with transactions, {n_txs} transactions ({', '.join(sorted(types))}): each header "
+          f"hashes to its ledger_hash and the transactions with their metadata rebuild its transaction_hash in the "
+          f"SDK; every blob hashes to its ID")
+
+
+HEX = re.compile(r"[0-9A-F]+")
+
+
+def compact(v, table, at=4096):
+    """`v` with each uppercase hex string of `at` or more digits kept once in `table`, by its bytes' SHA-256."""
+    if isinstance(v, dict):
+        return {k: compact(x, table, at) for k, x in v.items()}
+    if isinstance(v, list):
+        return [compact(x, table, at) for x in v]
+    if isinstance(v, str) and len(v) >= at and len(v) % 2 == 0 and HEX.fullmatch(v):
+        h = hashlib.sha256(bytes.fromhex(v)).hexdigest().upper()
+        table[h] = v
+        return f"hex-blob:sha256:{h}"
+    return v
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rpc", default="http://127.0.0.1:15905")
@@ -430,16 +999,22 @@ def main():
     ap.add_argument("--tool2", help="optional second tool for check x (cross-check: derive, verify, sign both ways)")
     ap.add_argument("--label2", default="xrpl.js")
     ap.add_argument("--new", action="store_true", help="also run checks f-k (the SDK's pq_referee only)")
-    ap.add_argument("--ledgers-out", help="write the binary ledgers check j read to this file")
+    ap.add_argument("--ledgers-out", help="write the binary ledgers check j (or U7) read to this file")
+    ap.add_argument("--uov", action="store_true", help="run the UOV suite U0-U7 instead (the SDK's pq_referee only)")
     a = ap.parse_args()
     LABELS[:] = [a.label, a.label2]
     U, T = a.rpc, a.tool
     TOOL[0] = T
     ok = True
     try:
+        if a.uov:
+            uov_checks(U, T, a.ledgers_out)
+            raise Done   # the UOV suite replaces checks 0, a-e
+
         # ---- 0. the referee itself
         si = rpc("0", "server_info", {}, U)["info"]
         expect("0", si.get("peers", 0) == 0, "0 peers")
+        NET[0] = int(si.get("network_id") or 0)
         f = rpc("0", "feature", {"feature": "Quantum"}, U)
         q = f.get(QUANTUM_ID) or next(iter(v for k, v in f.items() if isinstance(v, dict) and v.get("name") == "Quantum"), {})
         expect("0", q.get("enabled") is True, "feature Quantum enabled: true")
@@ -447,7 +1022,8 @@ def main():
         WS["ocm"], _ = feature_enabled("0", U, "OnChainManifests")
         check("0", "Quantum enabled on the standalone referee", f"feature → {QUANTUM_ID} enabled:{q.get('enabled')}, "
               f"supported:{q.get('supported')}; build_version {si.get('build_version')}; peers {si.get('peers')}; "
-              f"WitnessSeparation enabled:{WS['on']}, OnChainManifests enabled:{WS['ocm']}")
+              f"WitnessSeparation enabled:{WS['on']}, OnChainManifests enabled:{WS['ocm']}"
+              + (f"; network_id {NET[0]}: every transaction carries it" if net() else ""))
         st = rpc("0", "server_state", {}, U)["state"]["validated_ledger"]
         base_fee, reserve = int(st["base_fee"]), int(st["reserve_base"])
 
@@ -468,7 +1044,7 @@ def main():
         D = sdk("b", T, "keygen")   # destination: another fresh SDK account
         amt1 = 100 * XRP
         tx1 = {"TransactionType": "Payment", "Account": A["address"], "Destination": D["address"],
-               "Amount": str(amt1), "Fee": str(base_fee + 2), "Sequence": seq_a, "Flags": 0}
+               "Amount": str(amt1), "Fee": str(base_fee + 2), "Sequence": seq_a, "Flags": 0, **net()}
         s1 = sdk("b", T, "sign", A["seed"], json.dumps(tx1))
         expect("b", s1["self_verify"] and s1["signature_len"] == 2420, "SDK self-verifies a 2420-byte signature")
         r1 = rpc("b", "submit", {"tx_blob": s1["tx_blob"]}, U)
@@ -522,7 +1098,7 @@ def main():
         fund("d", U, E["address"], 1000 * XRP)
         _, seq_e = balance("d", U, E["address"])
         tx3 = {"TransactionType": "Payment", "Account": E["address"], "Destination": D["address"],
-               "Amount": str(7 * XRP), "Fee": str(base_fee + 2), "Sequence": seq_e, "Flags": 0}
+               "Amount": str(7 * XRP), "Fee": str(base_fee + 2), "Sequence": seq_e, "Flags": 0, **net()}
         r3 = rpc("d", "sign", {"tx_json": tx3, "seed": wpe["master_seed"], "key_type": "dilithium"}, U)
         expect("d", "tx_blob" in r3, f"xrpld sign returns a blob (got {json.dumps(r3)[:300]})")
         v3 = sdk("d", T, "verify", r3["tx_blob"])
@@ -555,7 +1131,7 @@ def main():
         bal_m, seq_m = balance("e", U, M)
         fee_ms = base_fee * 2 + 4
         tx4 = {"TransactionType": "Payment", "Account": M, "Destination": D["address"], "Amount": str(3 * XRP),
-               "Fee": str(fee_ms), "Sequence": seq_m, "Flags": 0, "SigningPubKey": ""}
+               "Fee": str(fee_ms), "Sequence": seq_m, "Flags": 0, "SigningPubKey": "", **net()}
         sg = sdk("e", T, "msign", A["seed"], json.dumps(tx4))
         tx4m = dict(tx4, Signers=[sg])
         r4 = rpc("e", "submit_multisigned", {"tx_json": tx4m}, U)
@@ -600,15 +1176,21 @@ def main():
                   f"{L2} derives {A['address']} and the same key from SDK's seed; {L2} verifies SDK's payment (b) and "
                   f"multisign (e), rejects the tampered copy (c); SDK verifies {L2}'s payment {s5['hash']}, "
                   f"which xrpld then applies: {r5['engine_result']}, validated")
+    except Done:
+        pass
     except Fail as e:
         ok = False
         checks.append({"id": "STOP", "check": "stopped", "verdict": "FAIL", "detail": str(e)})
     except Exception as e:  # noqa: BLE001
         ok = False
         checks.append({"id": "STOP", "check": "error", "verdict": "FAIL", "detail": f"{type(e).__name__}: {e}"})
+    record = {"when": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "ok": ok, "witness_separation": WS["on"],
+              "on_chain_manifests": WS["ocm"], "tx_binary_forms": FORMS, "checks": checks, "log": log}
+    if a.uov:
+        blobs = {}
+        record = dict(record, numbering="AlphaNet", network_id=NET[0], log=compact(log, blobs), hex_blobs=blobs)
     with open(a.out, "w") as fh:
-        json.dump({"when": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "ok": ok, "witness_separation": WS["on"],
-                   "on_chain_manifests": WS["ocm"], "tx_binary_forms": FORMS, "checks": checks, "log": log}, fh, indent=1)
+        json.dump(record, fh, indent=1)
     if LABELS[0] != "SDK":   # the tool under test is not the SDK: name it in the report
         for c in checks:
             if c["id"] != "x":
