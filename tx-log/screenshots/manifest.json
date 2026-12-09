@@ -1342,6 +1342,114 @@
    "row": "drill-2026-12-09-mempool-complete#X9",
    "card_sha256": "f8bac9da9c2a785af46e3d8f7a3858baccb5e7002a8d683b55e4115690c49fff"
   },
+  "drill-2026-12-09-soak-findings/A1-9261C87F3BAF.png": {
+   "row": "drill-2026-12-09-soak-findings#A1",
+   "card_sha256": "28f4375460147c1b4aa29dba41084d45f58c8988477e195a6ab14593e3522cfd"
+  },
+  "drill-2026-12-09-soak-findings/A2-81A17A5A7A48.png": {
+   "row": "drill-2026-12-09-soak-findings#A2",
+   "card_sha256": "0e635b91b8f92c07557cbffe056e690555223b9d675f04c151bbda403cf3cbf9"
+  },
+  "drill-2026-12-09-soak-findings/A3-F093428AFFA1.png": {
+   "row": "drill-2026-12-09-soak-findings#A3",
+   "card_sha256": "09b755597e1eabab93e2c19a6aa582ac85eb859433b17a265582223b972cb89c"
+  },
+  "drill-2026-12-09-soak-findings/A4-0818B75BBF23.png": {
+   "row": "drill-2026-12-09-soak-findings#A4",
+   "card_sha256": "18b628bd57643446944f91ea2248f56c69caf9c4c1bfa67c4b3701ff15981b01"
+  },
+  "drill-2026-12-09-soak-findings/B1-4F83AC951EB9.png": {
+   "row": "drill-2026-12-09-soak-findings#B1",
+   "card_sha256": "cd29a8146b86c161b2488778b10bb6b1b4a055274656b001fa31276022c8bd59"
+  },
+  "drill-2026-12-09-soak-findings/B1.1-7C64EFBEE729.png": {
+   "row": "drill-2026-12-09-soak-findings#B1.1",
+   "card_sha256": "c9a1d10c3d7192a21cb133916e728d5173e9a09ea1e3d4dec0146b7cda6b259d"
+  },
+  "drill-2026-12-09-soak-findings/B1.2-30929C494978.png": {
+   "row": "drill-2026-12-09-soak-findings#B1.2",
+   "card_sha256": "f5162dc1b695ff1a611101d68c2191a890e466b670852196c7a70ea3ef5f2307"
+  },
+  "drill-2026-12-09-soak-findings/B2-0909AC672F8F.png": {
+   "row": "drill-2026-12-09-soak-findings#B2",
+   "card_sha256": "fcb6ec8de8c01e0ec87512d5d1ee08a86a1f3430b84078542565e0da6bfc4fb0"
+  },
+  "drill-2026-12-09-soak-findings/B3-9FBB8C505788.png": {
+   "row": "drill-2026-12-09-soak-findings#B3",
+   "card_sha256": "24970a54749d79bce792fe2b1d90ad9dabd1fe6fd032de0cc7391871d7488edf"
+  },
+  "drill-2026-12-09-soak-findings/B4-44AC41A8FF41.png": {
+   "row": "drill-2026-12-09-soak-findings#B4",
+   "card_sha256": "65aca20d88b182d4d4a29734908ebdb4ccbea225dbe5b684e4edc4dea7165525"
+  },
+  "drill-2026-12-09-soak-findings/B5-BAB8122BA531.png": {
+   "row": "drill-2026-12-09-soak-findings#B5",
+   "card_sha256": "af1c30590986e870eab063b24a8ce7fff89cc286f8acec2343837b80a18cabfc"
+  },
+  "drill-2026-12-09-soak-findings/B6-F515F1E97523.png": {
+   "row": "drill-2026-12-09-soak-findings#B6",
+   "card_sha256": "34cba00b34e2da2f0a45fc8a30077fcf412a88f3eed61ccfab5448ebc9bc89bc"
+  },
+  "drill-2026-12-09-soak-findings/B7-EF54399B6CFB.png": {
+   "row": "drill-2026-12-09-soak-findings#B7",
+   "card_sha256": "2c39d0a21c07f036bae699de73c74383fbc84f8c59d64bf9fe8faadd0bf502d0"
+  },
+  "drill-2026-12-09-soak-findings/B8-D78C900CE1D5.png": {
+   "row": "drill-2026-12-09-soak-findings#B8",
+   "card_sha256": "336aebe23ac87d04e6421f3428570aad97eb06bd844cbc5e9ecbd04b6feb037a"
+  },
+  "drill-2026-12-09-soak-findings/F0-D2D20892FCC5.png": {
+   "row": "drill-2026-12-09-soak-findings#F0",
+   "card_sha256": "4ddd211d07332dd136e0c627bbf52e1ccd0093f4c61eb93a4a799964ab50229a"
+  },
+  "drill-2026-12-09-soak-findings/F1-57A85D7470C5.png": {
+   "row": "drill-2026-12-09-soak-findings#F1",
+   "card_sha256": "a6cd84690b135070c402f7632a04aaa094264d153f42cfbce9326fc9ae6c4962"
+  },
+  "drill-2026-12-09-soak-findings/F2-17DCE8856B26.png": {
+   "row": "drill-2026-12-09-soak-findings#F2",
+   "card_sha256": "8cfd682506f4e96ef34c01c27c8bb635fb1e69f646dc1a698d10527d25953a63"
+  },
+  "drill-2026-12-09-soak-findings/M1-47D6399C47C7.png": {
+   "row": "drill-2026-12-09-soak-findings#M1",
+   "card_sha256": "e1545edb924ef86a6fff5d6f838733d32b738ff4fdb2bc1e8bd8300f33e402b1"
+  },
+  "drill-2026-12-09-soak-findings/M2-B4FDE8433A4F.png": {
+   "row": "drill-2026-12-09-soak-findings#M2",
+   "card_sha256": "ca24679044649a6bdeb411f4afcecd991ca363c4635123e1b179e3547f341f73"
+  },
+  "drill-2026-12-09-soak-findings/M3-5F3A54FBC472.png": {
+   "row": "drill-2026-12-09-soak-findings#M3",
+   "card_sha256": "4fd572e8b50646ffcd76f879bca1f452c882f687dbf740c759cc42dec2a2a5c1"
+  },
+  "drill-2026-12-09-soak-findings/M4-215C32B2ABD6.png": {
+   "row": "drill-2026-12-09-soak-findings#M4",
+   "card_sha256": "f3896ea86d30362f9466395e2158d9751268ffdbb30dd8dece96e62a43608f4e"
+  },
+  "drill-2026-12-09-soak-findings/M5-644BF79E9B77.png": {
+   "row": "drill-2026-12-09-soak-findings#M5",
+   "card_sha256": "1ac65edb886a96a97b00c099cd6ac4a562038de1618f78ecc3557bdef68c283f"
+  },
+  "drill-2026-12-09-soak-findings/M6-1722B9CC78BE.png": {
+   "row": "drill-2026-12-09-soak-findings#M6",
+   "card_sha256": "b3e5100191a55751944eba726fd21b6da93fe6d85ff0cf9e375514a751486894"
+  },
+  "drill-2026-12-09-soak-findings/P1-F962E32A0FC5.png": {
+   "row": "drill-2026-12-09-soak-findings#P1",
+   "card_sha256": "02440ba8d3e442c0a97947858203b209f5fa04801eca73cc30631078bc0fd106"
+  },
+  "drill-2026-12-09-soak-findings/V1-B8040384423C.png": {
+   "row": "drill-2026-12-09-soak-findings#V1",
+   "card_sha256": "0bdf7019f70c72023702a13948f6d815c612bf26c88ee580a42066ae5e775a82"
+  },
+  "drill-2026-12-09-soak-findings/V2-7B87659D7E80.png": {
+   "row": "drill-2026-12-09-soak-findings#V2",
+   "card_sha256": "3b1626ee242bae9b2ebba17e8366852f06f2115621c644d0671680c49c63ec0d"
+  },
+  "drill-2026-12-09-soak-findings/V3-B160D65A54F4.png": {
+   "row": "drill-2026-12-09-soak-findings#V3",
+   "card_sha256": "af46a1950b090beae8cd4a9fda2fa43495f700918e6f17081a501db61c998c68"
+  },
   "drill-2026-12-09-uov-unresolved-a1/A1-1E428D62389C.png": {
    "row": "drill-2026-12-09-uov-unresolved-a1#A1",
    "card_sha256": "f83339b672a89077fd05543ffd0f0e015ac11333180a79ba6ccb832c921aa448"

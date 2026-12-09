@@ -1,0 +1,182 @@
+== soak-findings drill 2026-12-09-0522
+   xrpld xrpld version 0.0.0-dev+8b755ae, sha256 e9f62ece04bfceb9…
+   pq_referee_mempool f52570b1ce254f87…; pq_mempool_check_soakf c91f670b8ad43c75…; pq_batch_pq_key_set 7c4f9a363effc37b…
+== validator tokens: the SDK's uov-validator-token (the mempool drill's keys step)
+     ok    n1: the manifest's two signatures verify
+     ok    n1: the token holds manifest and secret only
+     ok    n1: the token's manifest
+     ok    n1: a family seed
+     ok    n1: the secret is SHA-512Half of the family seed's 16 bytes (as uov_keys.py derived it)
+     ok    n1: its SHA-256 is uov-derive's
+     ok    n1: the signing key is the seed's UOV key
+     ok    n1: entry indexes reported
+     ok    n1: compact JSON, as xrpld's own tokens
+   n1: uov master F2FE675F387D…, UOV signing key F2AC01D9421E…, manifest 93474 bytes, token 166320 characters
+     ok    n2: the manifest's two signatures verify
+     ok    n2: the token holds manifest and secret only
+     ok    n2: the token's manifest
+     ok    n2: a family seed
+     ok    n2: the secret is SHA-512Half of the family seed's 16 bytes (as uov_keys.py derived it)
+     ok    n2: its SHA-256 is uov-derive's
+     ok    n2: the signing key is the seed's UOV key
+     ok    n2: entry indexes reported
+     ok    n2: compact JSON, as xrpld's own tokens
+   n2: ed25519 master EDD04656409F…, UOV signing key F2D886748BEB…, manifest 46841 bytes, token 83416 characters
+     ok    n3: the manifest's two signatures verify
+     ok    n3: the token holds manifest and secret only
+     ok    n3: the token's manifest
+     ok    n3: a family seed
+     ok    n3: the secret is SHA-512Half of the family seed's 16 bytes (as uov_keys.py derived it)
+     ok    n3: its SHA-256 is uov-derive's
+     ok    n3: the signing key is the seed's UOV key
+     ok    n3: entry indexes reported
+     ok    n3: compact JSON, as xrpld's own tokens
+   n3: secp256k1 master 03A56CC9BE6D…, UOV signing key F262BBAB8041…, manifest 46847 bytes, token 83428 characters
+== the network
+   sockets at start (expect only 127.0.0.1):
+     tcp   LISTEN    0      4096                                127.0.0.1:15913                  0.0.0.0:*     users:(("xrpld-main",pid=1713300,fd=21))  
+     tcp   LISTEN    0      4096                                127.0.0.1:15923                  0.0.0.0:*     users:(("xrpld-main",pid=1713300,fd=22))  
+     tcp   LISTEN    0      4096                                127.0.0.1:15933                  0.0.0.0:*     users:(("xrpld-main",pid=1713300,fd=24))  
+     tcp   LISTEN    0      4096                                127.0.0.1:15912                  0.0.0.0:*     users:(("xrpld-main",pid=1713275,fd=21))  
+     tcp   LISTEN    0      4096                                127.0.0.1:15922                  0.0.0.0:*     users:(("xrpld-main",pid=1713275,fd=22))  
+     tcp   LISTEN    0      4096                                127.0.0.1:15932                  0.0.0.0:*     users:(("xrpld-main",pid=1713275,fd=24))  
+     tcp   LISTEN    0      4096                                127.0.0.1:15911                  0.0.0.0:*     users:(("xrpld-main",pid=1713250,fd=21))  
+     tcp   LISTEN    0      4096                                127.0.0.1:15921                  0.0.0.0:*     users:(("xrpld-main",pid=1713250,fd=22))  
+     tcp   LISTEN    0      4096                                127.0.0.1:15931                  0.0.0.0:*     users:(("xrpld-main",pid=1713250,fd=24))  
+   n1: proposing, 2 peers, validated 4 (45s)
+   n2: proposing, 1 peers, validated 4 (1s)
+   n3: proposing, 1 peers, validated 4 (1s)
+== the drill (soak_findings_drill.py run)
+== soak-findings drill: 0.0.0-dev+8b755ae, validated 4, features {'Quantum': True, 'QuantumUOV': True, 'QuantumFalcon': True, 'OnChainManifests': True, 'BatchV1_1': True, 'MPTokensV1': True, 'SingleAssetVault': True, 'LendingProtocol': True, 'LendingProtocolV1_1': True, 'ConfidentialTransfer': True, 'WitnessSeparation': False}
+  ok    the post-quantum amendments, BatchV1_1 and MPTokensV1, SingleAssetVault, LendingProtocol, LendingProtocolV1_1, ConfidentialTransfer enabled
+accounts: {'S': 'rHrSji2vAbtjTsNkcstssfurzwYQZxEasb', 'FA': 'r9osvJqz7vQMJxDEpPN1y31GzT8obBR1Hg', 'DA': 'r3jQmU1E4LLVqytBLpsd6qjusEoapTZFGf', 'UA': 'rJ22RYFsMrLzJNrJ93VP2Ckrusfa7cX5VF'}
+  ok    the engine's checker answered
+  ok    A1: xrpld's ID of the submitted transaction = the SDK's
+  ..    A1    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A2: xrpld's ID of the submitted transaction = the SDK's
+  ..    A2    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A3: xrpld's ID of the submitted transaction = the SDK's
+  ..    A3    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A4: xrpld's ID of the submitted transaction = the SDK's
+  ..    A4    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    A1    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A2    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A3    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A4    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    P1: xrpld's ID of the submitted transaction = the SDK's
+  ok    P1    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    M1: MaximumAmount 1000000 written as its 8 bytes
+  ok    the engine's checker answered
+  ok    M1: xrpld's ID of the submitted transaction = the SDK's
+  ok    M1    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    M2: MaximumAmount 1000000000000000 written as its 8 bytes
+  ok    the engine's checker answered
+  ok    M2: xrpld's ID of the submitted transaction = the SDK's
+  ok    M2    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    M3: MaximumAmount 1000000000000000 written as its 8 bytes
+  ok    the engine's checker answered
+  ok    M3: xrpld's ID of the submitted transaction = the SDK's
+  ok    M3    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    M4: MaximumAmount 1000000 written as its 8 bytes
+  ok    the engine's checker answered
+  ok    M4: xrpld's ID of the submitted transaction = the SDK's
+  ok    M4    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    M5: MaximumAmount 1234567 written as its 8 bytes
+  ok    the engine's checker answered
+  ok    M5: xrpld's ID of the submitted transaction = the SDK's
+  ok    M5    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    M6    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    the engine's checker answered
+  ok    F0: xrpld's ID of the submitted transaction = the SDK's
+  ok    F0    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    F1: IssuerEncryptionKey (Blob 35, header 70 23) is in the blob
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    F2    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] invalidTransaction: Unknown field (type 7, field 35)
+  ok    the engine's checker answered
+  ok    F1: xrpld's ID of the submitted transaction = the SDK's
+  ok    F1    xrpld tesSUCCESS           → tesSUCCESS                 engine Invalid/Invalid [documented: a field the engine's codec does not know (xrpld of AUF does): refused as an xrpld without it refuses it, Unknown field, not as a forged signature] invalidTransaction: Unknown field (type 7, field 35)
+  ok    the engine's checker answered
+  ok    V2: xrpld's ID of the submitted transaction = the SDK's
+  ok    V2    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    V3    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] invalidTransaction: Unknown field (type 2, field 75)
+  ok    the engine's checker answered
+  ok    V1: xrpld's ID of the submitted transaction = the SDK's
+  ok    V1    xrpld tesSUCCESS           → tesSUCCESS                 engine Invalid/Invalid [documented: a field the engine's codec does not know (xrpld of AUF does): refused as an xrpld without it refuses it, Unknown field, not as a forged signature] invalidTransaction: Unknown field (type 2, field 75)
+  ok    a family seed
+  ok    a family seed
+  ok    a family seed
+  ok    B2: the example's account and published key are S's and K's
+  ok    the engine's checker answered
+  ok    B2: xrpld's ID of the submitted transaction = the SDK's
+  ok    B2    xrpld telINSUF_FEE_P       → not in a validated ledger  engine Held/Held [agree] telINSUF_FEE_P: Fee insufficient.
+  ok    B3: the example's account and published key are S's and K's
+  ok    the engine's checker answered
+  ok    B3: xrpld's ID of the submitted transaction = the SDK's
+  ok    B3    xrpld temINVALID_INNER_BATCH → not in a validated ledger  engine Invalid/Invalid [agree] temINVALID_INNER_BATCH: Malformed: Invalid inner batch transaction.
+  ok    B4: the example's account and published key are S's and K's
+  ok    the engine's checker answered
+  ok    B4: xrpld's ID of the submitted transaction = the SDK's
+  ok    B4    xrpld temINVALID_INNER_BATCH → not in a validated ledger  engine Invalid/Invalid [agree] temINVALID_INNER_BATCH: Malformed: Invalid inner batch transaction.
+  ok    B5: the example's account and published key are S's and K's
+  ok    the engine's checker answered
+  ok    B5: xrpld's ID of the submitted transaction = the SDK's
+  ok    B5    xrpld temINVALID_INNER_BATCH → not in a validated ledger  engine Invalid/Invalid [agree] temINVALID_INNER_BATCH: Malformed: Invalid inner batch transaction.
+  ok    B6: the example's account and published key are S's and K's
+  ok    the engine's checker answered
+  ok    B6: xrpld's ID of the submitted transaction = the SDK's
+  ok    B6    xrpld temINVALID_INNER_BATCH → not in a validated ledger  engine Invalid/Invalid [agree] temINVALID_INNER_BATCH: Malformed: Invalid inner batch transaction.
+  ok    B7: the example's account and published key are S's and K's
+  ok    the engine's checker answered
+  ok    B7    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    B1: a 135-byte PQKeySignature
+  ok    B1: the SDK decodes the engine example's Batch and writes back the same bytes, the same ID
+  ok    the engine's checker answered
+  ok    B1: xrpld's ID of the submitted transaction = the SDK's
+  ok    B1    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    B8: xrpld's ID of the submitted transaction = the SDK's
+  ok    B8    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  waiting for ledger 78 (every refused row's LastLedgerSequence passed)
+
+27 rows (25 checked by both), xrpld vs engine: {'agree': 23, 'documented': 2}; as expected 27/27
+  A1     tesSUCCESS             tesSUCCESS                 engine Valid    agree     9261C87F3BAF3809
+  A2     tesSUCCESS             tesSUCCESS                 engine Valid    agree     81A17A5A7A481370
+  A3     tesSUCCESS             tesSUCCESS                 engine Valid    agree     F093428AFFA16E32
+  A4     tesSUCCESS             tesSUCCESS                 engine Valid    agree     0818B75BBF239437
+  P1     tesSUCCESS             tesSUCCESS                 engine Valid    agree     F962E32A0FC5E8B9
+  M1     tesSUCCESS             tesSUCCESS                 engine Valid    agree     47D6399C47C742F7
+  M2     tesSUCCESS             tesSUCCESS                 engine Valid    agree     B4FDE8433A4FBA3A
+  M3     tesSUCCESS             tesSUCCESS                 engine Valid    agree     5F3A54FBC4721AAD
+  M4     tesSUCCESS             tesSUCCESS                 engine Valid    agree     215C32B2ABD60B62
+  M5     tesSUCCESS             tesSUCCESS                 engine Valid    agree     644BF79E9B7759F3
+  M6     invalidTransaction     not in a validated ledger  engine Invalid  agree     1722B9CC78BEF350
+  F0     tesSUCCESS             tesSUCCESS                 engine Valid    agree     D2D20892FCC508A0
+  F2     invalidTransaction     not in a validated ledger  engine Invalid  agree     17DCE8856B267882
+  F1     tesSUCCESS             tesSUCCESS                 engine Invalid  documented 57A85D7470C56120
+  V2     tesSUCCESS             tesSUCCESS                 engine Valid    agree     7B87659D7E80A4AE
+  V3     invalidTransaction     not in a validated ledger  engine Invalid  agree     B160D65A54F4E440
+  V1     tesSUCCESS             tesSUCCESS                 engine Invalid  documented B8040384423CCB5E
+  B2     telINSUF_FEE_P         not in a validated ledger  engine Held     agree     0909AC672F8FDD80
+  B3     temINVALID_INNER_BATCH not in a validated ledger  engine Invalid  agree     9FBB8C5057887146
+  B4     temINVALID_INNER_BATCH not in a validated ledger  engine Invalid  agree     44AC41A8FF41444F
+  B5     temINVALID_INNER_BATCH not in a validated ledger  engine Invalid  agree     BAB8122BA5314D17
+  B6     temINVALID_INNER_BATCH not in a validated ledger  engine Invalid  agree     F515F1E97523790A
+  B7     invalidTransaction     not in a validated ledger  engine Invalid  agree     EF54399B6CFBCCB6
+  B1     tesSUCCESS             tesSUCCESS                 engine Valid    agree     4F83AC951EB915F8
+  B1.1   (inside B1)            tesSUCCESS                 engine None     n/a       7C64EFBEE729057D
+  B1.2   (inside B1)            tesSUCCESS                 engine None     n/a       30929C494978AB88
+  B8     tesSUCCESS             tesSUCCESS                 engine Valid    agree     D78C900CE1D5230E
+   n1: proposing, 2 peers, validated 79
+   n2: proposing, 1 peers, validated 79
+   n3: proposing, 1 peers, validated 79
+== soak-findings rc 0, out ~/pq-work/privnet/soakf-out/2026-12-09-0522
+all xrpld stopped
