@@ -77,7 +77,8 @@ FIELD_NAMES = {
     (7, 2): "MessageKey", (7, 3): "SigningPubKey", (7, 4): "TxnSignature", (7, 6): "Signature", (7, 7): "Domain",
     (7, 12): "MemoType", (7, 13): "MemoData", (7, 14): "MemoFormat", (7, 18): "MasterSignature",
     (7, 51): "PQPublicKeyData", (7, 52): "PQPublicKey", (7, 53): "PQKeySignature", (8, 1): "Account", (8, 2): "Owner",
-    (8, 3): "Destination", (8, 4): "Issuer", (8, 8): "RegularKey", (14, 3): "CreatedNode", (14, 4): "DeletedNode",
+    (8, 3): "Destination", (8, 4): "Issuer", (8, 8): "RegularKey", (8, 27): "Sponsor", (2, 74): "SponsorFlags",
+    (14, 38): "SponsorSignature", (14, 3): "CreatedNode", (14, 4): "DeletedNode",
     (14, 5): "ModifiedNode", (14, 6): "PreviousFields", (14, 7): "FinalFields", (14, 8): "NewFields", (14, 10): "Memo",
     (14, 11): "SignerEntry", (14, 16): "Signer", (14, 34): "RawTransaction", (14, 35): "BatchSigner",
     (14, 40): "Manifest", (15, 3): "Signers", (15, 4): "SignerEntries", (15, 8): "AffectedNodes", (15, 9): "Memos",
@@ -330,6 +331,14 @@ def evidence(row):
             check_decoder(ev["blob"], ev["tx"], row["id"])
         elif ev["blob"]:
             ev["tx"], ev["tx_from"] = decode(ev["blob"]), "decoded from the submitted blob (xrpld refused it; its log echoes the request)"
+    elif src.startswith("referee/sdk-e2e-"):
+        ev["network_id"] = d.get("network_id")
+        t = d["transactions"][int(re.search(r"transactions\[(\d+)\]", ref).group(1))]
+        ev["blob"] = (t.get("blob") or "").upper()
+        if ev["blob"]:
+            ev["tx"], ev["tx_from"] = decode(ev["blob"]), "decoded from the submitted blob, as the test record keeps it"
+        if t.get("meta"):
+            ev["meta"], ev["meta_from"] = t["meta"], "xrpld's `tx` answer (validated), as the test record keeps it"
     elif src.startswith("privnet/drill-transactions-"):
         ev["network_id"] = d.get("network_id")
         m = re.search(r"transactions\[(\d+)\]", ref)

@@ -16,6 +16,10 @@ Sources, found by name, so a new run only needs its record added:
                                           long hex strings kept once, in `hex_blobs`
     referee/falcon-sdk-drill-*.json       the first Falcon submissions, from xrpld's own log of that run
                                           (referee/falcon_sdk_drill_record.py)
+    referee/sdk-e2e-*.json                the SDK's end-to-end tests against a standalone xrpld (the SDK's
+                                          crates/xrpl-sdk/tests/pq_xrpld.rs with XRPL_PQ_RECORD): each submission
+                                          its recording transport saw, the test's note, and the outcome it read
+                                          back with `tx`
     privnet/drill-transactions-*.json     private-network drills (privnet/drill.py), with the matching
                                           privnet/drill-ledgers-*.json for ledger close times; the UOV
                                           network's setup (privnet/uov_onchain.py) and the mempool drill
@@ -108,6 +112,7 @@ FIXED = {1: 2, 2: 4, 3: 8, 4: 16, 5: 32, 9: 12, 10: 4, 11: 8, 16: 1, 17: 20, 20:
 SPK, TXNSIG, PUBKEY, SIGNATURE, PQSIG = (7, 3), (7, 4), (7, 1), (7, 6), (7, 53)
 SIGNERS, BATCHSIGNERS, MANIFEST, TTYPE = (15, 3), (15, 31), (14, 40), (1, 2)
 PQSIG_AN, MANIFEST_AN = (7, 247), (14, 240)   # PQKeySignature and Manifest on AlphaNet's numbers
+SPONSORSIG = (14, 38)   # SponsorSignature (the Sponsor amendment), on the develop numbers
 NUMBERING = [None]   # "AlphaNet" while reading a run on AlphaNet's numbers (its F1 and F2 references are UOV)
 
 
@@ -217,6 +222,8 @@ def describe_keys(fs, tx_type):
     parts = [head + (" + PQKeySignature (" + sig_kind(pqsig) + ")" if pqsig is not None else "")]
     if fs.get(BATCHSIGNERS):
         parts.append("BatchSigners: " + " + ".join(signer_kind(o) for _, o in fs[BATCHSIGNERS]))
+    if fs.get(SPONSORSIG) is not None and NUMBERING[0] != "AlphaNet":
+        parts.append("SponsorSignature: " + signer_kind(fs[SPONSORSIG]))
     if tx_type == "PaymentChannelClaim" and SIGNATURE in fs:
         parts.append("claim signature " + sig_kind(fs[SIGNATURE]))
     if tx_type == "PaymentChannelCreate" and PUBKEY in fs:
@@ -955,6 +962,70 @@ def falcon_sdk_drill_rows(path):
             "label": "the first Falcon submissions: a standalone xrpld of the AlphaNet code, before the referee"}
 
 
+# ---- the SDK's end-to-end tests -----------------------------------------------------------------------------------
+def sdk_e2e_rows(path):
+    """The SDK's end-to-end tests (`pq_xrpld.rs`): one row per submission the tests' transport recorded, in order."""
+    d = load(path)
+    if "hex_blobs" in d:
+        checked["SDK end-to-end: hex blob hashes to its name"] += len(d["hex_blobs"])
+        d["transactions"] = inflate(d["transactions"], d["hex_blobs"])
+    NUMBERING[0] = "AlphaNet" if d.get("numbering") == "AlphaNet" else None
+    src = rel(path)
+    run = os.path.basename(path)[:-len(".json")]
+    build = str(d.get("build_version", "")).split("+")[-1]
+    base = {"network": "standalone referee", "public": "no", "xrpld_build": build,
+            "amendments_on": ", ".join(d.get("amendments_on", [])), "run": run, "source": src}
+    rows = []
+    for n, t in enumerate(d["transactions"]):
+        rid = f"{run}#{t['id']}"
+        h, blob = (t.get("hash") or "").upper(), (t.get("blob") or "").upper()
+        check_hash(h, blob, rid)
+        keys, tx_type = blob_info(blob, t.get("tx_type") or "", rid)
+        validated = t.get("validated")
+        if validated is True:
+            when, src_t = iso(datetime.strptime(t["close_time_iso"], "%Y-%m-%dT%H:%M:%SZ").replace(
+                tzinfo=timezone.utc)), "ledger close (xrpld's `tx` answer)"
+        else:
+            when = iso(datetime.fromtimestamp(int(t["unix_time"]), tz=timezone.utc))
+            src_t = "the test's clock when it submitted"
+        note = [t["note"]] if t.get("note") else []
+        prelim, final = t.get("prelim", ""), t.get("final", "")
+        # The first run's transport kept an RPC error as its message ("RPC error: <code> — <text>"): its code.
+        m = re.match(r"RPC error: (\w+) — ?(.*)$", prelim or "")
+        if m:
+            prelim = m.group(1)
+            note.append("the record keeps this answer as the client's error text (the first run's transport)")
+        # The first run read a refused transaction that xrpld knows from its cache only (`validated: false`, no
+        # ledger index) as "in a ledger not validated": it is in no ledger.
+        if final == "in a ledger not validated" and t.get("ledger_index") is None:
+            final, validated = NOT_IN_LEDGER, False
+            note.append("xrpld's `tx` knew it from its cache only (validated false, no ledger index)")
+        if t.get("tx_status"):
+            note.append(f"tx lookup afterwards (every ledger of the run): {t['tx_status']}")
+        ep, ef = t.get("expected_prelim"), t.get("expected_final")
+        tool = t.get("signing_tool", "")
+        if tx_type == "SetManifest" and t.get("submitted_as") == "submit (tx_blob)":
+            tool = "none on the envelope (our SDK built it: SetManifest::envelope / autofill)"
+        rows.append(dict(base, **{
+            "id": rid, "date_time_utc": when, "time_source": src_t, "step": f"{t.get('test')}/{t.get('step')}",
+            "intent": t.get("intent", ""), "tx_type": tx_type, "submitted_as": t.get("submitted_as", ""),
+            "signing_tool": tool, "key_types": keys, "signer_detail": t.get("signed_by", ""),
+            "hash": h, "hash_source": "the test record (SHA-512Half of the blob)" if h else "",
+            "preliminary_result": prelim, "preliminary_detail": t.get("prelim_detail", ""),
+            "final_result": final,
+            "validated": "yes" if validated is True else ("no" if validated is False else ""),
+            "ledger_index": t.get("ledger_index"),
+            "expected_result": f"{ep} / {ef}" if ep or ef else "",
+            # Judged here from the row as read (the test's own `match` agrees, but for the first run's two forms).
+            "as_expected": ("yes" if ep in ("*", prelim) and final == ef else "no") if ep or ef else "",
+            "source_ref": f"transactions[{n}] ({t['id']})", "note": "; ".join(note)}))
+    starts = [r["date_time_utc"] for r in rows]
+    start = min(starts) if starts else iso(datetime.fromtimestamp(int(d.get("started_unix_time", 0)),
+                                                                  tz=timezone.utc))
+    return {"run": run, "start": start, "rows": rows,
+            "label": d.get("label") or f"the SDK's end-to-end tests ({d.get('numbering')} numbering)"}
+
+
 # ---- private-network drills ---------------------------------------------------------------------------------------
 def ledger_close(ledger_data_hex):
     # header: sequence 4, coins 8, three hashes 96, parent close time 4, close time 4, resolution 1, flags 1
@@ -1074,6 +1145,7 @@ def build():
     runs += [falcon_sdk_drill_rows(p)
              for p in sorted(glob.glob(os.path.join(ROOT, "referee", "falcon-sdk-drill-*.json")))]
     runs += [drill_rows(p) for p in sorted(glob.glob(os.path.join(ROOT, "privnet", "drill-transactions-*.json")))]
+    runs += [sdk_e2e_rows(p) for p in sorted(glob.glob(os.path.join(ROOT, "referee", "sdk-e2e-*.json")))]
     runs.sort(key=lambda r: (r["start"], r["run"]))
     rows, first, first_anywhere = [], {}, {}
     for r in runs:
