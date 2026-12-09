@@ -136,10 +136,13 @@ priced at 1,324 drops (10 + ⌊10 × 1,314 / 10⌋) applied and its key signed a
 
 - **None in the run.** The smoke check of every command the driver adds (and the morning driver's) passed before the
   network started; phase 1 and phase 2 each ran once, all rows as written.
-- **The card renderer does not know rippled 3.5.0's newest fields.** The screenshots of F1 and QF1 show
-  `IssuerEncryptionKey` as `Field7_35`, and `MPTokenIssuance` "touched (no field changed)": the lab's
-  `tx-log/render_cards.py` decodes with its own field table, which predates them. The records hold the blobs; xrpld's
-  metadata is in each record.
+- **The card renderer did not know rippled 3.5.0's newest fields.** The first screenshots of F1 and QF1 showed
+  `IssuerEncryptionKey` as `Field7_35` (and the vault and offer cards a few more by number): the lab's
+  `tx-log/render_cards.py` decodes with its own field table, which predated them. It now names them (the same numbers in
+  xrpld 683bd97, AUF 8b755ae and rippled 3.5.0), and `VoteLockedAmount` under AlphaNet's numbering, base 10 as that
+  build writes it; the 17 affected cards (this run's, the soak-findings drill's and the mainline codec drill's) were
+  shot again. Two cards still show a field by number on purpose: the mainline drill's VL 99 (no rippled field) and QX1's
+  VL 246 (no field in `xrplf/quantum`'s numbering).
 - **The engine's amendment guard spoke** again on each checker's stderr (ConfidentialTransfer and the post-quantum
   amendments "enabled on mainnet, not built by the engine"): the guard's words for a ledger enabling amendments the
   engine does not implement. It changed no verdict.

@@ -92,9 +92,21 @@ FIELD_NAMES = {
     (1, 4): "TransferFee", (3, 24): "MaximumAmount", (3, 25): "OutstandingAmount", (3, 26): "MPTAmount",
     (3, 29): "LockedAmount", (6, 3): "LimitAmount", (6, 4): "TakerPays", (6, 5): "TakerGets",
     (7, 30): "MPTokenMetadata", (16, 5): "AssetScale", (21, 1): "MPTokenIssuanceID",
+    # rippled 3.5.0's fields the codec-switch and soak-findings drills carry (12-09), the same numbers in xrpld 683bd97,
+    # AUF 8b755ae and rippled 3.5.0 (each build's server_definitions): IssuerEncryptionKey (ConfidentialTransfer), the
+    # closed-ended VaultCreate's dates and kind, and what a vault's, a trust line's and an offer's metadata hold.
+    (7, 35): "IssuerEncryptionKey", (2, 75): "SubscriptionDate", (2, 76): "RedemptionDate", (16, 22): "VaultKind",
+    (16, 6): "LEVersion", (16, 20): "WithdrawalPolicy", (21, 2): "ShareMPTID", (5, 16): "BookDirectory",
+    (3, 6): "ExchangeRate", (6, 6): "LowLimit", (6, 7): "HighLimit", (17, 1): "TakerPaysCurrency",
+    (17, 2): "TakerPaysIssuer", (17, 3): "TakerGetsCurrency", (17, 4): "TakerGetsIssuer",
 }
 # The UInt64 fields rippled's JSON writes in base 10 (kSmdBaseTen in sfields.macro); every other UInt64 is hex.
 UINT64_BASE_TEN = {(3, 24), (3, 25), (3, 26), (3, 29), (3, 32)}
+# A numbering's own base-10 UInt64 fields beyond those (see NUMBERINGS): AlphaNet's composed build flags
+# VoteLockedAmount (UInt64 253) kSmdBaseTen (sfields.macro:501 at the alphanet compose f55c277147); the other
+# numberings have no such field.
+NUMBERING_BASE_TEN = {"AlphaNet": {(3, 253)}}
+BASE_TEN = [UINT64_BASE_TEN]   # the set in use for the row being drawn (see use_numbering)
 TX_TYPE_NAMES = {0: "Payment", 1: "EscrowCreate", 2: "EscrowFinish", 3: "AccountSet", 4: "EscrowCancel",
                  5: "SetRegularKey", 7: "OfferCreate", 8: "OfferCancel", 10: "TicketCreate", 12: "SignerListSet",
                  13: "PaymentChannelCreate", 14: "PaymentChannelFund", 15: "PaymentChannelClaim", 16: "CheckCreate",
@@ -113,7 +125,10 @@ RESULT_NAMES = {0: "tesSUCCESS", 139: "tecNO_PERMISSION", 140: "tecNO_ENTRY", 14
 NUMBERINGS = {
     "AlphaNet": ({(5, 239): "ManifestID", (7, 245): "PQPublicKeyData", (7, 246): "PQPublicKey",
                   (7, 247): "PQKeySignature", (14, 240): "Manifest", (16, 247): "PQPublicKeyType",
-                  (17, 254): "PQKeyID"},
+                  (17, 254): "PQKeyID",
+                  # a field of AlphaNet's composed build that AUF does not have (the codec-switch drill's X rows,
+                  # signed with AlphaNet's numbering and refused by AUF as an unknown field)
+                  (3, 253): "VoteLockedAmount"},
                  {242: "PQKeySet", 253: "SetManifest"}),
 }
 NAMES = [FIELD_NAMES, TX_TYPE_NAMES]   # the tables in use for the row being drawn (see use_numbering)
@@ -123,6 +138,7 @@ def use_numbering(numbering):
     extra_fields, extra_types = NUMBERINGS.get(numbering or "", ({}, {}))
     NAMES[0] = {**FIELD_NAMES, **extra_fields}
     NAMES[1] = {**TX_TYPE_NAMES, **extra_types}
+    BASE_TEN[0] = UINT64_BASE_TEN | NUMBERING_BASE_TEN.get(numbering or "", set())
     if hasattr(B, "NUMBERING"):             # build_log.key_kind marks AlphaNet's F1/F2 references as UOV
         B.NUMBERING[0] = numbering
 
@@ -171,7 +187,7 @@ def to_json(key, v):
     if t in (1, 2, 16):
         return int.from_bytes(v, "big")
     if t == 3:
-        return str(int.from_bytes(v, "big")) if key in UINT64_BASE_TEN else format(int.from_bytes(v, "big"), "X")
+        return str(int.from_bytes(v, "big")) if key in BASE_TEN[0] else format(int.from_bytes(v, "big"), "X")
     if t == 6:
         return amount(v)
     if t == 8:
