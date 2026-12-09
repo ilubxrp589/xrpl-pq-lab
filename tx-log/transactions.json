@@ -24679,6 +24679,192 @@
   },
   {
    "n": 796,
+   "id": "drill-2026-12-09-uov-unresolved-a1#A1",
+   "date_time_utc": "2026-12-09T04:30:31Z",
+   "time_source": "ledger close",
+   "network": "private network",
+   "public": "no",
+   "xrpld_build": "8b755ae",
+   "amendments_on": "QuantumUOV, OnChainManifests",
+   "run": "drill-2026-12-09-uov-unresolved-a1",
+   "step": "A1",
+   "intent": "fund n1's master account (uov master) with 100 XRP",
+   "tx_type": "Payment",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "key_types": "secp256k1",
+   "signer_detail": "secp256k1 (genesis; xrpld signs on submit)",
+   "hash": "1E428D62389C05694FF00173B5057A5BB002D8694066F567B5591AD790896FBB",
+   "hash_source": "drill record",
+   "preliminary_result": "tesSUCCESS",
+   "preliminary_detail": "The transaction was applied. Only final in a validated ledger.",
+   "final_result": "tesSUCCESS",
+   "validated": "yes",
+   "ledger_index": 7,
+   "outcome": "applied: tesSUCCESS",
+   "expected_result": "tesSUCCESS / tesSUCCESS",
+   "as_expected": "yes",
+   "source": "privnet/drill-transactions-2026-12-09-uov-unresolved-a1.json",
+   "source_ref": "transactions[0] (A1)",
+   "note": null
+  },
+  {
+   "n": 797,
+   "id": "drill-2026-12-09-uov-unresolved-a1#A2",
+   "date_time_utc": "2026-12-09T04:30:31Z",
+   "time_source": "ledger close",
+   "network": "private network",
+   "public": "no",
+   "xrpld_build": "8b755ae",
+   "amendments_on": "QuantumUOV, OnChainManifests",
+   "run": "drill-2026-12-09-uov-unresolved-a1",
+   "step": "A2",
+   "intent": "fund n2's master account (ed25519 master) with 100 XRP",
+   "tx_type": "Payment",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "key_types": "secp256k1",
+   "signer_detail": "secp256k1 (genesis; xrpld signs on submit)",
+   "hash": "09BC4FB1B97FED3478127D00E725BDF1F2AEE5FF3B38D1AB03B584A698244F8D",
+   "hash_source": "drill record",
+   "preliminary_result": "tesSUCCESS",
+   "preliminary_detail": "The transaction was applied. Only final in a validated ledger.",
+   "final_result": "tesSUCCESS",
+   "validated": "yes",
+   "ledger_index": 7,
+   "outcome": "applied: tesSUCCESS",
+   "expected_result": "tesSUCCESS / tesSUCCESS",
+   "as_expected": "yes",
+   "source": "privnet/drill-transactions-2026-12-09-uov-unresolved-a1.json",
+   "source_ref": "transactions[1] (A2)",
+   "note": null
+  },
+  {
+   "n": 798,
+   "id": "drill-2026-12-09-uov-unresolved-a1#A3",
+   "date_time_utc": "2026-12-09T04:30:31Z",
+   "time_source": "ledger close",
+   "network": "private network",
+   "public": "no",
+   "xrpld_build": "8b755ae",
+   "amendments_on": "QuantumUOV, OnChainManifests",
+   "run": "drill-2026-12-09-uov-unresolved-a1",
+   "step": "A3",
+   "intent": "fund n3's master account (secp256k1 master) with 100 XRP",
+   "tx_type": "Payment",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "key_types": "secp256k1",
+   "signer_detail": "secp256k1 (genesis; xrpld signs on submit)",
+   "hash": "E91C50E4E5065C67807E845D11896EC1DE4F4EE57092E43AAD99599752BC0B4C",
+   "hash_source": "drill record",
+   "preliminary_result": "tesSUCCESS",
+   "preliminary_detail": "The transaction was applied. Only final in a validated ledger.",
+   "final_result": "tesSUCCESS",
+   "validated": "yes",
+   "ledger_index": 7,
+   "outcome": "applied: tesSUCCESS",
+   "expected_result": "tesSUCCESS / tesSUCCESS",
+   "as_expected": "yes",
+   "source": "privnet/drill-transactions-2026-12-09-uov-unresolved-a1.json",
+   "source_ref": "transactions[2] (A3)",
+   "note": null
+  },
+  {
+   "n": 799,
+   "id": "drill-2026-12-09-uov-unresolved-a1#B1",
+   "date_time_utc": "2026-12-09T04:30:32Z",
+   "time_source": "ledger close",
+   "network": "private network",
+   "public": "no",
+   "xrpld_build": "8b755ae",
+   "amendments_on": "QuantumUOV, OnChainManifests",
+   "run": "drill-2026-12-09-uov-unresolved-a1",
+   "step": "B1",
+   "intent": "put n1's manifest (uov master + UOV signing key, 93474 bytes) on the ledger",
+   "tx_type": "SetManifest",
+   "submitted_as": "submit {manifest}",
+   "signing_tool": "none on the envelope (xrpld builds SetManifest)",
+   "key_types": "none (SetManifest envelope); manifest: UOV key form (46,593 bytes) master + UOV key form (46,593 bytes) signing key",
+   "signer_detail": "none (SetManifest envelope; the manifest's master and UOV signing keys sign it)",
+   "hash": "31FCF9E1D1FF74235AC010822FCE80E878527F02709CF74367DAE20249EAC4E1",
+   "hash_source": "drill record",
+   "preliminary_result": "tesSUCCESS",
+   "preliminary_detail": "The transaction was applied. Only final in a validated ledger.",
+   "final_result": "tesSUCCESS",
+   "validated": "yes",
+   "ledger_index": 8,
+   "outcome": "applied: tesSUCCESS",
+   "expected_result": "tesSUCCESS / tesSUCCESS",
+   "as_expected": "yes",
+   "source": "privnet/drill-transactions-2026-12-09-uov-unresolved-a1.json",
+   "source_ref": "transactions[3] (B1)",
+   "note": "fee 9348400 drops (base × (100 + 10 × 93474))"
+  },
+  {
+   "n": 800,
+   "id": "drill-2026-12-09-uov-unresolved-a1#B2",
+   "date_time_utc": "2026-12-09T04:30:32Z",
+   "time_source": "ledger close",
+   "network": "private network",
+   "public": "no",
+   "xrpld_build": "8b755ae",
+   "amendments_on": "QuantumUOV, OnChainManifests",
+   "run": "drill-2026-12-09-uov-unresolved-a1",
+   "step": "B2",
+   "intent": "put n2's manifest (ed25519 master + UOV signing key, 46841 bytes) on the ledger",
+   "tx_type": "SetManifest",
+   "submitted_as": "submit {manifest}",
+   "signing_tool": "none on the envelope (xrpld builds SetManifest)",
+   "key_types": "none (SetManifest envelope); manifest: ed25519 master + UOV key form (46,593 bytes) signing key",
+   "signer_detail": "none (SetManifest envelope; the manifest's master and UOV signing keys sign it)",
+   "hash": "891E5E701378B8421A3C2B566C7E93EAB2FA5C9AE2668775306DCFD4EFF83B4B",
+   "hash_source": "drill record",
+   "preliminary_result": "tesSUCCESS",
+   "preliminary_detail": "The transaction was applied. Only final in a validated ledger.",
+   "final_result": "tesSUCCESS",
+   "validated": "yes",
+   "ledger_index": 8,
+   "outcome": "applied: tesSUCCESS",
+   "expected_result": "tesSUCCESS / tesSUCCESS",
+   "as_expected": "yes",
+   "source": "privnet/drill-transactions-2026-12-09-uov-unresolved-a1.json",
+   "source_ref": "transactions[4] (B2)",
+   "note": "fee 4685100 drops (base × (100 + 10 × 46841))"
+  },
+  {
+   "n": 801,
+   "id": "drill-2026-12-09-uov-unresolved-a1#B3",
+   "date_time_utc": "2026-12-09T04:30:32Z",
+   "time_source": "ledger close",
+   "network": "private network",
+   "public": "no",
+   "xrpld_build": "8b755ae",
+   "amendments_on": "QuantumUOV, OnChainManifests",
+   "run": "drill-2026-12-09-uov-unresolved-a1",
+   "step": "B3",
+   "intent": "put n3's manifest (secp256k1 master + UOV signing key, 46847 bytes) on the ledger",
+   "tx_type": "SetManifest",
+   "submitted_as": "submit {manifest}",
+   "signing_tool": "none on the envelope (xrpld builds SetManifest)",
+   "key_types": "none (SetManifest envelope); manifest: secp256k1 master + UOV key form (46,593 bytes) signing key",
+   "signer_detail": "none (SetManifest envelope; the manifest's master and UOV signing keys sign it)",
+   "hash": "E38B7D69D3149AB1318620BB299CA75163C8532E2289F8CC4ECCE609194A2F24",
+   "hash_source": "drill record",
+   "preliminary_result": "tesSUCCESS",
+   "preliminary_detail": "The transaction was applied. Only final in a validated ledger.",
+   "final_result": "tesSUCCESS",
+   "validated": "yes",
+   "ledger_index": 8,
+   "outcome": "applied: tesSUCCESS",
+   "expected_result": "tesSUCCESS / tesSUCCESS",
+   "as_expected": "yes",
+   "source": "privnet/drill-transactions-2026-12-09-uov-unresolved-a1.json",
+   "source_ref": "transactions[5] (B3)",
+   "note": "fee 4685700 drops (base × (100 + 10 × 46847))"
+  },
+  {
+   "n": 802,
    "id": "referee-sdk-ab28517-2026-12-08#a.1",
    "date_time_utc": "2026-12-09T04:32:25Z",
    "time_source": "end of run (transcript written)",
@@ -24709,7 +24895,7 @@
    "note": null
   },
   {
-   "n": 797,
+   "n": 803,
    "id": "referee-sdk-ab28517-2026-12-08#b.1",
    "date_time_utc": "2026-12-09T04:32:25Z",
    "time_source": "end of run (transcript written)",
@@ -24740,7 +24926,7 @@
    "note": null
   },
   {
-   "n": 798,
+   "n": 804,
    "id": "referee-sdk-ab28517-2026-12-08#c.1",
    "date_time_utc": "2026-12-09T04:32:25Z",
    "time_source": "end of run (transcript written)",
@@ -24771,7 +24957,7 @@
    "note": "forgery: referee.py flipped one byte of its TxnSignature (byte 1000) of the blob our SDK signed (log[41]); the account's Sequence and balance were unchanged after the next ledger closed"
   },
   {
-   "n": 799,
+   "n": 805,
    "id": "referee-sdk-ab28517-2026-12-08#c.2",
    "date_time_utc": "2026-12-09T04:32:25Z",
    "time_source": "end of run (transcript written)",
@@ -24802,7 +24988,7 @@
    "note": null
   },
   {
-   "n": 800,
+   "n": 806,
    "id": "referee-sdk-ab28517-2026-12-08#d.1",
    "date_time_utc": "2026-12-09T04:32:25Z",
    "time_source": "end of run (transcript written)",
@@ -24833,7 +25019,7 @@
    "note": null
   },
   {
-   "n": 801,
+   "n": 807,
    "id": "referee-sdk-ab28517-2026-12-08#d.2",
    "date_time_utc": "2026-12-09T04:32:25Z",
    "time_source": "end of run (transcript written)",
@@ -24864,7 +25050,7 @@
    "note": null
   },
   {
-   "n": 802,
+   "n": 808,
    "id": "referee-sdk-ab28517-2026-12-08#e.1",
    "date_time_utc": "2026-12-09T04:32:25Z",
    "time_source": "end of run (transcript written)",
@@ -24895,7 +25081,7 @@
    "note": null
   },
   {
-   "n": 803,
+   "n": 809,
    "id": "referee-sdk-ab28517-2026-12-08#e.2",
    "date_time_utc": "2026-12-09T04:32:25Z",
    "time_source": "end of run (transcript written)",
@@ -24926,7 +25112,7 @@
    "note": null
   },
   {
-   "n": 804,
+   "n": 810,
    "id": "referee-sdk-ab28517-2026-12-08#e.3",
    "date_time_utc": "2026-12-09T04:32:25Z",
    "time_source": "end of run (transcript written)",
@@ -24957,7 +25143,7 @@
    "note": null
   },
   {
-   "n": 805,
+   "n": 811,
    "id": "referee-xrpljs-ab28517-2026-12-08#a.1",
    "date_time_utc": "2026-12-09T04:32:32Z",
    "time_source": "end of run (transcript written)",
@@ -24988,7 +25174,7 @@
    "note": null
   },
   {
-   "n": 806,
+   "n": 812,
    "id": "referee-xrpljs-ab28517-2026-12-08#b.1",
    "date_time_utc": "2026-12-09T04:32:32Z",
    "time_source": "end of run (transcript written)",
@@ -25019,7 +25205,7 @@
    "note": null
   },
   {
-   "n": 807,
+   "n": 813,
    "id": "referee-xrpljs-ab28517-2026-12-08#c.1",
    "date_time_utc": "2026-12-09T04:32:32Z",
    "time_source": "end of run (transcript written)",
@@ -25050,7 +25236,7 @@
    "note": "forgery: referee.py flipped one byte of its TxnSignature (byte 1000) of the blob xrpl.js signed (log[41]); the account's Sequence and balance were unchanged after the next ledger closed"
   },
   {
-   "n": 808,
+   "n": 814,
    "id": "referee-xrpljs-ab28517-2026-12-08#c.2",
    "date_time_utc": "2026-12-09T04:32:32Z",
    "time_source": "end of run (transcript written)",
@@ -25081,7 +25267,7 @@
    "note": null
   },
   {
-   "n": 809,
+   "n": 815,
    "id": "referee-xrpljs-ab28517-2026-12-08#d.1",
    "date_time_utc": "2026-12-09T04:32:32Z",
    "time_source": "end of run (transcript written)",
@@ -25112,7 +25298,7 @@
    "note": null
   },
   {
-   "n": 810,
+   "n": 816,
    "id": "referee-xrpljs-ab28517-2026-12-08#d.2",
    "date_time_utc": "2026-12-09T04:32:32Z",
    "time_source": "end of run (transcript written)",
@@ -25143,7 +25329,7 @@
    "note": null
   },
   {
-   "n": 811,
+   "n": 817,
    "id": "referee-xrpljs-ab28517-2026-12-08#e.1",
    "date_time_utc": "2026-12-09T04:32:32Z",
    "time_source": "end of run (transcript written)",
@@ -25174,7 +25360,7 @@
    "note": null
   },
   {
-   "n": 812,
+   "n": 818,
    "id": "referee-xrpljs-ab28517-2026-12-08#e.2",
    "date_time_utc": "2026-12-09T04:32:32Z",
    "time_source": "end of run (transcript written)",
@@ -25205,7 +25391,7 @@
    "note": null
   },
   {
-   "n": 813,
+   "n": 819,
    "id": "referee-xrpljs-ab28517-2026-12-08#e.3",
    "date_time_utc": "2026-12-09T04:32:32Z",
    "time_source": "end of run (transcript written)",
@@ -25236,7 +25422,7 @@
    "note": null
   },
   {
-   "n": 814,
+   "n": 820,
    "id": "referee-sdk-x-ab28517-2026-12-08#a.1",
    "date_time_utc": "2026-12-09T04:32:38Z",
    "time_source": "end of run (transcript written)",
@@ -25267,7 +25453,7 @@
    "note": null
   },
   {
-   "n": 815,
+   "n": 821,
    "id": "referee-sdk-x-ab28517-2026-12-08#b.1",
    "date_time_utc": "2026-12-09T04:32:38Z",
    "time_source": "end of run (transcript written)",
@@ -25298,7 +25484,7 @@
    "note": null
   },
   {
-   "n": 816,
+   "n": 822,
    "id": "referee-sdk-x-ab28517-2026-12-08#c.1",
    "date_time_utc": "2026-12-09T04:32:38Z",
    "time_source": "end of run (transcript written)",
@@ -25329,7 +25515,7 @@
    "note": "forgery: referee.py flipped one byte of its TxnSignature (byte 1000) of the blob our SDK signed (log[41]); the account's Sequence and balance were unchanged after the next ledger closed"
   },
   {
-   "n": 817,
+   "n": 823,
    "id": "referee-sdk-x-ab28517-2026-12-08#c.2",
    "date_time_utc": "2026-12-09T04:32:38Z",
    "time_source": "end of run (transcript written)",
@@ -25360,7 +25546,7 @@
    "note": null
   },
   {
-   "n": 818,
+   "n": 824,
    "id": "referee-sdk-x-ab28517-2026-12-08#d.1",
    "date_time_utc": "2026-12-09T04:32:38Z",
    "time_source": "end of run (transcript written)",
@@ -25391,7 +25577,7 @@
    "note": null
   },
   {
-   "n": 819,
+   "n": 825,
    "id": "referee-sdk-x-ab28517-2026-12-08#d.2",
    "date_time_utc": "2026-12-09T04:32:38Z",
    "time_source": "end of run (transcript written)",
@@ -25422,7 +25608,7 @@
    "note": null
   },
   {
-   "n": 820,
+   "n": 826,
    "id": "referee-sdk-x-ab28517-2026-12-08#e.1",
    "date_time_utc": "2026-12-09T04:32:38Z",
    "time_source": "end of run (transcript written)",
@@ -25453,7 +25639,7 @@
    "note": null
   },
   {
-   "n": 821,
+   "n": 827,
    "id": "referee-sdk-x-ab28517-2026-12-08#e.2",
    "date_time_utc": "2026-12-09T04:32:38Z",
    "time_source": "end of run (transcript written)",
@@ -25484,7 +25670,7 @@
    "note": null
   },
   {
-   "n": 822,
+   "n": 828,
    "id": "referee-sdk-x-ab28517-2026-12-08#e.3",
    "date_time_utc": "2026-12-09T04:32:38Z",
    "time_source": "end of run (transcript written)",
@@ -25515,7 +25701,7 @@
    "note": null
   },
   {
-   "n": 823,
+   "n": 829,
    "id": "referee-sdk-x-ab28517-2026-12-08#x.1",
    "date_time_utc": "2026-12-09T04:32:38Z",
    "time_source": "end of run (transcript written)",
@@ -25546,7 +25732,7 @@
    "note": null
   },
   {
-   "n": 824,
+   "n": 830,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#a.1",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25577,7 +25763,7 @@
    "note": null
   },
   {
-   "n": 825,
+   "n": 831,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#b.1",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25608,7 +25794,7 @@
    "note": null
   },
   {
-   "n": 826,
+   "n": 832,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#c.1",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25639,7 +25825,7 @@
    "note": "forgery: referee.py flipped one byte of its TxnSignature (byte 1000) of the blob our SDK signed (log[41]); check j read every ledger of the run: this transaction is in none of them"
   },
   {
-   "n": 827,
+   "n": 833,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#c.2",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25670,7 +25856,7 @@
    "note": null
   },
   {
-   "n": 828,
+   "n": 834,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#d.1",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25701,7 +25887,7 @@
    "note": null
   },
   {
-   "n": 829,
+   "n": 835,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#d.2",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25732,7 +25918,7 @@
    "note": null
   },
   {
-   "n": 830,
+   "n": 836,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#e.1",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25763,7 +25949,7 @@
    "note": null
   },
   {
-   "n": 831,
+   "n": 837,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#e.2",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25794,7 +25980,7 @@
    "note": null
   },
   {
-   "n": 832,
+   "n": 838,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#e.3",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25825,7 +26011,7 @@
    "note": null
   },
   {
-   "n": 833,
+   "n": 839,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#f.1",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25856,7 +26042,7 @@
    "note": "check j read every ledger of the run: this transaction is in none of them"
   },
   {
-   "n": 834,
+   "n": 840,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#f.2",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25887,7 +26073,7 @@
    "note": null
   },
   {
-   "n": 835,
+   "n": 841,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#f.3",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25918,7 +26104,7 @@
    "note": null
   },
   {
-   "n": 836,
+   "n": 842,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#f.4",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25949,7 +26135,7 @@
    "note": null
   },
   {
-   "n": 837,
+   "n": 843,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#g.1",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -25980,7 +26166,7 @@
    "note": null
   },
   {
-   "n": 838,
+   "n": 844,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#g.2",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -26011,7 +26197,7 @@
    "note": null
   },
   {
-   "n": 839,
+   "n": 845,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#g.3",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -26042,7 +26228,7 @@
    "note": null
   },
   {
-   "n": 840,
+   "n": 846,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#g.4",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -26073,7 +26259,7 @@
    "note": null
   },
   {
-   "n": 841,
+   "n": 847,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#h.1",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -26104,7 +26290,7 @@
    "note": "forgery: referee.py flipped one byte of its TxnSignature (byte 1000) of the blob our SDK signed (log[235]); check j read every ledger of the run: this transaction is in none of them"
   },
   {
-   "n": 842,
+   "n": 848,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#h.2",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -26135,7 +26321,7 @@
    "note": "forgery: referee.py flipped one byte of its PQKeySignature (byte 1000) of the blob our SDK signed (log[247]); check j read every ledger of the run: this transaction is in none of them; no record names this blob's ID; the blob itself is in the source"
   },
   {
-   "n": 843,
+   "n": 849,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#h.3",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -26166,7 +26352,7 @@
    "note": null
   },
   {
-   "n": 844,
+   "n": 850,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#h.4",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -26197,7 +26383,7 @@
    "note": "check j read every ledger of the run: this transaction is in none of them"
   },
   {
-   "n": 845,
+   "n": 851,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#i.1",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -26228,7 +26414,7 @@
    "note": null
   },
   {
-   "n": 846,
+   "n": 852,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#i.2",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -26259,7 +26445,7 @@
    "note": null
   },
   {
-   "n": 847,
+   "n": 853,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#i.3",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -26290,7 +26476,7 @@
    "note": "check j read every ledger of the run: this transaction is in none of them"
   },
   {
-   "n": 848,
+   "n": 854,
    "id": "referee-sdk-new-ab28517-quantum-2026-12-08#k.1",
    "date_time_utc": "2026-12-09T04:32:42Z",
    "time_source": "end of run (transcript written)",
@@ -26321,7 +26507,7 @@
    "note": "refused before xrpld built a transaction, so there is no ID"
   },
   {
-   "n": 849,
+   "n": 855,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#a.1",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26352,7 +26538,7 @@
    "note": null
   },
   {
-   "n": 850,
+   "n": 856,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#b.1",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26383,7 +26569,7 @@
    "note": null
   },
   {
-   "n": 851,
+   "n": 857,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#c.1",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26414,7 +26600,7 @@
    "note": "forgery: referee.py flipped one byte of its TxnSignature (byte 1000) of the blob our SDK signed (log[41]); check j read every ledger of the run: this transaction is in none of them"
   },
   {
-   "n": 852,
+   "n": 858,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#c.2",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26445,7 +26631,7 @@
    "note": null
   },
   {
-   "n": 853,
+   "n": 859,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#d.1",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26476,7 +26662,7 @@
    "note": null
   },
   {
-   "n": 854,
+   "n": 860,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#d.2",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26507,7 +26693,7 @@
    "note": null
   },
   {
-   "n": 855,
+   "n": 861,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#e.1",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26538,7 +26724,7 @@
    "note": null
   },
   {
-   "n": 856,
+   "n": 862,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#e.2",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26569,7 +26755,7 @@
    "note": null
   },
   {
-   "n": 857,
+   "n": 863,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#e.3",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26600,7 +26786,7 @@
    "note": null
   },
   {
-   "n": 858,
+   "n": 864,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#f.1",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26631,7 +26817,7 @@
    "note": "check j read every ledger of the run: this transaction is in none of them"
   },
   {
-   "n": 859,
+   "n": 865,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#f.2",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26662,7 +26848,7 @@
    "note": null
   },
   {
-   "n": 860,
+   "n": 866,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#f.3",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26693,7 +26879,7 @@
    "note": null
   },
   {
-   "n": 861,
+   "n": 867,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#f.4",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26724,7 +26910,7 @@
    "note": null
   },
   {
-   "n": 862,
+   "n": 868,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#g.1",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26755,7 +26941,7 @@
    "note": null
   },
   {
-   "n": 863,
+   "n": 869,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#g.2",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26786,7 +26972,7 @@
    "note": null
   },
   {
-   "n": 864,
+   "n": 870,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#g.3",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26817,7 +27003,7 @@
    "note": null
   },
   {
-   "n": 865,
+   "n": 871,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#g.4",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26848,7 +27034,7 @@
    "note": null
   },
   {
-   "n": 866,
+   "n": 872,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#h.1",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26879,7 +27065,7 @@
    "note": "forgery: referee.py flipped one byte of its TxnSignature (byte 1000) of the blob our SDK signed (log[235]); check j read every ledger of the run: this transaction is in none of them"
   },
   {
-   "n": 867,
+   "n": 873,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#h.2",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26910,7 +27096,7 @@
    "note": "forgery: referee.py flipped one byte of its PQKeySignature (byte 1000) of the blob our SDK signed (log[247]); check j read every ledger of the run: this transaction is in none of them; no record names this blob's ID; the blob itself is in the source"
   },
   {
-   "n": 868,
+   "n": 874,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#h.3",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26941,7 +27127,7 @@
    "note": null
   },
   {
-   "n": 869,
+   "n": 875,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#h.4",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -26972,7 +27158,7 @@
    "note": "check j read every ledger of the run: this transaction is in none of them"
   },
   {
-   "n": 870,
+   "n": 876,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#i.1",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -27003,7 +27189,7 @@
    "note": null
   },
   {
-   "n": 871,
+   "n": 877,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#i.2",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -27034,7 +27220,7 @@
    "note": null
   },
   {
-   "n": 872,
+   "n": 878,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#i.3",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -27065,7 +27251,7 @@
    "note": "check j read every ledger of the run: this transaction is in none of them"
   },
   {
-   "n": 873,
+   "n": 879,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#k.1",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -27096,7 +27282,7 @@
    "note": null
   },
   {
-   "n": 874,
+   "n": 880,
    "id": "referee-sdk-new-ab28517-features-2026-12-08#k.2",
    "date_time_utc": "2026-12-09T04:32:47Z",
    "time_source": "end of run (transcript written)",
@@ -27127,7 +27313,7 @@
    "note": null
   },
   {
-   "n": 875,
+   "n": 881,
    "id": "referee-sdk-x-ab28517-features-2026-12-08#a.1",
    "date_time_utc": "2026-12-09T04:32:52Z",
    "time_source": "end of run (transcript written)",
@@ -27158,7 +27344,7 @@
    "note": null
   },
   {
-   "n": 876,
+   "n": 882,
    "id": "referee-sdk-x-ab28517-features-2026-12-08#b.1",
    "date_time_utc": "2026-12-09T04:32:52Z",
    "time_source": "end of run (transcript written)",
@@ -27189,7 +27375,7 @@
    "note": null
   },
   {
-   "n": 877,
+   "n": 883,
    "id": "referee-sdk-x-ab28517-features-2026-12-08#c.1",
    "date_time_utc": "2026-12-09T04:32:52Z",
    "time_source": "end of run (transcript written)",
@@ -27220,7 +27406,7 @@
    "note": "forgery: referee.py flipped one byte of its TxnSignature (byte 1000) of the blob our SDK signed (log[41]); the account's Sequence and balance were unchanged after the next ledger closed"
   },
   {
-   "n": 878,
+   "n": 884,
    "id": "referee-sdk-x-ab28517-features-2026-12-08#c.2",
    "date_time_utc": "2026-12-09T04:32:52Z",
    "time_source": "end of run (transcript written)",
@@ -27251,7 +27437,7 @@
    "note": null
   },
   {
-   "n": 879,
+   "n": 885,
    "id": "referee-sdk-x-ab28517-features-2026-12-08#d.1",
    "date_time_utc": "2026-12-09T04:32:52Z",
    "time_source": "end of run (transcript written)",
@@ -27282,7 +27468,7 @@
    "note": null
   },
   {
-   "n": 880,
+   "n": 886,
    "id": "referee-sdk-x-ab28517-features-2026-12-08#d.2",
    "date_time_utc": "2026-12-09T04:32:52Z",
    "time_source": "end of run (transcript written)",
@@ -27313,7 +27499,7 @@
    "note": null
   },
   {
-   "n": 881,
+   "n": 887,
    "id": "referee-sdk-x-ab28517-features-2026-12-08#e.1",
    "date_time_utc": "2026-12-09T04:32:52Z",
    "time_source": "end of run (transcript written)",
@@ -27344,7 +27530,7 @@
    "note": null
   },
   {
-   "n": 882,
+   "n": 888,
    "id": "referee-sdk-x-ab28517-features-2026-12-08#e.2",
    "date_time_utc": "2026-12-09T04:32:52Z",
    "time_source": "end of run (transcript written)",
@@ -27375,7 +27561,7 @@
    "note": null
   },
   {
-   "n": 883,
+   "n": 889,
    "id": "referee-sdk-x-ab28517-features-2026-12-08#e.3",
    "date_time_utc": "2026-12-09T04:32:52Z",
    "time_source": "end of run (transcript written)",
@@ -27406,7 +27592,7 @@
    "note": null
   },
   {
-   "n": 884,
+   "n": 890,
    "id": "referee-sdk-x-ab28517-features-2026-12-08#x.1",
    "date_time_utc": "2026-12-09T04:32:52Z",
    "time_source": "end of run (transcript written)",
@@ -27437,7 +27623,7 @@
    "note": null
   },
   {
-   "n": 885,
+   "n": 891,
    "id": "referee-xrpljs-ab28517-features-2026-12-08#a.1",
    "date_time_utc": "2026-12-09T04:32:58Z",
    "time_source": "end of run (transcript written)",
@@ -27468,7 +27654,7 @@
    "note": null
   },
   {
-   "n": 886,
+   "n": 892,
    "id": "referee-xrpljs-ab28517-features-2026-12-08#b.1",
    "date_time_utc": "2026-12-09T04:32:58Z",
    "time_source": "end of run (transcript written)",
@@ -27499,7 +27685,7 @@
    "note": null
   },
   {
-   "n": 887,
+   "n": 893,
    "id": "referee-xrpljs-ab28517-features-2026-12-08#c.1",
    "date_time_utc": "2026-12-09T04:32:58Z",
    "time_source": "end of run (transcript written)",
@@ -27530,7 +27716,7 @@
    "note": "forgery: referee.py flipped one byte of its TxnSignature (byte 1000) of the blob xrpl.js signed (log[41]); the account's Sequence and balance were unchanged after the next ledger closed"
   },
   {
-   "n": 888,
+   "n": 894,
    "id": "referee-xrpljs-ab28517-features-2026-12-08#c.2",
    "date_time_utc": "2026-12-09T04:32:58Z",
    "time_source": "end of run (transcript written)",
@@ -27561,7 +27747,7 @@
    "note": null
   },
   {
-   "n": 889,
+   "n": 895,
    "id": "referee-xrpljs-ab28517-features-2026-12-08#d.1",
    "date_time_utc": "2026-12-09T04:32:58Z",
    "time_source": "end of run (transcript written)",
@@ -27592,7 +27778,7 @@
    "note": null
   },
   {
-   "n": 890,
+   "n": 896,
    "id": "referee-xrpljs-ab28517-features-2026-12-08#d.2",
    "date_time_utc": "2026-12-09T04:32:58Z",
    "time_source": "end of run (transcript written)",
@@ -27623,7 +27809,7 @@
    "note": null
   },
   {
-   "n": 891,
+   "n": 897,
    "id": "referee-xrpljs-ab28517-features-2026-12-08#e.1",
    "date_time_utc": "2026-12-09T04:32:58Z",
    "time_source": "end of run (transcript written)",
@@ -27654,7 +27840,7 @@
    "note": null
   },
   {
-   "n": 892,
+   "n": 898,
    "id": "referee-xrpljs-ab28517-features-2026-12-08#e.2",
    "date_time_utc": "2026-12-09T04:32:58Z",
    "time_source": "end of run (transcript written)",
@@ -27685,7 +27871,7 @@
    "note": null
   },
   {
-   "n": 893,
+   "n": 899,
    "id": "referee-xrpljs-ab28517-features-2026-12-08#e.3",
    "date_time_utc": "2026-12-09T04:32:58Z",
    "time_source": "end of run (transcript written)",
@@ -27714,6 +27900,192 @@
    "source": "referee/transcript-xrpljs-ab28517-features-2026-12-08.json",
    "source_ref": "check e, log[111]",
    "note": null
+  },
+  {
+   "n": 900,
+   "id": "drill-2026-12-09-uov-unresolved#A1",
+   "date_time_utc": "2026-12-09T04:34:11Z",
+   "time_source": "ledger close",
+   "network": "private network",
+   "public": "no",
+   "xrpld_build": "8b755ae",
+   "amendments_on": "QuantumUOV, OnChainManifests",
+   "run": "drill-2026-12-09-uov-unresolved",
+   "step": "A1",
+   "intent": "fund n1's master account (uov master) with 100 XRP",
+   "tx_type": "Payment",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "key_types": "secp256k1",
+   "signer_detail": "secp256k1 (genesis; xrpld signs on submit)",
+   "hash": "1E428D62389C05694FF00173B5057A5BB002D8694066F567B5591AD790896FBB",
+   "hash_source": "drill record",
+   "preliminary_result": "tesSUCCESS",
+   "preliminary_detail": "The transaction was applied. Only final in a validated ledger.",
+   "final_result": "tesSUCCESS",
+   "validated": "yes",
+   "ledger_index": 7,
+   "outcome": "applied: tesSUCCESS",
+   "expected_result": "tesSUCCESS / tesSUCCESS",
+   "as_expected": "yes",
+   "source": "privnet/drill-transactions-2026-12-09-uov-unresolved.json",
+   "source_ref": "transactions[0] (A1)",
+   "note": null
+  },
+  {
+   "n": 901,
+   "id": "drill-2026-12-09-uov-unresolved#A2",
+   "date_time_utc": "2026-12-09T04:34:11Z",
+   "time_source": "ledger close",
+   "network": "private network",
+   "public": "no",
+   "xrpld_build": "8b755ae",
+   "amendments_on": "QuantumUOV, OnChainManifests",
+   "run": "drill-2026-12-09-uov-unresolved",
+   "step": "A2",
+   "intent": "fund n2's master account (ed25519 master) with 100 XRP",
+   "tx_type": "Payment",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "key_types": "secp256k1",
+   "signer_detail": "secp256k1 (genesis; xrpld signs on submit)",
+   "hash": "09BC4FB1B97FED3478127D00E725BDF1F2AEE5FF3B38D1AB03B584A698244F8D",
+   "hash_source": "drill record",
+   "preliminary_result": "tesSUCCESS",
+   "preliminary_detail": "The transaction was applied. Only final in a validated ledger.",
+   "final_result": "tesSUCCESS",
+   "validated": "yes",
+   "ledger_index": 7,
+   "outcome": "applied: tesSUCCESS",
+   "expected_result": "tesSUCCESS / tesSUCCESS",
+   "as_expected": "yes",
+   "source": "privnet/drill-transactions-2026-12-09-uov-unresolved.json",
+   "source_ref": "transactions[1] (A2)",
+   "note": null
+  },
+  {
+   "n": 902,
+   "id": "drill-2026-12-09-uov-unresolved#A3",
+   "date_time_utc": "2026-12-09T04:34:11Z",
+   "time_source": "ledger close",
+   "network": "private network",
+   "public": "no",
+   "xrpld_build": "8b755ae",
+   "amendments_on": "QuantumUOV, OnChainManifests",
+   "run": "drill-2026-12-09-uov-unresolved",
+   "step": "A3",
+   "intent": "fund n3's master account (secp256k1 master) with 100 XRP",
+   "tx_type": "Payment",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "key_types": "secp256k1",
+   "signer_detail": "secp256k1 (genesis; xrpld signs on submit)",
+   "hash": "E91C50E4E5065C67807E845D11896EC1DE4F4EE57092E43AAD99599752BC0B4C",
+   "hash_source": "drill record",
+   "preliminary_result": "tesSUCCESS",
+   "preliminary_detail": "The transaction was applied. Only final in a validated ledger.",
+   "final_result": "tesSUCCESS",
+   "validated": "yes",
+   "ledger_index": 7,
+   "outcome": "applied: tesSUCCESS",
+   "expected_result": "tesSUCCESS / tesSUCCESS",
+   "as_expected": "yes",
+   "source": "privnet/drill-transactions-2026-12-09-uov-unresolved.json",
+   "source_ref": "transactions[2] (A3)",
+   "note": null
+  },
+  {
+   "n": 903,
+   "id": "drill-2026-12-09-uov-unresolved#B1",
+   "date_time_utc": "2026-12-09T04:34:12Z",
+   "time_source": "ledger close",
+   "network": "private network",
+   "public": "no",
+   "xrpld_build": "8b755ae",
+   "amendments_on": "QuantumUOV, OnChainManifests",
+   "run": "drill-2026-12-09-uov-unresolved",
+   "step": "B1",
+   "intent": "put n1's manifest (uov master + UOV signing key, 93474 bytes) on the ledger",
+   "tx_type": "SetManifest",
+   "submitted_as": "submit {manifest}",
+   "signing_tool": "none on the envelope (xrpld builds SetManifest)",
+   "key_types": "none (SetManifest envelope); manifest: UOV key form (46,593 bytes) master + UOV key form (46,593 bytes) signing key",
+   "signer_detail": "none (SetManifest envelope; the manifest's master and UOV signing keys sign it)",
+   "hash": "31FCF9E1D1FF74235AC010822FCE80E878527F02709CF74367DAE20249EAC4E1",
+   "hash_source": "drill record",
+   "preliminary_result": "tesSUCCESS",
+   "preliminary_detail": "The transaction was applied. Only final in a validated ledger.",
+   "final_result": "tesSUCCESS",
+   "validated": "yes",
+   "ledger_index": 8,
+   "outcome": "applied: tesSUCCESS",
+   "expected_result": "tesSUCCESS / tesSUCCESS",
+   "as_expected": "yes",
+   "source": "privnet/drill-transactions-2026-12-09-uov-unresolved.json",
+   "source_ref": "transactions[3] (B1)",
+   "note": "fee 9348400 drops (base × (100 + 10 × 93474))"
+  },
+  {
+   "n": 904,
+   "id": "drill-2026-12-09-uov-unresolved#B2",
+   "date_time_utc": "2026-12-09T04:34:12Z",
+   "time_source": "ledger close",
+   "network": "private network",
+   "public": "no",
+   "xrpld_build": "8b755ae",
+   "amendments_on": "QuantumUOV, OnChainManifests",
+   "run": "drill-2026-12-09-uov-unresolved",
+   "step": "B2",
+   "intent": "put n2's manifest (ed25519 master + UOV signing key, 46841 bytes) on the ledger",
+   "tx_type": "SetManifest",
+   "submitted_as": "submit {manifest}",
+   "signing_tool": "none on the envelope (xrpld builds SetManifest)",
+   "key_types": "none (SetManifest envelope); manifest: ed25519 master + UOV key form (46,593 bytes) signing key",
+   "signer_detail": "none (SetManifest envelope; the manifest's master and UOV signing keys sign it)",
+   "hash": "891E5E701378B8421A3C2B566C7E93EAB2FA5C9AE2668775306DCFD4EFF83B4B",
+   "hash_source": "drill record",
+   "preliminary_result": "tesSUCCESS",
+   "preliminary_detail": "The transaction was applied. Only final in a validated ledger.",
+   "final_result": "tesSUCCESS",
+   "validated": "yes",
+   "ledger_index": 8,
+   "outcome": "applied: tesSUCCESS",
+   "expected_result": "tesSUCCESS / tesSUCCESS",
+   "as_expected": "yes",
+   "source": "privnet/drill-transactions-2026-12-09-uov-unresolved.json",
+   "source_ref": "transactions[4] (B2)",
+   "note": "fee 4685100 drops (base × (100 + 10 × 46841))"
+  },
+  {
+   "n": 905,
+   "id": "drill-2026-12-09-uov-unresolved#B3",
+   "date_time_utc": "2026-12-09T04:34:12Z",
+   "time_source": "ledger close",
+   "network": "private network",
+   "public": "no",
+   "xrpld_build": "8b755ae",
+   "amendments_on": "QuantumUOV, OnChainManifests",
+   "run": "drill-2026-12-09-uov-unresolved",
+   "step": "B3",
+   "intent": "put n3's manifest (secp256k1 master + UOV signing key, 46847 bytes) on the ledger",
+   "tx_type": "SetManifest",
+   "submitted_as": "submit {manifest}",
+   "signing_tool": "none on the envelope (xrpld builds SetManifest)",
+   "key_types": "none (SetManifest envelope); manifest: secp256k1 master + UOV key form (46,593 bytes) signing key",
+   "signer_detail": "none (SetManifest envelope; the manifest's master and UOV signing keys sign it)",
+   "hash": "E38B7D69D3149AB1318620BB299CA75163C8532E2289F8CC4ECCE609194A2F24",
+   "hash_source": "drill record",
+   "preliminary_result": "tesSUCCESS",
+   "preliminary_detail": "The transaction was applied. Only final in a validated ledger.",
+   "final_result": "tesSUCCESS",
+   "validated": "yes",
+   "ledger_index": 8,
+   "outcome": "applied: tesSUCCESS",
+   "expected_result": "tesSUCCESS / tesSUCCESS",
+   "as_expected": "yes",
+   "source": "privnet/drill-transactions-2026-12-09-uov-unresolved.json",
+   "source_ref": "transactions[5] (B3)",
+   "note": "fee 4685700 drops (base × (100 + 10 × 46847))"
   }
  ]
 }

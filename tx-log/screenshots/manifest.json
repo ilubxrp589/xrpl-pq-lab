@@ -1342,6 +1342,54 @@
    "row": "drill-2026-12-09-mempool-complete#X9",
    "card_sha256": "f8bac9da9c2a785af46e3d8f7a3858baccb5e7002a8d683b55e4115690c49fff"
   },
+  "drill-2026-12-09-uov-unresolved-a1/A1-1E428D62389C.png": {
+   "row": "drill-2026-12-09-uov-unresolved-a1#A1",
+   "card_sha256": "f83339b672a89077fd05543ffd0f0e015ac11333180a79ba6ccb832c921aa448"
+  },
+  "drill-2026-12-09-uov-unresolved-a1/A2-09BC4FB1B97F.png": {
+   "row": "drill-2026-12-09-uov-unresolved-a1#A2",
+   "card_sha256": "b01117967474cd2bea93c16bff257a5b33b86c2d284852c841b037668ac332ff"
+  },
+  "drill-2026-12-09-uov-unresolved-a1/A3-E91C50E4E506.png": {
+   "row": "drill-2026-12-09-uov-unresolved-a1#A3",
+   "card_sha256": "e7b29d1e051fc04c9c827fd73c85b34f9a5be5befdca1cc46f4531dc3653884f"
+  },
+  "drill-2026-12-09-uov-unresolved-a1/B1-31FCF9E1D1FF.png": {
+   "row": "drill-2026-12-09-uov-unresolved-a1#B1",
+   "card_sha256": "9670bae1826c48b93c22af25999b3f1445ad0fdf67c9e6bd6bfe684902e2e139"
+  },
+  "drill-2026-12-09-uov-unresolved-a1/B2-891E5E701378.png": {
+   "row": "drill-2026-12-09-uov-unresolved-a1#B2",
+   "card_sha256": "e19d8d614a251960f72097af7835954c9f67ce93fdb54cec1cd6dab86b1be9ec"
+  },
+  "drill-2026-12-09-uov-unresolved-a1/B3-E38B7D69D314.png": {
+   "row": "drill-2026-12-09-uov-unresolved-a1#B3",
+   "card_sha256": "60e038b398da971f4320f544c1cafa3b388fff79646bd81e8a99db2afa9a1ea5"
+  },
+  "drill-2026-12-09-uov-unresolved/A1-1E428D62389C.png": {
+   "row": "drill-2026-12-09-uov-unresolved#A1",
+   "card_sha256": "e11b9dae49a9a0a170686fd6859f01ef99355183d1f23d5b063878e690d6f659"
+  },
+  "drill-2026-12-09-uov-unresolved/A2-09BC4FB1B97F.png": {
+   "row": "drill-2026-12-09-uov-unresolved#A2",
+   "card_sha256": "f93891adee4ff38c622a704eb32d3d1e70b2d2d1765f3ee2d3ae93d37a082cb6"
+  },
+  "drill-2026-12-09-uov-unresolved/A3-E91C50E4E506.png": {
+   "row": "drill-2026-12-09-uov-unresolved#A3",
+   "card_sha256": "292b1ac7e0cf14e30dd3628a2aa66fccfe6fdfdf3776537987a15316eab74abd"
+  },
+  "drill-2026-12-09-uov-unresolved/B1-31FCF9E1D1FF.png": {
+   "row": "drill-2026-12-09-uov-unresolved#B1",
+   "card_sha256": "8a87f1917c5d7d9e9db52c0cfb4f672651e1e080cf1e4d0578b3ae6c27e4f2f5"
+  },
+  "drill-2026-12-09-uov-unresolved/B2-891E5E701378.png": {
+   "row": "drill-2026-12-09-uov-unresolved#B2",
+   "card_sha256": "a3dcf1f26f51398fc729680d3db6056dcb62f08437a874b20a79054a8a0a80c3"
+  },
+  "drill-2026-12-09-uov-unresolved/B3-E38B7D69D314.png": {
+   "row": "drill-2026-12-09-uov-unresolved#B3",
+   "card_sha256": "f89b348b7373f41057553d619d7777557676bc840ee554c430bc347017cfb084"
+  },
   "falcon-sdk-drill-2026-12-08/fund-41EC1CD47669.png": {
    "row": "falcon-sdk-drill-2026-12-08#fund",
    "card_sha256": "86f7be238d5bd9b933c8e6037ef92726ed375264402b27641610d2db9787aa36"

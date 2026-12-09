@@ -1,0 +1,3245 @@
+{
+ "algo": "uov",
+ "checks": [
+  {
+   "ok": true,
+   "what": "the manifests arrived by gossip on the late path (12033 ms); 3 manifests from the now path held back"
+  },
+  {
+   "ok": true,
+   "what": "12 validations arrived before their manifest: Unsupported, their reference unresolved, handed back"
+  },
+  {
+   "ok": true,
+   "what": "each of the 12 whose copy came after the manifest was parsed again and counted (12 counted)"
+  },
+  {
+   "ok": true,
+   "what": "no validation checked Valid twice between two clears of the filter (0; 33 checked again after a 30 s clear, as live_viewer does)"
+  },
+  {
+   "ok": true,
+   "what": "no message Invalid (0)"
+  },
+  {
+   "ok": true,
+   "what": "12 proposals arrived before their manifest; 12 checked again from a later copy, Valid"
+  },
+  {
+   "ok": true,
+   "what": "no ledger counted more trusted validators than there are (0)"
+  },
+  {
+   "ok": true,
+   "what": "the tally: 33 ledgers at quorum (2) with the new filter, 29 with the old; none the old reached and the new did not"
+  },
+  {
+   "ok": true,
+   "what": "tiers: 1 untrusted manifest(s) stored AcceptedProbation, 1 promoted to live by a valid validation; live 1, probation 0"
+  }
+ ],
+ "clear_every_secs": 30,
+ "clears": 3,
+ "delay_secs": 12,
+ "ended": "the run's time was up",
+ "failed_checks": 0,
+ "gossip": [
+  {
+   "due_ms": 12033,
+   "path": "late",
+   "probation": 1,
+   "received": 3,
+   "relayed": 2,
+   "results": [
+    [
+     "ED07844C3382\u2026",
+     "Accepted"
+    ],
+    [
+     "030CB7330B7A\u2026",
+     "AcceptedProbation"
+    ],
+    [
+     "F27126D1E94C\u2026",
+     "Accepted"
+    ]
+   ],
+   "stored": 3,
+   "throttled": 0
+  }
+ ],
+ "late": "127.0.0.1:15912",
+ "ledgers": [
+  {
+   "ledger_hash": "797DB8204C604D75DCD9C2FB12E15B0742F0CBD57FB6DEF50E1D320081C87EE5",
+   "ledger_index": 6,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 0,
+   "validated_new": true,
+   "validated_old": false
+  },
+  {
+   "ledger_hash": "C289AD5B8C2F7DBF708FC5AE1C69CEAB36E07F869ADD0712FC4F526C7BA63482",
+   "ledger_index": 7,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 0,
+   "validated_new": true,
+   "validated_old": false
+  },
+  {
+   "ledger_hash": "BF693E43D7402CAB6D09ACD958B9CC4B8E33C578B5C8A66197D5C6E81DA0AB61",
+   "ledger_index": 8,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 0,
+   "validated_new": true,
+   "validated_old": false
+  },
+  {
+   "ledger_hash": "16FE6772E454CBAF9DC71E749DEFDD9FAD7E484C7043402595D993EDB429F881",
+   "ledger_index": 9,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 0,
+   "validated_new": true,
+   "validated_old": false
+  },
+  {
+   "ledger_hash": "A9DFB8E40608D43D15D6FCF064C9042B7810F352E35D9AA8362762811C830F24",
+   "ledger_index": 10,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "D6BC575404E0C062EFFDF804F4AB2F901BB31CD80335A73695D31AAC7FB3D734",
+   "ledger_index": 11,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "E2C28C6D3647BADEB4214170D875B653CD538253BEA376454C1BA0AC967C8263",
+   "ledger_index": 12,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "FCBFC5C263B6E56385BFB13BEB40CCF1A18C8A3FA53266369E7597FDC9F70D94",
+   "ledger_index": 13,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "1157DCDBB409C62E7DEE5FC503C4F48F68BD460D87D8599CD3510BC45FD924D2",
+   "ledger_index": 14,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "77282CBEA30AE1342261C908F0FE8C377E4B2249394AD9AD5C99BEC2CF105400",
+   "ledger_index": 15,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "AC263A0DEA2FC1EB8807DDDD0B3E1C5A886365C79556A5C90645E705D0C89F4A",
+   "ledger_index": 16,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "309B8F6CDD46F0DE28CE56CFF5D59C3DD2BDA28B35402409A9DCA9229E69D733",
+   "ledger_index": 17,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "72CB9F6E3A1262D955374C14EBA8A0C524A7C4F33C10E0E4615B0FEECCF0519B",
+   "ledger_index": 18,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "15BB102C7D4BDF0268297D164B78AB69AF523D5DC1BB2EA549798E05DC33ECC9",
+   "ledger_index": 19,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "9704E7935EA5266E51781552BB385581CD63BD3A3CF89AC323F058084C2D383E",
+   "ledger_index": 20,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "1E8E7270435451ABDA10C92D5FF2262894FD0C96E786A33CE95A00B0B0F655A9",
+   "ledger_index": 21,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "39E56901AC446A5E1A00331E3F7BC3284ED42267320C103169434E11777BBED2",
+   "ledger_index": 22,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "FF98052976A6E953FCE97EB7D405969E5DF6A26BCB5F8108999648AB5F2C51CF",
+   "ledger_index": 23,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "1C06CA35D62C65991FCD16541D7AC66141BB3F8625F4C7F407F53F8D8998A840",
+   "ledger_index": 24,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "847924DA654EDA6891CE396CEAFEEB2A29A7070F488EEC08308BF00FA1998751",
+   "ledger_index": 25,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "47EA63EE58EFB622D3DFC6F515F781EE44A736D187F29720A6A2D504F08CCD31",
+   "ledger_index": 26,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "3B52124DA3B67B309FA1BF164C52B9B58635413626E7D1FC2CD410EFFD4C6F3B",
+   "ledger_index": 27,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "EDBDCBC1A37E3644D0D3974E594B83AE5898B1AE3654F892EB22104FFA413B2A",
+   "ledger_index": 28,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "9664D4DAF5AE978D953D44A67925223DD8CDDE1459F3E75CFE4FD552D7F110B6",
+   "ledger_index": 29,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "4822AFEFE3A277180DF9B5DA74499621FBC4320DD89D194314307191D9000749",
+   "ledger_index": 30,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "56073FA6632C538E126DAC4D836E3A3A796B24EB99BE3A8897622A18DE6C14F3",
+   "ledger_index": 31,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "A32FC3EC0B0D1D479625CA458EAAD9C1B10C86167D30CC35916290DF0C112E86",
+   "ledger_index": 32,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "7FEDF5BE4D11AB67DEAB978367030E09BDED26502BC9CBE674990DF95D888EFD",
+   "ledger_index": 33,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "FF93395EE3EF590F7B701C375B9CCCD5B2353C28DF5F9B0F1AA5C7E3457211FD",
+   "ledger_index": 34,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "B961A91AD343703ECCF83EFCEEF380EB56D689DD659E5511C4E9DC09C0F30DD3",
+   "ledger_index": 35,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "B1EEA07ECD56F5F781951EEBAE545E7438A36A75946453E53F9AA46C988CCE57",
+   "ledger_index": 36,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "02618325434F46264E87A35BE3CEA5DECD97B4DE95101440C52EFC2F0A768BDE",
+   "ledger_index": 37,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  },
+  {
+   "ledger_hash": "4F60EA75A684526E11FEC4D8574CBD60937B88870DF0F0183978D0E6AC6C5CEE",
+   "ledger_index": 38,
+   "quorum": 2,
+   "trusted_new": 2,
+   "trusted_old": 2,
+   "validated_new": true,
+   "validated_old": true
+  }
+ ],
+ "manifests_first_stored_ms": 12033,
+ "manifests_withheld": 3,
+ "network_id": 24199,
+ "now": "127.0.0.1:15911",
+ "other_messages": {
+  "GetLedger from late": 60,
+  "HaveTransactionSet from late": 2,
+  "HaveTransactionSet from now": 2,
+  "StatusChange from late": 59,
+  "StatusChange from now": 67,
+  "Transaction from late": 6,
+  "Transaction from now": 6
+ },
+ "profile": "AlphaNet",
+ "proposals": [
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 72 ms)",
+     "due_ms": 72,
+     "handled": "Unsupported"
+    },
+    {
+     "copy": "late (arrived 74 ms)",
+     "due_ms": 12097,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 12097,
+   "counted_old_ms": null,
+   "data": null,
+   "first_unresolved": true,
+   "kind": "proposal",
+   "ledger_hash": null,
+   "ledger_seq": 0,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 179 ms)",
+     "due_ms": 179,
+     "handled": "Unsupported"
+    },
+    {
+     "copy": "late (arrived 178 ms)",
+     "due_ms": 12179,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 12179,
+   "counted_old_ms": null,
+   "data": null,
+   "first_unresolved": true,
+   "kind": "proposal",
+   "ledger_hash": null,
+   "ledger_seq": 0,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 271 ms)",
+     "due_ms": 272,
+     "handled": "Unsupported"
+    },
+    {
+     "copy": "late (arrived 271 ms)",
+     "due_ms": 12272,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 12272,
+   "counted_old_ms": null,
+   "data": null,
+   "first_unresolved": true,
+   "kind": "proposal",
+   "ledger_hash": null,
+   "ledger_seq": 0,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 3073 ms)",
+     "due_ms": 3074,
+     "handled": "Unsupported"
+    },
+    {
+     "copy": "late (arrived 3073 ms)",
+     "due_ms": 15074,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 15074,
+   "counted_old_ms": null,
+   "data": null,
+   "first_unresolved": true,
+   "kind": "proposal",
+   "ledger_hash": null,
+   "ledger_seq": 0,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 3180 ms)",
+     "due_ms": 3181,
+     "handled": "Unsupported"
+    },
+    {
+     "copy": "late (arrived 3179 ms)",
+     "due_ms": 15180,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 15180,
+   "counted_old_ms": null,
+   "data": null,
+   "first_unresolved": true,
+   "kind": "proposal",
+   "ledger_hash": null,
+   "ledger_seq": 0,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 3272 ms)",
+     "due_ms": 3273,
+     "handled": "Unsupported"
+    },
+    {
+     "copy": "late (arrived 3272 ms)",
+     "due_ms": 15273,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 15273,
+   "counted_old_ms": null,
+   "data": null,
+   "first_unresolved": true,
+   "kind": "proposal",
+   "ledger_hash": null,
+   "ledger_seq": 0,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 6075 ms)",
+     "due_ms": 6076,
+     "handled": "Unsupported"
+    },
+    {
+     "copy": "late (arrived 6075 ms)",
+     "due_ms": 18077,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 18077,
+   "counted_old_ms": null,
+   "data": null,
+   "first_unresolved": true,
+   "kind": "proposal",
+   "ledger_hash": null,
+   "ledger_seq": 0,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 6182 ms)",
+     "due_ms": 6183,
+     "handled": "Unsupported"
+    },
+    {
+     "copy": "late (arrived 6182 ms)",
+     "due_ms": 18183,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 18183,
+   "counted_old_ms": null,
+   "data": null,
+   "first_unresolved": true,
+   "kind": "proposal",
+   "ledger_hash": null,
+   "ledger_seq": 0,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 6274 ms)",
+     "due_ms": 6275,
+     "handled": "Unsupported"
+    },
+    {
+     "copy": "late (arrived 6275 ms)",
+     "due_ms": 18276,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 18276,
+   "counted_old_ms": null,
+   "data": null,
+   "first_unresolved": true,
+   "kind": "proposal",
+   "ledger_hash": null,
+   "ledger_seq": 0,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 9076 ms)",
+     "due_ms": 9077,
+     "handled": "Unsupported"
+    },
+    {
+     "copy": "late (arrived 9077 ms)",
+     "due_ms": 21077,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 21077,
+   "counted_old_ms": null,
+   "data": null,
+   "first_unresolved": true,
+   "kind": "proposal",
+   "ledger_hash": null,
+   "ledger_seq": 0,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 9184 ms)",
+     "due_ms": 9185,
+     "handled": "Unsupported"
+    },
+    {
+     "copy": "late (arrived 9183 ms)",
+     "due_ms": 21184,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 21184,
+   "counted_old_ms": null,
+   "data": null,
+   "first_unresolved": true,
+   "kind": "proposal",
+   "ledger_hash": null,
+   "ledger_seq": 0,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 9276 ms)",
+     "due_ms": 9276,
+     "handled": "Unsupported"
+    },
+    {
+     "copy": "late (arrived 9276 ms)",
+     "due_ms": 21277,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 21277,
+   "counted_old_ms": null,
+   "data": null,
+   "first_unresolved": true,
+   "kind": "proposal",
+   "ledger_hash": null,
+   "ledger_seq": 0,
+   "who": "untrusted 030CB7330B7A\u2026"
+  }
+ ],
+ "quorum": 2,
+ "rules": "Tiers",
+ "secs": 100,
+ "summary": {
+  "checked_again_after_a_clear": 33,
+  "early_proposals": 12,
+  "early_validations": 12,
+  "early_with_later_copy": 12,
+  "ledgers_at_quorum_new": 33,
+  "ledgers_at_quorum_old": 29,
+  "lost_with_old_filter": 12,
+  "proposals": 102,
+  "proposals_recovered": 12,
+  "recovered": 12,
+  "validations": 99
+ },
+ "tier_events": [
+  {
+   "due_ms": 14315,
+   "master": "030CB7330B7A\u2026",
+   "relay_bytes": 46847,
+   "tier_after": "Some(Live)"
+  }
+ ],
+ "tiers_at_end": {
+  "demoted": 0,
+  "live": 1,
+  "probation": 0,
+  "probation_evicted": 0,
+  "promoted": 1,
+  "throttled": 0,
+  "untrusted_held": [
+   {
+    "master": "030CB7330B7A\u2026",
+    "sequence": 1,
+    "source": "gossip",
+    "tier": "Some(Live)"
+   }
+  ]
+ },
+ "trusted": [
+  "F27126D1E94C007A97BE5D67825C95827FBDF31F9EE0AD2FA9B57612B4187AFEBA",
+  "ED07844C3382A0C61081EB309825146E5779FFCC39367DDACC8325F482DA9E48DE"
+ ],
+ "validations": [
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 2073 ms)",
+     "due_ms": 2074,
+     "handled": "Unsupported, reference unresolved, handed back"
+    },
+    {
+     "copy": "late (arrived 2074 ms)",
+     "due_ms": 14075,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 14075,
+   "counted_old_ms": null,
+   "data": "228000000126000000062932AB96C03A7060E9A849641E2C51797DB8204C604D75DCD9C2FB12E15B0742F0CBD57FB6DEF50E1D320081C87EE550170000000000000000000000000000000000000000000000000000000000000000501999ADB5A1980BF523B0B1B9FA71C6E475F75405730A4DBF7FF1AAF694481889987321F27AA0D91F39BA8B4CE78684059832EC93E57220D5CF0ED241490831F507EB20B97687CEA3815F9285E346B1569541A60421ABA76118364662729C69B7FCF23D03EDD7250DD7E6640A77003BF3D3D8BD258272C7FE7A3E16916FFE35F88AF4D65E4C31E7E6B5E8F327FF28534F07F02F4631AA2B2E47B8310EFCD19BBF1F8259EC2E73C20B630AE7172A2CBAD22A32483A798C082F3C6B39583E7C86A715E4BA1741D50FD09B338DADA6",
+   "first_unresolved": true,
+   "kind": "validation",
+   "ledger_hash": "797DB8204C604D75DCD9C2FB12E15B0742F0CBD57FB6DEF50E1D320081C87EE5",
+   "ledger_seq": 6,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 2221 ms)",
+     "due_ms": 2222,
+     "handled": "Unsupported, reference unresolved, handed back"
+    },
+    {
+     "copy": "late (arrived 2180 ms)",
+     "due_ms": 14181,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 14181,
+   "counted_old_ms": null,
+   "data": "228000000126000000062932AB96C03A2E0125251AC15B1551797DB8204C604D75DCD9C2FB12E15B0742F0CBD57FB6DEF50E1D320081C87EE550170000000000000000000000000000000000000000000000000000000000000000501999ADB5A1980BF523B0B1B9FA71C6E475F75405730A4DBF7FF1AAF694481889987321F227EE0E4FE639E4DC49D40411C18C21E2AB90F132B021EE40A301CA05621A6B347687855D8A2FE80DD266419BF5D728483A2A61F54B3DB575497F60CA7622D8B64A33F25CD4DADF8A278FF36DD91C98C5ABAE960798B977C3BBDC75F86BDE4D086CEBF90404D88E1983E2E1D47F7E9D70F1BC441F302C1D1103E33A627A84122E3123752D830585C86EFEB0242B16C81D8DEC01BED9E9539C51C2B1178A282C233496B5375291945ACD",
+   "first_unresolved": true,
+   "kind": "validation",
+   "ledger_hash": "797DB8204C604D75DCD9C2FB12E15B0742F0CBD57FB6DEF50E1D320081C87EE5",
+   "ledger_seq": 6,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 2313 ms)",
+     "due_ms": 2314,
+     "handled": "Unsupported, reference unresolved, handed back"
+    },
+    {
+     "copy": "late (arrived 2313 ms)",
+     "due_ms": 14315,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 14315,
+   "counted_old_ms": null,
+   "data": "228000000126000000062932AB96C03AD3E495F8C5C194FD51797DB8204C604D75DCD9C2FB12E15B0742F0CBD57FB6DEF50E1D320081C87EE550170000000000000000000000000000000000000000000000000000000000000000501999ADB5A1980BF523B0B1B9FA71C6E475F75405730A4DBF7FF1AAF694481889987321F28134BEA048DBC099234F48A1D2F166C6733BB0DA9AD4FCA382D55DE9DE8D6DD276877E34D17AA1AAC8D7677C6EC3FC7D1BC583C576CC13FC6E00D6829D942E30283D8493490D51479064B61049B1F1D0C539505BF3FEC4A10E511A069F5129939835E4F93EDDEE4CA4494EF4A36CDC69C6110596221B5980C767A164E5B0FFE523D8236305D26C8D686871D49BE81620CBBD7AD0EC2D1723F575FE3A4E9E4F3CF6C4F7105DE49130F4",
+   "first_unresolved": true,
+   "kind": "validation",
+   "ledger_hash": "797DB8204C604D75DCD9C2FB12E15B0742F0CBD57FB6DEF50E1D320081C87EE5",
+   "ledger_seq": 6,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 5269 ms)",
+     "due_ms": 5270,
+     "handled": "Unsupported, reference unresolved, handed back"
+    },
+    {
+     "copy": "late (arrived 5269 ms)",
+     "due_ms": 17270,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 17270,
+   "counted_old_ms": null,
+   "data": "228000000126000000072932AB96C33A7060E9A849641E2C51C289AD5B8C2F7DBF708FC5AE1C69CEAB36E07F869ADD0712FC4F526C7BA634825017DD4611EC3A401F0A3636AC8606A2F8B6D505444E2A3882D7C85F14D3D836FF855019797DB8204C604D75DCD9C2FB12E15B0742F0CBD57FB6DEF50E1D320081C87EE57321F27AA0D91F39BA8B4CE78684059832EC93E57220D5CF0ED241490831F507EB20B97687C213CE04A1647330E1050AE7F4FF5CB5FFE9D5649B113446C3AC26A8474E664B65058BA7139B7043A1FCBB05ACB1AA45ADCF7F48E77F459842CC75E84F10BAB501BD131805D0C07DDF07F37BB62381A3F99A0A245709B805CF3905E92D6BF034E66F9A875126C5E3D74C8AFCEE624347F5290A3B23E7CC835E8D844713D143B918FE68F12C6823",
+   "first_unresolved": true,
+   "kind": "validation",
+   "ledger_hash": "C289AD5B8C2F7DBF708FC5AE1C69CEAB36E07F869ADD0712FC4F526C7BA63482",
+   "ledger_seq": 7,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 5445 ms)",
+     "due_ms": 5446,
+     "handled": "Unsupported, reference unresolved, handed back"
+    },
+    {
+     "copy": "late (arrived 5404 ms)",
+     "due_ms": 17406,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 17406,
+   "counted_old_ms": null,
+   "data": "228000000126000000072932AB96C33A2E0125251AC15B1551C289AD5B8C2F7DBF708FC5AE1C69CEAB36E07F869ADD0712FC4F526C7BA634825017DD4611EC3A401F0A3636AC8606A2F8B6D505444E2A3882D7C85F14D3D836FF855019797DB8204C604D75DCD9C2FB12E15B0742F0CBD57FB6DEF50E1D320081C87EE57321F227EE0E4FE639E4DC49D40411C18C21E2AB90F132B021EE40A301CA05621A6B347687CE2D2B69D8A9732B5CBEB87916AC5CE0686C2BFB1772A28754DE4940EC58BFF37559BDFD9744BCDA67D5E2B022A80B1D537C78FF41CD1C31DEB46B91B66969B910576C8007BC0B504081B57D856CA9F648E467C53FCEE69AF4C11828E6162023B5031E229F2CF302A1052ECF2AC5106204212F5375FC87A514FE4549610C9AAB7CB9E9DBC4F736",
+   "first_unresolved": true,
+   "kind": "validation",
+   "ledger_hash": "C289AD5B8C2F7DBF708FC5AE1C69CEAB36E07F869ADD0712FC4F526C7BA63482",
+   "ledger_seq": 7,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 5446 ms)",
+     "due_ms": 5447,
+     "handled": "Unsupported, reference unresolved, handed back"
+    },
+    {
+     "copy": "late (arrived 5446 ms)",
+     "due_ms": 17448,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 17448,
+   "counted_old_ms": null,
+   "data": "228000000126000000072932AB96C33AD3E495F8C5C194FD51C289AD5B8C2F7DBF708FC5AE1C69CEAB36E07F869ADD0712FC4F526C7BA634825017DD4611EC3A401F0A3636AC8606A2F8B6D505444E2A3882D7C85F14D3D836FF855019797DB8204C604D75DCD9C2FB12E15B0742F0CBD57FB6DEF50E1D320081C87EE57321F28134BEA048DBC099234F48A1D2F166C6733BB0DA9AD4FCA382D55DE9DE8D6DD276873D8EB9650AB139F42D24E82E800465DF8003B546C8676F497CE85D97D54229331A19450161F766FDCA9023BCA36D50C042F6F3253FA22039755A689B09CDD50EC5A9BBFBA20D6F25E9FF25BDBD994E5091F621C24C426A2EB7D2A04A7F79A8118A9233587FE1B7A19DBCBE32F6709EB04000DC5E2DA3E63FB823EB88FD619375DB064A93324959",
+   "first_unresolved": true,
+   "kind": "validation",
+   "ledger_hash": "C289AD5B8C2F7DBF708FC5AE1C69CEAB36E07F869ADD0712FC4F526C7BA63482",
+   "ledger_seq": 7,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 8085 ms)",
+     "due_ms": 8086,
+     "handled": "Unsupported, reference unresolved, handed back"
+    },
+    {
+     "copy": "late (arrived 8086 ms)",
+     "due_ms": 20103,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 20103,
+   "counted_old_ms": null,
+   "data": "228000000126000000082932AB96C63A7060E9A849641E2C51BF693E43D7402CAB6D09ACD958B9CC4B8E33C578B5C8A66197D5C6E81DA0AB61501738F34769286BB4199FF288FA541CFC74827FD6E0032FB888CB5F2344B437438E5019C289AD5B8C2F7DBF708FC5AE1C69CEAB36E07F869ADD0712FC4F526C7BA634827321F27AA0D91F39BA8B4CE78684059832EC93E57220D5CF0ED241490831F507EB20B9768707056A81DEF823B6FF7A67143664DDEC328AFDDCF761F53C589DD5DA945B8966B6689A7650A7E1136457672E48803124E8498C80F81E93941C2095727778F7FEA82385F85ADCC4560CF745E8ACABACBB6A456E5AB903DDD5F566806007048C63BAEEA5721F680AC32B66B71C67BE8E9AD0FB05F8E4F88F050A84B527D1D725D838B6732AB3786D",
+   "first_unresolved": true,
+   "kind": "validation",
+   "ledger_hash": "BF693E43D7402CAB6D09ACD958B9CC4B8E33C578B5C8A66197D5C6E81DA0AB61",
+   "ledger_seq": 8,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 8232 ms)",
+     "due_ms": 8234,
+     "handled": "Unsupported, reference unresolved, handed back"
+    },
+    {
+     "copy": "late (arrived 8190 ms)",
+     "due_ms": 20191,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 20191,
+   "counted_old_ms": null,
+   "data": "228000000126000000082932AB96C63A2E0125251AC15B1551BF693E43D7402CAB6D09ACD958B9CC4B8E33C578B5C8A66197D5C6E81DA0AB61501738F34769286BB4199FF288FA541CFC74827FD6E0032FB888CB5F2344B437438E5019C289AD5B8C2F7DBF708FC5AE1C69CEAB36E07F869ADD0712FC4F526C7BA634827321F227EE0E4FE639E4DC49D40411C18C21E2AB90F132B021EE40A301CA05621A6B3476874A9FB6A4A28BDFA8DD252FBACB424A4E46AA236955E234ACE9E2E065032F11BF75BD0260469CB8BF2E165D0EFCD5EC8A2763273B4D9175D938F6E416A61D4B2E7CF4602673509B906A18C268B2190565EDC9D7395BB18FD1C294F06A2A547FEB84EF8D9CD2B07B7E35D72553F2599148C15042A9B0C1D1A2DD77E8D52D2447F8247F6C608A2A0D",
+   "first_unresolved": true,
+   "kind": "validation",
+   "ledger_hash": "BF693E43D7402CAB6D09ACD958B9CC4B8E33C578B5C8A66197D5C6E81DA0AB61",
+   "ledger_seq": 8,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 8325 ms)",
+     "due_ms": 8327,
+     "handled": "Unsupported, reference unresolved, handed back"
+    },
+    {
+     "copy": "late (arrived 8326 ms)",
+     "due_ms": 20348,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 20348,
+   "counted_old_ms": null,
+   "data": "228000000126000000082932AB96C63AD3E495F8C5C194FD51BF693E43D7402CAB6D09ACD958B9CC4B8E33C578B5C8A66197D5C6E81DA0AB61501738F34769286BB4199FF288FA541CFC74827FD6E0032FB888CB5F2344B437438E5019C289AD5B8C2F7DBF708FC5AE1C69CEAB36E07F869ADD0712FC4F526C7BA634827321F28134BEA048DBC099234F48A1D2F166C6733BB0DA9AD4FCA382D55DE9DE8D6DD27687B232775CA3885421916EE98C585193F830B7EECFB8B5647886271EA9C6222ACC26207AC0FEAF933933E17C00B5DBDB31D3AA12978BE104C18F6B6F1FD88BE1ADBDE37D440D2880052970FD49460BD405C7835A89D38ACB684147B5A8E2875C8626BD1BE129CA55E75C1AA64E835AB0DE0EC7D405D656E164D42A3B08D466568F83B8B89CF8F603",
+   "first_unresolved": true,
+   "kind": "validation",
+   "ledger_hash": "BF693E43D7402CAB6D09ACD958B9CC4B8E33C578B5C8A66197D5C6E81DA0AB61",
+   "ledger_seq": 8,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 11078 ms)",
+     "due_ms": 11079,
+     "handled": "Unsupported, reference unresolved, handed back"
+    },
+    {
+     "copy": "late (arrived 11079 ms)",
+     "due_ms": 23081,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 23081,
+   "counted_old_ms": null,
+   "data": "228000000126000000092932AB96C93A7060E9A849641E2C5116FE6772E454CBAF9DC71E749DEFDD9FAD7E484C7043402595D993EDB429F881501700000000000000000000000000000000000000000000000000000000000000005019BF693E43D7402CAB6D09ACD958B9CC4B8E33C578B5C8A66197D5C6E81DA0AB617321F27AA0D91F39BA8B4CE78684059832EC93E57220D5CF0ED241490831F507EB20B976876D1223198FD5BA2CFE6F38836C9D23D5971F4B99200825342CBAFEEA3761E039FFFFF2B232E5E4F18A3F795E9A0872FE927876ACA2D9B559E333D448F14C43877FEA79FC3E00F544291432E8AE0BAD2B451AADCA49A1E01902732605ACC7EDC861B45B6D79AF67A5122A2EE860D6E69C2890190AAA1D3D4EE67AF4E3EE6D6CADC86B224046D150",
+   "first_unresolved": true,
+   "kind": "validation",
+   "ledger_hash": "16FE6772E454CBAF9DC71E749DEFDD9FAD7E484C7043402595D993EDB429F881",
+   "ledger_seq": 9,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 11226 ms)",
+     "due_ms": 11227,
+     "handled": "Unsupported, reference unresolved, handed back"
+    },
+    {
+     "copy": "late (arrived 11185 ms)",
+     "due_ms": 23187,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 23187,
+   "counted_old_ms": null,
+   "data": "228000000126000000092932AB96C93A2E0125251AC15B155116FE6772E454CBAF9DC71E749DEFDD9FAD7E484C7043402595D993EDB429F881501700000000000000000000000000000000000000000000000000000000000000005019BF693E43D7402CAB6D09ACD958B9CC4B8E33C578B5C8A66197D5C6E81DA0AB617321F227EE0E4FE639E4DC49D40411C18C21E2AB90F132B021EE40A301CA05621A6B347687464C2C58FFA0829BA1BDB016E2DAC0BC7660AFC0105ED48504D0BFFA574017D3BABA57F88AE860FA2FD391123060C920DA41B76C803913B448F98287D8145389CC6773A1B57CD83C9C1E3B550CDB1D887FBA6CFDA9F62D93CE391EFCBF8C79E015EEDBC98FAFE09270F8F89E96963DE61D6C56CB6F0F849865212005FF2EE70513F1AB6B5093DE",
+   "first_unresolved": true,
+   "kind": "validation",
+   "ledger_hash": "16FE6772E454CBAF9DC71E749DEFDD9FAD7E484C7043402595D993EDB429F881",
+   "ledger_seq": 9,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 11318 ms)",
+     "due_ms": 11319,
+     "handled": "Unsupported, reference unresolved, handed back"
+    },
+    {
+     "copy": "late (arrived 11318 ms)",
+     "due_ms": 23320,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 23320,
+   "counted_old_ms": null,
+   "data": "228000000126000000092932AB96C93AD3E495F8C5C194FD5116FE6772E454CBAF9DC71E749DEFDD9FAD7E484C7043402595D993EDB429F881501700000000000000000000000000000000000000000000000000000000000000005019BF693E43D7402CAB6D09ACD958B9CC4B8E33C578B5C8A66197D5C6E81DA0AB617321F28134BEA048DBC099234F48A1D2F166C6733BB0DA9AD4FCA382D55DE9DE8D6DD2768712E6E8E2151B3ACACCD5DB0FFA2C6638AAE3F855B7B24796A24951600BCC3E6A6D1A576EDAB5D681E5129FF9D41DE2F065249CB5DDF80154214EEE584E87E33BCC743816D3A7DB5B2F529E9B13157107943836F8ACAA85F6F7363A76CB9C49FBF2C7184F4352D9F02B84D9CBC89234B98DDDADFD8F25C00434218DD64545117BB7E2DD200AB1F7",
+   "first_unresolved": true,
+   "kind": "validation",
+   "ledger_hash": "16FE6772E454CBAF9DC71E749DEFDD9FAD7E484C7043402595D993EDB429F881",
+   "ledger_seq": 9,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 14079 ms)",
+     "due_ms": 14092,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 14080 ms)",
+     "due_ms": 26081,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 14092,
+   "counted_old_ms": 14092,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "A9DFB8E40608D43D15D6FCF064C9042B7810F352E35D9AA8362762811C830F24",
+   "ledger_seq": 10,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 14227 ms)",
+     "due_ms": 14228,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 14186 ms)",
+     "due_ms": 26187,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 14228,
+   "counted_old_ms": 14228,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "A9DFB8E40608D43D15D6FCF064C9042B7810F352E35D9AA8362762811C830F24",
+   "ledger_seq": 10,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 14319 ms)",
+     "due_ms": 14340,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 14319 ms)",
+     "due_ms": 26320,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 14340,
+   "counted_old_ms": 14340,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "A9DFB8E40608D43D15D6FCF064C9042B7810F352E35D9AA8362762811C830F24",
+   "ledger_seq": 10,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 17081 ms)",
+     "due_ms": 17082,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 17081 ms)",
+     "due_ms": 29082,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 17082,
+   "counted_old_ms": 17082,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "D6BC575404E0C062EFFDF804F4AB2F901BB31CD80335A73695D31AAC7FB3D734",
+   "ledger_seq": 11,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 17228 ms)",
+     "due_ms": 17229,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 17187 ms)",
+     "due_ms": 29188,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 17229,
+   "counted_old_ms": 17229,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "D6BC575404E0C062EFFDF804F4AB2F901BB31CD80335A73695D31AAC7FB3D734",
+   "ledger_seq": 11,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 17320 ms)",
+     "due_ms": 17321,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 17320 ms)",
+     "due_ms": 29322,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 17321,
+   "counted_old_ms": 17321,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "D6BC575404E0C062EFFDF804F4AB2F901BB31CD80335A73695D31AAC7FB3D734",
+   "ledger_seq": 11,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 20082 ms)",
+     "due_ms": 20083,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 20082 ms)",
+     "due_ms": 32083,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 20083,
+   "counted_old_ms": 20083,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "E2C28C6D3647BADEB4214170D875B653CD538253BEA376454C1BA0AC967C8263",
+   "ledger_seq": 12,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 20229 ms)",
+     "due_ms": 20230,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 20188 ms)",
+     "due_ms": 32189,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 20230,
+   "counted_old_ms": 20230,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "E2C28C6D3647BADEB4214170D875B653CD538253BEA376454C1BA0AC967C8263",
+   "ledger_seq": 12,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 20321 ms)",
+     "due_ms": 20322,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 20321 ms)",
+     "due_ms": 32322,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 20322,
+   "counted_old_ms": 20322,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "E2C28C6D3647BADEB4214170D875B653CD538253BEA376454C1BA0AC967C8263",
+   "ledger_seq": 12,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 23083 ms)",
+     "due_ms": 23097,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 23084 ms)",
+     "due_ms": 35085,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 23097,
+   "counted_old_ms": 23097,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "FCBFC5C263B6E56385BFB13BEB40CCF1A18C8A3FA53266369E7597FDC9F70D94",
+   "ledger_seq": 13,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 23230 ms)",
+     "due_ms": 23231,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 23189 ms)",
+     "due_ms": 35190,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 23231,
+   "counted_old_ms": 23231,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "FCBFC5C263B6E56385BFB13BEB40CCF1A18C8A3FA53266369E7597FDC9F70D94",
+   "ledger_seq": 13,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 23322 ms)",
+     "due_ms": 23340,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 23322 ms)",
+     "due_ms": 35323,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 23340,
+   "counted_old_ms": 23340,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "FCBFC5C263B6E56385BFB13BEB40CCF1A18C8A3FA53266369E7597FDC9F70D94",
+   "ledger_seq": 13,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 26085 ms)",
+     "due_ms": 26086,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 26085 ms)",
+     "due_ms": 38087,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 26086,
+   "counted_old_ms": 26086,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "1157DCDBB409C62E7DEE5FC503C4F48F68BD460D87D8599CD3510BC45FD924D2",
+   "ledger_seq": 14,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 26231 ms)",
+     "due_ms": 26232,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 26190 ms)",
+     "due_ms": 38191,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 26232,
+   "counted_old_ms": 26232,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "1157DCDBB409C62E7DEE5FC503C4F48F68BD460D87D8599CD3510BC45FD924D2",
+   "ledger_seq": 14,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 26323 ms)",
+     "due_ms": 26324,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 26323 ms)",
+     "due_ms": 38324,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 26324,
+   "counted_old_ms": 26324,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "1157DCDBB409C62E7DEE5FC503C4F48F68BD460D87D8599CD3510BC45FD924D2",
+   "ledger_seq": 14,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 29086 ms)",
+     "due_ms": 29087,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 29087 ms)",
+     "due_ms": 41088,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 29087,
+   "counted_old_ms": 29087,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "77282CBEA30AE1342261C908F0FE8C377E4B2249394AD9AD5C99BEC2CF105400",
+   "ledger_seq": 15,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 29232 ms)",
+     "due_ms": 29233,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 29192 ms)",
+     "due_ms": 41208,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 29233,
+   "counted_old_ms": 29233,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "77282CBEA30AE1342261C908F0FE8C377E4B2249394AD9AD5C99BEC2CF105400",
+   "ledger_seq": 15,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 29324 ms)",
+     "due_ms": 29325,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 29324 ms)",
+     "due_ms": 41326,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 29325,
+   "counted_old_ms": 29325,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "77282CBEA30AE1342261C908F0FE8C377E4B2249394AD9AD5C99BEC2CF105400",
+   "ledger_seq": 15,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 32087 ms)",
+     "due_ms": 32104,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 32088 ms)",
+     "due_ms": 44089,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 32104,
+   "counted_old_ms": 32104,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "AC263A0DEA2FC1EB8807DDDD0B3E1C5A886365C79556A5C90645E705D0C89F4A",
+   "ledger_seq": 16,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 32233 ms)",
+     "due_ms": 32234,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 32193 ms)",
+     "due_ms": 44194,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 32234,
+   "counted_old_ms": 32234,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "AC263A0DEA2FC1EB8807DDDD0B3E1C5A886365C79556A5C90645E705D0C89F4A",
+   "ledger_seq": 16,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 32325 ms)",
+     "due_ms": 32348,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 32325 ms)",
+     "due_ms": 44326,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 32348,
+   "counted_old_ms": 32348,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "AC263A0DEA2FC1EB8807DDDD0B3E1C5A886365C79556A5C90645E705D0C89F4A",
+   "ledger_seq": 16,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 35089 ms)",
+     "due_ms": 35107,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 35090 ms)",
+     "due_ms": 47091,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 35107,
+   "counted_old_ms": 35107,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "309B8F6CDD46F0DE28CE56CFF5D59C3DD2BDA28B35402409A9DCA9229E69D733",
+   "ledger_seq": 17,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 35235 ms)",
+     "due_ms": 35236,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 35194 ms)",
+     "due_ms": 47195,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 35236,
+   "counted_old_ms": 35236,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "309B8F6CDD46F0DE28CE56CFF5D59C3DD2BDA28B35402409A9DCA9229E69D733",
+   "ledger_seq": 17,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 35326 ms)",
+     "due_ms": 35349,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 35326 ms)",
+     "due_ms": 47327,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 35349,
+   "counted_old_ms": 35349,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "309B8F6CDD46F0DE28CE56CFF5D59C3DD2BDA28B35402409A9DCA9229E69D733",
+   "ledger_seq": 17,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 38090 ms)",
+     "due_ms": 38107,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 38091 ms)",
+     "due_ms": 50091,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 38107,
+   "counted_old_ms": 38107,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "72CB9F6E3A1262D955374C14EBA8A0C524A7C4F33C10E0E4615B0FEECCF0519B",
+   "ledger_seq": 18,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 38236 ms)",
+     "due_ms": 38237,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 38195 ms)",
+     "due_ms": 50196,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 38237,
+   "counted_old_ms": 38237,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "72CB9F6E3A1262D955374C14EBA8A0C524A7C4F33C10E0E4615B0FEECCF0519B",
+   "ledger_seq": 18,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 38327 ms)",
+     "due_ms": 38350,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 38327 ms)",
+     "due_ms": 50328,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 38350,
+   "counted_old_ms": 38350,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "72CB9F6E3A1262D955374C14EBA8A0C524A7C4F33C10E0E4615B0FEECCF0519B",
+   "ledger_seq": 18,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 41189 ms)",
+     "due_ms": 41189,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 41189 ms)",
+     "due_ms": 53190,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 41189,
+   "counted_old_ms": 41189,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "15BB102C7D4BDF0268297D164B78AB69AF523D5DC1BB2EA549798E05DC33ECC9",
+   "ledger_seq": 19,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 41273 ms)",
+     "due_ms": 41274,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 41232 ms)",
+     "due_ms": 53233,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 41274,
+   "counted_old_ms": 41274,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "15BB102C7D4BDF0268297D164B78AB69AF523D5DC1BB2EA549798E05DC33ECC9",
+   "ledger_seq": 19,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 41328 ms)",
+     "due_ms": 41351,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 41328 ms)",
+     "due_ms": 53330,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 41351,
+   "counted_old_ms": 41351,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "15BB102C7D4BDF0268297D164B78AB69AF523D5DC1BB2EA549798E05DC33ECC9",
+   "ledger_seq": 19,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 44093 ms)",
+     "due_ms": 44093,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 44093 ms)",
+     "due_ms": 56094,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 44093,
+   "counted_old_ms": 44093,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "9704E7935EA5266E51781552BB385581CD63BD3A3CF89AC323F058084C2D383E",
+   "ledger_seq": 20,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 44239 ms)",
+     "due_ms": 44240,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 44198 ms)",
+     "due_ms": 56199,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 44240,
+   "counted_old_ms": 44240,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "9704E7935EA5266E51781552BB385581CD63BD3A3CF89AC323F058084C2D383E",
+   "ledger_seq": 20,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 44329 ms)",
+     "due_ms": 44330,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 44329 ms)",
+     "due_ms": 56331,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 44330,
+   "counted_old_ms": 44330,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "9704E7935EA5266E51781552BB385581CD63BD3A3CF89AC323F058084C2D383E",
+   "ledger_seq": 20,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 47094 ms)",
+     "due_ms": 47095,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 47094 ms)",
+     "due_ms": 59095,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 47095,
+   "counted_old_ms": 47095,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "1E8E7270435451ABDA10C92D5FF2262894FD0C96E786A33CE95A00B0B0F655A9",
+   "ledger_seq": 21,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 47240 ms)",
+     "due_ms": 47241,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 47199 ms)",
+     "due_ms": 59201,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 47241,
+   "counted_old_ms": 47241,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "1E8E7270435451ABDA10C92D5FF2262894FD0C96E786A33CE95A00B0B0F655A9",
+   "ledger_seq": 21,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 47330 ms)",
+     "due_ms": 47331,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 47330 ms)",
+     "due_ms": 59355,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 47331,
+   "counted_old_ms": 47331,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "1E8E7270435451ABDA10C92D5FF2262894FD0C96E786A33CE95A00B0B0F655A9",
+   "ledger_seq": 21,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 50095 ms)",
+     "due_ms": 50096,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 50096 ms)",
+     "due_ms": 62098,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 50096,
+   "counted_old_ms": 50096,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "39E56901AC446A5E1A00331E3F7BC3284ED42267320C103169434E11777BBED2",
+   "ledger_seq": 22,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 50241 ms)",
+     "due_ms": 50242,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 50200 ms)",
+     "due_ms": 62201,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 50242,
+   "counted_old_ms": 50242,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "39E56901AC446A5E1A00331E3F7BC3284ED42267320C103169434E11777BBED2",
+   "ledger_seq": 22,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 50331 ms)",
+     "due_ms": 50333,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 50331 ms)",
+     "due_ms": 62332,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 50333,
+   "counted_old_ms": 50333,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "39E56901AC446A5E1A00331E3F7BC3284ED42267320C103169434E11777BBED2",
+   "ledger_seq": 22,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 53096 ms)",
+     "due_ms": 53097,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 53097 ms)",
+     "due_ms": 65099,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 53097,
+   "counted_old_ms": 53097,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "FF98052976A6E953FCE97EB7D405969E5DF6A26BCB5F8108999648AB5F2C51CF",
+   "ledger_seq": 23,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 53242 ms)",
+     "due_ms": 53243,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 53201 ms)",
+     "due_ms": 65203,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 53243,
+   "counted_old_ms": 53243,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "FF98052976A6E953FCE97EB7D405969E5DF6A26BCB5F8108999648AB5F2C51CF",
+   "ledger_seq": 23,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 53332 ms)",
+     "due_ms": 53333,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 53332 ms)",
+     "due_ms": 65333,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 53333,
+   "counted_old_ms": 53333,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "FF98052976A6E953FCE97EB7D405969E5DF6A26BCB5F8108999648AB5F2C51CF",
+   "ledger_seq": 23,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 56098 ms)",
+     "due_ms": 56100,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 56098 ms)",
+     "due_ms": 68099,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 56100,
+   "counted_old_ms": 56100,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "1C06CA35D62C65991FCD16541D7AC66141BB3F8625F4C7F407F53F8D8998A840",
+   "ledger_seq": 24,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 56243 ms)",
+     "due_ms": 56244,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 56202 ms)",
+     "due_ms": 68204,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 56244,
+   "counted_old_ms": 56244,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "1C06CA35D62C65991FCD16541D7AC66141BB3F8625F4C7F407F53F8D8998A840",
+   "ledger_seq": 24,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 56334 ms)",
+     "due_ms": 56335,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 56334 ms)",
+     "due_ms": 68335,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 56335,
+   "counted_old_ms": 56335,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "1C06CA35D62C65991FCD16541D7AC66141BB3F8625F4C7F407F53F8D8998A840",
+   "ledger_seq": 24,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 59133 ms)",
+     "due_ms": 59134,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 59134 ms)",
+     "due_ms": 71135,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 59134,
+   "counted_old_ms": 59134,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "847924DA654EDA6891CE396CEAFEEB2A29A7070F488EEC08308BF00FA1998751",
+   "ledger_seq": 25,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 59310 ms)",
+     "due_ms": 59311,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 59269 ms)",
+     "due_ms": 71270,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 59311,
+   "counted_old_ms": 59311,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "847924DA654EDA6891CE396CEAFEEB2A29A7070F488EEC08308BF00FA1998751",
+   "ledger_seq": 25,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 59311 ms)",
+     "due_ms": 59332,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 59311 ms)",
+     "due_ms": 71313,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 59332,
+   "counted_old_ms": 59332,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "847924DA654EDA6891CE396CEAFEEB2A29A7070F488EEC08308BF00FA1998751",
+   "ledger_seq": 25,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 62101 ms)",
+     "due_ms": 62119,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 62102 ms)",
+     "due_ms": 74103,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 62119,
+   "counted_old_ms": 62119,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "47EA63EE58EFB622D3DFC6F515F781EE44A736D187F29720A6A2D504F08CCD31",
+   "ledger_seq": 26,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 62246 ms)",
+     "due_ms": 62247,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 62205 ms)",
+     "due_ms": 74206,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 62247,
+   "counted_old_ms": 62247,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "47EA63EE58EFB622D3DFC6F515F781EE44A736D187F29720A6A2D504F08CCD31",
+   "ledger_seq": 26,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 62336 ms)",
+     "due_ms": 62358,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 62336 ms)",
+     "due_ms": 74337,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 62358,
+   "counted_old_ms": 62358,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "47EA63EE58EFB622D3DFC6F515F781EE44A736D187F29720A6A2D504F08CCD31",
+   "ledger_seq": 26,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 65102 ms)",
+     "due_ms": 65120,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 65103 ms)",
+     "due_ms": 77105,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 65120,
+   "counted_old_ms": 65120,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "3B52124DA3B67B309FA1BF164C52B9B58635413626E7D1FC2CD410EFFD4C6F3B",
+   "ledger_seq": 27,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 65247 ms)",
+     "due_ms": 65248,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 65206 ms)",
+     "due_ms": 77207,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 65248,
+   "counted_old_ms": 65248,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "3B52124DA3B67B309FA1BF164C52B9B58635413626E7D1FC2CD410EFFD4C6F3B",
+   "ledger_seq": 27,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 65337 ms)",
+     "due_ms": 65359,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 65337 ms)",
+     "due_ms": 77338,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 65359,
+   "counted_old_ms": 65359,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "3B52124DA3B67B309FA1BF164C52B9B58635413626E7D1FC2CD410EFFD4C6F3B",
+   "ledger_seq": 27,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 68103 ms)",
+     "due_ms": 68120,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 68104 ms)",
+     "due_ms": 80105,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 68120,
+   "counted_old_ms": 68120,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "EDBDCBC1A37E3644D0D3974E594B83AE5898B1AE3654F892EB22104FFA413B2A",
+   "ledger_seq": 28,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 68248 ms)",
+     "due_ms": 68249,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 68207 ms)",
+     "due_ms": 80208,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 68249,
+   "counted_old_ms": 68249,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "EDBDCBC1A37E3644D0D3974E594B83AE5898B1AE3654F892EB22104FFA413B2A",
+   "ledger_seq": 28,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 68338 ms)",
+     "due_ms": 68361,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 68338 ms)",
+     "due_ms": 80339,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 68361,
+   "counted_old_ms": 68361,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "EDBDCBC1A37E3644D0D3974E594B83AE5898B1AE3654F892EB22104FFA413B2A",
+   "ledger_seq": 28,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 71105 ms)",
+     "due_ms": 71106,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 71105 ms)",
+     "due_ms": 83106,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 71106,
+   "counted_old_ms": 71106,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "9664D4DAF5AE978D953D44A67925223DD8CDDE1459F3E75CFE4FD552D7F110B6",
+   "ledger_seq": 29,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 71249 ms)",
+     "due_ms": 71250,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 71209 ms)",
+     "due_ms": 83211,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 71250,
+   "counted_old_ms": 71250,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "9664D4DAF5AE978D953D44A67925223DD8CDDE1459F3E75CFE4FD552D7F110B6",
+   "ledger_seq": 29,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 71339 ms)",
+     "due_ms": 71341,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 71339 ms)",
+     "due_ms": 83340,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 71341,
+   "counted_old_ms": 71341,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "9664D4DAF5AE978D953D44A67925223DD8CDDE1459F3E75CFE4FD552D7F110B6",
+   "ledger_seq": 29,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 74106 ms)",
+     "due_ms": 74107,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 74107 ms)",
+     "due_ms": 86108,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 74107,
+   "counted_old_ms": 74107,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "4822AFEFE3A277180DF9B5DA74499621FBC4320DD89D194314307191D9000749",
+   "ledger_seq": 30,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 74251 ms)",
+     "due_ms": 74252,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 74210 ms)",
+     "due_ms": 86211,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 74252,
+   "counted_old_ms": 74252,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "4822AFEFE3A277180DF9B5DA74499621FBC4320DD89D194314307191D9000749",
+   "ledger_seq": 30,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 74340 ms)",
+     "due_ms": 74341,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 74340 ms)",
+     "due_ms": 86342,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 74341,
+   "counted_old_ms": 74341,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "4822AFEFE3A277180DF9B5DA74499621FBC4320DD89D194314307191D9000749",
+   "ledger_seq": 30,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 77108 ms)",
+     "due_ms": 77108,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 77108 ms)",
+     "due_ms": 89109,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 77108,
+   "counted_old_ms": 77108,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "56073FA6632C538E126DAC4D836E3A3A796B24EB99BE3A8897622A18DE6C14F3",
+   "ledger_seq": 31,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 77252 ms)",
+     "due_ms": 77253,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 77211 ms)",
+     "due_ms": 89212,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 77253,
+   "counted_old_ms": 77253,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "56073FA6632C538E126DAC4D836E3A3A796B24EB99BE3A8897622A18DE6C14F3",
+   "ledger_seq": 31,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 77341 ms)",
+     "due_ms": 77342,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 77341 ms)",
+     "due_ms": 89343,
+     "handled": "skipped (a copy)"
+    }
+   ],
+   "counted_new_ms": 77342,
+   "counted_old_ms": 77342,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "56073FA6632C538E126DAC4D836E3A3A796B24EB99BE3A8897622A18DE6C14F3",
+   "ledger_seq": 31,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 80109 ms)",
+     "due_ms": 80110,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 80109 ms)",
+     "due_ms": 92110,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 80110,
+   "counted_old_ms": 80110,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "A32FC3EC0B0D1D479625CA458EAAD9C1B10C86167D30CC35916290DF0C112E86",
+   "ledger_seq": 32,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 80253 ms)",
+     "due_ms": 80254,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 80212 ms)",
+     "due_ms": 92214,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 80254,
+   "counted_old_ms": 80254,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "A32FC3EC0B0D1D479625CA458EAAD9C1B10C86167D30CC35916290DF0C112E86",
+   "ledger_seq": 32,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 80342 ms)",
+     "due_ms": 80343,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 80342 ms)",
+     "due_ms": 92343,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 80343,
+   "counted_old_ms": 80343,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "A32FC3EC0B0D1D479625CA458EAAD9C1B10C86167D30CC35916290DF0C112E86",
+   "ledger_seq": 32,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 83110 ms)",
+     "due_ms": 83111,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 83111 ms)",
+     "due_ms": 95113,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 83111,
+   "counted_old_ms": 83111,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "7FEDF5BE4D11AB67DEAB978367030E09BDED26502BC9CBE674990DF95D888EFD",
+   "ledger_seq": 33,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 83254 ms)",
+     "due_ms": 83255,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 83213 ms)",
+     "due_ms": 95214,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 83255,
+   "counted_old_ms": 83255,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "7FEDF5BE4D11AB67DEAB978367030E09BDED26502BC9CBE674990DF95D888EFD",
+   "ledger_seq": 33,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 83343 ms)",
+     "due_ms": 83344,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 83343 ms)",
+     "due_ms": 95344,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 83344,
+   "counted_old_ms": 83344,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "7FEDF5BE4D11AB67DEAB978367030E09BDED26502BC9CBE674990DF95D888EFD",
+   "ledger_seq": 33,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 86112 ms)",
+     "due_ms": 86113,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 86112 ms)",
+     "due_ms": 98114,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 86113,
+   "counted_old_ms": 86113,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "FF93395EE3EF590F7B701C375B9CCCD5B2353C28DF5F9B0F1AA5C7E3457211FD",
+   "ledger_seq": 34,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 86255 ms)",
+     "due_ms": 86256,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 86215 ms)",
+     "due_ms": 98217,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 86256,
+   "counted_old_ms": 86256,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "FF93395EE3EF590F7B701C375B9CCCD5B2353C28DF5F9B0F1AA5C7E3457211FD",
+   "ledger_seq": 34,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 86345 ms)",
+     "due_ms": 86346,
+     "handled": "Valid"
+    },
+    {
+     "copy": "late (arrived 86345 ms)",
+     "due_ms": 98346,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 86346,
+   "counted_old_ms": 86346,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "FF93395EE3EF590F7B701C375B9CCCD5B2353C28DF5F9B0F1AA5C7E3457211FD",
+   "ledger_seq": 34,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 89113 ms)",
+     "due_ms": 89114,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 89114,
+   "counted_old_ms": 89114,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "B961A91AD343703ECCF83EFCEEF380EB56D689DD659E5511C4E9DC09C0F30DD3",
+   "ledger_seq": 35,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 89257 ms)",
+     "due_ms": 89258,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 89258,
+   "counted_old_ms": 89258,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "B961A91AD343703ECCF83EFCEEF380EB56D689DD659E5511C4E9DC09C0F30DD3",
+   "ledger_seq": 35,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 89346 ms)",
+     "due_ms": 89347,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 89347,
+   "counted_old_ms": 89347,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "B961A91AD343703ECCF83EFCEEF380EB56D689DD659E5511C4E9DC09C0F30DD3",
+   "ledger_seq": 35,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 92115 ms)",
+     "due_ms": 92132,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 92132,
+   "counted_old_ms": 92132,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "B1EEA07ECD56F5F781951EEBAE545E7438A36A75946453E53F9AA46C988CCE57",
+   "ledger_seq": 36,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 92258 ms)",
+     "due_ms": 92259,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 92259,
+   "counted_old_ms": 92259,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "B1EEA07ECD56F5F781951EEBAE545E7438A36A75946453E53F9AA46C988CCE57",
+   "ledger_seq": 36,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 92347 ms)",
+     "due_ms": 92369,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 92369,
+   "counted_old_ms": 92369,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "B1EEA07ECD56F5F781951EEBAE545E7438A36A75946453E53F9AA46C988CCE57",
+   "ledger_seq": 36,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 95116 ms)",
+     "due_ms": 95134,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 95134,
+   "counted_old_ms": 95134,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "02618325434F46264E87A35BE3CEA5DECD97B4DE95101440C52EFC2F0A768BDE",
+   "ledger_seq": 37,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 95259 ms)",
+     "due_ms": 95260,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 95260,
+   "counted_old_ms": 95260,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "02618325434F46264E87A35BE3CEA5DECD97B4DE95101440C52EFC2F0A768BDE",
+   "ledger_seq": 37,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 95348 ms)",
+     "due_ms": 95370,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 95370,
+   "counted_old_ms": 95370,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "02618325434F46264E87A35BE3CEA5DECD97B4DE95101440C52EFC2F0A768BDE",
+   "ledger_seq": 37,
+   "who": "untrusted 030CB7330B7A\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 98117 ms)",
+     "due_ms": 98135,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 98135,
+   "counted_old_ms": 98135,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "4F60EA75A684526E11FEC4D8574CBD60937B88870DF0F0183978D0E6AC6C5CEE",
+   "ledger_seq": 38,
+   "who": "trusted #1 F27126D1E94C\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 98260 ms)",
+     "due_ms": 98261,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 98261,
+   "counted_old_ms": 98261,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "4F60EA75A684526E11FEC4D8574CBD60937B88870DF0F0183978D0E6AC6C5CEE",
+   "ledger_seq": 38,
+   "who": "trusted #2 ED07844C3382\u2026"
+  },
+  {
+   "copies": [
+    {
+     "copy": "now (arrived 98349 ms)",
+     "due_ms": 98372,
+     "handled": "Valid"
+    }
+   ],
+   "counted_new_ms": 98372,
+   "counted_old_ms": 98372,
+   "data": null,
+   "first_unresolved": false,
+   "kind": "validation",
+   "ledger_hash": "4F60EA75A684526E11FEC4D8574CBD60937B88870DF0F0183978D0E6AC6C5CEE",
+   "ledger_seq": 38,
+   "who": "untrusted 030CB7330B7A\u2026"
+  }
+ ],
+ "what": "catch-up 3 drill: validations before their manifest, counted from a later copy; the untrusted tiers on live gossip",
+ "withhold_manifests": "now",
+ "tally_vs_network": {
+  "ledgers": [
+   {
+    "ledger_hash": "797DB8204C604D75DCD9C2FB12E15B0742F0CBD57FB6DEF50E1D320081C87EE5",
+    "ledger_index": 6,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 0,
+    "validated_new": true,
+    "validated_old": false,
+    "network_hash": "797DB8204C604D75DCD9C2FB12E15B0742F0CBD57FB6DEF50E1D320081C87EE5",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "C289AD5B8C2F7DBF708FC5AE1C69CEAB36E07F869ADD0712FC4F526C7BA63482",
+    "ledger_index": 7,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 0,
+    "validated_new": true,
+    "validated_old": false,
+    "network_hash": "C289AD5B8C2F7DBF708FC5AE1C69CEAB36E07F869ADD0712FC4F526C7BA63482",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "BF693E43D7402CAB6D09ACD958B9CC4B8E33C578B5C8A66197D5C6E81DA0AB61",
+    "ledger_index": 8,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 0,
+    "validated_new": true,
+    "validated_old": false,
+    "network_hash": "BF693E43D7402CAB6D09ACD958B9CC4B8E33C578B5C8A66197D5C6E81DA0AB61",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "16FE6772E454CBAF9DC71E749DEFDD9FAD7E484C7043402595D993EDB429F881",
+    "ledger_index": 9,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 0,
+    "validated_new": true,
+    "validated_old": false,
+    "network_hash": "16FE6772E454CBAF9DC71E749DEFDD9FAD7E484C7043402595D993EDB429F881",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "A9DFB8E40608D43D15D6FCF064C9042B7810F352E35D9AA8362762811C830F24",
+    "ledger_index": 10,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "A9DFB8E40608D43D15D6FCF064C9042B7810F352E35D9AA8362762811C830F24",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "D6BC575404E0C062EFFDF804F4AB2F901BB31CD80335A73695D31AAC7FB3D734",
+    "ledger_index": 11,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "D6BC575404E0C062EFFDF804F4AB2F901BB31CD80335A73695D31AAC7FB3D734",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "E2C28C6D3647BADEB4214170D875B653CD538253BEA376454C1BA0AC967C8263",
+    "ledger_index": 12,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "E2C28C6D3647BADEB4214170D875B653CD538253BEA376454C1BA0AC967C8263",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "FCBFC5C263B6E56385BFB13BEB40CCF1A18C8A3FA53266369E7597FDC9F70D94",
+    "ledger_index": 13,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "FCBFC5C263B6E56385BFB13BEB40CCF1A18C8A3FA53266369E7597FDC9F70D94",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "1157DCDBB409C62E7DEE5FC503C4F48F68BD460D87D8599CD3510BC45FD924D2",
+    "ledger_index": 14,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "1157DCDBB409C62E7DEE5FC503C4F48F68BD460D87D8599CD3510BC45FD924D2",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "77282CBEA30AE1342261C908F0FE8C377E4B2249394AD9AD5C99BEC2CF105400",
+    "ledger_index": 15,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "77282CBEA30AE1342261C908F0FE8C377E4B2249394AD9AD5C99BEC2CF105400",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "AC263A0DEA2FC1EB8807DDDD0B3E1C5A886365C79556A5C90645E705D0C89F4A",
+    "ledger_index": 16,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "AC263A0DEA2FC1EB8807DDDD0B3E1C5A886365C79556A5C90645E705D0C89F4A",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "309B8F6CDD46F0DE28CE56CFF5D59C3DD2BDA28B35402409A9DCA9229E69D733",
+    "ledger_index": 17,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "309B8F6CDD46F0DE28CE56CFF5D59C3DD2BDA28B35402409A9DCA9229E69D733",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "72CB9F6E3A1262D955374C14EBA8A0C524A7C4F33C10E0E4615B0FEECCF0519B",
+    "ledger_index": 18,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "72CB9F6E3A1262D955374C14EBA8A0C524A7C4F33C10E0E4615B0FEECCF0519B",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "15BB102C7D4BDF0268297D164B78AB69AF523D5DC1BB2EA549798E05DC33ECC9",
+    "ledger_index": 19,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "15BB102C7D4BDF0268297D164B78AB69AF523D5DC1BB2EA549798E05DC33ECC9",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "9704E7935EA5266E51781552BB385581CD63BD3A3CF89AC323F058084C2D383E",
+    "ledger_index": 20,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "9704E7935EA5266E51781552BB385581CD63BD3A3CF89AC323F058084C2D383E",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "1E8E7270435451ABDA10C92D5FF2262894FD0C96E786A33CE95A00B0B0F655A9",
+    "ledger_index": 21,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "1E8E7270435451ABDA10C92D5FF2262894FD0C96E786A33CE95A00B0B0F655A9",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "39E56901AC446A5E1A00331E3F7BC3284ED42267320C103169434E11777BBED2",
+    "ledger_index": 22,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "39E56901AC446A5E1A00331E3F7BC3284ED42267320C103169434E11777BBED2",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "FF98052976A6E953FCE97EB7D405969E5DF6A26BCB5F8108999648AB5F2C51CF",
+    "ledger_index": 23,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "FF98052976A6E953FCE97EB7D405969E5DF6A26BCB5F8108999648AB5F2C51CF",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "1C06CA35D62C65991FCD16541D7AC66141BB3F8625F4C7F407F53F8D8998A840",
+    "ledger_index": 24,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "1C06CA35D62C65991FCD16541D7AC66141BB3F8625F4C7F407F53F8D8998A840",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "847924DA654EDA6891CE396CEAFEEB2A29A7070F488EEC08308BF00FA1998751",
+    "ledger_index": 25,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "847924DA654EDA6891CE396CEAFEEB2A29A7070F488EEC08308BF00FA1998751",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "47EA63EE58EFB622D3DFC6F515F781EE44A736D187F29720A6A2D504F08CCD31",
+    "ledger_index": 26,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "47EA63EE58EFB622D3DFC6F515F781EE44A736D187F29720A6A2D504F08CCD31",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "3B52124DA3B67B309FA1BF164C52B9B58635413626E7D1FC2CD410EFFD4C6F3B",
+    "ledger_index": 27,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "3B52124DA3B67B309FA1BF164C52B9B58635413626E7D1FC2CD410EFFD4C6F3B",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "EDBDCBC1A37E3644D0D3974E594B83AE5898B1AE3654F892EB22104FFA413B2A",
+    "ledger_index": 28,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "EDBDCBC1A37E3644D0D3974E594B83AE5898B1AE3654F892EB22104FFA413B2A",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "9664D4DAF5AE978D953D44A67925223DD8CDDE1459F3E75CFE4FD552D7F110B6",
+    "ledger_index": 29,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "9664D4DAF5AE978D953D44A67925223DD8CDDE1459F3E75CFE4FD552D7F110B6",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "4822AFEFE3A277180DF9B5DA74499621FBC4320DD89D194314307191D9000749",
+    "ledger_index": 30,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "4822AFEFE3A277180DF9B5DA74499621FBC4320DD89D194314307191D9000749",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "56073FA6632C538E126DAC4D836E3A3A796B24EB99BE3A8897622A18DE6C14F3",
+    "ledger_index": 31,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "56073FA6632C538E126DAC4D836E3A3A796B24EB99BE3A8897622A18DE6C14F3",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "A32FC3EC0B0D1D479625CA458EAAD9C1B10C86167D30CC35916290DF0C112E86",
+    "ledger_index": 32,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "A32FC3EC0B0D1D479625CA458EAAD9C1B10C86167D30CC35916290DF0C112E86",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "7FEDF5BE4D11AB67DEAB978367030E09BDED26502BC9CBE674990DF95D888EFD",
+    "ledger_index": 33,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "7FEDF5BE4D11AB67DEAB978367030E09BDED26502BC9CBE674990DF95D888EFD",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "FF93395EE3EF590F7B701C375B9CCCD5B2353C28DF5F9B0F1AA5C7E3457211FD",
+    "ledger_index": 34,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "FF93395EE3EF590F7B701C375B9CCCD5B2353C28DF5F9B0F1AA5C7E3457211FD",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "B961A91AD343703ECCF83EFCEEF380EB56D689DD659E5511C4E9DC09C0F30DD3",
+    "ledger_index": 35,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "B961A91AD343703ECCF83EFCEEF380EB56D689DD659E5511C4E9DC09C0F30DD3",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "B1EEA07ECD56F5F781951EEBAE545E7438A36A75946453E53F9AA46C988CCE57",
+    "ledger_index": 36,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "B1EEA07ECD56F5F781951EEBAE545E7438A36A75946453E53F9AA46C988CCE57",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "02618325434F46264E87A35BE3CEA5DECD97B4DE95101440C52EFC2F0A768BDE",
+    "ledger_index": 37,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "02618325434F46264E87A35BE3CEA5DECD97B4DE95101440C52EFC2F0A768BDE",
+    "network_validated": true,
+    "same_hash": true
+   },
+   {
+    "ledger_hash": "4F60EA75A684526E11FEC4D8574CBD60937B88870DF0F0183978D0E6AC6C5CEE",
+    "ledger_index": 38,
+    "quorum": 2,
+    "trusted_new": 2,
+    "trusted_old": 2,
+    "validated_new": true,
+    "validated_old": true,
+    "network_hash": "4F60EA75A684526E11FEC4D8574CBD60937B88870DF0F0183978D0E6AC6C5CEE",
+    "network_validated": true,
+    "same_hash": true
+   }
+  ],
+  "transaction_ledgers": [
+   {
+    "ledger_index": 7,
+    "transactions": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "engine_new": 2,
+    "engine_old": 0,
+    "validated_new": true,
+    "validated_old": false
+   },
+   {
+    "ledger_index": 8,
+    "transactions": [
+     "B1",
+     "B2",
+     "B3"
+    ],
+    "engine_new": 2,
+    "engine_old": 0,
+    "validated_new": true,
+    "validated_old": false
+   }
+  ],
+  "at_quorum_not_the_networks": 0
+ },
+ "attempt": "final run (04:33 UTC)"
+}

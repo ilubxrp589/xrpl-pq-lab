@@ -1,0 +1,61 @@
+== uov-unresolved 2026-12-09-0433 (UTC)
+   xrpld xrpld version 0.0.0-dev+8b755ae, sha256 e9f62ece04bfceb9…
+   pq_unresolved_listen sha256 162043a687d2d699…; pq_referee_algos sha256 135ce0691d0dfc1a…
+   the engine trusts n1 and n2: F27126D1E94C007A97BE5D67825C95827FBDF31F9EE0AD2FA9B57612B4187AFEBA ED07844C3382A0C61081EB309825146E5…
+== R1. a brand-new network of UOV validators: QuantumUOV and OnChainManifests in genesis, [features] QuantumUOV
+   sockets at start (expect only 127.0.0.1):
+     tcp   LISTEN    0      4096           127.0.0.1:15913        0.0.0.0:*     users:(("xrpld-main",pid=460815,fd=21))     
+     tcp   LISTEN    0      4096           127.0.0.1:15923        0.0.0.0:*     users:(("xrpld-main",pid=460815,fd=22))     
+     tcp   LISTEN    0      4096           127.0.0.1:15933        0.0.0.0:*     users:(("xrpld-main",pid=460815,fd=24))     
+     tcp   LISTEN    0      4096           127.0.0.1:15912        0.0.0.0:*     users:(("xrpld-main",pid=460790,fd=21))     
+     tcp   LISTEN    0      4096           127.0.0.1:15922        0.0.0.0:*     users:(("xrpld-main",pid=460790,fd=22))     
+     tcp   LISTEN    0      4096           127.0.0.1:15932        0.0.0.0:*     users:(("xrpld-main",pid=460790,fd=24))     
+     tcp   LISTEN    0      4096           127.0.0.1:15911        0.0.0.0:*     users:(("xrpld-main",pid=460765,fd=21))     
+     tcp   LISTEN    0      4096           127.0.0.1:15921        0.0.0.0:*     users:(("xrpld-main",pid=460765,fd=22))     
+     tcp   LISTEN    0      4096           127.0.0.1:15931        0.0.0.0:*     users:(("xrpld-main",pid=460765,fd=23))     
+     tcp   ESTAB     0      42246          127.0.0.1:59696      127.0.0.1:15912 users:(("xrpld-main",pid=460765,fd=24))     
+   n1: proposing, 2 peers, validated 5 (45s)
+   n2: proposing, 1 peers, validated 5 (1s)
+   n3: proposing, 1 peers, validated 5 (1s)
+   QuantumUOV enabled (n1): True; OnChainManifests: True; n1 trusts 3 trusted: F27126… (66 chars), nHBQkL… (52 chars), n9L2qi… (52 chars)
+== R2. the drill listener: n1 now (its TMManifests held back), n2 12s late; the setup's transactions meanwhile
+   [04:34:06] connected: now 035731D9D92F… (33 bytes identity), late 021F5D933987… (33 bytes)
+   [04:34:06] the transactions: fund the masters' accounts, then SetManifest 253 for each (uov_onchain.py)
+     A1: fund n1's master account (uov master) with 100 XRP: tesSUCCESS -> tesSUCCESS in ledger 7 (1E428D62389C0569…)
+     A2: fund n2's master account (ed25519 master) with 100 XRP: tesSUCCESS -> tesSUCCESS in ledger 7 (09BC4FB1B97FED34…)
+     A3: fund n3's master account (secp256k1 master) with 100 XRP: tesSUCCESS -> tesSUCCESS in ledger 7 (E91C50E4E5065C67…)
+     B1: put n1's manifest (uov master + UOV signing key, 93474 bytes) on the ledger: tesSUCCESS -> tesSUCCESS in ledger 8 (31FCF9E1D1FF7423…)
+     B2: put n2's manifest (ed25519 master + UOV signing key, 46841 bytes) on the ledger: tesSUCCESS -> tesSUCCESS in ledger 8 (891E5E701378B842…)
+     B3: put n3's manifest (secp256k1 master + UOV signing key, 46847 bytes) on the ledger: tesSUCCESS -> tesSUCCESS in ledger 8 (E38B7D69D3149AB1…)
+     Manifest entry (n1, master key): index 4857EB4AD4434D5A… = the SDK keylet, Account rn2y3rCbP6QCLRZ9xatr7Y1Dir5gJDR4Si, PublicKey 46593 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n1, signing key): index DBCB00DA50F103D2… = the SDK keylet, Account rn2y3rCbP6QCLRZ9xatr7Y1Dir5gJDR4Si, PublicKey 46593 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n2, master key): index E3CF51F6AB96AC4A… = the SDK keylet, Account rPqY5fdHqQSpHj31dVbxfvB9m9La22u3Zt, PublicKey 33 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n2, signing key): index 327DF520938E1C78… = the SDK keylet, Account rPqY5fdHqQSpHj31dVbxfvB9m9La22u3Zt, PublicKey 33 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n3, master key): index B0B8E620AFCC791B… = the SDK keylet, Account r4CTz996XGGHLmNVRTWTux92w5Ne8kGibf, PublicKey 33 bytes, SigningPubKey 46593 bytes
+     Manifest entry (n3, signing key): index F9CCA474911D46CA… = the SDK keylet, Account r4CTz996XGGHLmNVRTWTux92w5Ne8kGibf, PublicKey 33 bytes, SigningPubKey 46593 bytes
+   PASS: 6 transactions, all as expected: True
+   rules: Tiers; 2 trusted masters, quorum 2; --now 127.0.0.1:15911 (its TMManifests held back), --late 127.0.0.1:15912 (+12 s)
+   connected: now 035731D9D92F… (33 bytes identity), late 021F5D933987… (33 bytes)
+   [ 12033 ms] manifests from late: 3 of 3 stored [("ED07844C3382…", "Accepted"), ("030CB7330B7A…", "AcceptedProbation"), ("F27126D1E94C…", "Accepted")]
+   [ 14315 ms] untrusted 030CB7330B7A…: its manifest made live by this validation (xrpld would relay its 46847 bytes); tier now Some(Live)
+   the filter until 2026-12-09 would have counted 0 of those 12: 12 lost
+     ok   the manifests arrived by gossip on the late path (12033 ms); 3 manifests from the now path held back
+     ok   12 validations arrived before their manifest: Unsupported, their reference unresolved, handed back
+     ok   each of the 12 whose copy came after the manifest was parsed again and counted (12 counted)
+     ok   no validation checked Valid twice between two clears of the filter (0; 33 checked again after a 30 s clear, as live_viewer does)
+     ok   no message Invalid (0)
+     ok   12 proposals arrived before their manifest; 12 checked again from a later copy, Valid
+     ok   no ledger counted more trusted validators than there are (0)
+     ok   the tally: 33 ledgers at quorum (2) with the new filter, 29 with the old; none the old reached and the new did not
+     ok   tiers: 1 untrusted manifest(s) stored AcceptedProbation, 1 promoted to live by a valid validation; live 1, probation 0
+   PASS: 9 checks, 0 failed → ~/pq-work/privnet/uov-out/2026-12-09-0433-unresolved/pq-unresolved-capture.json
+   listener exit: 0
+== R3. the engine's tally against the network's validated ledgers (n1), the transactions' ledgers first
+   ledger 7 (A1, A2, A3): the engine's tally 2 of 2 trusted (validated: True); with the filter until 2026-12-09 0 (validated: False)
+   ledger 8 (B1, B2, B3): the engine's tally 2 of 2 trusted (validated: True); with the filter until 2026-12-09 0 (validated: False)
+   33 ledgers heard; the engine validated 33, every one the network's validated ledger: True (33 of the network's validated ledgers among them)
+n1 log: 0 x 'no current manifest for the uov reference', 0 x 'Proposal: malformed', 0 ERR/FTL
+n2 log: 0 x 'no current manifest for the uov reference', 0 x 'Proposal: malformed', 0 ERR/FTL
+n3 log: 0 x 'no current manifest for the uov reference', 0 x 'Proposal: malformed', 0 ERR/FTL
+== uov-unresolved rc 0, out ~/pq-work/privnet/uov-out/2026-12-09-0433-unresolved
+all xrpld stopped
