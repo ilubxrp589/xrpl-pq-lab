@@ -9,6 +9,8 @@
 #        run; ~70 transactions.
 #   off  none of those amendments: three classic secp256k1 validators ([validation_seed], the keys of the Falcon run);
 #        a few of the same transactions, refused (or not) before the amendments.
+# NAME=mempool-complete (2026-12-09): the second run, against the engine's complete mempool check; the records are
+# drill-transactions-<date>-$NAME[-off].json.
 # Localhost only: every port on 127.0.0.1, [peer_private] 1, [ips_fixed] = the other local nodes, network_id 24199;
 # sockets recorded before and after. Never leaves anything running. Hold the build machine's shared lock for the whole
 # run, nodes included:
@@ -23,7 +25,7 @@ case "$MODE" in on|off) ;; *) echo "mode is on or off"; exit 2 ;; esac
 P=$HOME/pq-work/privnet
 XRPLD=${XRPLD:-$HOME/pq-work/bin/xrpld-auf-8b755ae}
 REF=$P/bin/pq_referee_mempool
-CHECK=$P/bin/pq_mempool_check
+CHECK=${CHECK:-$P/bin/pq_mempool_check}
 KEYS=$P/mempool-keys
 SKEYS=$P/falcon-keys/keys.json
 RUN=$P/mempool-run-$MODE
@@ -130,7 +132,7 @@ echo "   n1 trusts $(trusted 1)"
 
 echo "== the drill (mempool_drill.py run --mode $MODE)"
 XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/mempool_drill.py" run --mode "$MODE" --ref "$REF" --check "$CHECK" \
-  --out "$OUT" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
+  --out "$OUT" --date "$DATE" --name "${NAME:-mempool}" 2>&1 | tee "$OUT/drill-console.log"
 [ "${PIPESTATUS[0]}" = 0 ] || rc=7
 
 for n in 1 2 3; do read -r st peers seq < <(info $n); echo "   n$n: $st, $peers peers, validated $seq"; loglines $n; done

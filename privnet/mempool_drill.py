@@ -18,6 +18,11 @@ The two verdicts are compared by the mapping below (MAPPING), written before the
 
 `on`: Quantum, QuantumUOV, QuantumFalcon, OnChainManifests and BatchV1_1 enabled from genesis (the validators sign with
 UOV keys from the SDK's validator tokens). `off`: none of them (classic validators), a few of the same transactions.
+
+2026-12-09 (`--name mempool-complete`): the same transactions, judged by the engine's complete mempool check (engine
+docs/post-quantum/mempool-complete-2026-12-09.md), with the mapping above (version 2) and added rows: multi-signatures
+and batch signers of every key type with a forgery of each (MK, BK), Batch's rules (BK7-BK10), and the classic refusals
+the engine now decides (Q1-Q8; off network O8).
 Seeds stay in memory and in the mode-700 keys dir; no record holds one.
 """
 import argparse
@@ -25,6 +30,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -32,6 +38,7 @@ import time
 import urllib.request
 
 RPC = "http://127.0.0.1:15921"
+AMENDMENTS_KEY = "7DB0788C020F02780A673DC74757F23823FA3014C1866E72CC4CD8B226CD6EF4"   # keylet::amendments
 NETWORK_ID = 24199
 NUMBERING = ["--profile", "alphanet", "--network-id", str(NETWORK_ID)]
 GENESIS_SEED = "snoPBrXtMeMyMHUVTgbuqAfg1SUTb"      # the public "masterpassphrase" seed of every rippled test network
@@ -42,53 +49,54 @@ TF_INNER_BATCH_TXN, TF_ALL_OR_NOTHING = 0x40000000, 0x00010000
 UNIT = 20            # drops per signature-unit (twice the base fee) except where a fee is the point
 B58 = "rpshnaf39wBUDNEGHJKLM4PQRST7VWXYZ2bcdeCg65jkm8oFqi1tuvAxyz"
 
-# ---- the mapping, written before the run -------------------------------------------------------------------------
+# ---- the mapping, written before the run ---------------------------------------------------------------------
 # What xrpld answered (its class) -> the engine verdict that agrees. The engine's mempool answers Valid, Invalid(reason)
-# or Held(reason) (ValidationResult, feature pq). It checks the transaction's own signature (every algorithm, references
-# resolved in its state), the PQKeySignature of a PQKeySet, the SetManifest envelope (shape, fee, manifest signatures)
-# and the amendment gates; it runs no preflight, no fee floor, no account or sequence check, and it verifies no
-# multi-signature and no role signature (Signers, BatchSigners, counterparty), for any key type (catchup-2 §7, uov §5).
+# or Held(reason) (ValidationResult). Since 2026-12-09 (engine docs/post-quantum/mempool-complete-2026-12-09.md) it runs
+# xrpld's whole signature check (every multi-signer, counterparty, sponsor and batch signer, every key type), the local
+# checks, a preflight subset (the type's amendment, NetworkID, flags, fields, Batch's inner rules, a channel claim's
+# signature, PQKeySet) and a preclaim subset (the account, a used sequence, the fee floor at the base load, the
+# balance), against the validated ledger. Its reasons start with xrpld's code where xrpld has one ("temDISABLED: ...").
+# Version 1 (2026-12-08, run drill-2026-12-08-mempool) had ten known differences; see MAPPING_V1 in git history.
 MAPPING = [
-    ("accepted: tesSUCCESS or tec at submit, applied", "Valid"),
-    ("terNO_PQ_KEY at submit (a reference no entry resolves)", "Held (terNO_PQ_KEY)"),
-    ("invalidTransaction, a signature refused at ingress", "Invalid"),
-    ("refused before an amendment (invalidTransaction naming it, temDISABLED, notEnabled)",
-     "Invalid naming that amendment (nothing cached); Held for a SetManifest envelope (refused for now)"),
-    ("tefBAD_SIGNATURE: a PQKeySignature (AlphaNet checks it in preflightSigValidated)",
-     "Invalid (\"PQKeySignature: Invalid signature.\": the mempool checks it itself)"),
-    ("a SetManifest envelope refused for now: \"Fee is not the canonical SetManifest fee\" (invalidTransaction, no "
-     "verdict cached) or a tel fee code", "Held (not final)"),
-    ("tem/tel/tef/ter from a rule the mempool does not run (a claim signature in preflight, telINSUF_FEE_P, "
-     "temDISABLED of a secp256k1-signed PQKeySet, terNO_ACCOUNT)",
-     "Valid: KNOWN, outside the mempool's check; Invalid also agrees (both refuse)"),
-    ("invalidTransaction for a forged multi-signer or BatchSigner signature",
-     "Valid: KNOWN GAP, the mempool verifies no multi-signature or role signature"),
-    ("accepted because xrpld's open ledger holds an entry the validated ledger does not yet",
-     "Held: KNOWN GAP, the engine has no open ledger (its \"current\" check shows Valid)"),
-    ("accepted with a fee above 10 XRP", "Invalid (\"fee too high\"): KNOWN, the mempool's 10 XRP cap"),
+    ("applied (tesSUCCESS, tec) or queued (terQUEUED)", "Valid"),
+    ("invalidTransaction at ingress: a bad signature, the local checks, an inner Batch transaction alone, an "
+     "amendment gate", "Invalid"),
+    ("tem (preflight) or tef", "Invalid, with the same code when the engine names one"),
+    ("ter or tel (terNO_PQ_KEY, terNO_ACCOUNT, terINSUF_FEE_B, telINSUF_FEE_P, the NetworkID codes)",
+     "Held, with the same code"),
+    ("a SetManifest envelope refused for now (\"Fee is not the canonical SetManifest fee\", \"An amendment this "
+     "SetManifest needs is not enabled.\": invalidTransaction, no verdict cached)", "Held"),
+    ("DOCUMENTED: accepted because xrpld's open ledger holds an entry the validated ledger does not yet",
+     "Held (terNO_PQ_KEY): the engine has no open ledger; its check against the open ledger says Valid"),
+    ("DOCUMENTED: accepted with a fee above the mempool's cap (10 XRP)",
+     "Invalid (\"fee too high ... local policy\"): a deliberate local policy, XRPL_MEMPOOL_MAX_FEE_DROPS"),
 ]
 AMENDMENT_WORDS = ("before Quantum", "QuantumUOV", "QuantumFalcon", "not enabled", "OnChainManifests")
+NOT_FINAL = ("canonical SetManifest", "amendment this SetManifest")
+
+
+def code_of(reason):
+    """The xrpld code a reason starts with ("temDISABLED: ..." -> temDISABLED), or None."""
+    m = re.match(r"(te[lmfr][A-Z_]+):", reason or "")
+    return m.group(1) if m else None
 
 
 def xrpld_class(prelim, final, detail):
-    if final == "tesSUCCESS" or str(final).startswith("tec"):
+    if final == "tesSUCCESS" or str(final).startswith("tec") or prelim == "terQUEUED":
         return "accepted"
-    if prelim == "terNO_PQ_KEY":
+    if prelim == "invalidTransaction" and any(w in (detail or "") for w in NOT_FINAL):
         return "held"
-    if prelim in ("temDISABLED", "notEnabled") or (prelim == "invalidTransaction" and any(
-            w in (detail or "") for w in AMENDMENT_WORDS)):
-        return "gated"
-    if prelim == "invalidTransaction" and "canonical SetManifest" in (detail or ""):
-        return "refused-for-now"
-    if prelim == "invalidTransaction":
-        return "refused-signature"
-    if prelim == "tesSUCCESS" or prelim.startswith("tec"):
+    if prelim == "invalidTransaction" or prelim.startswith(("tem", "tef")) or prelim == "notEnabled":
+        return "refused"
+    if prelim.startswith(("ter", "tel")):
+        return "held"
+    if prelim.startswith(("tes", "tec")):
         return "accepted-not-validated"
-    return "refused-other"
+    return "other"
 
 
 def judge(rec):
-    """agree | known | MISMATCH for the engine's verdict on the validated ledger, by MAPPING."""
+    """agree | agree (another code) | documented | MISMATCH, for the engine's verdict on the validated ledger."""
     cls = xrpld_class(rec["prelim"], rec["final"], rec.get("prelim_detail"))
     e = rec["engine"]["validated"]
     v, why = e.get("verdict"), e.get("reason", "") or ""
@@ -97,40 +105,17 @@ def judge(rec):
         if v == "Valid":
             return "agree", ""
         if v == "Held" and known == "open-ledger":
-            return "known", "no open ledger: the entry is in xrpld's open ledger, not yet in a validated one"
+            return "documented", "no open ledger: the entry is in xrpld's open ledger, not yet in a validated one"
         if v == "Invalid" and why.startswith("fee too high") and known == "fee-cap":
-            return "known", "the mempool's 10 XRP fee cap"
+            return "documented", "a local policy: the mempool's 10 XRP fee cap (XRPL_MEMPOOL_MAX_FEE_DROPS)"
         return "MISMATCH", ""
-    if cls == "held":
-        return ("agree", "") if v == "Held" and "terNO_PQ_KEY" in why else ("MISMATCH", "")
-    if cls == "refused-signature":
-        if v == "Invalid":
-            return "agree", ""
-        if v == "Valid" and known in ("multi-sign", "role"):
-            return "known", f"the mempool verifies no {'multi-signature' if known == 'multi-sign' else 'role signature'}"
-        return "MISMATCH", ""
-    if cls == "gated":
-        if v == "Invalid" and any(w in why for w in ("before Quantum", "QuantumUOV", "QuantumFalcon")):
-            return "agree", ""
-        if v == "Held" and rec.get("tx_type") == "SetManifest" and "not enabled" in why:
-            return "agree", ""
-        if v == "Valid" and known == "preflight":
-            return "known", "outside the mempool's check: preflight (temDISABLED) is not run"
-        return "MISMATCH", ""
-    if cls == "refused-for-now":
-        return ("agree", "") if v == "Held" else ("MISMATCH", "")
-    if cls == "refused-other":
-        code = rec["prelim"]
-        if code == "tefBAD_SIGNATURE":
-            return ("agree", "") if v == "Invalid" and "PQKeySignature" in why else ("MISMATCH", "")
-        if rec.get("tx_type") == "SetManifest" and code.startswith("tel"):
-            return ("agree", "") if v == "Held" else ("MISMATCH", "")
-        if v == "Invalid":
-            return "agree", "both refuse"
-        if v == "Valid" and known == "scope":
-            return "known", f"outside the mempool's check: {code} (preflight, fee floor or account rule)"
-        return "MISMATCH", ""
-    return "MISMATCH", f"xrpld class {cls}"
+    want = {"refused": "Invalid", "held": "Held"}.get(cls)
+    if want is None or v != want:
+        return "MISMATCH", f"xrpld class {cls}"
+    code = code_of(why)
+    if code is None or not rec["prelim"].startswith("te") or code == rec["prelim"]:
+        return "agree", ""
+    return "agree (another code)", f"both {want}; xrpld {rec['prelim']}, the engine {code}"
 
 
 # ---- plumbing -----------------------------------------------------------------------------------------------------
@@ -366,7 +351,9 @@ def finish(rec, ok_prelim=None):
     xrpld_ok = ok_prelim and rec["final"] == ef and rec.get("ledger_blob_equal", True)
     verdict, why = judge(rec)
     e = rec["engine"].get("validated", {})
-    eng_ok = e.get("verdict") == rec["expected_engine"]
+    # "Held" or "Held:telINSUF_FEE_P": the verdict, and the start of its reason when one is written.
+    want_v, _, want_r = rec["expected_engine"].partition(":")
+    eng_ok = e.get("verdict") == want_v and (e.get("reason") or "").startswith(want_r)
     rec.update(xrpld_as_expected=xrpld_ok, engine_verdict=e.get("verdict"), engine_reason=e.get("reason"),
                engine_current=rec["engine"].get("current", {}).get("verdict"), comparison=verdict,
                comparison_note=why, engine_as_expected=eng_ok, match=bool(xrpld_ok and eng_ok))
@@ -413,7 +400,7 @@ def run(a):
         feats[name] = bool(next((v.get("enabled") for v in r.values() if isinstance(v, dict) and v.get("name") == name),
                                 False))
     date = a.date
-    mode = "mempool" if a.mode == "on" else "mempool-off"
+    mode = a.name if a.mode == "on" else f"{a.name}-off"
     OUT.update(path=os.path.join(a.out, f"drill-transactions-{date}-{mode}.json"), head={
         "what": "the mempool drill: every post-quantum algorithm's transactions through XRPLF's xrpld and through "
                 "our engine's mempool check (pq_mempool_check), verdict by verdict",
@@ -426,10 +413,12 @@ def run(a):
         "fees": {k: vl.get(k) for k in ("base_fee", "reserve_base", "reserve_inc")},
         "pq_referee_sha256": sha256(open(a.ref, "rb").read()),
         "pq_mempool_check_sha256": sha256(open(a.check, "rb").read())})
+    amendments = rpc("ledger_entry", index=AMENDMENTS_KEY, ledger_index="validated").get("node", {})
     OUT["notes"] = {"server_info_start": {"n1": {"build_version": si.get("build_version"),
                                                  "server_state": si.get("server_state"),
                                                  "validated_ledger": vl.get("seq")}},
-                    "features": feats}
+                    "features": feats,
+                    "amendments_object": amendments.get("Amendments", [])}
     print(f"== mempool drill ({a.mode}): {si.get('build_version')}, validated {vl.get('seq')}, features {feats}",
           flush=True)
     if a.mode == "on":
@@ -494,7 +483,10 @@ def fund(made, labels, drops=1000 * XRP, group="A funding"):
 
 def drill_on(a):
     made = make_accounts([("DA", "dilithium"), ("UA", "uov"), ("UX", "uov"), ("UY", "uov"), ("FA", "falcon"),
-                          ("FB", "falcon"), ("MS", "falcon"), ("S", "secp256k1"), ("E", "ed25519")])
+                          ("FB", "falcon"), ("MS", "falcon"), ("S", "secp256k1"), ("E", "ed25519"),
+                          # 2026-12-09: the accounts of the multi-signature rows (MK), each secp256k1
+                          ("MKS", "secp256k1"), ("MKE", "secp256k1"), ("MKD", "secp256k1"), ("MKU", "secp256k1"),
+                          ("MKF", "secp256k1")])
     K2, K3 = tool("uov-keygen"), tool("uov-keygen")          # UOV keys without accounts of their own
     Q, QS = tool("uov-keygen"), tool("uov-keygen")            # a non-validator UOV master and its signing key
     QF, QFS = tool("falcon-keygen"), tool("falcon-keygen")    # a Falcon master and signing key
@@ -520,7 +512,7 @@ def drill_on(a):
     print("accounts:", {k: v["address"] for k, v in ACCOUNTS.items()}, flush=True)
     made["QA"] = {"address": man_q["master_account"]}
     made["QFA"] = {"address": man_qf["master_account"]}
-    fund(made, ["DA", "UA", "UX", "UY", "FA", "FB", "MS", "S", "E", "QA", "QFA"])
+    fund(made, ["DA", "UA", "UX", "UY", "FA", "FB", "MS", "S", "E", "QA", "QFA", "MKS", "MKE", "MKD", "MKU", "MKF"])
     ad = {k: v["address"] for k, v in made.items()}
     DA, UA, UX, UY, FA, FB, MS, S, E = (made[k] for k in ("DA", "UA", "UX", "UY", "FA", "FB", "MS", "S", "E"))
     base_fee = int(OUT["head"]["fees"]["base_fee"] or 10)
@@ -541,7 +533,7 @@ def drill_on(a):
                                                             | {"Fee": str(fee)}))
     s = pqa("UA", UA, fee_u - 1)
     sub("U1", "fee edge", f"PQKeySet (242) proof (a) at {fee_u - 1:,} drops, one under base + 1 per key-form byte", s,
-        "UOV, its own F1 reference", ["UOV"], "telINSUF_FEE_P", None, "Valid", known="scope")
+        "UOV, its own F1 reference", ["UOV"], "telINSUF_FEE_P", None, "Held:telINSUF_FEE_P")
     s = pqa("UA", UA, fee_u)
     sub("U2", "UOV", f"PQKeySet (242) proof (a) at exactly {fee_u:,} drops: UA publishes its UOV key", s,
         "UOV, its own F1 reference", ["UOV"], "tesSUCCESS", "tesSUCCESS", "Valid")
@@ -611,13 +603,13 @@ def drill_on(a):
     bad = flip(s["tx_blob"], fsig, 333)
     sub("M3", "forgery", "forgery: that multi-signed Payment with one byte of the Falcon signer's signature flipped",
         dict(s, hash=txid(bad)), "multi-sign, Falcon signer forged",
-        ["Falcon-512", "UOV", "ML-DSA-44", "secp256k1"], "invalidTransaction", None, "Valid", blob=bad, known="multi-sign",
+        ["Falcon-512", "UOV", "ML-DSA-44", "secp256k1"], "invalidTransaction", None, "Invalid:Invalid signature on account", blob=bad,
         note="the Falcon Signer's TxnSignature byte 333 XOR 0x01")
     s = tool("falcon-multisign", json.dumps(base(ad["MS"], "Payment", n_sig=5, Destination=ad["FB"],
                                                  Amount=str(1 * XRP), Fee=str(base_fee * 5 - 1))), *specs)
     sub("F1", "fee edge", f"multi-signed Payment (4 signers) at {base_fee * 5 - 1} drops, one under base × (1 + 4)", s,
         "multi-sign: Falcon-512 + UOV F1 + ML-DSA-44 + secp256k1", ["Falcon-512", "UOV", "ML-DSA-44", "secp256k1"],
-        "telINSUF_FEE_P", None, "Valid", known="scope")
+        "telINSUF_FEE_P", None, "Held:telINSUF_FEE_P")
 
     # ---- Bt. Batch with mixed signers: outer UOV F1, BatchSigners Falcon and ML-DSA-44
     def inner(src, seq, dst, amt):
@@ -642,7 +634,7 @@ def drill_on(a):
     bad = flip(s["tx_blob"], bsig, 1000)
     sub("Bt2", "forgery", "forgery: a Batch (outer Falcon) whose ML-DSA-44 BatchSigner signature has one byte flipped",
         dict(s, hash=txid(bad)), "Falcon-512; BatchSigner ML-DSA-44 forged",
-        ["Falcon-512", "ML-DSA-44"], "invalidTransaction", None, "Valid", blob=bad, known="role",
+        ["Falcon-512", "ML-DSA-44"], "invalidTransaction", None, "Invalid:Invalid signature.", blob=bad,
         note="the BatchSigner's TxnSignature byte 1000 XOR 0x01")
 
     # ---- C. a payment channel with a Falcon key
@@ -661,8 +653,8 @@ def drill_on(a):
                              Signature=sig, PublicKey=FA["public_key"])
     s = tool("falcon-sign", FB["seed"], json.dumps(claim(bad_sig)))
     sub("C2", "forgery", "forgery: PaymentChannelClaim whose Falcon claim signature has one byte flipped", s,
-        "Falcon-512; claim signature Falcon-512 forged", ["Falcon-512"], "temBAD_SIGNATURE", None, "Valid",
-        known="scope", note="the claim signature's byte 333 XOR 0x01")
+        "Falcon-512; claim signature Falcon-512 forged", ["Falcon-512"], "temBAD_SIGNATURE", None,
+        "Invalid:temBAD_SIGNATURE", note="the claim signature's byte 333 XOR 0x01")
     s = tool("falcon-sign", FB["seed"], json.dumps(claim(cl["signature"])))
     sub("C3", "channel", "PaymentChannelClaim (2 XRP) with FA's 666-byte Falcon claim signature", s,
         "Falcon-512; claim signature Falcon-512", ["Falcon-512"], "tesSUCCESS", "tesSUCCESS", "Valid")
@@ -741,7 +733,7 @@ def drill_on(a):
     s = tool("falcon-sign", FB["seed"], json.dumps(base(ad["FB"], "Payment", Destination=ad["FA"], Amount=str(XRP),
                                                         Fee=str(base_fee - 1))))
     sub("F2", "fee edge", f"Falcon Payment at {base_fee - 1} drops, one under the base fee", s, "Falcon-512",
-        ["Falcon-512"], "telINSUF_FEE_P", None, "Valid", known="scope")
+        ["Falcon-512"], "telINSUF_FEE_P", None, "Held:telINSUF_FEE_P")
     s = tool("falcon-sign", FB["seed"], json.dumps(base(ad["FB"], "Payment", Destination=ad["FA"], Amount=str(XRP),
                                                         Fee="10000001")))
     sub("F3", "fee edge", "Falcon Payment with a fee of 10,000,001 drops, above the mempool's 10 XRP cap", s,
@@ -766,8 +758,7 @@ def drill_on(a):
     fee_2 = base_fee * (100 + 10 * man_q2["manifest_len"])
     env = tool("uov-envelope", man_q2["manifest"], str(fee_2))
     sub("F7", "SetManifest", "submit {manifest}: a UOV + UOV manifest whose master's account does not exist", env,
-        "none (SetManifest envelope); the manifest's UOV keys", ["UOV"], "terNO_ACCOUNT", None, "Valid",
-        known="scope", manifest=man_q2["manifest"], signing_tool="none on the envelope (xrpld builds SetManifest)")
+        "none (SetManifest envelope); the manifest's UOV keys", ["UOV"], "terNO_ACCOUNT", None, "Held:terNO_ACCOUNT", manifest=man_q2["manifest"], signing_tool="none on the envelope (xrpld builds SetManifest)")
     # The Manifest entries the two applied envelopes made, at the keylets the SDK reports (space '&').
     ents = {}
     for n, m in (("Q", man_q), ("QF", man_qf)):
@@ -777,6 +768,163 @@ def drill_on(a):
     OUT["notes"]["manifest_entries_at_sdk_keylets"] = ents
     need(all(v["found"] for v in ents.values()), "the Manifest entries sit at the indexes the SDK reported "
          "(falcon-manifest under AlphaNet's numbering: space '&')")
+    drill_on_2(made, ad, base_fee)
+
+
+ALGO = {"secp256k1": "secp256k1", "Ed25519": "ed25519", "ML-DSA-44": "ML-DSA-44", "UOV (F1)": "UOV",
+        "Falcon-512": "Falcon-512"}
+
+
+def drill_on_2(made, ad, base_fee):
+    """2026-12-09: the rows added for the engine's complete mempool check: multi-signatures and batch signers of every
+    key type (valid and forged), Batch's inner rules and fee, and the classic refusals the engine now decides (a used
+    sequence, a missing account, the NetworkID rule, the local checks, the universal flag mask, the balance, the owner
+    reserve fee)."""
+    sub = submit
+    DA, UA, UY, FA, FB, S, E = (made[k] for k in ("DA", "UA", "UY", "FA", "FB", "S", "E"))
+    extra = make_accounts([("S2", "secp256k1"), ("E2", "ed25519"), ("DB", "dilithium")])   # signers, no account
+
+    # ---- MK. an account (secp256k1) whose signer list holds two signers of one key type (quorum 2); the payment they
+    # sign; the same payment with one signer's signature byte flipped. The UOV signers sign by their F1 references,
+    # whose keys UA (U2) and UY (U9) published.
+    sets = [("MKS", "secp256k1", [(S, "secp256k1"), (extra["S2"], "secp256k1")]),
+            ("MKE", "Ed25519", [(E, "ed25519"), (extra["E2"], "ed25519")]),
+            ("MKD", "ML-DSA-44", [(DA, "dilithium"), (extra["DB"], "dilithium")]),
+            ("MKU", "UOV (F1)", [(UA, "uov"), (UY, "uov")]),
+            ("MKF", "Falcon-512", [(FA, "falcon"), (FB, "falcon")])]
+    for n, (label, algo, pair) in enumerate(sets, 1):
+        s = tool("sign-as", made[label]["seed"], "secp256k1", json.dumps(base(ad[label], "SignerListSet", SignerQuorum=2,
+                 SignerEntries=[{"SignerEntry": {"Account": k["address"], "SignerWeight": 1}} for k, _ in pair])))
+        sub(f"MK{n}.1", "multi-sign", f"SignerListSet: {label}'s signers are two {algo} keys, quorum 2", s, "secp256k1",
+            ["secp256k1"], "tesSUCCESS", "tesSUCCESS", "Valid")
+        specs = [f"{k['seed']}:{t}" for k, t in pair]
+        pay = lambda: json.dumps(base(ad[label], "Payment", n_sig=3, Destination=ad["FB"], Amount=str(XRP)))
+        s = tool("falcon-multisign", pay(), *specs)
+        sub(f"MK{n}.2", "multi-sign", f"Payment (1 XRP) from {label}, multi-signed by its two {algo} signers", s,
+            f"multi-sign: {algo} + {algo}", [ALGO[algo]], "tesSUCCESS", "tesSUCCESS", "Valid")
+        s = tool("falcon-multisign", pay(), *specs)
+        first = s["tx_json"]["Signers"][0]["Signer"]
+        bad = flip(s["tx_blob"], first["TxnSignature"], 20)
+        sub(f"MK{n}.3", "forgery", f"forgery: that payment, one byte of a {algo} signer's signature flipped",
+            dict(s, hash=txid(bad)), f"multi-sign: {algo} + {algo}, one signer forged", [ALGO[algo]],
+            "invalidTransaction", None, f"Invalid:Invalid signature on account {first['Account']}.", blob=bad,
+            note=f"Signers[0] ({first['Account']}) TxnSignature byte 20 XOR 0x01")
+
+    # ---- BK. Batch with batch signers of every key type (the outer and the inner accounts' signers), forgeries of
+    # each, and Batch's rules: a missing batch signer, one drop under the fee, an inner fee, an inner transaction alone.
+    def inner(src, seq, dst, amt=1, fee="0"):
+        return {"RawTransaction": {"TransactionType": "Payment", "Account": ad[src], "Destination": ad[dst],
+                                   "Amount": str(amt * XRP), "Sequence": seq, "Fee": fee, "SigningPubKey": "",
+                                   "Flags": TF_INNER_BATCH_TXN, "NetworkID": NETWORK_ID}}
+
+    def batch_of(outer, outer_type, inners, signers, n_sig, fee=None):
+        """A Batch (all or nothing) by `outer`; `inners` are (source, destination, inner fee); each source's inner
+        payments take its next sequences (the outer's start after the Batch's own)."""
+        sq = seq_of(ad[outer])
+        nxt = {}
+        raw = []
+        for src, dst, ifee in inners:
+            nxt[src] = nxt.get(src, sq + 1 if src == outer else seq_of(ad[src]))
+            raw.append(inner(src, nxt[src], dst, fee=ifee))
+            nxt[src] += 1
+        tx = base(ad[outer], "Batch", n_sig=n_sig, seq=sq, Flags=TF_ALL_OR_NOTHING, RawTransactions=raw)
+        if fee is not None:
+            tx["Fee"] = str(fee)
+        specs = [f"{made[k]['seed']}:{t}:{ad[k]}" for k, t in signers]
+        return tool("falcon-batch", made[outer]["seed"], outer_type, json.dumps(tx), *specs)
+
+    def forge_signer(s, account):
+        bs = next(b["BatchSigner"] for b in s["tx_json"]["BatchSigners"] if b["BatchSigner"]["Account"] == account)
+        bad = flip(s["tx_blob"], bs["TxnSignature"], 20)
+        return dict(s, hash=txid(bad)), bad
+
+    # BK1: outer secp256k1 (S); BatchSigners Ed25519 (E) and UOV F1 (UA). The floor: 10 + 10 + 3 × 10 + 2 × 10 = 70.
+    b1 = batch_of("S", "secp256k1", [("S", "FB", "0"), ("E", "FB", "0"), ("UA", "FB", "0")],
+                  [("E", "ed25519"), ("UA", "uov")], 7)
+    for step, who, algo in (("BK3", "E", "Ed25519"), ("BK4", "UA", "UOV F1")):
+        f, bad = forge_signer(b1, ad[who])
+        sub(step, "forgery", f"forgery: BK1 with its {algo} BatchSigner's signature byte 20 flipped", f,
+            f"secp256k1; BatchSigner {algo} forged", ["secp256k1", "ed25519" if who == "E" else "UOV"],
+            "invalidTransaction", None, "Invalid:Invalid signature.", blob=bad)
+    r = sub("BK1", "Batch", "Batch (all or nothing) by S (secp256k1), BatchSigners Ed25519 (E) and UOV F1 (UA); 3 inner "
+            "payments", b1, "secp256k1; BatchSigners Ed25519 + UOV F1", ["secp256k1", "ed25519", "UOV"], "tesSUCCESS",
+            "tesSUCCESS", "Valid")
+    inner_rows(r, b1, ["S pays FB 1 XRP", "E pays FB 1 XRP", "UA pays FB 1 XRP"])
+    # BK2: outer ML-DSA-44 (DA); BatchSigners secp256k1 (S) and Falcon-512 (FB).
+    b2 = batch_of("DA", "dilithium", [("DA", "FB", "0"), ("S", "FB", "0"), ("FB", "FA", "0")],
+                  [("S", "secp256k1"), ("FB", "falcon")], 7)
+    for step, who, algo in (("BK5", "S", "secp256k1"), ("BK6", "FB", "Falcon-512")):
+        f, bad = forge_signer(b2, ad[who])
+        sub(step, "forgery", f"forgery: BK2 with its {algo} BatchSigner's signature byte 20 flipped", f,
+            f"ML-DSA-44; BatchSigner {algo} forged", ["ML-DSA-44", "secp256k1" if who == "S" else "Falcon-512"],
+            "invalidTransaction", None, "Invalid:Invalid signature.", blob=bad)
+    r = sub("BK2", "Batch", "Batch (all or nothing) by DA (ML-DSA-44), BatchSigners secp256k1 (S) and Falcon-512 (FB); "
+            "3 inner payments", b2, "ML-DSA-44; BatchSigners secp256k1 + Falcon-512",
+            ["ML-DSA-44", "secp256k1", "Falcon-512"], "tesSUCCESS", "tesSUCCESS", "Valid")
+    inner_rows(r, b2, ["DA pays FB 1 XRP", "S pays FB 1 XRP", "FB pays FA 1 XRP"])
+    # BK7: E's inner payment without E's BatchSigner; BK8: one drop under the floor (70); BK9: an inner fee of 1 drop.
+    s = batch_of("S", "secp256k1", [("S", "FB", "0"), ("E", "FB", "0")], [], 6)
+    sub("BK7", "Batch rules", "Batch by S with an inner payment from E but no BatchSigner for E", s, "secp256k1",
+        ["secp256k1"], "temBAD_SIGNER", None, "Invalid:temBAD_SIGNER")
+    s = batch_of("S", "secp256k1", [("S", "FB", "0"), ("E", "FB", "0"), ("UA", "FB", "0")],
+                 [("E", "ed25519"), ("UA", "uov")], 7, fee=base_fee * 7 - 1)
+    sub("BK8", "fee edge", f"Batch like BK1 at {base_fee * 7 - 1} drops, one under 10 + 10 + 3 × 10 + 2 × 10", s,
+        "secp256k1; BatchSigners Ed25519 + UOV F1", ["secp256k1", "ed25519", "UOV"], "telINSUF_FEE_P", None,
+        "Held:telINSUF_FEE_P")
+    s = batch_of("S", "secp256k1", [("S", "FB", "1"), ("S", "FA", "0")], [], 6)
+    sub("BK9", "Batch rules", "Batch by S whose first inner payment carries a fee of 1 drop", s, "secp256k1",
+        ["secp256k1"], ["temBAD_FEE", "temINVALID_INNER_BATCH"], None, "Invalid:temBAD_FEE")
+    alone = b1["inner_transactions"][0]
+    sub("BK10", "Batch rules", "BK1's first inner transaction (S pays FB) submitted on its own", {"tx_blob": alone["tx_blob"],
+        "hash": alone["hash"], "tx_json": {"TransactionType": "Payment"}}, "none (an inner transaction)", [],
+        "invalidTransaction", None, "Invalid:Batch inner transactions are never considered validly signed.",
+        signing_tool="none (the inner transaction of BK1)")
+
+    # ---- Q. classic refusals the engine now decides, each from xrpld's ingress, preflight or preclaim.
+    s = tool("sign-as", S["seed"], "secp256k1", json.dumps(base(ad["S"], "Payment", seq=seq_of(ad["S"]) - 1,
+                                                                Destination=ad["FA"], Amount=str(XRP))))
+    sub("Q1", "classic", "S pays with the sequence its last transaction used", s, "secp256k1", ["secp256k1"],
+        "tefPAST_SEQ", None, "Invalid:tefPAST_SEQ")
+    na = make_accounts([("NA", "secp256k1")])["NA"]
+    s = tool("sign-as", na["seed"], "secp256k1", json.dumps(base(na["address"], "Payment", seq=1, Destination=ad["FA"],
+                                                                 Amount=str(XRP))))
+    sub("Q2", "classic", "a payment from an account that was never funded (NA)", s, "secp256k1", ["secp256k1"],
+        "terNO_ACCOUNT", None, "Held:terNO_ACCOUNT")
+    # The SDK's tool refuses to sign for another network under the run's numbering options, so these two are signed
+    # without them: a Payment encodes the same under either numbering (no post-quantum field).
+    s = tool("sign-as", S["seed"], "secp256k1", json.dumps(base(ad["S"], "Payment", Destination=ad["FA"],
+                                                                Amount=str(XRP), NetworkID=24100)), numbering=False)
+    sub("Q3", "classic", "S pays with NetworkID 24100 on network 24199", s, "secp256k1", ["secp256k1"],
+        "telWRONG_NETWORK", None, "Held:telWRONG_NETWORK")
+    tx = base(ad["S"], "Payment", Destination=ad["FA"], Amount=str(XRP))
+    tx.pop("NetworkID")
+    s = tool("sign-as", S["seed"], "secp256k1", json.dumps(tx), numbering=False)
+    sub("Q4", "classic", "S pays with no NetworkID on network 24199", s, "secp256k1", ["secp256k1"],
+        "telREQUIRES_NETWORK_ID", None, "Held:telREQUIRES_NETWORK_ID")
+    s = tool("sign-as", S["seed"], "secp256k1", json.dumps(base(ad["S"], "Payment", Destination=ad["FA"],
+             Amount=str(XRP), Memos=[{"Memo": {"MemoData": "AB" * 1100}}])))
+    sub("Q5", "classic", "S pays with a 1,100-byte memo (the limit is 1,024 bytes serialized)", s, "secp256k1",
+        ["secp256k1"], "invalidTransaction", None, "Invalid:The memo exceeds the maximum allowed size.")
+    s = tool("sign-as", S["seed"], "secp256k1", json.dumps(base(ad["S"], "OfferCancel", OfferSequence=1,
+                                                                Flags=0x00010000)))
+    sub("Q6", "classic", "OfferCancel with flag 0x00010000, which no OfferCancel takes (the universal mask)", s,
+        "secp256k1", ["secp256k1"], "temINVALID_FLAG", None, "Invalid:temINVALID_FLAG")
+    lb = make_accounts([("LB", "secp256k1")])["LB"]
+    seq = seq_of(GENESIS)
+    s = tool("sign-as", GENESIS_SEED, "secp256k1", json.dumps(base(GENESIS, "Payment", seq=seq, Destination=lb["address"],
+                                                                   Amount=str(XRP + 5))))
+    sub("Q7.1", "classic", "fund LB with 1.000005 XRP (the reserve and 5 drops)", s, "secp256k1 (genesis), our SDK "
+        "`sign-as`", ["secp256k1"], "tesSUCCESS", "tesSUCCESS", "Valid")
+    s = tool("sign-as", lb["seed"], "secp256k1", json.dumps(base(lb["address"], "Payment", Destination=ad["FA"],
+                                                                 Amount="1", Fee=str(2 * XRP))))
+    sub("Q7.2", "classic", "LB pays a fee of 2 XRP, more than its balance", s, "secp256k1", ["secp256k1"],
+        "terINSUF_FEE_B", None, "Held:terINSUF_FEE_B")
+    for step, fee, prelim, final, want in (("Q8.1", 199_999, "telINSUF_FEE_P", None, "Held:telINSUF_FEE_P"),
+                                           ("Q8.2", 200_000, ["tecTOO_SOON", "tesSUCCESS"], "tecTOO_SOON", "Valid")):
+        s = tool("sign-as", made["MKS"]["seed"], "secp256k1", json.dumps(base(ad["MKS"], "AccountDelete",
+                 Destination=ad["FA"], Fee=str(fee))))
+        sub(step, "fee edge", f"AccountDelete of MKS at {fee:,} drops (one owner reserve is 200,000)", s, "secp256k1",
+            ["secp256k1"], prelim, final, want)
 
 
 def drill_off(a):
@@ -808,8 +956,8 @@ def drill_off(a):
     s = tool("uov-pqkeyset-b", K["seed"], S["seed"], "secp256k1", json.dumps(
         {x: f[x] for x in ("Account", "Sequence", "Flags", "NetworkID", "LastLedgerSequence")} | {"Fee": str(fee_u)}))
     sub("O5", "before QuantumUOV", "PQKeySet proof (b), secp256k1 sender + UOV PQKeySignature, QuantumUOV off", s,
-        "secp256k1 + PQKeySignature (UOV)", ["UOV"], ["temDISABLED", "invalidTransaction"], None, "Valid",
-        known="preflight")
+        "secp256k1 + PQKeySignature (UOV)", ["UOV"], ["temDISABLED", "invalidTransaction"], None,
+        "Invalid:temDISABLED")
     fee_q = base_fee * (100 + 10 * man_q["manifest_len"])
     env = tool("uov-envelope", man_q["manifest"], str(fee_q))
     r = rpc("submit", manifest=man_q["manifest"])
@@ -823,6 +971,16 @@ def drill_off(a):
                                                                 Amount=str(XRP))))
     sub("O7", "control", "secp256k1 Payment (control)", s, "secp256k1", ["secp256k1"], "tesSUCCESS", "tesSUCCESS",
         "Valid")
+    # 2026-12-09: a Batch before BatchV1_1 (two inner payments of its own account, so no BatchSigner).
+    sq = seq_of(ad["S"])
+    inner = lambda seq, dst: {"RawTransaction": {"TransactionType": "Payment", "Account": ad["S"], "Destination": ad[dst],
+                                                 "Amount": str(XRP), "Sequence": seq, "Fee": "0", "SigningPubKey": "",
+                                                 "Flags": TF_INNER_BATCH_TXN, "NetworkID": NETWORK_ID}}
+    tx = base(ad["S"], "Batch", n_sig=4, seq=sq, Flags=TF_ALL_OR_NOTHING,
+              RawTransactions=[inner(sq + 1, "FA"), inner(sq + 2, "DA")])
+    s = tool("falcon-batch", S["seed"], "secp256k1", json.dumps(tx))
+    sub("O8", "before BatchV1_1", "Batch (secp256k1, two inner payments of its own) with BatchV1_1 off", s, "secp256k1",
+        ["secp256k1"], ["temDISABLED", "invalidTransaction"], None, "Invalid:temDISABLED")
 
 
 def settle():
@@ -834,8 +992,14 @@ def settle():
     print(f"  waiting for ledger {target} (every refused row's LastLedgerSequence passed)", flush=True)
     while validated_seq() <= target:
         time.sleep(2)
+    inner = {t["hash"] for t in TXS if t.get("comparison") == "n/a" and t.get("hash")}
     for t in TXS:
         if t.get("validated") or not t.get("hash"):
+            continue
+        if t["hash"] in inner:
+            # The ID of an inner transaction that applied inside its Batch (BK10 sends BK1's first inner alone): `tx`
+            # finds that application, not this refused submission.
+            t["tx_status"] = "the ID is an inner transaction that applied inside its Batch; this submission was refused"
             continue
         r = rpc("tx", transaction=t["hash"], binary=False)
         t["tx_status"] = r.get("error") or ("validated" if r.get("validated") else "not validated")
@@ -943,12 +1107,75 @@ def smoke(a):
     need(fm["numbering"] == "alphanet" and fd["numbering"] == "develop"
          and fm["master_entry_index"] != fd["master_entry_index"], "falcon-manifest: '&' with the options, 'M' without")
     need(bool(tool("uov-envelope", fm["manifest"], "100")["tx_blob"]), "uov-envelope of a Falcon manifest")
+    # 2026-12-09: the commands of the added rows.
+    eseed = [tool("uov-keygen")["seed"] for _ in range(2)]
+    for seeds, t, n in ((eseed, "ed25519", 33), ([sk["seed"], tool("uov-keygen")["seed"]], "secp256k1", 33),
+                        ([d["seed"], tool("keygen")["seed"]], "dilithium", 1312), ([u["seed"], u2["seed"]], "uov", 21),
+                        ([f1["seed"], f2["seed"]], "falcon", 897)):
+        r = tool("falcon-multisign", json.dumps(tx(sk["address"], Fee="60")), *[f"{x}:{t}" for x in seeds])
+        need([len(e["Signer"]["SigningPubKey"]) // 2 for e in r["tx_json"]["Signers"]] == [n, n],
+             f"falcon-multisign with two {t} signers")
+    ek = dict(tool("keys-as", eseed[0], "ed25519"), seed=eseed[0])
+    bt3 = tx(sk["address"], TransactionType="Batch", Flags=TF_ALL_OR_NOTHING, Fee="140",
+             RawTransactions=[inner(sk["address"], 4), inner(ek["address"], 3), inner(u["address"], 3)])
+    bt3.pop("Destination"), bt3.pop("Amount")
+    r = tool("falcon-batch", sk["seed"], "secp256k1", json.dumps(bt3), f"{eseed[0]}:ed25519:{ek['address']}",
+             f"{u['seed']}:uov:{u['address']}")
+    need(sorted(len(b["BatchSigner"]["SigningPubKey"]) // 2 for b in r["tx_json"]["BatchSigners"]) == [21, 33]
+         and len(r["inner_transactions"]) == 3, "falcon-batch: secp256k1 outer, Ed25519 and UOV batch signers")
+    bt4 = dict(bt3, Account=d["address"], RawTransactions=[inner(d["address"], 4), inner(sk["address"], 3),
+                                                            inner(f1["address"], 3)])
+    r = tool("falcon-batch", d["seed"], "dilithium", json.dumps(bt4), f"{sk['seed']}:secp256k1:{sk['address']}",
+             f"{f1['seed']}:falcon:{f1['address']}")
+    need(sorted(len(b["BatchSigner"]["SigningPubKey"]) // 2 for b in r["tx_json"]["BatchSigners"]) == [33, 897],
+         "falcon-batch: ML-DSA-44 outer, secp256k1 and Falcon batch signers")
+    r = tool("falcon-batch", sk["seed"], "secp256k1", json.dumps(dict(bt3, RawTransactions=bt3["RawTransactions"][:1] * 2)))
+    need("BatchSigners" not in r["tx_json"], "falcon-batch with no batch signer")
+    r = tool("sign-as", sk["seed"], "secp256k1", json.dumps(tx(sk["address"], NetworkID=24100)), numbering=False)
+    need("2100005E24" in r["tx_blob"][:16], "sign-as keeps another network's NetworkID (24100)")
+    t0 = tx(sk["address"])
+    t0.pop("NetworkID")
+    r = tool("sign-as", sk["seed"], "secp256k1", json.dumps(t0), numbering=False)
+    need(r["tx_blob"][6:8] != "21", "sign-as with no NetworkID")
     print("smoke: every command the drill uses answered as expected", flush=True)
+
+
+def rejudge(a):
+    """Correct a record the way settle() now settles it, and judge every row again (2026-12-09: BK10's refused
+    submission of an inner transaction was settled as the inner transaction's own application inside BK1)."""
+    d = json.load(open(a.record))
+    TXS[:] = d["transactions"]
+    inner = {t["hash"]: t for t in TXS if t.get("comparison") == "n/a" and t.get("hash")}
+    fixed = []
+    for t in TXS:
+        if t.get("comparison") == "n/a" or t["hash"] not in inner or not t["prelim"].startswith("invalid"):
+            continue
+        app = inner[t["hash"]]
+        t.update(final="not in a validated ledger", validated=False, ledger_index=None, meta=None,
+                 tx_status=f"the ID is {app['id']}, which applied inside its Batch in ledger {app['ledger_index']}; "
+                           "this submission was refused at submit and applied nothing")
+        finish(t)
+        fixed.append(t["id"])
+    from collections import Counter
+    d["notes"]["comparison_counts"] = dict(Counter(t["comparison"] for t in TXS if t.get("comparison") != "n/a"))
+    d["notes"]["corrected_after_the_run"] = {
+        "rows": fixed, "by": "mempool_drill.py rejudge",
+        "why": "the run's last step looked each refused row up by its ID; a row that submitted an inner transaction "
+               "alone has the ID of that inner transaction, which had applied inside its Batch, so the lookup found "
+               "the Batch's application and the row was judged as applied. Its own submission was refused "
+               "(invalidTransaction) and applied nothing; settle() now skips such IDs"}
+    with open(a.record + ".tmp", "w") as fh:
+        json.dump(d, fh, indent=1)
+    os.replace(a.record + ".tmp", a.record)
+    print("corrected:", fixed, "counts:", d["notes"]["comparison_counts"],
+          "as expected:", sum(1 for t in TXS if t["match"]), "/", len(TXS))
 
 
 def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
+    rj = sp.add_parser("rejudge")
+    rj.add_argument("record")
     k = sp.add_parser("keys")
     k.add_argument("--ref", required=True)
     k.add_argument("--dir", required=True)
@@ -960,8 +1187,11 @@ def main():
     r.add_argument("--check", required=True)
     r.add_argument("--out", required=True)
     r.add_argument("--date", default=time.strftime("%Y-%m-%d"))
+    r.add_argument("--name", default="mempool", help="the record's name: drill-transactions-<date>-<name>[-off].json")
     a = ap.parse_args()
-    if a.cmd == "keys":
+    if a.cmd == "rejudge":
+        rejudge(a)
+    elif a.cmd == "keys":
         keys(a)
     elif a.cmd == "smoke":
         smoke(a)

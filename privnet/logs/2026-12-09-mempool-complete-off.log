@@ -1,0 +1,84 @@
+== mempool drill 2026-12-08-2223, mode off
+   xrpld xrpld version 0.0.0-dev+8b755ae, sha256 e9f62ece04bfceb9…
+   pq_referee_mempool sha256 f52570b1ce254f87…; pq_mempool_check sha256 ade110018f570c5e…
+== the network (off)
+   sockets at start (expect only 127.0.0.1):
+     tcp   LISTEN    0      4096           127.0.0.1:15913        0.0.0.0:*     users:(("xrpld-main",pid=4129688,fd=21))    
+     tcp   LISTEN    0      4096           127.0.0.1:15923        0.0.0.0:*     users:(("xrpld-main",pid=4129688,fd=22))    
+     tcp   LISTEN    0      4096           127.0.0.1:15933        0.0.0.0:*     users:(("xrpld-main",pid=4129688,fd=24))    
+     tcp   LISTEN    0      4096           127.0.0.1:15912        0.0.0.0:*     users:(("xrpld-main",pid=4129660,fd=21))    
+     tcp   LISTEN    0      4096           127.0.0.1:15922        0.0.0.0:*     users:(("xrpld-main",pid=4129660,fd=22))    
+     tcp   LISTEN    0      4096           127.0.0.1:15932        0.0.0.0:*     users:(("xrpld-main",pid=4129660,fd=24))    
+     tcp   ESTAB     0      0              127.0.0.1:15912      127.0.0.1:54088 users:(("xrpld-main",pid=4129660,fd=23))    
+     tcp   LISTEN    0      4096           127.0.0.1:15911        0.0.0.0:*     users:(("xrpld-main",pid=4129635,fd=21))    
+     tcp   LISTEN    0      4096           127.0.0.1:15921        0.0.0.0:*     users:(("xrpld-main",pid=4129635,fd=22))    
+     tcp   LISTEN    0      4096           127.0.0.1:15931        0.0.0.0:*     users:(("xrpld-main",pid=4129635,fd=24))    
+     tcp   ESTAB     0      0              127.0.0.1:54088      127.0.0.1:15912 users:(("xrpld-main",pid=4129635,fd=23))    
+   n1: proposing, 2 peers, validated 4 (40s)
+   n2: proposing, 1 peers, validated 4 (1s)
+   n3: proposing, 1 peers, validated 4 (1s)
+   n1: proposing | identity 52 chars | validator key 52 chars n9KRJz…
+   n2: proposing | identity 52 chars | validator key 52 chars n9Lsv3…
+   n3: proposing | identity 52 chars | validator key 52 chars n9MfqJ…
+   n1 trusts 3 trusted: n9KRJz… (52 chars), n9Lsv3… (52 chars), n9MfqJ… (52 chars)
+== the drill (mempool_drill.py run --mode off)
+== mempool drill (off): 0.0.0-dev+8b755ae, validated 4, features {'Quantum': False, 'QuantumUOV': False, 'QuantumFalcon': False, 'OnChainManifests': False, 'BatchV1_1': False, 'WitnessSeparation': False}
+  ok    Quantum, QuantumUOV, QuantumFalcon and OnChainManifests all off
+  ok    the engine's checker answered
+  ok    A1: xrpld's ID of the submitted transaction = the SDK's
+  ..    A1    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A2: xrpld's ID of the submitted transaction = the SDK's
+  ..    A2    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A3: xrpld's ID of the submitted transaction = the SDK's
+  ..    A3    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A4: xrpld's ID of the submitted transaction = the SDK's
+  ..    A4    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    A1    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A2    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A3    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A4    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    O1    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] ML-DSA-44 (dilithium) key before Quantum
+  ok    the engine's checker answered
+  ok    O2    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Falcon-512 (falcon) key before QuantumFalcon
+  ok    the engine's checker answered
+  ok    O3    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Transaction signs with a UOV reference before QuantumUOV.
+  ok    the engine's checker answered
+  ok    O4    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Transaction signs with a UOV reference before QuantumUOV.
+  ok    the engine's checker answered
+  ok    O5: xrpld's ID of the submitted transaction = the SDK's
+  ok    O5    xrpld temDISABLED          → not in a validated ledger  engine Invalid/Invalid [agree] temDISABLED: The transaction requires logic that is currently disabled
+  ok    the engine's checker answered
+  ok    O6    xrpld invalidTransaction   → not in a validated ledger  engine Held/Held [agree] An amendment this SetManifest needs is not enabled.
+  ok    the engine's checker answered
+  ok    O7: xrpld's ID of the submitted transaction = the SDK's
+  ok    O7    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    O8: xrpld's ID of the submitted transaction = the SDK's
+  ok    O8    xrpld temDISABLED          → not in a validated ledger  engine Invalid/Invalid [agree] temDISABLED: The transaction requires logic that is currently disabled
+  waiting for ledger 25 (every refused row's LastLedgerSequence passed)
+
+12 rows (12 checked by both), xrpld vs engine: {'agree': 12}; as expected 12/12
+  A1     tesSUCCESS             tesSUCCESS                 engine Valid    agree     BC74042DAA0AB9B8
+  A2     tesSUCCESS             tesSUCCESS                 engine Valid    agree     BF103FD9D7A17046
+  A3     tesSUCCESS             tesSUCCESS                 engine Valid    agree     E694B020E31BD984
+  A4     tesSUCCESS             tesSUCCESS                 engine Valid    agree     18AE5CF629594BC6
+  O1     invalidTransaction     not in a validated ledger  engine Invalid  agree     070D06991350804A
+  O2     invalidTransaction     not in a validated ledger  engine Invalid  agree     EFDE8D80780260FD
+  O3     invalidTransaction     not in a validated ledger  engine Invalid  agree     1A051BFF38C0DC94
+  O4     invalidTransaction     not in a validated ledger  engine Invalid  agree     3B02326B64664215
+  O5     temDISABLED            not in a validated ledger  engine Invalid  agree     764ECA2FE5523770
+  O6     invalidTransaction     not in a validated ledger  engine Held     agree     E60891C555FAD176
+  O7     tesSUCCESS             tesSUCCESS                 engine Valid    agree     2D0282EEA7903520
+  O8     temDISABLED            not in a validated ledger  engine Invalid  agree     E79A1172E8014501
+   n1: proposing, 2 peers, validated 26
+   n1 log: 0 x 'Manifest: AcceptedNew', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+   n2: proposing, 1 peers, validated 26
+   n2 log: 0 x 'Manifest: AcceptedNew', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+   n3: proposing, 1 peers, validated 26
+   n3 log: 0 x 'Manifest: AcceptedNew', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+== mempool off rc 0, out ~/pq-work/privnet/mempool-out/2026-12-08-2223-off
+all xrpld stopped

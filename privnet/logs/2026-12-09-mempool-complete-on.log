@@ -1,0 +1,483 @@
+== mempool drill 2026-12-08-2219, mode on
+   xrpld xrpld version 0.0.0-dev+8b755ae, sha256 e9f62ece04bfceb9…
+   pq_referee_mempool sha256 f52570b1ce254f87…; pq_mempool_check sha256 ade110018f570c5e…
+== validator tokens: the SDK's uov-validator-token (checked against the 8 December hand-built form)
+     ok    n1: the manifest's two signatures verify
+     ok    n1: the token holds manifest and secret only
+     ok    n1: the token's manifest
+     ok    n1: a family seed
+     ok    n1: the secret is SHA-512Half of the family seed's 16 bytes (as uov_keys.py derived it)
+     ok    n1: its SHA-256 is uov-derive's
+     ok    n1: the signing key is the seed's UOV key
+     ok    n1: entry indexes reported
+     ok    n1: compact JSON, as xrpld's own tokens
+   n1: uov master F27F4125EC30…, UOV signing key F2404C4FFC2F…, manifest 93474 bytes, token 166320 characters
+     ok    n2: the manifest's two signatures verify
+     ok    n2: the token holds manifest and secret only
+     ok    n2: the token's manifest
+     ok    n2: a family seed
+     ok    n2: the secret is SHA-512Half of the family seed's 16 bytes (as uov_keys.py derived it)
+     ok    n2: its SHA-256 is uov-derive's
+     ok    n2: the signing key is the seed's UOV key
+     ok    n2: entry indexes reported
+     ok    n2: compact JSON, as xrpld's own tokens
+   n2: ed25519 master ED97270D14FB…, UOV signing key F2E3EA69DD1E…, manifest 46841 bytes, token 83416 characters
+     ok    n3: the manifest's two signatures verify
+     ok    n3: the token holds manifest and secret only
+     ok    n3: the token's manifest
+     ok    n3: a family seed
+     ok    n3: the secret is SHA-512Half of the family seed's 16 bytes (as uov_keys.py derived it)
+     ok    n3: its SHA-256 is uov-derive's
+     ok    n3: the signing key is the seed's UOV key
+     ok    n3: entry indexes reported
+     ok    n3: compact JSON, as xrpld's own tokens
+   n3: secp256k1 master 0235CE933540…, UOV signing key F26354FF98DE…, manifest 46847 bytes, token 83428 characters
+== the network (on)
+   sockets at start (expect only 127.0.0.1):
+     tcp   LISTEN    0      4096                                127.0.0.1:15913                  0.0.0.0:*     users:(("xrpld-main",pid=4116680,fd=21))    
+     tcp   LISTEN    0      4096                                127.0.0.1:15923                  0.0.0.0:*     users:(("xrpld-main",pid=4116680,fd=22))    
+     tcp   LISTEN    0      4096                                127.0.0.1:15933                  0.0.0.0:*     users:(("xrpld-main",pid=4116680,fd=24))    
+     tcp   LISTEN    0      4096                                127.0.0.1:15912                  0.0.0.0:*     users:(("xrpld-main",pid=4116655,fd=21))    
+     tcp   LISTEN    0      4096                                127.0.0.1:15922                  0.0.0.0:*     users:(("xrpld-main",pid=4116655,fd=22))    
+     tcp   LISTEN    0      4096                                127.0.0.1:15932                  0.0.0.0:*     users:(("xrpld-main",pid=4116655,fd=24))    
+     tcp   LISTEN    0      4096                                127.0.0.1:15911                  0.0.0.0:*     users:(("xrpld-main",pid=4116630,fd=21))    
+     tcp   LISTEN    0      4096                                127.0.0.1:15921                  0.0.0.0:*     users:(("xrpld-main",pid=4116630,fd=22))    
+     tcp   LISTEN    0      4096                                127.0.0.1:15931                  0.0.0.0:*     users:(("xrpld-main",pid=4116630,fd=24))    
+   n1: proposing, 2 peers, validated 4 (47s)
+   n2: proposing, 1 peers, validated 4 (1s)
+   n3: proposing, 1 peers, validated 4 (1s)
+   n1: proposing | identity 52 chars | validator key 66 chars F27F41…
+   n2: proposing | identity 52 chars | validator key 52 chars nHUWrK…
+   n3: proposing | identity 52 chars | validator key 52 chars n9JxUJ…
+   n1 trusts 3 trusted: F27F41… (66 chars), nHUWrK… (52 chars), n9JxUJ… (52 chars)
+== the drill (mempool_drill.py run --mode on)
+== mempool drill (on): 0.0.0-dev+8b755ae, validated 4, features {'Quantum': True, 'QuantumUOV': True, 'QuantumFalcon': True, 'OnChainManifests': True, 'BatchV1_1': True, 'WitnessSeparation': False}
+  ok    Quantum, QuantumUOV, QuantumFalcon, OnChainManifests and BatchV1_1 enabled
+  ok    the three SetManifest manifests verify
+  ok    falcon-manifest: AlphaNet's numbering ('&') under the options, develop's ('M') without them
+accounts: {'DA': 'rMukrJ5FdJLpKDubU8g3A8Zpum4fJEeyD', 'UA': 'rKrMN1882QV5DmP22qqZJojez4vYG5NwDE', 'UX': 'rMYJHAouMVsFKxtqS6ePki3Dm3WqGybNqt', 'UY': 'rQGYeWQHG9AnKGHdsxcR9ZP37m9KtQm8jF', 'FA': 'rKz1RGB5owmN7nyRPVosY9aJuTrqeyNakk', 'FB': 'rJKamhVqfrkrkrwaR7E1GvkF6NFWG3CLJ6', 'MS': 'rGQyWdqzSUBCvNJXc5w2mwy59uiXKY5wyt', 'S': 'r3uhqZ9M3AuHcf9AYeBiwiGxFQGJWZmuZa', 'E': 'rUuvbqJX941zPfbniwBAuH4YTRzqbh2HF1', 'MKS': 'r4YGycgcT6VPuyXpTQjcMdHiH3Vc48TYUy', 'MKE': 'rKWhQQy8uVmYDYVbBwJKjjbgwX6o82LQwX', 'MKD': 'rDJJTrHSk5QDwMYfmFCQiaccNBfYTYS4ks', 'MKU': 'rP6fhcjLcc4NeiRND1qhxjHjgNxNuo6ZUS', 'MKF': 'raEUPfsuXu8f14sGGiwPj6wZPvwRZufQM3', 'QA': 'r9EWDT9mSe3tptKC7wkDtw9NRvXN94eGhz', 'QFA': 'rLCpkfB5YXeDWFgUVSS4zFCAjwFZZNqmvK'}
+  ok    the engine's checker answered
+  ok    A1: xrpld's ID of the submitted transaction = the SDK's
+  ..    A1    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A2: xrpld's ID of the submitted transaction = the SDK's
+  ..    A2    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A3: xrpld's ID of the submitted transaction = the SDK's
+  ..    A3    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A4: xrpld's ID of the submitted transaction = the SDK's
+  ..    A4    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A5: xrpld's ID of the submitted transaction = the SDK's
+  ..    A5    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A6: xrpld's ID of the submitted transaction = the SDK's
+  ..    A6    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A7: xrpld's ID of the submitted transaction = the SDK's
+  ..    A7    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A8: xrpld's ID of the submitted transaction = the SDK's
+  ..    A8    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A9: xrpld's ID of the submitted transaction = the SDK's
+  ..    A9    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A10: xrpld's ID of the submitted transaction = the SDK's
+  ..    A10   xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A11: xrpld's ID of the submitted transaction = the SDK's
+  ..    A11   xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A12: xrpld's ID of the submitted transaction = the SDK's
+  ..    A12   xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A13: xrpld's ID of the submitted transaction = the SDK's
+  ..    A13   xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A14: xrpld's ID of the submitted transaction = the SDK's
+  ..    A14   xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A15: xrpld's ID of the submitted transaction = the SDK's
+  ..    A15   xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    A16: xrpld's ID of the submitted transaction = the SDK's
+  ..    A16   xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    A1    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A2    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A3    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A4    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A5    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A6    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A7    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A8    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A9    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A10   xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A11   xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A12   xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A13   xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A14   xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A15   xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    A16   xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    B1: xrpld's ID of the submitted transaction = the SDK's
+  ok    B1    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    B2: xrpld's ID of the submitted transaction = the SDK's
+  ok    B2    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    U1: xrpld's ID of the submitted transaction = the SDK's
+  ok    U1    xrpld telINSUF_FEE_P       → not in a validated ledger  engine Held/Held [agree] telINSUF_FEE_P: Fee insufficient.
+  ok    the engine's checker answered
+  ok    U2: xrpld's ID of the submitted transaction = the SDK's
+  ok    U2    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    U3: xrpld's ID of the submitted transaction = the SDK's
+  ok    U3    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    U4: the 135-byte PQKeySignature verifies
+  ok    the engine's checker answered
+  ok    U4: xrpld's ID of the submitted transaction = the SDK's
+  ok    U4    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    U5: xrpld's ID of the submitted transaction = the SDK's
+  ok    U5    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    U6: xrpld's ID of the submitted transaction = the SDK's
+  ok    U6    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    U7: xrpld's ID of the submitted transaction = the SDK's
+  ok    U7    xrpld terNO_PQ_KEY         → not in a validated ledger  engine Held/Held [agree] terNO_PQ_KEY: The UOV key that the signature references is not in the 
+  ok    the engine's checker answered
+  ok    U8: xrpld's ID of the submitted transaction = the SDK's
+  ok    U8    xrpld tecDUPLICATE         → tecDUPLICATE               engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    U9: xrpld's ID of the submitted transaction = the SDK's
+  ..    U9    xrpld tesSUCCESS           (final result followed later) engine Valid/Valid
+  ok    the engine's checker answered
+  ok    U10: xrpld's ID of the submitted transaction = the SDK's
+  ok    U10   xrpld tesSUCCESS           → tesSUCCESS                 engine Held/Valid [documented: no open ledger: the entry is in xrpld's open ledger, not yet in a validated one] terNO_PQ_KEY: The UOV key that the signature references is not in the 
+  ok    U9    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    D1: the SDK verifies its Falcon signature
+  ok    the engine's checker answered
+  ok    D1: xrpld's ID of the submitted transaction = the SDK's
+  ok    D1    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    D2: the SDK verifies its Falcon signature
+  ok    the engine's checker answered
+  ok    D2: xrpld's ID of the submitted transaction = the SDK's
+  ok    D2    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    M1: xrpld's ID of the submitted transaction = the SDK's
+  ok    M1    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    M2: four Signers ([21, 33, 897, 1312])
+  ok    the engine's checker answered
+  ok    M2: xrpld's ID of the submitted transaction = the SDK's
+  ok    M2    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    M3    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Invalid signature on account rKz1RGB5owmN7nyRPVosY9aJuTrqeyNakk.
+  ok    the engine's checker answered
+  ok    F1: xrpld's ID of the submitted transaction = the SDK's
+  ok    F1    xrpld telINSUF_FEE_P       → not in a validated ledger  engine Held/Held [agree] telINSUF_FEE_P: Fee insufficient.
+  ok    Bt1: the Batch is valid with UA's key
+  ok    the engine's checker answered
+  ok    Bt1: xrpld's ID of the submitted transaction = the SDK's
+  ok    Bt1   xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    Bt2   xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Invalid signature.
+  ok    the engine's checker answered
+  ok    C1: xrpld's ID of the submitted transaction = the SDK's
+  ok    C1    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    C2: a 666-byte Falcon claim signature
+  ok    the engine's checker answered
+  ok    C2: xrpld's ID of the submitted transaction = the SDK's
+  ok    C2    xrpld temBAD_SIGNATURE     → not in a validated ledger  engine Invalid/Invalid [agree] temBAD_SIGNATURE: the claim signature does not verify
+  ok    the engine's checker answered
+  ok    C3: xrpld's ID of the submitted transaction = the SDK's
+  ok    C3    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    X1    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    the engine's checker answered
+  ok    X2    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    the engine's checker answered
+  ok    X3: xrpld's ID of the submitted transaction = the SDK's
+  ok    X3    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    X4    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    the engine's checker answered
+  ok    X5    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    the engine's checker answered
+  ok    X6    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    X7: xrpld's ID of the submitted transaction = the SDK's
+  ok    X7    xrpld tefBAD_SIGNATURE     → not in a validated ledger  engine Invalid/Invalid [agree] PQKeySignature: Invalid signature.
+  ok    the engine's checker answered
+  ok    X8    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] temBAD_SIGNATURE: a validator reference (0xF2) is not a transaction si
+  ok    the engine's checker answered
+  ok    X9    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    the engine's checker answered
+  ok    X10: xrpld's ID of the submitted transaction = the SDK's
+  ok    X10   xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    X11-X15: a genuine Falcon signature with zero padding
+  ok    the engine's checker answered
+  ok    X11   xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    the engine's checker answered
+  ok    X12   xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    the engine's checker answered
+  ok    X13   xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    the engine's checker answered
+  ok    X14   xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    the engine's checker answered
+  ok    X15   xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    the engine's checker answered
+  ok    X16: xrpld's ID of the submitted transaction = the SDK's
+  ok    X16   xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    X17   xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] signature verification failed
+  ok    the engine's checker answered
+  ok    F2: xrpld's ID of the submitted transaction = the SDK's
+  ok    F2    xrpld telINSUF_FEE_P       → not in a validated ledger  engine Held/Held [agree] telINSUF_FEE_P: Fee insufficient.
+  ok    the engine's checker answered
+  ok    F3: xrpld's ID of the submitted transaction = the SDK's
+  ok    F3    xrpld tesSUCCESS           → tesSUCCESS                 engine Invalid/Invalid [documented: a local policy: the mempool's 10 XRP fee cap (XRPL_MEMPOOL_MAX_FEE_DROPS)] fee too high: 10000001 drops (local policy: the mempool's cap is 10000
+  ok    the engine's checker answered
+  ok    F4    xrpld invalidTransaction   → not in a validated ledger  engine Held/Held [agree] Fee is not the canonical SetManifest fee for this server's open ledger
+  ok    the engine's checker answered
+  ok    F5: xrpld's ID of the submitted transaction = the SDK's
+  ok    F5: xrpld's SetManifest envelope = the SDK's, byte for byte
+  ok    F5    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    F6: xrpld's ID of the submitted transaction = the SDK's
+  ok    F6: xrpld's SetManifest envelope = the SDK's, byte for byte
+  ok    F6    xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    F7: xrpld's ID of the submitted transaction = the SDK's
+  ok    F7: xrpld's SetManifest envelope = the SDK's, byte for byte
+  ok    F7    xrpld terNO_ACCOUNT        → not in a validated ledger  engine Held/Held [agree] terNO_ACCOUNT: The source account does not exist.
+  ok    the Manifest entries sit at the indexes the SDK reported (falcon-manifest under AlphaNet's numbering: space '&')
+  ok    the engine's checker answered
+  ok    MK1.1: xrpld's ID of the submitted transaction = the SDK's
+  ok    MK1.1 xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    MK1.2: xrpld's ID of the submitted transaction = the SDK's
+  ok    MK1.2 xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    MK1.3 xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Invalid signature on account r3uhqZ9M3AuHcf9AYeBiwiGxFQGJWZmuZa.
+  ok    the engine's checker answered
+  ok    MK2.1: xrpld's ID of the submitted transaction = the SDK's
+  ok    MK2.1 xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    MK2.2: xrpld's ID of the submitted transaction = the SDK's
+  ok    MK2.2 xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    MK2.3 xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Invalid signature on account rUuvbqJX941zPfbniwBAuH4YTRzqbh2HF1.
+  ok    the engine's checker answered
+  ok    MK3.1: xrpld's ID of the submitted transaction = the SDK's
+  ok    MK3.1 xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    MK3.2: xrpld's ID of the submitted transaction = the SDK's
+  ok    MK3.2 xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    MK3.3 xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Invalid signature on account rMukrJ5FdJLpKDubU8g3A8Zpum4fJEeyD.
+  ok    the engine's checker answered
+  ok    MK4.1: xrpld's ID of the submitted transaction = the SDK's
+  ok    MK4.1 xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    MK4.2: xrpld's ID of the submitted transaction = the SDK's
+  ok    MK4.2 xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    MK4.3 xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Invalid signature on account rKrMN1882QV5DmP22qqZJojez4vYG5NwDE.
+  ok    the engine's checker answered
+  ok    MK5.1: xrpld's ID of the submitted transaction = the SDK's
+  ok    MK5.1 xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    MK5.2: xrpld's ID of the submitted transaction = the SDK's
+  ok    MK5.2 xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    MK5.3 xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Invalid signature on account rJKamhVqfrkrkrwaR7E1GvkF6NFWG3CLJ6.
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    BK3   xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Invalid signature.
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    BK4   xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Invalid signature.
+  ok    the engine's checker answered
+  ok    BK1: xrpld's ID of the submitted transaction = the SDK's
+  ok    BK1   xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    BK5   xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Invalid signature.
+  ok    the field to forge is in the blob
+  ok    the engine's checker answered
+  ok    BK6   xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Invalid signature.
+  ok    the engine's checker answered
+  ok    BK2: xrpld's ID of the submitted transaction = the SDK's
+  ok    BK2   xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    BK7: xrpld's ID of the submitted transaction = the SDK's
+  ok    BK7   xrpld temBAD_SIGNER        → not in a validated ledger  engine Invalid/Invalid [agree] temBAD_SIGNER: Malformed: No signer may duplicate account or other sig
+  ok    the engine's checker answered
+  ok    BK8: xrpld's ID of the submitted transaction = the SDK's
+  ok    BK8   xrpld telINSUF_FEE_P       → not in a validated ledger  engine Held/Held [agree] telINSUF_FEE_P: Fee insufficient.
+  ok    the engine's checker answered
+  ok    BK9: xrpld's ID of the submitted transaction = the SDK's
+  ok    BK9   xrpld temBAD_FEE           → not in a validated ledger  engine Invalid/Invalid [agree] temBAD_FEE: Invalid fee, negative or not XRP.
+  ok    the engine's checker answered
+  ok    BK10  xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] Batch inner transactions are never considered validly signed.
+  ok    the engine's checker answered
+  ok    Q1: xrpld's ID of the submitted transaction = the SDK's
+  ok    Q1    xrpld tefPAST_SEQ          → not in a validated ledger  engine Invalid/Invalid [agree] tefPAST_SEQ: This sequence number has already passed.
+  ok    the engine's checker answered
+  ok    Q2: xrpld's ID of the submitted transaction = the SDK's
+  ok    Q2    xrpld terNO_ACCOUNT        → not in a validated ledger  engine Held/Held [agree] terNO_ACCOUNT: The source account does not exist.
+  ok    the engine's checker answered
+  ok    Q3: xrpld's ID of the submitted transaction = the SDK's
+  ok    Q3    xrpld telWRONG_NETWORK     → not in a validated ledger  engine Held/Held [agree] telWRONG_NETWORK: Transaction specifies a Network ID that differs from
+  ok    the engine's checker answered
+  ok    Q4: xrpld's ID of the submitted transaction = the SDK's
+  ok    Q4    xrpld telREQUIRES_NETWORK_ID → not in a validated ledger  engine Held/Held [agree] telREQUIRES_NETWORK_ID: Transactions submitted to this node/network mu
+  ok    the engine's checker answered
+  ok    Q5    xrpld invalidTransaction   → not in a validated ledger  engine Invalid/Invalid [agree] The memo exceeds the maximum allowed size.
+  ok    the engine's checker answered
+  ok    Q6: xrpld's ID of the submitted transaction = the SDK's
+  ok    Q6    xrpld temINVALID_FLAG      → not in a validated ledger  engine Invalid/Invalid [agree] temINVALID_FLAG: The transaction has an invalid flag.
+  ok    the engine's checker answered
+  ok    Q7.1: xrpld's ID of the submitted transaction = the SDK's
+  ok    Q7.1  xrpld tesSUCCESS           → tesSUCCESS                 engine Valid/Valid [agree] 
+  ok    the engine's checker answered
+  ok    Q7.2: xrpld's ID of the submitted transaction = the SDK's
+  ok    Q7.2  xrpld terINSUF_FEE_B       → not in a validated ledger  engine Held/Held [agree] terINSUF_FEE_B: Account balance can't pay fee.
+  ok    the engine's checker answered
+  ok    Q8.1: xrpld's ID of the submitted transaction = the SDK's
+  ok    Q8.1  xrpld telINSUF_FEE_P       → not in a validated ledger  engine Held/Held [agree] telINSUF_FEE_P: Fee insufficient.
+  ok    the engine's checker answered
+  ok    Q8.2: xrpld's ID of the submitted transaction = the SDK's
+  ok    Q8.2  xrpld tecTOO_SOON          → tecTOO_SOON                engine Valid/Valid [agree] 
+  waiting for ledger 63 (every refused row's LastLedgerSequence passed)
+  FAIL  BK10  xrpld invalidTransaction   → tesSUCCESS                 engine Invalid/Invalid [MISMATCH] Batch inner transactions are never considered validly signed.
+
+106 rows (97 checked by both), xrpld vs engine: {'agree': 94, 'documented': 2, 'MISMATCH': 1}; as expected 105/106
+  A1     tesSUCCESS             tesSUCCESS                 engine Valid    agree     5A6E4E52C297378D
+  A2     tesSUCCESS             tesSUCCESS                 engine Valid    agree     97A90BE9A72FC3FD
+  A3     tesSUCCESS             tesSUCCESS                 engine Valid    agree     665BFA1E1534D466
+  A4     tesSUCCESS             tesSUCCESS                 engine Valid    agree     B66F4A881A7F3153
+  A5     tesSUCCESS             tesSUCCESS                 engine Valid    agree     69BB3702C7B54682
+  A6     tesSUCCESS             tesSUCCESS                 engine Valid    agree     C05FCEA2C14CF464
+  A7     tesSUCCESS             tesSUCCESS                 engine Valid    agree     D615C2ECBC259ED9
+  A8     tesSUCCESS             tesSUCCESS                 engine Valid    agree     7F73422E7BF5627C
+  A9     tesSUCCESS             tesSUCCESS                 engine Valid    agree     25CB48A00784D7C7
+  A10    tesSUCCESS             tesSUCCESS                 engine Valid    agree     30AF28296670E17D
+  A11    tesSUCCESS             tesSUCCESS                 engine Valid    agree     FB7F3E27A7589C75
+  A12    tesSUCCESS             tesSUCCESS                 engine Valid    agree     6828E2262C4943B4
+  A13    tesSUCCESS             tesSUCCESS                 engine Valid    agree     F0BDAC92E26C7BA4
+  A14    tesSUCCESS             tesSUCCESS                 engine Valid    agree     269B435438919EDB
+  A15    tesSUCCESS             tesSUCCESS                 engine Valid    agree     95479FDB8B7621B7
+  A16    tesSUCCESS             tesSUCCESS                 engine Valid    agree     959925715C4B5119
+  B1     tesSUCCESS             tesSUCCESS                 engine Valid    agree     EDE6C48FF610AD53
+  B2     tesSUCCESS             tesSUCCESS                 engine Valid    agree     43F35695D8D3986E
+  U1     telINSUF_FEE_P         not in a validated ledger  engine Held     agree     A5D116BA2309DFE4
+  U2     tesSUCCESS             tesSUCCESS                 engine Valid    agree     9A6D7A518C9736FD
+  U3     tesSUCCESS             tesSUCCESS                 engine Valid    agree     EFA83FD2A6A2E5A1
+  U4     tesSUCCESS             tesSUCCESS                 engine Valid    agree     450F7F31D7C7BDA3
+  U5     tesSUCCESS             tesSUCCESS                 engine Valid    agree     BCFFB18AE7652639
+  U6     tesSUCCESS             tesSUCCESS                 engine Valid    agree     95F067FC2C9F6DB5
+  U7     terNO_PQ_KEY           not in a validated ledger  engine Held     agree     462A533346BB22CF
+  U8     tecDUPLICATE           tecDUPLICATE               engine Valid    agree     327AE8CF8FCB2015
+  U9     tesSUCCESS             tesSUCCESS                 engine Valid    agree     944B73CE2EA1014C
+  U10    tesSUCCESS             tesSUCCESS                 engine Held     documented DC3347C47608C90B
+  D1     tesSUCCESS             tesSUCCESS                 engine Valid    agree     92F49D7FF1CEF809
+  D2     tesSUCCESS             tesSUCCESS                 engine Valid    agree     2137F1BD9236BB3A
+  M1     tesSUCCESS             tesSUCCESS                 engine Valid    agree     157923C8CA2701BC
+  M2     tesSUCCESS             tesSUCCESS                 engine Valid    agree     1F60A64D1211CA3F
+  M3     invalidTransaction     not in a validated ledger  engine Invalid  agree     88B3F35F2120ECD2
+  F1     telINSUF_FEE_P         not in a validated ledger  engine Held     agree     6D55545E73C07B37
+  Bt1    tesSUCCESS             tesSUCCESS                 engine Valid    agree     2691ADC89FA9994B
+  Bt1.1  (inside Bt1)           tesSUCCESS                 engine None     n/a       9E20076DC510AB12
+  Bt1.2  (inside Bt1)           tesSUCCESS                 engine None     n/a       C4A0D4E36F855586
+  Bt1.3  (inside Bt1)           tesSUCCESS                 engine None     n/a       DCC6A0BD93B5185D
+  Bt2    invalidTransaction     not in a validated ledger  engine Invalid  agree     0D5D89B27A060D2C
+  C1     tesSUCCESS             tesSUCCESS                 engine Valid    agree     C2CBD8AAB09C53D5
+  C2     temBAD_SIGNATURE       not in a validated ledger  engine Invalid  agree     D10FDBA32D4BA950
+  C3     tesSUCCESS             tesSUCCESS                 engine Valid    agree     CA038CC087CFD89C
+  X1     invalidTransaction     not in a validated ledger  engine Invalid  agree     DD6C2E55554EC019
+  X2     invalidTransaction     not in a validated ledger  engine Invalid  agree     0B22EDE14BE303A0
+  X3     tesSUCCESS             tesSUCCESS                 engine Valid    agree     DA050AAC9F350886
+  X4     invalidTransaction     not in a validated ledger  engine Invalid  agree     CE37027EA9BB6BF2
+  X5     invalidTransaction     not in a validated ledger  engine Invalid  agree     340EAC43C67B41B9
+  X6     invalidTransaction     not in a validated ledger  engine Invalid  agree     180FDED7E26DAEFE
+  X7     tefBAD_SIGNATURE       not in a validated ledger  engine Invalid  agree     0598BFBDA3DE680E
+  X8     invalidTransaction     not in a validated ledger  engine Invalid  agree     21184C335C8EAA8F
+  X9     invalidTransaction     not in a validated ledger  engine Invalid  agree     2C5B272D906C6FEA
+  X10    tesSUCCESS             tesSUCCESS                 engine Valid    agree     067C2676FBFB6D7E
+  X11    invalidTransaction     not in a validated ledger  engine Invalid  agree     9BF1D818658E4F1E
+  X12    invalidTransaction     not in a validated ledger  engine Invalid  agree     E6554039B79B0F28
+  X13    invalidTransaction     not in a validated ledger  engine Invalid  agree     547551CC9BE47E94
+  X14    invalidTransaction     not in a validated ledger  engine Invalid  agree     463F901BD688891E
+  X15    invalidTransaction     not in a validated ledger  engine Invalid  agree     0FBCC673CB364094
+  X16    tesSUCCESS             tesSUCCESS                 engine Valid    agree     65991A19480EDAA1
+  X17    invalidTransaction     not in a validated ledger  engine Invalid  agree     CB9AAFD0189B1D2B
+  F2     telINSUF_FEE_P         not in a validated ledger  engine Held     agree     8ED6804F26C3EBD1
+  F3     tesSUCCESS             tesSUCCESS                 engine Invalid  documented 7FBA30704BB9F1B1
+  F4     invalidTransaction     not in a validated ledger  engine Held     agree     2F0A3A7352FEC7C0
+  F5     tesSUCCESS             tesSUCCESS                 engine Valid    agree     95C6030C3D677236
+  F6     tesSUCCESS             tesSUCCESS                 engine Valid    agree     8A2802EAAAFEFFE8
+  F7     terNO_ACCOUNT          not in a validated ledger  engine Held     agree     F17968870048F799
+  MK1.1  tesSUCCESS             tesSUCCESS                 engine Valid    agree     C4218A1048565797
+  MK1.2  tesSUCCESS             tesSUCCESS                 engine Valid    agree     AF6E0421E221D4E7
+  MK1.3  invalidTransaction     not in a validated ledger  engine Invalid  agree     B4833ABE185BE0FB
+  MK2.1  tesSUCCESS             tesSUCCESS                 engine Valid    agree     3FB4361150AA9020
+  MK2.2  tesSUCCESS             tesSUCCESS                 engine Valid    agree     D2AA3B55718E7E59
+  MK2.3  invalidTransaction     not in a validated ledger  engine Invalid  agree     F7FDAB05F39DABEC
+  MK3.1  tesSUCCESS             tesSUCCESS                 engine Valid    agree     513E5E754D6AB668
+  MK3.2  tesSUCCESS             tesSUCCESS                 engine Valid    agree     C5479023CE6D5E40
+  MK3.3  invalidTransaction     not in a validated ledger  engine Invalid  agree     9A41E56C66B052DB
+  MK4.1  tesSUCCESS             tesSUCCESS                 engine Valid    agree     5887DD1BDC33579B
+  MK4.2  tesSUCCESS             tesSUCCESS                 engine Valid    agree     002EC28BFC847E8C
+  MK4.3  invalidTransaction     not in a validated ledger  engine Invalid  agree     A0838DAE2AFDE2EA
+  MK5.1  tesSUCCESS             tesSUCCESS                 engine Valid    agree     A1DA9B1514C3991F
+  MK5.2  tesSUCCESS             tesSUCCESS                 engine Valid    agree     D5605B7B5631441B
+  MK5.3  invalidTransaction     not in a validated ledger  engine Invalid  agree     BA99168DFBEC2B0D
+  BK3    invalidTransaction     not in a validated ledger  engine Invalid  agree     15B43F2B233679F1
+  BK4    invalidTransaction     not in a validated ledger  engine Invalid  agree     22EFBA5CFC47AE70
+  BK1    tesSUCCESS             tesSUCCESS                 engine Valid    agree     8E7F7250D13EEA97
+  BK1.1  (inside BK1)           tesSUCCESS                 engine None     n/a       044871498BE60CB8
+  BK1.2  (inside BK1)           tesSUCCESS                 engine None     n/a       386CA1553AEC664F
+  BK1.3  (inside BK1)           tesSUCCESS                 engine None     n/a       CFCC94703FC4CCEB
+  BK5    invalidTransaction     not in a validated ledger  engine Invalid  agree     DC816C67D0578C05
+  BK6    invalidTransaction     not in a validated ledger  engine Invalid  agree     EA7252C158AA31B8
+  BK2    tesSUCCESS             tesSUCCESS                 engine Valid    agree     3E1383A6DFF80423
+  BK2.1  (inside BK2)           tesSUCCESS                 engine None     n/a       97A15E96B4EC1583
+  BK2.2  (inside BK2)           tesSUCCESS                 engine None     n/a       F85DC320F8715E59
+  BK2.3  (inside BK2)           tesSUCCESS                 engine None     n/a       32C50CD0E773B2F8
+  BK7    temBAD_SIGNER          not in a validated ledger  engine Invalid  agree     F8B3C08617088FAA
+  BK8    telINSUF_FEE_P         not in a validated ledger  engine Held     agree     E6337222D652D8A5
+  BK9    temBAD_FEE             not in a validated ledger  engine Invalid  agree     DD14EA5CAB792D4D
+  BK10   invalidTransaction     tesSUCCESS                 engine Invalid  MISMATCH  044871498BE60CB8
+  Q1     tefPAST_SEQ            not in a validated ledger  engine Invalid  agree     DC5D8EDE78F4536F
+  Q2     terNO_ACCOUNT          not in a validated ledger  engine Held     agree     A93699CBAE92FE39
+  Q3     telWRONG_NETWORK       not in a validated ledger  engine Held     agree     1FE3399AA9C402E1
+  Q4     telREQUIRES_NETWORK_ID not in a validated ledger  engine Held     agree     C687D3D2C2754098
+  Q5     invalidTransaction     not in a validated ledger  engine Invalid  agree     F4BD478679E1C21F
+  Q6     temINVALID_FLAG        not in a validated ledger  engine Invalid  agree     88D216D37718FC4F
+  Q7.1   tesSUCCESS             tesSUCCESS                 engine Valid    agree     D78749FC3E622C65
+  Q7.2   terINSUF_FEE_B         not in a validated ledger  engine Held     agree     446DA7933EB7D44B
+  Q8.1   telINSUF_FEE_P         not in a validated ledger  engine Held     agree     95A8205FD3CEF556
+  Q8.2   tecTOO_SOON            tecTOO_SOON                engine Valid    agree     DD5FF5BD764517D1
+   n1: proposing, 2 peers, validated 64
+   n1 log: 3 x 'Manifest: AcceptedNew', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+   n2: proposing, 1 peers, validated 64
+   n2 log: 3 x 'Manifest: AcceptedNew', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+   n3: proposing, 1 peers, validated 64
+   n3 log: 3 x 'Manifest: AcceptedNew', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+== mempool on rc 0, out ~/pq-work/privnet/mempool-out/2026-12-08-2219-on
+all xrpld stopped

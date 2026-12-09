@@ -92,6 +92,11 @@ Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
   - when one validator **rotated** its key (the validators put the new manifest on the ledger themselves) and another's master key was **revoked** on the ledger, it followed both, ending with exactly what xrpld held.
   - Full log: [`privnet/uov-learn-2026-12-08.md`](privnet/uov-learn-2026-12-08.md). All 22 transactions of its three attempts are in [`tx-log/`](tx-log/), each with its screenshot.
 
+**The mempool drill again, against the engine's complete mempool check (9 December).** The ten differences of 8 December were gaps in our engine's mempool; it now runs xrpld's whole signature check (every multi-signer, counterparty, sponsor and batch signer, with every key type), the local checks, a preflight subset and a preclaim subset (the account, a used sequence, the fee floor, the balance), in xrpld's order and with xrpld's result codes. The same two private networks of the code AlphaNet runs took the same transactions and 41 more.
+  - **107 of 109 compared agree, 2 are documented, 0 mismatches.** Eight of the ten differences of 8 December now agree; the two left are deliberate: the engine has no open ledger (a key published in xrpld's open ledger is held until a validated ledger holds it) and refuses fees above 10 XRP as a local policy (now configurable).
+  - The rows added, all in agreement: multi-signatures with signers of each of the five key types, `Batch`es with batch signers of every type, a forgery of each, Batch's rules, and the classic refusals (a used sequence, an unfunded account, the `NetworkID` rule, an oversized memo, a bad flag, a fee above the balance, the owner-reserve fee).
+  - Full log: [`privnet/mempool-drill-2026-12-09.md`](privnet/mempool-drill-2026-12-09.md). All 118 rows are in [`tx-log/`](tx-log/), each with its screenshot.
+
 ## What's here
 
 - [`research/rippled-dilithium-spec.md`](research/rippled-dilithium-spec.md): exactly what XRPLF's code does with ML-DSA-44, byte for byte, with `file:line` citations at pinned commits. It covers which FIPS 204 variant, the key and signature encodings, seed → key derivation, what gets signed on each surface, and where the XLS draft text and the code differ.
