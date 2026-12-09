@@ -1,0 +1,6 @@
+xrpld xrpld version 0.0.0-dev+ab28517, sha256 b06458921fd72d070aa3d9e8e59a36448ac966296402eb98dce1876b6bb12a6f, pid 1373632, config xrpld-090fix-net0.cfg, record sdk-090fix-v090-net0-ab28517-2026-12-09-021219.json
+network_id 0
+sockets of pid 1373632 before the run:
+tcp   LISTEN    0      4096                                127.0.0.1:15905                  0.0.0.0:*     users:(("xrpld-main",pid=1373632,fd=14))    
+sockets of pid 1373632 after the run:
+tcp   LISTEN    0      4096                                127.0.0.1:15905                  0.0.0.0:*     users:(("xrpld-main",pid=1373632,fd=14))    

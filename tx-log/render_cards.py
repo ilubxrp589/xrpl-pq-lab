@@ -345,7 +345,7 @@ def evidence(row):
             check_decoder(ev["blob"], ev["tx"], row["id"])
         elif ev["blob"]:
             ev["tx"], ev["tx_from"] = decode(ev["blob"]), "decoded from the submitted blob (xrpld refused it; its log echoes the request)"
-    elif src.startswith("referee/sdk-e2e-"):
+    elif src.startswith(("referee/sdk-e2e-", "referee/sdk-090fix-")):
         ev["network_id"] = d.get("network_id")
         t = d["transactions"][int(re.search(r"transactions\[(\d+)\]", ref).group(1))]
         ev["blob"] = (t.get("blob") or "").upper()

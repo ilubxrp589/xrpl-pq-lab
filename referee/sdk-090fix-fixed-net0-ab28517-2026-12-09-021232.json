@@ -1,0 +1,277 @@
+{
+  "amendments_on": [
+    "BatchV1_1",
+    "fixBatchV1_2",
+    "fixCleanup3_1_3",
+    "fixCleanup3_5_0",
+    "fixRemoveNFTokenAutoTrustLine"
+  ],
+  "base_fee": 10,
+  "build_version": "0.0.0-dev+ab28517",
+  "checks": [
+    {
+      "check": "signing with a weak Ed25519 key (nothing submitted)",
+      "result": {
+        "expected": "refused",
+        "got": "refused",
+        "keys": [
+          {
+            "key": "identity (ED01 00…00)",
+            "sign_for_multisigning": {
+              "error": "the signing key failed: its public key is a weak Ed25519 key (a point of small order, or a y that is not reduced): anyone can make a signature that verifies against it, and rippled 3.5.0 refuses it once fixCleanup3_5_0 is enabled",
+              "signed": false
+            },
+            "sign_transaction": {
+              "error": "the signing key failed: its public key is a weak Ed25519 key (a point of small order, or a y that is not reduced): anyone can make a signature that verifies against it, and rippled 3.5.0 refuses it once fixCleanup3_5_0 is enabled",
+              "signed": false
+            }
+          },
+          {
+            "key": "y = p + 1 (EDEE FF…FF 7F)",
+            "sign_for_multisigning": {
+              "error": "the signing key failed: its public key is a weak Ed25519 key (a point of small order, or a y that is not reduced): anyone can make a signature that verifies against it, and rippled 3.5.0 refuses it once fixCleanup3_5_0 is enabled",
+              "signed": false
+            },
+            "sign_transaction": {
+              "error": "the signing key failed: its public key is a weak Ed25519 key (a point of small order, or a y that is not reduced): anyone can make a signature that verifies against it, and rippled 3.5.0 refuses it once fixCleanup3_5_0 is enabled",
+              "signed": false
+            }
+          }
+        ],
+        "match": true
+      },
+      "test": "batch_inner_network_id"
+    },
+    {
+      "check": "Batch inner transactions and NetworkID",
+      "result": {
+        "accounts_after": {
+          "other": {
+            "Balance": "1001000000",
+            "Sequence": 7,
+            "address": "rUH18TSDhdnRQz2WNzVEvr8Qhfy47LrFNA"
+          },
+          "outer": {
+            "Balance": "998999950",
+            "Sequence": 6,
+            "address": "rf8JtkGTPXGNQvJSrMJp59UnB2FmDayrKN"
+          }
+        },
+        "network_id": 0,
+        "outcomes": [
+          {
+            "case": "autofill",
+            "fee": "50",
+            "hash": "ED87EEAC99D1FBCF287B7A0F207F62579987937FBBD3D27A2361F0B232B13E60",
+            "inner": [
+              "absent",
+              "absent"
+            ],
+            "inner_transactions": [
+              {
+                "id": "7B17EC4F63C7CBF70D3201BC7490DE6BACD3279F521C98ECA48E9D19C8B90965",
+                "ledger_index": 9,
+                "result": "tesSUCCESS"
+              },
+              {
+                "id": "942AF24622C769EF2616CB2043306845E7F5D89A77321C08AA281BE5A5C3A320",
+                "ledger_index": 9,
+                "result": "tesSUCCESS"
+              }
+            ],
+            "ledger": 9,
+            "outer": "absent",
+            "prelim": "tesSUCCESS",
+            "sequences": {
+              "inner": [
+                5,
+                6
+              ],
+              "outer": 4
+            }
+          }
+        ]
+      },
+      "test": "batch_inner_network_id"
+    }
+  ],
+  "first_ledger": 2,
+  "label": "the SDK's 0.9.x Batch inner-NetworkID proof (lab referee/sdk090fix), built against halcyon-xrpl-sdk 0.9.0 with the fix (local branch fix/batch-inner-networkid @438d4a5, unreleased), against a standalone xrpld of xrplf/quantum ab285170bf (rippled 3.5.0 with XRPLF's post-quantum work; no post-quantum amendment enabled), BatchV1_1 and fixCleanup3_5_0 enabled, network 0",
+  "last_ledger": 13,
+  "ledger_entries": [],
+  "network_id": 0,
+  "numbering": "rippled 3.5.0",
+  "sdk": "halcyon-xrpl-sdk 0.9.0 with the fix (local branch fix/batch-inner-networkid @438d4a5, unreleased)",
+  "server": "http://127.0.0.1:15905",
+  "started_unix_time": 1796800363,
+  "tests": {
+    "batch_inner_network_id": {
+      "finished": true
+    }
+  },
+  "transactions": [
+    {
+      "blob": "1200002400000001201B0000001861400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD0207446304402203B71C98D7F2BC6692EFE6E9BF93F28F0795AC26CB2AEDA069322F07AE545D7FA0220543D3517B68E354A1CEB893278351D8ED7E03386600F3EEFF6C92B148DDE0BD18114B5F762798A53D543A014CAF8B297CFF8F2F937E883144A62689B11E8A1F89417D29D0C7AD238E0F6652F",
+      "close_time_iso": "2026-12-09T07:12:41Z",
+      "expected_final": "tesSUCCESS",
+      "expected_prelim": "tesSUCCESS",
+      "final": "tesSUCCESS",
+      "hash": "F22463224288355A4D763259B812A05DE3E6EDC6C48795EE71D715D58A205065",
+      "id": "batch_inner_network_id-1",
+      "intent": "genesis funds the Batch's outer account (secp256k1) (rf8JtkGTPXGNQvJSrMJp59UnB2FmDayrKN)",
+      "ledger_index": 4,
+      "match": true,
+      "meta": {
+        "AffectedNodes": [
+          {
+            "ModifiedNode": {
+              "FinalFields": {
+                "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+                "Balance": "99999998999999990",
+                "Flags": 0,
+                "OwnerCount": 0,
+                "Sequence": 2
+              },
+              "LedgerEntryType": "AccountRoot",
+              "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+              "PreviousFields": {
+                "Balance": "100000000000000000",
+                "Sequence": 1
+              }
+            }
+          },
+          {
+            "CreatedNode": {
+              "LedgerEntryType": "AccountRoot",
+              "LedgerIndex": "EE6C0C6F86ACF137CBCC1318FCEB4347B524C8E96883F20623370AE321C62944",
+              "NewFields": {
+                "Account": "rf8JtkGTPXGNQvJSrMJp59UnB2FmDayrKN",
+                "Balance": "1000000000",
+                "Sequence": 4
+              }
+            }
+          }
+        ],
+        "TransactionIndex": 0,
+        "TransactionResult": "tesSUCCESS",
+        "delivered_amount": "1000000000"
+      },
+      "prelim": "tesSUCCESS",
+      "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+      "signed_by": "our SDK (halcyon-xrpl-sdk 0.9.0 with the fix (local branch fix/batch-inner-networkid @438d4a5, unreleased)) sign_and_submit, the standalone genesis account (secp256k1)",
+      "signing_tool": "our SDK",
+      "step": "fund",
+      "submitted_as": "submit (tx_blob)",
+      "test": "batch_inner_network_id",
+      "tx_type": "Payment",
+      "unix_time": 1796800355,
+      "validated": true
+    },
+    {
+      "blob": "1200002400000002201B0000001A61400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074473045022100B0DD94F0F5ECE8ED969C3547330D41922533026544E0A501C72B391A0DFEAA7C022021F05351A99DD823B9BE4E4C9331BF68116CCAB28824630F6859875C3A9AD7258114B5F762798A53D543A014CAF8B297CFF8F2F937E883147BDA6E5E33E8FE9C48AAC0F3823569B19CECDD60",
+      "close_time_iso": "2026-12-09T07:12:43Z",
+      "expected_final": "tesSUCCESS",
+      "expected_prelim": "tesSUCCESS",
+      "final": "tesSUCCESS",
+      "hash": "5572F8225BCECFCB07BADE2E928D3B52AAA647B8FCEBE8AF2070B13537BEE04C",
+      "id": "batch_inner_network_id-2",
+      "intent": "genesis funds the other account of the Batch, which approves it with a BatchSigner (secp256k1) (rUH18TSDhdnRQz2WNzVEvr8Qhfy47LrFNA)",
+      "ledger_index": 6,
+      "match": true,
+      "meta": {
+        "AffectedNodes": [
+          {
+            "CreatedNode": {
+              "LedgerEntryType": "AccountRoot",
+              "LedgerIndex": "1E3564DF1833BA80759EB1C14B188AF3B5951E7E1CD9FCFAC7824FEC623F3D35",
+              "NewFields": {
+                "Account": "rUH18TSDhdnRQz2WNzVEvr8Qhfy47LrFNA",
+                "Balance": "1000000000",
+                "Sequence": 6
+              }
+            }
+          },
+          {
+            "ModifiedNode": {
+              "FinalFields": {
+                "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+                "Balance": "99999997999999980",
+                "Flags": 0,
+                "OwnerCount": 0,
+                "Sequence": 3
+              },
+              "LedgerEntryType": "AccountRoot",
+              "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+              "PreviousFields": {
+                "Balance": "99999998999999990",
+                "Sequence": 2
+              },
+              "PreviousTxnID": "F22463224288355A4D763259B812A05DE3E6EDC6C48795EE71D715D58A205065",
+              "PreviousTxnLgrSeq": 4
+            }
+          }
+        ],
+        "TransactionIndex": 0,
+        "TransactionResult": "tesSUCCESS",
+        "delivered_amount": "1000000000"
+      },
+      "prelim": "tesSUCCESS",
+      "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+      "signed_by": "our SDK (halcyon-xrpl-sdk 0.9.0 with the fix (local branch fix/batch-inner-networkid @438d4a5, unreleased)) sign_and_submit, the standalone genesis account (secp256k1)",
+      "signing_tool": "our SDK",
+      "step": "fund",
+      "submitted_as": "submit (tx_blob)",
+      "test": "batch_inner_network_id",
+      "tx_type": "Payment",
+      "unix_time": 1796800357,
+      "validated": true
+    },
+    {
+      "blob": "12004722000100002400000004201B0000001D684000000000000032732103095455C5DB9D51E75C4DAAFB80DA062BEFC2CBE7238FEB516CD562C82CB222F674463044022021CAB118EC3B914FCBC09051BDED8952A863CF74EF6D861FA5E7AFFBC1B10324022061B245DADD5DC8482D1976BD2A95963E00B047EDD7F7F62E214E757AD3C47E0581144A62689B11E8A1F89417D29D0C7AD238E0F6652FF01EE022120000224000000024000000056140000000001E8480684000000000000000730081144A62689B11E8A1F89417D29D0C7AD238E0F6652F83147BDA6E5E33E8FE9C48AAC0F3823569B19CECDD60E1E022120000224000000024000000066140000000000F4240684000000000000000730081147BDA6E5E33E8FE9C48AAC0F3823569B19CECDD6083144A62689B11E8A1F89417D29D0C7AD238E0F6652FE1F1F01FE023732102B2BF20C74AC05F8F6EDF1A34450228891F672AFA7F02143EC419A012697ED7397446304402201687604D0CF2A6E70EEECFFE42F4518CE2D903478A443C2CCE211FC3807B384302205F753826B25539869D87BFA999E1E47F628762F6B7F85A2BFA66E4386C89047B81147BDA6E5E33E8FE9C48AAC0F3823569B19CECDD60E1F1",
+      "close_time_iso": "2026-12-09T07:12:46Z",
+      "expected_final": "tesSUCCESS",
+      "expected_prelim": "tesSUCCESS",
+      "final": "tesSUCCESS",
+      "hash": "ED87EEAC99D1FBCF287B7A0F207F62579987937FBBD3D27A2361F0B232B13E60",
+      "id": "batch_inner_network_id-3",
+      "intent": "Batch (all or nothing): the two accounts pay each other, filled by autofill (network 0): NetworkID on the outer transaction \"absent\", on the inner ones [\"absent\",\"absent\"]",
+      "ledger_index": 9,
+      "match": true,
+      "meta": {
+        "AffectedNodes": [
+          {
+            "ModifiedNode": {
+              "FinalFields": {
+                "Account": "rf8JtkGTPXGNQvJSrMJp59UnB2FmDayrKN",
+                "Balance": "999999950",
+                "Flags": 0,
+                "OwnerCount": 0,
+                "Sequence": 5
+              },
+              "LedgerEntryType": "AccountRoot",
+              "LedgerIndex": "EE6C0C6F86ACF137CBCC1318FCEB4347B524C8E96883F20623370AE321C62944",
+              "PreviousFields": {
+                "Balance": "1000000000",
+                "Sequence": 4
+              },
+              "PreviousTxnID": "F22463224288355A4D763259B812A05DE3E6EDC6C48795EE71D715D58A205065",
+              "PreviousTxnLgrSeq": 4
+            }
+          }
+        ],
+        "TransactionIndex": 0,
+        "TransactionResult": "tesSUCCESS"
+      },
+      "prelim": "tesSUCCESS",
+      "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+      "signed_by": "our SDK (halcyon-xrpl-sdk 0.9.0 with the fix (local branch fix/batch-inner-networkid @438d4a5, unreleased)) autofill, batch::sign_batch (the other account), sign_transaction (the outer account, secp256k1)",
+      "signing_tool": "our SDK",
+      "step": "autofill",
+      "submitted_as": "submit (tx_blob)",
+      "test": "batch_inner_network_id",
+      "tx_type": "Batch",
+      "unix_time": 1796800359,
+      "validated": true
+    }
+  ]
+}

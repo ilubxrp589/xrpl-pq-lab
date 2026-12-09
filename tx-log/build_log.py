@@ -20,6 +20,9 @@ Sources, found by name, so a new run only needs its record added:
                                           crates/xrpl-sdk/tests/pq_xrpld.rs with XRPL_PQ_RECORD): each submission
                                           its recording transport saw, the test's note, and the outcome it read
                                           back with `tx`
+    referee/sdk-090fix-*.json             the same format, written by referee/sdk090fix (the SDK's 0.9.x fix of a
+                                          Batch's inner NetworkID, built against the released 0.9.0 and against
+                                          the fix)
     privnet/drill-transactions-*.json     private-network drills (privnet/drill.py), with the matching
                                           privnet/drill-ledgers-*.json for ledger close times; the UOV
                                           network's setup (privnet/uov_onchain.py) and the mempool drill
@@ -1184,6 +1187,7 @@ def build():
              for p in sorted(glob.glob(os.path.join(ROOT, "referee", "falcon-sdk-drill-*.json")))]
     runs += [drill_rows(p) for p in sorted(glob.glob(os.path.join(ROOT, "privnet", "drill-transactions-*.json")))]
     runs += [sdk_e2e_rows(p) for p in sorted(glob.glob(os.path.join(ROOT, "referee", "sdk-e2e-*.json")))]
+    runs += [sdk_e2e_rows(p) for p in sorted(glob.glob(os.path.join(ROOT, "referee", "sdk-090fix-*.json")))]
     runs.sort(key=lambda r: (r["start"], r["run"]))
     rows, first, first_anywhere = [], {}, {}
     for r in runs:
@@ -1314,6 +1318,12 @@ NOTABLE = [
     ("referee-sdk-x-falcon-8b755ae-alphanet-2026-12-08#FX6.3",
      "xrpl.js cross-check: xrpl.js's Falcon signature with a padding byte that is not zero, refused by both "
      "libraries and by xrpld"),
+    # the SDK's 0.9.x fix of a Batch's inner NetworkID, beside the released 0.9.0 (network 1025)
+    ("sdk-090fix-v090-net1025-ab28517-2026-12-09-021152#batch_inner_network_id-3",
+     "The released SDK 0.9.0's autofill on network 1025: a Batch whose inner transactions lack the NetworkID, "
+     "refused"),
+    ("sdk-090fix-fixed-net1025-ab28517-2026-12-09-021205#batch_inner_network_id-3",
+     "The SDK's 0.9.x fix: autofill gives the inner transactions NetworkID 1025, and the Batch is applied"),
 ]
 
 

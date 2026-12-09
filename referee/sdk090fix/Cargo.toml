@@ -1,0 +1,20 @@
+# The live proof of the SDK's 0.9.x fix for a Batch's inner NetworkID (2026-12-09): see src/main.rs and
+# ../sdk-090fix-2026-12-09.md. As committed, it builds against the released halcyon-xrpl-sdk 0.9.0 from crates.io
+# (Cargo.lock pins its checksums, and those of halcyon-xrpl-client and -core). The fixed run builds the same code
+# with the SDK patched to a checkout of the fix branch, whose own path dependencies bring that branch's client and
+# core with it:
+#   cargo build --release --config 'patch.crates-io.halcyon-xrpl-sdk.path="<checkout>/crates/xrpl-sdk"'
+[package]
+name = "sdk090fix"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT"
+publish = false
+
+[dependencies]
+# HTTP only: the standalone xrpld's admin JSON-RPC.
+halcyon-xrpl-sdk = { version = "=0.9.0", default-features = false, features = ["http"] }
+serde_json = "1"
+hex = "0.4"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
