@@ -1,0 +1,161 @@
+== AlphaNet soak 2026-12-09-0110 (UTC), 28800 s
+21db208d855bdf0385998b2b81e96ad4fb10677c6cce726b844e944be29036f8 pq_peer_listen
+53d764e1ad3ca97efd62c1be2415bebfc33eeebf05419506e4013b81e5700e89 pq_mempool_check
+   hub: 3.5.0-alphanet.3+3d9b1ab, network 24100, full, 8 peers, validated 955270, complete 940003-955270
+   enabled: Quantum True, QuantumFalcon True, QuantumUOV True, OnChainManifests True, WitnessSeparation False; 76 in all
+   status feed: last_deploy 2026-12-07T06:44:25Z 3d9b1abff8; vnode1 proposing, vnode2 proposing, vnode3 proposing, vnode4 proposing, vnode5 proposing, vnode6 proposing, pnode1 full
+== the listener (28800 s)
+   listener pid 3537021, proxy pid 3536918, out ~/pq-work/alphanet-soak/out/2026-12-09-0110
+pass 1: ledgers 199 compared, 199 agree (spot 3/3); total 199/199; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 12 total; events ['list', 'connect', 'list_message', 'manifests', 'msg_type', 'msg_type', 'msg_type', 'msg_type']
+pass 2: ledgers 206 compared, 206 agree (spot 3/3); total 405/405; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 318 total; events []
+pass 3: ledgers 206 compared, 206 agree (spot 3/3); total 611/611; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 629 total; events []
+pass 4: ledgers 205 compared, 205 agree (spot 3/3); total 816/816; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 940 total; events []
+pass 5: ledgers 206 compared, 206 agree (spot 3/3); total 1022/1022; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 1251 total; events []
+pass 6: ledgers 207 compared, 207 agree (spot 3/3); total 1229/1229; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 24 this pass, 1569 total; events []
+pass 7: ledgers 212 compared, 212 agree (spot 3/3); total 1441/1441; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 1881 total; events []
+pass 8: ledgers 205 compared, 205 agree (spot 3/3); total 1646/1646; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 2193 total; events []
+pass 9: ledgers 206 compared, 206 agree (spot 3/3); total 1852/1852; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 2505 total; events []
+pass 10: ledgers 205 compared, 205 agree (spot 3/3); total 2057/2057; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2565 total; events []
+pass 11: ledgers 198 compared, 198 agree (spot 3/3); total 2255/2255; txs {'new': 606, 'judged': 606, 'queued_for_outcome': 149}; outcomes {'looked_up': 48, 'waiting': 101}; upstream 55 this pass, 2620 total; events ['msg_type', 'msg_type']
+pass 12: ledgers 246 compared, 246 agree (spot 3/3); total 2501/2501; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 101, 'waiting': 0}; upstream 107 this pass, 2727 total; events []
+pass 13: ledgers 269 compared, 269 agree (spot 3/3); total 2770/2770; txs {'new': 8, 'judged': 8, 'queued_for_outcome': 6}; outcomes {'looked_up': 3, 'waiting': 3}; upstream 12 this pass, 2739 total; events []
+pass 14: ledgers 206 compared, 206 agree (spot 3/3); total 2976/2976; txs {'new': 7, 'judged': 7, 'queued_for_outcome': 3}; outcomes {'looked_up': 6, 'waiting': 0}; upstream 13 this pass, 2752 total; events []
+pass 15: ledgers 206 compared, 206 agree (spot 3/3); total 3182/3182; txs {'new': 11, 'judged': 11, 'queued_for_outcome': 5}; outcomes {'looked_up': 4, 'waiting': 1}; upstream 12 this pass, 2764 total; events []
+pass 16: ledgers 205 compared, 205 agree (spot 3/3); total 3387/3387; txs {'new': 1, 'judged': 1, 'queued_for_outcome': 0}; outcomes {'looked_up': 1, 'waiting': 0}; upstream 8 this pass, 2772 total; events []
+pass 17: ledgers 203 compared, 203 agree (spot 3/3); total 3590/3590; txs {'new': 9, 'judged': 9, 'queued_for_outcome': 4}; outcomes {'looked_up': 4, 'waiting': 0}; upstream 12 this pass, 2784 total; events []
+pass 18: ledgers 206 compared, 206 agree (spot 3/3); total 3796/3796; txs {'new': 10, 'judged': 10, 'queued_for_outcome': 3}; outcomes {'looked_up': 3, 'waiting': 0}; upstream 11 this pass, 2795 total; events []
+pass 19: ledgers 205 compared, 205 agree (spot 3/3); total 4001/4001; txs {'new': 3, 'judged': 3, 'queued_for_outcome': 1}; outcomes {'looked_up': 0, 'waiting': 1}; upstream 7 this pass, 2802 total; events []
+pass 20: ledgers 203 compared, 203 agree (spot 3/3); total 4204/4204; txs {'new': 7, 'judged': 7, 'queued_for_outcome': 4}; outcomes {'looked_up': 4, 'waiting': 1}; upstream 12 this pass, 2814 total; events []
+pass 21: ledgers 205 compared, 205 agree (spot 3/3); total 4409/4409; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 1, 'waiting': 0}; upstream 7 this pass, 2821 total; events []
+pass 22: ledgers 203 compared, 203 agree (spot 3/3); total 4612/4612; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2827 total; events []
+pass 23: ledgers 202 compared, 202 agree (spot 3/3); total 4814/4814; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2833 total; events []
+pass 24: ledgers 201 compared, 201 agree (spot 3/3); total 5015/5015; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2839 total; events []
+pass 25: ledgers 202 compared, 202 agree (spot 3/3); total 5217/5217; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2845 total; events []
+pass 26: ledgers 202 compared, 202 agree (spot 3/3); total 5419/5419; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2851 total; events []
+pass 27: ledgers 202 compared, 202 agree (spot 3/3); total 5621/5621; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2857 total; events []
+pass 28: ledgers 202 compared, 202 agree (spot 3/3); total 5823/5823; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2863 total; events []
+pass 29: ledgers 201 compared, 201 agree (spot 3/3); total 6024/6024; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2869 total; events []
+pass 30: ledgers 202 compared, 202 agree (spot 3/3); total 6226/6226; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2875 total; events []
+pass 31: ledgers 201 compared, 201 agree (spot 3/3); total 6427/6427; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2881 total; events []
+pass 32: ledgers 202 compared, 202 agree (spot 3/3); total 6629/6629; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2887 total; events []
+pass 33: ledgers 202 compared, 202 agree (spot 3/3); total 6831/6831; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2893 total; events []
+pass 34: ledgers 202 compared, 202 agree (spot 3/3); total 7033/7033; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2899 total; events []
+pass 35: ledgers 201 compared, 201 agree (spot 3/3); total 7234/7234; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2905 total; events []
+pass 36: ledgers 202 compared, 202 agree (spot 3/3); total 7436/7436; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2911 total; events []
+pass 37: ledgers 202 compared, 202 agree (spot 3/3); total 7638/7638; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2917 total; events []
+pass 38: ledgers 201 compared, 201 agree (spot 3/3); total 7839/7839; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2923 total; events []
+pass 39: ledgers 201 compared, 201 agree (spot 3/3); total 8040/8040; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2929 total; events []
+pass 40: ledgers 201 compared, 201 agree (spot 3/3); total 8241/8241; txs {'new': 5, 'judged': 5, 'queued_for_outcome': 2}; outcomes {'looked_up': 0, 'waiting': 2}; upstream 7 this pass, 2936 total; events []
+pass 41: ledgers 203 compared, 203 agree (spot 3/3); total 8444/8444; txs {'new': 8, 'judged': 8, 'queued_for_outcome': 5}; outcomes {'looked_up': 7, 'waiting': 0}; upstream 14 this pass, 2950 total; events []
+pass 42: ledgers 206 compared, 206 agree (spot 3/3); total 8650/8650; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2956 total; events []
+pass 43: ledgers 202 compared, 202 agree (spot 3/3); total 8852/8852; txs {'new': 2, 'judged': 2, 'queued_for_outcome': 2}; outcomes {'looked_up': 0, 'waiting': 2}; upstream 8 this pass, 2964 total; events []
+pass 44: ledgers 203 compared, 203 agree (spot 3/3); total 9055/9055; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 2, 'waiting': 0}; upstream 8 this pass, 2972 total; events []
+pass 45: ledgers 203 compared, 203 agree (spot 3/3); total 9258/9258; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2978 total; events []
+pass 46: ledgers 202 compared, 202 agree (spot 3/3); total 9460/9460; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2984 total; events []
+   the tally: 6 trusted validators, quorum 5
+   connected to alphanet.rpc.xrplf.org:51245 (network 24100) through the engine's handshake; the peer's identity is classic 025D7114B9C3… (33 bytes)
+   [1 s] TMManifests: 36 received, 30 accepted [("F2E8BE60FE92…", "Accepted"), ("0322970120B0…", "Accepted"), ("ED4D8AB3AAF1…", "Accepted"), ("EDE076792B30…", "Accepted"), ("ED58499DE8A0…", "Accepted"), ("0917E567EA93…", "Stale"), 
+   
+   what arrived in 28800 s, as the engine judged it:
+     proposal   Falcon-512    Falcon-512 090F1A4A516E… Valid       9531
+     proposal   Falcon-512    Falcon-512 0914D44DD837… Valid       9539
+     proposal   Falcon-512    Falcon-512 091F2D46C3AA… Valid       9652
+     proposal   Falcon-512    Falcon-512 0937A8AB7326… Valid       9553
+     proposal   Falcon-512    Falcon-512 095961C8B064… Valid       9607
+     proposal   Falcon-512    Falcon-512 09B6F4AFB0C2… Valid       9555
+     validation Falcon-512    Falcon-512 090F1A4A516E… Valid       9491
+     validation Falcon-512    Falcon-512 0914D44DD837… Valid       9491
+     validation Falcon-512    Falcon-512 091F2D46C3AA… Valid       9491
+     validation Falcon-512    Falcon-512 0937A8AB7326… Valid       9491
+     validation Falcon-512    Falcon-512 095961C8B064… Valid       9491
+     validation Falcon-512    Falcon-512 09B6F4AFB0C2… Valid       9491
+     other messages: {"Endpoints": 190, "GetLedger": 6928, "GetObjects": 722, "HaveTransactionSet": 180, "StatusChange": 18983, "Transaction": 677, "ValidatorListCollection": 1}
+     full validations by ledger, per validator (form: first-last):
+     by validator (the 6 trusted):
+     from keys the list does not name: none
+     the tally (quorum 5): 9491 ledgers with trusted full validations (Some(955273)-Some(964763)), 9491 reached quorum; of the 9489 between the edges 9489 did, 9489 with all 6 validators
+     TMManifests: 1 messages, 36 manifests
+     the manifests held for the trusted validators:
+     ledger reads: 0; first resolved (ms): {"090CD56B3A68…": 2191, "091498E64532…": 2017, "0917E567EA93…": 2090, "0926D829A2BC…": 2171, "095ACC1573B9…": 2342, "09BDA8D3B81C…": 2211}
+     validator list messages: 1
+     ok   every Falcon-512 proposal and validation Valid (114383 arrived, 0 were not)
+     ok   proposals from 6 Falcon-512 keys, Valid (want 6)
+     ok   validations from 6 Falcon-512 keys, Valid (want 6)
+     ok   a Falcon proposal with one signature byte flipped: Some(Invalid)
+     ok   a Falcon validation with one signature byte flipped: Some(Invalid)
+     ok   a Falcon proposal with its signature's unpadded (compressed) form: Some(Invalid)
+     ok   the same Falcon proposal judged with QuantumFalcon off: Some(Unsupported)
+     ok   the same Falcon validation judged with QuantumFalcon off: Some(Unsupported)
+     ok   the same Falcon proposal with only Quantum (ML-DSA-44) on: Some(Unsupported)
+     ok   the same Falcon validation with only Quantum (ML-DSA-44) on: Some(Unsupported)
+     ok   every proposal and validation from the trusted validators Valid (0 were not)
+     ok   Valid validations from 6 of the 6 trusted validators
+     ok   the tally reached quorum on every ledger between the run's edges (9489 of 9489)
+   PASS: 57437 distinct proposals, 56946 distinct validations (3000 and 3000 kept) → ~/pq-work/alphanet-soak/out/2026-12-09-0110/capture.json
+   listener exit: 0
+== the last checks (outcomes of the sampled transactions, the last ledgers)
+pass 45: ledgers 203 compared, 203 agree (spot 3/3); total 9258/9258; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2978 total; events []
+pass 46: ledgers 202 compared, 202 agree (spot 3/3); total 9460/9460; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2984 total; events []
+final pass 47: outcomes {'looked_up': 0, 'waiting': 0}, ledgers pending 0, upstream 6
+== out ~/pq-work/alphanet-soak/out/2026-12-09-0110, listener rc 0
+
+== the ten-minute checks (check.log)
+pass 1: ledgers 199 compared, 199 agree (spot 3/3); total 199/199; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 12 total; events ['list', 'connect', 'list_message', 'manifests', 'msg_type', 'msg_type', 'msg_type', 'msg_type']
+pass 2: ledgers 206 compared, 206 agree (spot 3/3); total 405/405; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 318 total; events []
+pass 3: ledgers 206 compared, 206 agree (spot 3/3); total 611/611; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 629 total; events []
+pass 4: ledgers 205 compared, 205 agree (spot 3/3); total 816/816; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 940 total; events []
+pass 5: ledgers 206 compared, 206 agree (spot 3/3); total 1022/1022; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 1251 total; events []
+pass 6: ledgers 207 compared, 207 agree (spot 3/3); total 1229/1229; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 24 this pass, 1569 total; events []
+pass 7: ledgers 212 compared, 212 agree (spot 3/3); total 1441/1441; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 1881 total; events []
+pass 8: ledgers 205 compared, 205 agree (spot 3/3); total 1646/1646; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 2193 total; events []
+pass 9: ledgers 206 compared, 206 agree (spot 3/3); total 1852/1852; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 12 this pass, 2505 total; events []
+pass 10: ledgers 205 compared, 205 agree (spot 3/3); total 2057/2057; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2565 total; events []
+pass 11: ledgers 198 compared, 198 agree (spot 3/3); total 2255/2255; txs {'new': 606, 'judged': 606, 'queued_for_outcome': 149}; outcomes {'looked_up': 48, 'waiting': 101}; upstream 55 this pass, 2620 total; events ['msg_type', 'msg_type']
+pass 12: ledgers 246 compared, 246 agree (spot 3/3); total 2501/2501; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 101, 'waiting': 0}; upstream 107 this pass, 2727 total; events []
+pass 13: ledgers 269 compared, 269 agree (spot 3/3); total 2770/2770; txs {'new': 8, 'judged': 8, 'queued_for_outcome': 6}; outcomes {'looked_up': 3, 'waiting': 3}; upstream 12 this pass, 2739 total; events []
+pass 14: ledgers 206 compared, 206 agree (spot 3/3); total 2976/2976; txs {'new': 7, 'judged': 7, 'queued_for_outcome': 3}; outcomes {'looked_up': 6, 'waiting': 0}; upstream 13 this pass, 2752 total; events []
+pass 15: ledgers 206 compared, 206 agree (spot 3/3); total 3182/3182; txs {'new': 11, 'judged': 11, 'queued_for_outcome': 5}; outcomes {'looked_up': 4, 'waiting': 1}; upstream 12 this pass, 2764 total; events []
+pass 16: ledgers 205 compared, 205 agree (spot 3/3); total 3387/3387; txs {'new': 1, 'judged': 1, 'queued_for_outcome': 0}; outcomes {'looked_up': 1, 'waiting': 0}; upstream 8 this pass, 2772 total; events []
+pass 17: ledgers 203 compared, 203 agree (spot 3/3); total 3590/3590; txs {'new': 9, 'judged': 9, 'queued_for_outcome': 4}; outcomes {'looked_up': 4, 'waiting': 0}; upstream 12 this pass, 2784 total; events []
+pass 18: ledgers 206 compared, 206 agree (spot 3/3); total 3796/3796; txs {'new': 10, 'judged': 10, 'queued_for_outcome': 3}; outcomes {'looked_up': 3, 'waiting': 0}; upstream 11 this pass, 2795 total; events []
+pass 19: ledgers 205 compared, 205 agree (spot 3/3); total 4001/4001; txs {'new': 3, 'judged': 3, 'queued_for_outcome': 1}; outcomes {'looked_up': 0, 'waiting': 1}; upstream 7 this pass, 2802 total; events []
+pass 20: ledgers 203 compared, 203 agree (spot 3/3); total 4204/4204; txs {'new': 7, 'judged': 7, 'queued_for_outcome': 4}; outcomes {'looked_up': 4, 'waiting': 1}; upstream 12 this pass, 2814 total; events []
+pass 21: ledgers 205 compared, 205 agree (spot 3/3); total 4409/4409; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 1, 'waiting': 0}; upstream 7 this pass, 2821 total; events []
+pass 22: ledgers 203 compared, 203 agree (spot 3/3); total 4612/4612; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2827 total; events []
+pass 23: ledgers 202 compared, 202 agree (spot 3/3); total 4814/4814; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2833 total; events []
+pass 24: ledgers 201 compared, 201 agree (spot 3/3); total 5015/5015; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2839 total; events []
+pass 25: ledgers 202 compared, 202 agree (spot 3/3); total 5217/5217; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2845 total; events []
+pass 26: ledgers 202 compared, 202 agree (spot 3/3); total 5419/5419; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2851 total; events []
+pass 27: ledgers 202 compared, 202 agree (spot 3/3); total 5621/5621; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2857 total; events []
+pass 28: ledgers 202 compared, 202 agree (spot 3/3); total 5823/5823; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2863 total; events []
+pass 29: ledgers 201 compared, 201 agree (spot 3/3); total 6024/6024; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2869 total; events []
+pass 30: ledgers 202 compared, 202 agree (spot 3/3); total 6226/6226; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2875 total; events []
+pass 31: ledgers 201 compared, 201 agree (spot 3/3); total 6427/6427; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2881 total; events []
+pass 32: ledgers 202 compared, 202 agree (spot 3/3); total 6629/6629; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2887 total; events []
+pass 33: ledgers 202 compared, 202 agree (spot 3/3); total 6831/6831; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2893 total; events []
+pass 34: ledgers 202 compared, 202 agree (spot 3/3); total 7033/7033; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2899 total; events []
+pass 35: ledgers 201 compared, 201 agree (spot 3/3); total 7234/7234; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2905 total; events []
+pass 36: ledgers 202 compared, 202 agree (spot 3/3); total 7436/7436; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2911 total; events []
+pass 37: ledgers 202 compared, 202 agree (spot 3/3); total 7638/7638; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2917 total; events []
+pass 38: ledgers 201 compared, 201 agree (spot 3/3); total 7839/7839; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2923 total; events []
+pass 39: ledgers 201 compared, 201 agree (spot 3/3); total 8040/8040; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2929 total; events []
+pass 40: ledgers 201 compared, 201 agree (spot 3/3); total 8241/8241; txs {'new': 5, 'judged': 5, 'queued_for_outcome': 2}; outcomes {'looked_up': 0, 'waiting': 2}; upstream 7 this pass, 2936 total; events []
+pass 41: ledgers 203 compared, 203 agree (spot 3/3); total 8444/8444; txs {'new': 8, 'judged': 8, 'queued_for_outcome': 5}; outcomes {'looked_up': 7, 'waiting': 0}; upstream 14 this pass, 2950 total; events []
+pass 42: ledgers 206 compared, 206 agree (spot 3/3); total 8650/8650; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2956 total; events []
+pass 43: ledgers 202 compared, 202 agree (spot 3/3); total 8852/8852; txs {'new': 2, 'judged': 2, 'queued_for_outcome': 2}; outcomes {'looked_up': 0, 'waiting': 2}; upstream 8 this pass, 2964 total; events []
+pass 44: ledgers 203 compared, 203 agree (spot 3/3); total 9055/9055; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 2, 'waiting': 0}; upstream 8 this pass, 2972 total; events []
+pass 45: ledgers 203 compared, 203 agree (spot 3/3); total 9258/9258; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2978 total; events []
+pass 46: ledgers 202 compared, 202 agree (spot 3/3); total 9460/9460; txs {'new': 0, 'judged': 0, 'queued_for_outcome': 0}; outcomes {'looked_up': 0, 'waiting': 0}; upstream 6 this pass, 2984 total; events []
+final pass 47: outcomes {'looked_up': 0, 'waiting': 0}, ledgers pending 0, upstream 6
+
+== after the soak: the outcome of every relayed transaction the sample left out (complete_outcomes.py)
+50 applied tesSUCCESS
+100 applied tesSUCCESS
+150 applied tesSUCCESS
+200 applied tesSUCCESS
+250 applied tesSUCCESS
+300 applied tesSUCCESS
+350 applied tesSUCCESS
+400 applied tesSUCCESS
+450 applied tesSUCCESS
+done 493
