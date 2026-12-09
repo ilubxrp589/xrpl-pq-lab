@@ -1,0 +1,1538 @@
+{
+ "amendments_on": [
+  "BatchV1_1",
+  "OnChainManifests",
+  "Quantum",
+  "Sponsor",
+  "WitnessSeparation",
+  "fixBatchV1_2",
+  "fixCleanup3_1_3",
+  "fixCleanup3_4_0",
+  "fixRemoveNFTokenAutoTrustLine"
+ ],
+ "base_fee": 10,
+ "build_version": "0.0.0-dev+ab28517",
+ "checks": [
+  {
+   "check": "Batch with a multi-signed BatchSigner, per key type",
+   "result": [
+    {
+     "batch_signer_has_signing_pub_key": false,
+     "fee": "60",
+     "ledger": 23,
+     "members": "secp256k1",
+     "nested_signers": 2
+    },
+    {
+     "batch_signer_has_signing_pub_key": false,
+     "fee": "60",
+     "ledger": 32,
+     "members": "Ed25519",
+     "nested_signers": 2
+    },
+    {
+     "batch_signer_has_signing_pub_key": false,
+     "fee": "60",
+     "ledger": 40,
+     "members": "ML-DSA-44, the whole key",
+     "nested_signers": 2
+    },
+    {
+     "batch_signer_has_signing_pub_key": false,
+     "fee": "60",
+     "ledger": 49,
+     "members": "ML-DSA-44, by its F1 reference",
+     "nested_signers": 2
+    }
+   ],
+   "test": "batch_multisigned"
+  },
+  {
+   "check": "the old BatchSigner form (empty SigningPubKey)",
+   "result": {
+    "fixCleanup3_5_0": false,
+    "old_form": "tesSUCCESS",
+    "old_form_ledger": 52
+   },
+   "test": "batch_multisigned"
+  },
+  {
+   "check": "sponsor",
+   "result": {
+    "fee": 30,
+    "rules": "Current"
+   },
+   "test": "sponsor"
+  },
+  {
+   "check": "sponsor: the old form (empty SigningPubKey)",
+   "result": {
+    "fixCleanup3_5_0": false,
+    "old_form": "tesSUCCESS"
+   },
+   "test": "sponsor"
+  }
+ ],
+ "label": "the control: the SDK's end-to-end Batch and sponsor tests (pq_xrpld.rs) on the 0.9.0 merge against the same xrpld (xrplf/quantum ab285170bf) without fixCleanup3_5_0",
+ "ledger_entries": [],
+ "network_id": 0,
+ "numbering": "Quantum",
+ "server": "http://127.0.0.1:15905",
+ "started_unix_time": 1796795340,
+ "tests": {
+  "batch_multisigned": {
+   "finished": true
+  },
+  "sponsor": {
+   "finished": true
+  }
+ },
+ "transactions": [
+  {
+   "blob": "1200002400000001201B0000001861400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074473045022100CDE567F2D3C19477A684FF04C7889A4D04DE8E95B9F943C47E915555DFBED17A02201D59BA79DBB63EA08E5D91B29D57B092BD5294D3147E58899408D7B0DCFD9AC28114B5F762798A53D543A014CAF8B297CFF8F2F937E88314A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CC",
+   "close_time_iso": "2026-12-09T05:48:22Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "33EEB1392C98E46015EB5E6ACD5E6C6D1368194784B20F24D19D5F59C4222811",
+   "id": "batch_multisigned-1",
+   "intent": "genesis funds the Batch's outer account (secp256k1) (rEgWaqudVeDpjNq86UyTD5CgYQGygsMwLN)",
+   "ledger_index": 4,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999998999999990",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 2
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "100000000000000000",
+        "Sequence": 1
+       }
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "CB0FC7BCFFABE7B35ED2490D5770CC41F573CE74AF9870F93397DE69FFB149D0",
+       "NewFields": {
+        "Account": "rEgWaqudVeDpjNq86UyTD5CgYQGygsMwLN",
+        "Balance": "1000000000",
+        "Sequence": 4
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "Payment",
+   "unix_time": 1796795303,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000002201B0000001A61400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD020744530430220523E5F4B638E94715ED9D3CFD8AEA34446535EBA464404585467E9730E52B5D3021F2AA2FF3A00A61448E4341F0E48494872692323A7ACC5CE9293C2B22501826E8114B5F762798A53D543A014CAF8B297CFF8F2F937E88314B2AEFD710BF7CACCA65990D6EEE69EF386E8A3BB",
+   "close_time_iso": "2026-12-09T05:48:31Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "589508EC272E41DE1E520CC4C55664736F9BDE46EFBC55A27C1699B9DF895B97",
+   "id": "batch_multisigned-2",
+   "intent": "genesis funds a member signing ML-DSA-44, by its F1 reference (rHH8uCY5E8Yhis8yA5oLEM4WseiyZ3D1f1)",
+   "ledger_index": 6,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999997999999980",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 3
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999998999999990",
+        "Sequence": 2
+       },
+       "PreviousTxnID": "33EEB1392C98E46015EB5E6ACD5E6C6D1368194784B20F24D19D5F59C4222811",
+       "PreviousTxnLgrSeq": 4
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "32B0D8E32C7F85FA0BBA43FB54393EACE532CC93F152E5034C329D56B4797925",
+       "NewFields": {
+        "Account": "rHH8uCY5E8Yhis8yA5oLEM4WseiyZ3D1f1",
+        "Balance": "1000000000",
+        "Sequence": 6
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "Payment",
+   "unix_time": 1796795306,
+   "validated": true
+  },
+  {
+   "blob": "hex-blob:sha256:8EFF41BCB5D120333BA3E147DDA96D5DB77030368D70D3F8569A944DB5BE1D46",
+   "close_time_iso": "2026-12-09T05:48:34Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "F261FA4C63236AA4BA600DF9F457F75410DA9AB165383C7B5C61610430E9CC5B",
+   "id": "batch_multisigned-3",
+   "intent": "PQKeySet proof (a): the account publishes its own key, signing by the F1 reference to it",
+   "ledger_index": 9,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHH8uCY5E8Yhis8yA5oLEM4WseiyZ3D1f1",
+        "Balance": "999998676",
+        "Flags": 0,
+        "OwnerCount": 1,
+        "Sequence": 7
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "32B0D8E32C7F85FA0BBA43FB54393EACE532CC93F152E5034C329D56B4797925",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "OwnerCount": 0,
+        "Sequence": 6
+       },
+       "PreviousTxnID": "589508EC272E41DE1E520CC4C55664736F9BDE46EFBC55A27C1699B9DF895B97",
+       "PreviousTxnLgrSeq": 6
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "48DDF1B30D5603C3D8392C3D5F7F5C01EDA28B0B9B895F547592B4903FAF228F",
+       "NewFields": {
+        "Owner": "rHH8uCY5E8Yhis8yA5oLEM4WseiyZ3D1f1",
+        "RootIndex": "48DDF1B30D5603C3D8392C3D5F7F5C01EDA28B0B9B895F547592B4903FAF228F"
+       }
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "PQPublicKey",
+       "LedgerIndex": "537B44991E1265A7405DDE047E2905CB27FFEDD1EFCEDF2DF024A717074B8613",
+       "NewFields": {
+        "Owner": "rHH8uCY5E8Yhis8yA5oLEM4WseiyZ3D1f1",
+        "PQPublicKeyType": 2
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit with AccountReference (autofill prices it)",
+   "signing_tool": "our SDK",
+   "step": "publish",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "PQKeySet",
+   "unix_time": 1796795308,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000003201B0000002061400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074473045022100D806636B4EFD98E2150696DE2BF29BCCE57F95BF0608D9A19FDA9B241F19D8B50220380518A815FB2008BC25689455D2B41C0648F5B53FEF4D2657524EEB9F70ADF18114B5F762798A53D543A014CAF8B297CFF8F2F937E88314B3539D11684768BE80E2CC926B3470A3D4C334C0",
+   "close_time_iso": "2026-12-09T05:48:37Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "F85F40E29B1BB118474B4F7912DBC8E799D7710B0C1F75692045235CFA209698",
+   "id": "batch_multisigned-4",
+   "intent": "genesis funds a member signing ML-DSA-44, by its F1 reference (rHMUfu6yfREkCosQapquD2J27LgsforZRN)",
+   "ledger_index": 12,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999996999999970",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 4
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999997999999980",
+        "Sequence": 3
+       },
+       "PreviousTxnID": "589508EC272E41DE1E520CC4C55664736F9BDE46EFBC55A27C1699B9DF895B97",
+       "PreviousTxnLgrSeq": 6
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "60B281975F2F74F1F52462C3924CADB907C3ADCC538B225D3230FA9689685A4B",
+       "NewFields": {
+        "Account": "rHMUfu6yfREkCosQapquD2J27LgsforZRN",
+        "Balance": "1000000000",
+        "Sequence": 12
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "Payment",
+   "unix_time": 1796795310,
+   "validated": true
+  },
+  {
+   "blob": "hex-blob:sha256:D1709891720007CBEE18795DABD5CB7C3366CA3AECDAD0BA9652E1E8C8749DCE",
+   "close_time_iso": "2026-12-09T05:48:40Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "483248F99CB6BF5E27158D0E4583B3FFCBC49A33B223EFB6DEEBA314CD4420B1",
+   "id": "batch_multisigned-5",
+   "intent": "PQKeySet proof (a): the account publishes its own key, signing by the F1 reference to it",
+   "ledger_index": 15,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "13AB8F367C8CEA8862C280BA8331B98E5F18F2F896574FD5A0B3ACCA87E7053E",
+       "NewFields": {
+        "Owner": "rHMUfu6yfREkCosQapquD2J27LgsforZRN",
+        "RootIndex": "13AB8F367C8CEA8862C280BA8331B98E5F18F2F896574FD5A0B3ACCA87E7053E"
+       }
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHMUfu6yfREkCosQapquD2J27LgsforZRN",
+        "Balance": "999998676",
+        "Flags": 0,
+        "OwnerCount": 1,
+        "Sequence": 13
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "60B281975F2F74F1F52462C3924CADB907C3ADCC538B225D3230FA9689685A4B",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "OwnerCount": 0,
+        "Sequence": 12
+       },
+       "PreviousTxnID": "F85F40E29B1BB118474B4F7912DBC8E799D7710B0C1F75692045235CFA209698",
+       "PreviousTxnLgrSeq": 12
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "PQPublicKey",
+       "LedgerIndex": "7EDC62D92DBD9843E478847902CD8E87BA8C1A993B9AC765705861CC800DA3AF",
+       "NewFields": {
+        "Owner": "rHMUfu6yfREkCosQapquD2J27LgsforZRN",
+        "PQPublicKeyType": 2
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit with AccountReference (autofill prices it)",
+   "signing_tool": "our SDK",
+   "step": "publish",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "PQKeySet",
+   "unix_time": 1796795312,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000004201B0000002661400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD0207447304502210082896BBEAC89649E8DA5DE5C11FB0BF97F74F0CBFB652D8EB2275A8FB971A70C022041BDE539C4B255C4F1C7404672C1D8FF400145477BF9C60E9C4FAD2B987E34C18114B5F762798A53D543A014CAF8B297CFF8F2F937E8831480E018BDE2FC53CC2DF63D71297485862C656693",
+   "close_time_iso": "2026-12-09T05:48:43Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "DC4AB19C47B3EBDC9CAB12E65AAFB1CCB0F6733258283F01866AD9643048A83F",
+   "id": "batch_multisigned-6",
+   "intent": "genesis funds the account approving through its signer list (secp256k1 members) (rUkRxhcC889kVUwDVafK27QSttdGkHHzuv)",
+   "ledger_index": 18,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "0B1A0EFD8777875311F9E3B7B4274FDBF959F46BCA30FC28EBB6E9EEA0CA0F4A",
+       "NewFields": {
+        "Account": "rUkRxhcC889kVUwDVafK27QSttdGkHHzuv",
+        "Balance": "1000000000",
+        "Sequence": 18
+       }
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999995999999960",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 5
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999996999999970",
+        "Sequence": 4
+       },
+       "PreviousTxnID": "F85F40E29B1BB118474B4F7912DBC8E799D7710B0C1F75692045235CFA209698",
+       "PreviousTxnLgrSeq": 12
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "Payment",
+   "unix_time": 1796795314,
+   "validated": true
+  },
+  {
+   "blob": "12000C2400000012201B0000002820230000000268400000000000000A732103A3C47197EF5273CD0D25E710AE050196DD2CC926930FEE8E6EAB63B388E707CE7446304402204AC114044EBEDAEF65938D8CE4C67AE3F229127C3466D7DF3309413A58B1C8AD02203FD13FF6CDF49BB69F95787CFA34E7002448BFD8D9F90F852C73473DD7B7C473811480E018BDE2FC53CC2DF63D71297485862C656693F4EB1300018114EEF5BA9645AF0FF8A4F9218C08C7D21A075584F2E1EB130001811477F7C59651D4B1811DB87B6F2734B01A026AB127E1F1",
+   "close_time_iso": "2026-12-09T05:48:45Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "60244001B65825D51FEF8834DB91341C2C2D6237C8568CEE09C06D4C470483CB",
+   "id": "batch_multisigned-7",
+   "intent": "SignerListSet: two secp256k1 members, quorum 2",
+   "ledger_index": 20,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rUkRxhcC889kVUwDVafK27QSttdGkHHzuv",
+        "Balance": "999999990",
+        "Flags": 0,
+        "OwnerCount": 1,
+        "Sequence": 19
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "0B1A0EFD8777875311F9E3B7B4274FDBF959F46BCA30FC28EBB6E9EEA0CA0F4A",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "OwnerCount": 0,
+        "Sequence": 18
+       },
+       "PreviousTxnID": "DC4AB19C47B3EBDC9CAB12E65AAFB1CCB0F6733258283F01866AD9643048A83F",
+       "PreviousTxnLgrSeq": 18
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "SignerList",
+       "LedgerIndex": "6A5DEF475FF470EA4A75724398009604CE34C087D5CC7DC5D2838FC4CD634ABA",
+       "NewFields": {
+        "Flags": 65536,
+        "SignerEntries": [
+         {
+          "SignerEntry": {
+           "Account": "rBALNKLfGw9ai6rvnTiRwLacdgz4M4381A",
+           "SignerWeight": 1
+          }
+         },
+         {
+          "SignerEntry": {
+           "Account": "r48WUUMoDHEta2wkrM149YrDJnnv9iJjqJ",
+           "SignerWeight": 1
+          }
+         }
+        ],
+        "SignerQuorum": 2
+       }
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "836CA8D917656E4CBE4D26942CDC7935009CB7E771EAEE45AA85FD512E1EFAD1",
+       "NewFields": {
+        "Owner": "rUkRxhcC889kVUwDVafK27QSttdGkHHzuv",
+        "RootIndex": "836CA8D917656E4CBE4D26942CDC7935009CB7E771EAEE45AA85FD512E1EFAD1"
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "signer-list",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "SignerListSet",
+   "unix_time": 1796795316,
+   "validated": true
+  },
+  {
+   "blob": "12004722000100002400000004201B0000002B68400000000000003C732102946C91981B7CE1420D662336EDACF82184D72E57B51B22AB712A92EC4CC023507446304402204070DF4E7EC5DAE673AD2D4CE86B191DE248989341C28BACC9CF130F47E6FE4602203B342936ADCBF280EDB366E590A0F37F0D9A19926B8721EFECB2FF94C572BF708114A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CCF01EE022120000224000000024000000056140000000001E848068400000000000000073008114A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CC831480E018BDE2FC53CC2DF63D71297485862C656693E1E022120000224000000024000000136140000000000F42406840000000000000007300811480E018BDE2FC53CC2DF63D71297485862C6566938314A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CCE1F1F01FE023811480E018BDE2FC53CC2DF63D71297485862C656693F3E0107321020BF76F00A1877E67B5A59E03593FC1295470E3A81F8A00466AF360A41B2E678374473045022100D73A9B9C46A0465D762A29B616A17DEB5A45788EF68B9EF5927D04993D5A612802207E2002C0CB716F0DE0A43B130E0E40116A6745786896607C8FAF592026F1B042811477F7C59651D4B1811DB87B6F2734B01A026AB127E1E010732103E424FBC6BA52D1F1E88EB8E1F345666BB774E878D51DAD68ED694A72709A05B97446304402206D336238D6FA0D327E7596D016E4BA768B42B57C4F82F09FC7EFA1CD1F9FB934022020B4BA2FF3CD21F571D0BED842A9367F02739A7E2BFF71D2CA4F8259C15FB7AF8114EEF5BA9645AF0FF8A4F9218C08C7D21A075584F2E1F1E1F1",
+   "close_time_iso": "2026-12-09T05:48:48Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "74E5B485575F13266563FB8BE612ADDE5DB879FE512E962A38BD0E5A831A286B",
+   "id": "batch_multisigned-8",
+   "intent": "Batch (all or nothing): the outer account and the approving account pay each other; the approver's BatchSigner is multi-signed by two secp256k1 members, with no SigningPubKey of its own",
+   "ledger_index": 23,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rEgWaqudVeDpjNq86UyTD5CgYQGygsMwLN",
+        "Balance": "999999940",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 5
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "CB0FC7BCFFABE7B35ED2490D5770CC41F573CE74AF9870F93397DE69FFB149D0",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "Sequence": 4
+       },
+       "PreviousTxnID": "33EEB1392C98E46015EB5E6ACD5E6C6D1368194784B20F24D19D5F59C4222811",
+       "PreviousTxnLgrSeq": 4
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK batch::sign_batch_for per member, multisigned_batch_signer, add_batch_signers; the outer account sign_transaction (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "secp256k1",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "Batch",
+   "unix_time": 1796795318,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000005201B0000002E61400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD0207446304402200241D20AE82FF6F9FFD6E214DADE85560C62D328B113DA6D2590F3077CD5F103022061405CCE9DF45224807E6A62E2378B2CE548FB5146C78A1C6068B5F518BC143C8114B5F762798A53D543A014CAF8B297CFF8F2F937E88314B998DA31984E600B83F829A53DA11F992F1B6264",
+   "close_time_iso": "2026-12-09T05:48:51Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "9FCFDDB1E0B8F610F61DF93FE50B1B0D9706A6ED9F8BFD74F4204BA4CF03D971",
+   "id": "batch_multisigned-9",
+   "intent": "genesis funds the account approving through its signer list (Ed25519 members) (rHvMfiX5JmJnv83duLngQS2wahNgGqCvPV)",
+   "ledger_index": 26,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2AE9EFB730404AF8C95CA3551FCB8A3748C9AFF75DCBA3754D0A8F2DF60FFDFD",
+       "NewFields": {
+        "Account": "rHvMfiX5JmJnv83duLngQS2wahNgGqCvPV",
+        "Balance": "1000000000",
+        "Sequence": 26
+       }
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999994999999950",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 6
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999995999999960",
+        "Sequence": 5
+       },
+       "PreviousTxnID": "DC4AB19C47B3EBDC9CAB12E65AAFB1CCB0F6733258283F01866AD9643048A83F",
+       "PreviousTxnLgrSeq": 18
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "Payment",
+   "unix_time": 1796795320,
+   "validated": true
+  },
+  {
+   "blob": "12000C240000001A201B0000003120230000000268400000000000000A7321022CCF9EC5C4B484722128A2E381886057847BA790B93C9D2840ED337471B9C9507446304402205AD4AC289E14C0C4F0087CDE25960BF8B8559A7A0071E69993A0B2428A8CA01202202C15CF45D31929BD9F3CFE4E1EEC8DBC8C9E093E31B8066BCC5A17A2777538228114B998DA31984E600B83F829A53DA11F992F1B6264F4EB13000181148EA6AEE54D1926AD2BB32A4DD62DC0B3896FD939E1EB1300018114F1C354D642DB4B1EB33262F06E8337C92DFBFEE6E1F1",
+   "close_time_iso": "2026-12-09T05:48:54Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "18B90D22F353D3396DBD8B1660B24F9563BCD6F51F4F3D53266C24C76DDE5EC5",
+   "id": "batch_multisigned-10",
+   "intent": "SignerListSet: two Ed25519 members, quorum 2",
+   "ledger_index": 29,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHvMfiX5JmJnv83duLngQS2wahNgGqCvPV",
+        "Balance": "999999990",
+        "Flags": 0,
+        "OwnerCount": 1,
+        "Sequence": 27
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2AE9EFB730404AF8C95CA3551FCB8A3748C9AFF75DCBA3754D0A8F2DF60FFDFD",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "OwnerCount": 0,
+        "Sequence": 26
+       },
+       "PreviousTxnID": "9FCFDDB1E0B8F610F61DF93FE50B1B0D9706A6ED9F8BFD74F4204BA4CF03D971",
+       "PreviousTxnLgrSeq": 26
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "SignerList",
+       "LedgerIndex": "79807C16CDAE98563AE97B6A0EC1CBEB30B5F884B274F81B5D3169D0531951DF",
+       "NewFields": {
+        "Flags": 65536,
+        "SignerEntries": [
+         {
+          "SignerEntry": {
+           "Account": "rNrGdbGEA8wcD7kFMSpfxkdfmraxZqJnsx",
+           "SignerWeight": 1
+          }
+         },
+         {
+          "SignerEntry": {
+           "Account": "rPsKia74LZGrjAjHcZ9ScwWpdU5hfRYVxP",
+           "SignerWeight": 1
+          }
+         }
+        ],
+        "SignerQuorum": 2
+       }
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "83122816BE6774CFFA2007064232B2DCA414FF2ED9AD5720267AFED498CA3379",
+       "NewFields": {
+        "Owner": "rHvMfiX5JmJnv83duLngQS2wahNgGqCvPV",
+        "RootIndex": "83122816BE6774CFFA2007064232B2DCA414FF2ED9AD5720267AFED498CA3379"
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "signer-list",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "SignerListSet",
+   "unix_time": 1796795322,
+   "validated": true
+  },
+  {
+   "blob": "12004722000100002400000006201B0000003468400000000000003C732102946C91981B7CE1420D662336EDACF82184D72E57B51B22AB712A92EC4CC0235074473045022100A80DE47F7884377CCA384BB382E4233AC842273C693341F54AEB18C045F793BF02205972630CD3ABBCC837AC35E4FEC9331D216A8D1584A1DCBD20D60FAC7335B15C8114A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CCF01EE022120000224000000024000000076140000000001E848068400000000000000073008114A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CC8314B998DA31984E600B83F829A53DA11F992F1B6264E1E0221200002240000000240000001B6140000000000F424068400000000000000073008114B998DA31984E600B83F829A53DA11F992F1B62648314A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CCE1F1F01FE0238114B998DA31984E600B83F829A53DA11F992F1B6264F3E0107321ED48601FE950BD482C5A3E51A79C3292D3D51D27485E29553BA6B5C7C022C1E4067440498836C0210D8D9022DAD532F57F271AD002C1EEA36C4F7DAB73FB5C22D2D01AF0E9697C079A43D2C048DB9FE57E8E937CC7DF982EE82A8858A6D50B32292B0F81148EA6AEE54D1926AD2BB32A4DD62DC0B3896FD939E1E0107321EDA677245E96ABB49C257990ACBE9EF68D5B5AA3FB53DFD44B90110149064EC68F74401932DBF9FDBC3D5FADC51791F76986DD204A005FBD5F254A0698043B19EC631338D249C5ABCB325FB377A5CBF29170F84AEFE37FC927F88A8DCEE6380E5CE2098114F1C354D642DB4B1EB33262F06E8337C92DFBFEE6E1F1E1F1",
+   "close_time_iso": "2026-12-09T05:48:57Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "0BCDA6396AF6D51EFE6DE53D9FB4693E9CFCE390DADC14192A83AC24DA2D76C3",
+   "id": "batch_multisigned-11",
+   "intent": "Batch (all or nothing): the outer account and the approving account pay each other; the approver's BatchSigner is multi-signed by two Ed25519 members, with no SigningPubKey of its own",
+   "ledger_index": 32,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rEgWaqudVeDpjNq86UyTD5CgYQGygsMwLN",
+        "Balance": "998999880",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 7
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "CB0FC7BCFFABE7B35ED2490D5770CC41F573CE74AF9870F93397DE69FFB149D0",
+       "PreviousFields": {
+        "Balance": "998999940",
+        "Sequence": 6
+       },
+       "PreviousTxnID": "E52D32BB49D3A3A0D9E8CF2842374DDEF6F9860FEB3953B1210AA0BDF7E3BB57",
+       "PreviousTxnLgrSeq": 23
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK batch::sign_batch_for per member, multisigned_batch_signer, add_batch_signers; the outer account sign_transaction (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "Ed25519",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "Batch",
+   "unix_time": 1796795324,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000006201B0000003761400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD0207446304402202FEED1D0D0B6EEFFC64C786E775C5D6CFC0CF76C0A2832BA5D882AC2CCC45D9402201AFFEABEDC2D035A18D844F9929727566FA31BD28B142E65128E4EFE4454466F8114B5F762798A53D543A014CAF8B297CFF8F2F937E88314F37C77DDE7571A714730608EC0C99F5B4934F459",
+   "close_time_iso": "2026-12-09T05:49:00Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "31BFB3F0BFC9656A502F80AE014D458D3279E76F48EBB7EFA9BE8C85A943739F",
+   "id": "batch_multisigned-12",
+   "intent": "genesis funds the account approving through its signer list (ML-DSA-44, the whole key members) (rPUSJFW9nQ8CwcYEQoYjAiES6LTG11G14F)",
+   "ledger_index": 35,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999993999999940",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 7
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999994999999950",
+        "Sequence": 6
+       },
+       "PreviousTxnID": "9FCFDDB1E0B8F610F61DF93FE50B1B0D9706A6ED9F8BFD74F4204BA4CF03D971",
+       "PreviousTxnLgrSeq": 26
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "695EB0A6D474EFE61C7B2A4D3AA73A1BEAA15977107A98DC4E470EEDA6979889",
+       "NewFields": {
+        "Account": "rPUSJFW9nQ8CwcYEQoYjAiES6LTG11G14F",
+        "Balance": "1000000000",
+        "Sequence": 35
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "Payment",
+   "unix_time": 1796795326,
+   "validated": true
+  },
+  {
+   "blob": "12000C2400000023201B0000003920230000000268400000000000000A732102F2829963B3473E71AD721E34C9CF4FA729D9D9A9EFA2F27D14D26DA023F2426474463044022065BD4E4D3DC876DDD5DC96F0202EDEA25237B69FCC44A86A67A5A32A38AFF8D0022000B606B9FDAD7EB38045B0E386E4C06B4E3541AD97FB3FFC7734347F2D2655988114F37C77DDE7571A714730608EC0C99F5B4934F459F4EB13000181143868C8749FD45040AD2F8F9FB5A4B4D745F82C0AE1EB1300018114EE66132CB5FE7ABEEDAD2769E8CE7EABC0ECF2B6E1F1",
+   "close_time_iso": "2026-12-09T05:49:02Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "51741EBF9E583616D2A94B1B43DE30BD17E28463FD1B50457D82FF8D844BE065",
+   "id": "batch_multisigned-13",
+   "intent": "SignerListSet: two ML-DSA-44, the whole key members, quorum 2",
+   "ledger_index": 37,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rPUSJFW9nQ8CwcYEQoYjAiES6LTG11G14F",
+        "Balance": "999999990",
+        "Flags": 0,
+        "OwnerCount": 1,
+        "Sequence": 36
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "695EB0A6D474EFE61C7B2A4D3AA73A1BEAA15977107A98DC4E470EEDA6979889",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "OwnerCount": 0,
+        "Sequence": 35
+       },
+       "PreviousTxnID": "31BFB3F0BFC9656A502F80AE014D458D3279E76F48EBB7EFA9BE8C85A943739F",
+       "PreviousTxnLgrSeq": 35
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "SignerList",
+       "LedgerIndex": "9F595DC1C0131A31C9E377F94F01B8E98BF9B4BFCD5D6D1D7D07499094EFFA23",
+       "NewFields": {
+        "Flags": 65536,
+        "SignerEntries": [
+         {
+          "SignerEntry": {
+           "Account": "ra9G4UKnA2cxjYqvP2xLUJozNMziQduaVM",
+           "SignerWeight": 1
+          }
+         },
+         {
+          "SignerEntry": {
+           "Account": "r4jYaAkAY2KU61CpDSXBbWyUQg6xvr82H5",
+           "SignerWeight": 1
+          }
+         }
+        ],
+        "SignerQuorum": 2
+       }
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "A5549E7400101217A0B4F3A55F26ABB860B3363584DDF353BF11050916767A4F",
+       "NewFields": {
+        "Owner": "rPUSJFW9nQ8CwcYEQoYjAiES6LTG11G14F",
+        "RootIndex": "A5549E7400101217A0B4F3A55F26ABB860B3363584DDF353BF11050916767A4F"
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "signer-list",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "SignerListSet",
+   "unix_time": 1796795328,
+   "validated": true
+  },
+  {
+   "blob": "hex-blob:sha256:DEC30836A409FFF612B92020E60783BBFA8B6F4DF956AB2CD4036307F8056B9E",
+   "close_time_iso": "2026-12-09T05:49:05Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "B86142FEB0F367E1D0C797B2E831D08DB37C0C6ADF78409867C7EA07469FE220",
+   "id": "batch_multisigned-14",
+   "intent": "Batch (all or nothing): the outer account and the approving account pay each other; the approver's BatchSigner is multi-signed by two ML-DSA-44, the whole key members, with no SigningPubKey of its own",
+   "ledger_index": 40,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rEgWaqudVeDpjNq86UyTD5CgYQGygsMwLN",
+        "Balance": "997999820",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 9
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "CB0FC7BCFFABE7B35ED2490D5770CC41F573CE74AF9870F93397DE69FFB149D0",
+       "PreviousFields": {
+        "Balance": "997999880",
+        "Sequence": 8
+       },
+       "PreviousTxnID": "9DF37914F9F5484FE2217815584D4EBE6BDBA79D93A0F943624458D5D3427E8B",
+       "PreviousTxnLgrSeq": 32
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK batch::sign_batch_for per member, multisigned_batch_signer, add_batch_signers; the outer account sign_transaction (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "ML-DSA-44, the whole key",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "Batch",
+   "unix_time": 1796795330,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000007201B0000003F61400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074473045022100960283059F1456C8D2C9DE5F5152EB99C9D6F6FE54AA9E255E27ADA7B0A4D0150220103E88EF30C6A75624833A8BD456B5126EC743B678AF7EBB30BC9FF631F0E3168114B5F762798A53D543A014CAF8B297CFF8F2F937E883145EC3A47775373979D1BD2D36D54CE15BF6B7183D",
+   "close_time_iso": "2026-12-09T05:49:08Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "93F946A986CA8A7F030FEB8FEC35D34BD53D2949AB66B1C28DFE59DE98C828D7",
+   "id": "batch_multisigned-15",
+   "intent": "genesis funds the account approving through its signer list (ML-DSA-44, by its F1 reference members) (r9ehtWS6iSxsSJNWSzVuuc2hWWxbj7jcMk)",
+   "ledger_index": 43,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999992999999930",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 8
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999993999999940",
+        "Sequence": 7
+       },
+       "PreviousTxnID": "31BFB3F0BFC9656A502F80AE014D458D3279E76F48EBB7EFA9BE8C85A943739F",
+       "PreviousTxnLgrSeq": 35
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "A92607A3465B462898379CF5F98E221E3A2CE68DD0856B2812B1B10006E57A50",
+       "NewFields": {
+        "Account": "r9ehtWS6iSxsSJNWSzVuuc2hWWxbj7jcMk",
+        "Balance": "1000000000",
+        "Sequence": 43
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "Payment",
+   "unix_time": 1796795332,
+   "validated": true
+  },
+  {
+   "blob": "12000C240000002B201B0000004220230000000268400000000000000A7321030FE3AC21C974D6BE3EB9C70AEE22EE443AA7C6D59DD3A916BDCE8539DBBFDFC774463044022037132B9CBDA865AC400EFD18765E702FF2707F90F4B44D02E2AFD31A68EF021E02205016C4FA117BF69B204FA1448A11E2B009A38DAE52925EACFE20FA5FAECA136D81145EC3A47775373979D1BD2D36D54CE15BF6B7183DF4EB1300018114B2AEFD710BF7CACCA65990D6EEE69EF386E8A3BBE1EB1300018114B3539D11684768BE80E2CC926B3470A3D4C334C0E1F1",
+   "close_time_iso": "2026-12-09T05:49:11Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "EF46603B7464346B4B9EB2ED6B5225F178F994C0BE5E5D6348F245DE7C78885D",
+   "id": "batch_multisigned-16",
+   "intent": "SignerListSet: two ML-DSA-44, by its F1 reference members, quorum 2",
+   "ledger_index": 46,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "r9ehtWS6iSxsSJNWSzVuuc2hWWxbj7jcMk",
+        "Balance": "999999990",
+        "Flags": 0,
+        "OwnerCount": 1,
+        "Sequence": 44
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "A92607A3465B462898379CF5F98E221E3A2CE68DD0856B2812B1B10006E57A50",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "OwnerCount": 0,
+        "Sequence": 43
+       },
+       "PreviousTxnID": "93F946A986CA8A7F030FEB8FEC35D34BD53D2949AB66B1C28DFE59DE98C828D7",
+       "PreviousTxnLgrSeq": 43
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "SignerList",
+       "LedgerIndex": "E1A886947F76508A31F3E96B22C9B2EA57F97182FD5DCD229516752BE6B90DE4",
+       "NewFields": {
+        "Flags": 65536,
+        "SignerEntries": [
+         {
+          "SignerEntry": {
+           "Account": "rHH8uCY5E8Yhis8yA5oLEM4WseiyZ3D1f1",
+           "SignerWeight": 1
+          }
+         },
+         {
+          "SignerEntry": {
+           "Account": "rHMUfu6yfREkCosQapquD2J27LgsforZRN",
+           "SignerWeight": 1
+          }
+         }
+        ],
+        "SignerQuorum": 2
+       }
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "EF40871648AFA073ABAFC64ED5FCE6548B8E1AFFFE426F878EBAB7A5C73692C5",
+       "NewFields": {
+        "Owner": "r9ehtWS6iSxsSJNWSzVuuc2hWWxbj7jcMk",
+        "RootIndex": "EF40871648AFA073ABAFC64ED5FCE6548B8E1AFFFE426F878EBAB7A5C73692C5"
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "signer-list",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "SignerListSet",
+   "unix_time": 1796795334,
+   "validated": true
+  },
+  {
+   "blob": "hex-blob:sha256:01F22B81B522480DB34DEEB03A2E8729D8F9FA0CD17B6607189894302C207FC2",
+   "close_time_iso": "2026-12-09T05:49:14Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "AA38524938DEAE7D784B27D410E1FDB7806266B234BB25606F964E802507583C",
+   "id": "batch_multisigned-17",
+   "intent": "Batch (all or nothing): the outer account and the approving account pay each other; the approver's BatchSigner is multi-signed by two ML-DSA-44, by its F1 reference members, with no SigningPubKey of its own",
+   "ledger_index": 49,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rEgWaqudVeDpjNq86UyTD5CgYQGygsMwLN",
+        "Balance": "996999760",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 11
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "CB0FC7BCFFABE7B35ED2490D5770CC41F573CE74AF9870F93397DE69FFB149D0",
+       "PreviousFields": {
+        "Balance": "996999820",
+        "Sequence": 10
+       },
+       "PreviousTxnID": "325F96C570F0B818F01C3EE0C2F8071203E63C37D2525A79D679F6BFFC10B373",
+       "PreviousTxnLgrSeq": 40
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK batch::sign_batch_for per member, multisigned_batch_signer, add_batch_signers; the outer account sign_transaction (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "ML-DSA-44, by its F1 reference",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "Batch",
+   "unix_time": 1796795336,
+   "validated": true
+  },
+  {
+   "blob": "1200472200010000240000000C201B0000004868400000000000003C732102946C91981B7CE1420D662336EDACF82184D72E57B51B22AB712A92EC4CC023507446304402205F04F9B10EA7C45F71268E0F7247D071947713053CD22E01C68AA12039107282022009B0063B7860F1A8F7131EC3C01B1209A321B287669BD3CB69AC709633E0E1E98114A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CCF01EE0221200002240000000240000000D6140000000002DC6C068400000000000000073008114A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CC831480E018BDE2FC53CC2DF63D71297485862C656693E1E0221200002240000000240000001461400000000016E3606840000000000000007300811480E018BDE2FC53CC2DF63D71297485862C6566938314A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CCE1F1F01FE0237300811480E018BDE2FC53CC2DF63D71297485862C656693F3E0107321020BF76F00A1877E67B5A59E03593FC1295470E3A81F8A00466AF360A41B2E678374473045022100F97C7E0B0F4D8328D49B49B4E0E296CFACC64420176AA77B79E8EE394B706AB202201DF4613C9C1F72ECB318A3151B1A450CE16A4C4333B157A9DE5AFFC7B66A293F811477F7C59651D4B1811DB87B6F2734B01A026AB127E1E010732103E424FBC6BA52D1F1E88EB8E1F345666BB774E878D51DAD68ED694A72709A05B9744730450221009A0EAD09981993A5C1499208E7E5DEFEC86F37F8166440A5B9E5ABE46387164D022071B091929535475F984BC946BBAFF8BA4EF8CEEE908F2D69EAAFA7F7605CD9188114EEF5BA9645AF0FF8A4F9218C08C7D21A075584F2E1F1E1F1",
+   "close_time_iso": "2026-12-09T05:49:17Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "FBD3509D5D0F12FCD92CEBE29A2E2C76AB7E300A4A8E73DF2E1C09C1041D16AB",
+   "id": "batch_multisigned-18",
+   "intent": "the same kind of Batch in the form an SDK before 0.9 wrote: the multi-signed BatchSigner (secp256k1 members) carries SigningPubKey \"\" beside its Signers",
+   "ledger_index": 52,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rEgWaqudVeDpjNq86UyTD5CgYQGygsMwLN",
+        "Balance": "995999700",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 13
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "CB0FC7BCFFABE7B35ED2490D5770CC41F573CE74AF9870F93397DE69FFB149D0",
+       "PreviousFields": {
+        "Balance": "995999760",
+        "Sequence": 12
+       },
+       "PreviousTxnID": "E892DD302E33D8EE12CC024EF90C9DE73F12281620E57DB5D544A20B27EB49FC",
+       "PreviousTxnLgrSeq": 49
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK (the members' and the outer account's signatures); the empty SigningPubKey put into the BatchSigner by hand",
+   "signing_tool": "our SDK",
+   "step": "old-form",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_multisigned",
+   "tx_type": "Batch",
+   "unix_time": 1796795338,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000008201B0000004C61400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074473045022100CFDB0687556E35CBA14475F2976110CB5493E3F0A45E0EE6B33410D265E4DCD5022070029E6E2E648446BE674F04A708764DEEC0D56A9D9F2A8D7DEBA06B8BE94B028114B5F762798A53D543A014CAF8B297CFF8F2F937E883149CC1A58FF24C307DB8AB6422906E89B2EBCA8B5D",
+   "close_time_iso": "2026-12-09T05:49:21Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "A540914ADC8C527B264943026A00F4953830C73027BAA42BA669F507A28E3E4B",
+   "id": "sponsor-1",
+   "intent": "genesis funds the sponsor (rEHiPj63sjdZDG19bSSAErXVUtuC5T1Vt4)",
+   "ledger_index": 56,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999991999999920",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 9
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999992999999930",
+        "Sequence": 8
+       },
+       "PreviousTxnID": "93F946A986CA8A7F030FEB8FEC35D34BD53D2949AB66B1C28DFE59DE98C828D7",
+       "PreviousTxnLgrSeq": 43
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "B6F79A50356995F2E3E72F0A91AE6F5E4EC79C2332D8449E8BAAEFA6A3B8CD7A",
+       "NewFields": {
+        "Account": "rEHiPj63sjdZDG19bSSAErXVUtuC5T1Vt4",
+        "Balance": "1000000000",
+        "Sequence": 56
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "sponsor",
+   "tx_type": "Payment",
+   "unix_time": 1796795340,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000009201B0000004E61400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074473045022100FA40CE3824E3F289671C658120AA721EA05FD424514DE05046A16F7AB3C171610220290D62532AE02B389BFE8312851E2B06214A9070BDDBC03B3D96C8DB273C642B8114B5F762798A53D543A014CAF8B297CFF8F2F937E88314EF6D30FF728633B134E5C7A9E7B0C5E6F37FF77F",
+   "close_time_iso": "2026-12-09T05:49:23Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "2692AD6561A54F54AD1234AF9D7C14AEFB4B7DB9A7159D1021B2E782E3D459C2",
+   "id": "sponsor-2",
+   "intent": "genesis funds the sponsored sender (r4FyJbjM9x2djLYzXzQyrpunJMGQdbMXya)",
+   "ledger_index": 58,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999990999999910",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 10
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999991999999920",
+        "Sequence": 9
+       },
+       "PreviousTxnID": "A540914ADC8C527B264943026A00F4953830C73027BAA42BA669F507A28E3E4B",
+       "PreviousTxnLgrSeq": 56
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "6DE488481F691DC8C2B685D7041174C80A97F1AEC55C1589DFFC7F0701E76A54",
+       "NewFields": {
+        "Account": "r4FyJbjM9x2djLYzXzQyrpunJMGQdbMXya",
+        "Balance": "1000000000",
+        "Sequence": 58
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "sponsor",
+   "tx_type": "Payment",
+   "unix_time": 1796795342,
+   "validated": true
+  },
+  {
+   "blob": "12000C2400000038201B0000005120230000000268400000000000000A732102F91697EE91D3DA5F4C2B04FB4304A5F126AD4126621A0668EDBFEC337713577874473045022100AC0DE084ED2F5849CB32AC80708EDEE3DB7C22D91B1BB77B75ED6D39E30BD78402206FD1EFB2053C53FE3500155AF36C6AE8A14ACAE7BD5DABEF0C11BC6BBB22138881149CC1A58FF24C307DB8AB6422906E89B2EBCA8B5DF4EB1300018114F9B6C31AADEF51ED416BD9B162B63CAEAB2B7B1DE1EB130001811497BB5CAE0405EB42D3282983043DFC08361BDEADE1F1",
+   "close_time_iso": "2026-12-09T05:49:26Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "5A2618F87F0149FE83FAB7271690E3821550EBA9AC215A7AB5E8DC5B5122CDDF",
+   "id": "sponsor-3",
+   "intent": "SignerListSet for the sponsor: a secp256k1 and an ML-DSA-44 member, quorum 2",
+   "ledger_index": 61,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "9222FD12ACEA0C659AE78842141C5844A11A6E7E150350B0B24ACEBBFCB590FF",
+       "NewFields": {
+        "Owner": "rEHiPj63sjdZDG19bSSAErXVUtuC5T1Vt4",
+        "RootIndex": "9222FD12ACEA0C659AE78842141C5844A11A6E7E150350B0B24ACEBBFCB590FF"
+       }
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rEHiPj63sjdZDG19bSSAErXVUtuC5T1Vt4",
+        "Balance": "999999990",
+        "Flags": 0,
+        "OwnerCount": 1,
+        "Sequence": 57
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "B6F79A50356995F2E3E72F0A91AE6F5E4EC79C2332D8449E8BAAEFA6A3B8CD7A",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "OwnerCount": 0,
+        "Sequence": 56
+       },
+       "PreviousTxnID": "A540914ADC8C527B264943026A00F4953830C73027BAA42BA669F507A28E3E4B",
+       "PreviousTxnLgrSeq": 56
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "SignerList",
+       "LedgerIndex": "ECA29E23282EEE3D4D7A77399653A782D9784633DBFEB848923E3876C7A816B6",
+       "NewFields": {
+        "Flags": 65536,
+        "SignerEntries": [
+         {
+          "SignerEntry": {
+           "Account": "rNqHVfHv5VsNDVpRhmUQijAfaHqurTCZWJ",
+           "SignerWeight": 1
+          }
+         },
+         {
+          "SignerEntry": {
+           "Account": "rPm4UJTDvs87jFzD54VS5qT5Spmg7mqDia",
+           "SignerWeight": 1
+          }
+         }
+        ],
+        "SignerQuorum": 2
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit",
+   "signing_tool": "our SDK",
+   "step": "signer-list",
+   "submitted_as": "submit (tx_blob)",
+   "test": "sponsor",
+   "tx_type": "SignerListSet",
+   "unix_time": 1796795344,
+   "validated": true
+  },
+  {
+   "blob": "hex-blob:sha256:4BCB4C2A36956C5C1467B88D1B6BA94B43B47D86CEE034E09FE7CB463F5DC8EE",
+   "close_time_iso": "2026-12-09T05:49:29Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "158A9618E97C9AF87B197EC9A84AE7D79DE4CA0AD6148B64A7F5E0B63CCE37D5",
+   "id": "sponsor-4",
+   "intent": "AccountSet whose fee the sponsor pays, its SponsorSignature multi-signed (secp256k1 + ML-DSA-44)",
+   "ledger_index": 64,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "r4FyJbjM9x2djLYzXzQyrpunJMGQdbMXya",
+        "Balance": "1000000000",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 59
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "6DE488481F691DC8C2B685D7041174C80A97F1AEC55C1589DFFC7F0701E76A54",
+       "PreviousFields": {
+        "Sequence": 58
+       },
+       "PreviousTxnID": "2692AD6561A54F54AD1234AF9D7C14AEFB4B7DB9A7159D1021B2E782E3D459C2",
+       "PreviousTxnLgrSeq": 58
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rEHiPj63sjdZDG19bSSAErXVUtuC5T1Vt4",
+        "Balance": "999999960",
+        "Flags": 0,
+        "OwnerCount": 1,
+        "Sequence": 57
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "B6F79A50356995F2E3E72F0A91AE6F5E4EC79C2332D8449E8BAAEFA6A3B8CD7A",
+       "PreviousFields": {
+        "Balance": "999999990"
+       },
+       "PreviousTxnID": "5A2618F87F0149FE83FAB7271690E3821550EBA9AC215A7AB5E8DC5B5122CDDF",
+       "PreviousTxnLgrSeq": 61
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sponsor::sign_for_sponsor per member, add_sponsor_signers, then sign_transaction (Ed25519)",
+   "signing_tool": "our SDK",
+   "step": "sponsored",
+   "submitted_as": "submit (tx_blob)",
+   "test": "sponsor",
+   "tx_type": "AccountSet",
+   "unix_time": 1796795346,
+   "validated": true
+  },
+  {
+   "blob": "hex-blob:sha256:37EEC1413F53CCF84C837C2DE505CAB25CD2A57EF979700239B0B74BB8F155DF",
+   "close_time_iso": "2026-12-09T05:49:32Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "258AFEDB54B90FF29D31094E9D800160C82458356B88D4122A77B1B7B4101F08",
+   "id": "sponsor-5",
+   "intent": "AccountSet whose fee the sponsor pays, its multi-signed SponsorSignature (secp256k1 + ML-DSA-44) carrying SigningPubKey \"\" beside its Signers",
+   "ledger_index": 67,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "r4FyJbjM9x2djLYzXzQyrpunJMGQdbMXya",
+        "Balance": "1000000000",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 60
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "6DE488481F691DC8C2B685D7041174C80A97F1AEC55C1589DFFC7F0701E76A54",
+       "PreviousFields": {
+        "Sequence": 59
+       },
+       "PreviousTxnID": "158A9618E97C9AF87B197EC9A84AE7D79DE4CA0AD6148B64A7F5E0B63CCE37D5",
+       "PreviousTxnLgrSeq": 64
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rEHiPj63sjdZDG19bSSAErXVUtuC5T1Vt4",
+        "Balance": "999999930",
+        "Flags": 0,
+        "OwnerCount": 1,
+        "Sequence": 57
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "B6F79A50356995F2E3E72F0A91AE6F5E4EC79C2332D8449E8BAAEFA6A3B8CD7A",
+       "PreviousFields": {
+        "Balance": "999999960"
+       },
+       "PreviousTxnID": "158A9618E97C9AF87B197EC9A84AE7D79DE4CA0AD6148B64A7F5E0B63CCE37D5",
+       "PreviousTxnLgrSeq": 64
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sponsor::sign_for_sponsor per member, add_sponsor_signers, then sign_transaction (Ed25519); the empty SigningPubKey put in by hand",
+   "signing_tool": "our SDK",
+   "step": "sponsor-old-form",
+   "submitted_as": "submit (tx_blob)",
+   "test": "sponsor",
+   "tx_type": "AccountSet",
+   "unix_time": 1796795348,
+   "validated": true
+  }
+ ],
+ "hex_blobs": {
+  "8EFF41BCB5D120333BA3E147DDA96D5DB77030368D70D3F8569A944DB5BE1D46": "1200602400000006201B0000001D68400000000000052C7315F1B2AEFD710BF7CACCA65990D6EEE69EF386E8A3BB74C9B32F003B491A41148834BE7747CA206B0FC562FC69587B047AB97682EB0F51B195DAE14850E229EE19BAEE6C23F8B638B899CC30B5839718D77ACE9278F435A0EE9B3FDAAB4F6D38D7887F1F2008AF49F57CC93A60E11B86435D34A5A47BC847E7B4D27FFC3357844F92C42A2C0A02A5A85EF0908F43FB7B4FA35DA80EF79A4903D4C0109352BA00E7A61DE1202CFAC0CA9CB80570BDD203DB6C285CB91D3AB91BB017B118476069EACF3E159BDF83B5293A9D9B586D11EB251A7E20E26C5962833DE024EA6CEF594EF24E7DEEC4E53220C0C4B312BD3CEB565E36B48D8A93D87A64DE64700C33E357C0B858F24C9634A7EA8B2BFF581CCD28FC5D2005504847D20690E0B02C65CE2F973D1A0AB3B4B6CA7689EDE8592E717BA5D9EEE28F7045802870224D0286916B7E9DD7B10E2EF3BD79ABF1D84CAE51E447AE8ABEAA2CB7AC367E902B713D5996B128FBC126E32F1FB9265A890AB4E548D17D3FC12E68B9716B97D509293903B0E8D728C304EA515732220FE3AD9BFB94D814221B72DD19E696DFCC0486C95C6DC6E59A5AFB55E46CEDF15FE0450395E4A52C6DEADD870EBD591A8C44B71A4F93E2DCB2C536BD3D938F061F3048C6286E43796708C48306449AA758421F167AA2B7C87F224B43B5BC74CB517315F1369981AD36FBEB6E35A362415314A9ED37080CF077554FA518D4A7E94B385054956A325B16D28FA972767819EDD301D77F0EC9557E938FAFF8CEE715A5888ACD411F3E707C9B7F3DDBB198D918592CAC25E67A01B3606E9317308DB8F097D3807FD207A01A4743815160D317B33442210EB8DF49EE5D736AFF076E401090D6877410DAAF1FD4E414795C41777CC1DD873CA476BBB012440915F8A7391D68E172490977E1497E8C2F89433ABC61FE37C3A4D9CED31DD995228592718BEC617E29D3B6114B214AA177338696208366CD886BF9B3D5EB32E15833393181A03AEC211CCA846FC06EFDE7BD14725CE1ECA1C91E42F0996B130C713231FB62B714CCFBB655155586EC6827CDD3730F7A07D90F8653CDE7CABEF6582CBB9BAEE6AC6C9E32ECBD453C387B89392DD7A8DF7F958A2CA0B5075C647ADF79A72DEFD3EF5A43B689E17189ACE32B75BBBAAC48A5DA578EF7DAF8853C9A3B4363A941566E150A078154463832066E97F1F719CBE157B55C5EC15E4F91384BCAF74840B0EEBFFF85401EB498E90C9EE731E110632F32DDBF757547CAA2FB9228B57CBDF97BC6BBD5AA51CE771BFF16A93B4C66F5CB85AC9829FB77B3942FA623B36156B2D1AB0EEF515A4BE3A2E536797932EA73559EE957228218CA5E73DC8CDFFF85C1B8ADF93F538BE9E1B3716D2FB07CB632EC9DA46030699894153B6C2AECE26D8EF72C27FFB1EE6B61FB356EDCE64AE1E149B894F949DAC3BA0371846D0C84E135B718C0D432D821CC43268A97B9FD39D3C4640CB0D3F5249E35BB99661A77065048D50D6DB66713DABA497AC190909FBF8DB346EF9CF8B43F6FC30E3E2F3E95FFA292E46A0B09C6E9AD1FC55CA60EB27DC842798BE57D447FE711950B609FF3DD08849447C4EDC4CD10666036439DD763908DB0F8914B64A2EBEF982E0C21A30C5F2E524ADD9545547898A4B2B4C5E793FE8B20EABD618E63886FC28E978DFB5F6613F0DFC7E88C01009C4D7AF4706D98EFF275608566A6270411A91EA649FF64015AD851F147E6BC9596441D79E8D6B17E459B914D99A24A292124999C8968E8C6D841FCE4E9566740674575F28C64826C8B92F9DFDE9D11BCDCBC9DFBADF40B8C173BDFB1C957658B44E03A812819117AC61D10B2666D80F3D592FFCEDA9786313557FA2DAA0CF99884D9DCC9CB1B57A240565A263E555BD85DEFF645017ECB5ECB41E28B4048913FFFFB34034D47EE7ADA71809BE20185A47344A67E6D8230D4E0191386C88F864572212FFED230459ADE55BA643B6B508186CAE8342138323D9F49A5079C51C39E330DA4ABC6BED677DDBA1151028550269A0409B5624202A862A4C260FF9B3301A3277C69890A9C24DDA5542C001EC045B5F084C05E10573626036960EE06F2A31B452A1D036C8D4AEB8659C3D1AD10489D561E4E79F418F86EA0DBF850714B713381A41FF37032F6D0E8F285E924F6712A089CCBFE82177C4EDA3346BED9E458E88AF3995AF53C49666348A6F0638D8084CB99C1A10F72E424E900B70446AC17C8AD5F4C68DB501D8E0BBA6C7C3E9C34C0910FACFBA8E13A1078E9C200C5BDFF53357D7116A7A136827FD8B6308DD940B3B4F6480AADA9026C1C6DB3C03287790A715EE65BB12127D6B399655AB007F94EE8FA5626895B16CBF40F0BFB27AB10C487F93B369610F15CBD7D5E34AB724FB69EABA1C9B7C631DCA7C5AA122ECAE025FD81CEA31E5992D5DC0018094CBD6CD77A85A4028B150C684F6E5E9C8C15FEB60F286D932DC6278CACB0D399115858733B7D17AECDD5CF93A142D53A9AEEED07DB8F7E1DEA366EB4345AEC019B694356065C67D2B6439A0CDEF12D8A075838F7E589D6A54C3886C46ACB2D17757C0E54AD1D0B57B21CEFD364A0087176862CC557A0B111C05339C2DBB41D1C3224B19C1E588A375896386464343C130BA7D17B60F8C0047BC8218B791F122737277059BAB2B99027E60D6037A5F23A707A2CA9957263E3DC4B899517BB6BFC74BFDC9B0FCD2C43319B3EA058D94E7186AB133007EF3BEE5873D5548A4B36740A8FCB31824CC978BA6C11E952734944254CB22F5FD092C4A372B0583531451E04E2EB154BEC6FE98B0FBB28E8C840A698D5B9373D5FE78C8040B555DF7F7CE5EC2DA262B269E2FCC483ACBAF32559A214918CAB56696B1C6635975A22622E3DA078883EF79C12403610C0BE568F6C6E3F859219D5B72EAE1A4C743A66BD6BD5877EB2B5C95B6E0732D701FA153B3EF4CF44922D77356ADF3AE03A7DEBC7BE122933D9E3697CFED1C50B151E9AC066A82415AC3369DCF2D3EBFE6222023B70A5B3EB91D0F795FA5CD369DD2AFA6B006B42544287F86EF332A7E341568EEB8B178D5B81F7D7F8F40CD869A1446CDFE3A78E1C0270F825120543074E64828DAAC299F98DD2DC31C63B146D862DA630EA2A3EBADAEBD97156E94B3AC63DADC22B7C5F24EA7DAFE6CAA86459CA646A5C94F8F30D25C354A97D824C9448B55E34EA3F9184C2962C143D0091A40912CF1B222AFD4AF3ED80CEA21A775E4D6FD51738428982020EEDC50BCC9FBCB224D5BFF6F90D3063A92F68FA083C4CAF4E31BF4CCBBE010B6872E3FBE84C18189C1593C15D73D70093B7537E061A29438081B6C5D5D9E1EEF6FF101D323D4549777D818A8D919496A0B6C4C6CFD2D9E8ECF4F5FA030E123E458C9DA1ACB3BCD3E30F1D646F7C81ADB0B6C7CCD9EAF4FB0000000000000000000000000E2835447034C561F002F665C6F19B505DD02F505C94DF601C3E58282914BCEA061619875EC43E73D4D5781097FBB2A4C6785F7217B098AD6D08AFA6CF50C24673CD9893F9AB7DE937ADC2991237DB37518A7AA027AB7C5108F067909DD386AFBDD49BED917542727B682AB0DD227CBEA1F2214C7FEDA7F3E09AB3397AD4D865DD306730FB5B7BA734F4A6EC675746C5743CEBD54B43E2FF60C5BF813D91D0C0CAC2F151B6F1155CB8D4C9979B401494C43657930D7862B3B23454EF71865F02809D3CBB0802521B2D96ECAFF61CFC3775C8C1C8B1D83C1C7EA5D300E8359A9D97D2CC1322B14239CBB5EF86AC6B621202CB856F3CECFEC1D921793CBCBC402554917A626E12627AFFCADB7EC20244F89F79E761055E05F2E1910F5F54110953A737529B840BF81CC398B60455C261C8946CFB3C686F162739813238497046567A4F6DCF15CCEEAE7D1F4A9D7BBB35044DA0369850B44CB7CE378D2C5BD9D1851587A159381563A20C5E242784761429752F220E107E9F89F4DF663319E023938049EB054FF9EC378496722966B603762802C665A9808C83905A311AB535E2D9B5BDB1BD4E09B1B28CED6348A8E076D6F0594472EEDE09861E534E3C8B8DB13385CE5EB66304FE50672AAB2B0E203FF22EF7D35F72BB7738AF44778484719410CCB237591E770DC9AA8A6A8EEDAD80066C8447993DE5FDC058A0EE7009D055AEE1F748091AD7A999E2583E92E1DC0D8B721E05BCACBBC9A2FA7CE830C345D17FC2B7BC6B8CA1D2E95D11CBF0D44D4266A0000BF4D536D49AF3352CC75DC4D9C9DF11842DA99AB25B7E943600765B0CE2DF37344547DE71C1625C0D97BDC9BB3D7CC6DB6BB8ADE99F1BD3CEFB6B77A377C1D734DE4C4D54EBA7AA780A9F615CCA72804819F82E25A8D5112D404E705910788E6BE5CAB3B0A5A165B7538369B2AC8ED4C96A39FD5D06C13ACA922EDDED8B2BE2BCA2F18DAE9E3FA130A47F9F411E1BBE2FF2BE7EBBB2C27FDCA6A23C9AD9D907CFB7BECFB8120488138FBD2D3F8481A9E4BC0DBDC9DE324CEBFABE3D19E84F3EFF6F455B0F36B284AD2573229392A2BD8A13D74062BA407748F3A586F8F5071A6F7CFF6CC760ADB7E54BEC1FF26283E5A8365528CB5B000921E7A7D920A27D1A4793D696A56950FEB30B1B8EC7F0BFB4A87C491A29EB07F3F6F4401AC4D79103A2CB98DCA5CE5C95EE8C6E31ADC19E1AC02D609E3256A0DB5A2003267BF2F3686AF7A82A70715FE85FDA64EA9C37A88E5EDE8DB6102F9752980DE8FB89766DD43633BADDD59A658FAA93A8B96C071D1C3DA2F3B95577F9D25ECCB33BCAFBE045D53D4676F320BACA71EFB8997130AF61729A13E5C60352F9F7AA3586ECFBE739C3869F8F532562824D3782099F9C42167B40D64AD609C15A5399657B022FCDDD37E3E67DFBD81F6E159231381314AF831BEE72D113309300C6F00C8A7A5A8DB15EEB54B19B2B512651DCA41D63F0588B136E5796C074326854CE7AB1DA18296DB7D89F5BD35259B87257F3B0898B31147426F7671838BEBC09F90F377DF489124D13A6C31AECCF345C89ABF57AB6E64EE56CBB43114812C08F0D4ECAE968A980479EA6AC9CE484A02E12B5AE0D3367A3CC8F0229E52565A282CF669102295EA532DE213A97D53045234C97646A52B372438A61CB5F5392DA2760E993CF7829D23E51F09F1E64FF914A2F2B850F2E4B1A042EA05EF4DE3AA0F3DCB29651FF0769DF1EF32F4535205AAB384F9E54DC0A442B72F239A241076FFA3967E8A2A05FEC7A8E6C4365934BECB1A2D22748622FEA023807DDC4510603F58594ABE4A8C125C40FF22BBF8289CD94CE4754B6B204B69B0D38AC9F67014E8114B2AEFD710BF7CACCA65990D6EEE69EF386E8A3BB",
+  "D1709891720007CBEE18795DABD5CB7C3366CA3AECDAD0BA9652E1E8C8749DCE": "120060240000000C201B0000002368400000000000052C7315F1B3539D11684768BE80E2CC926B3470A3D4C334C074C9B3A6E74A68CC1F4F960F8933CF52BF0DA615EBA5624191B760E52E5D2BA81C1C398253FE199CAA498FF3DBB41F5D6104B34D92B0253594A48FF0A7BE8ABEF603FEB101E0A6025149C5A71805D7F8C4470DF4A0C00BC8E481369F9A04F739FBB9009E6D682C10006A4E2A6DD5945BAC29DD81298E6B6A24AE98F1EF2D4998BD86213BDC59651B6FB0CE3B75B0E377E9CF228BB612B44070B4905ED5080EA3B0D0EFC1A2806803380181E918BF705A1893B11E9A04D59B0B8E40A2FA4B0CC181D2CA5FCA41D16D08D1698F23DABEC70303F9D84F2038893A38161B3728587DA8B02F4D3E61C4D3A3CB18206D28678BD42226CED4E061F94B0135C48E6880C4DFC28BAC3F9B8012DA3602C628C4D692C5D5519BD981CA7C28B141E53E5E0EDAAC58B66696E837B86B759ABCDDB4A6179523C6DA3BC5DF42EABDEAAE3D0590413FA22D81489956FD4C79CB4E91C335B20C3E3054ACEBD8A1CEB5F39D2512889E4C59DC9DE4838DE5A6DB9DDCBE7EAC340437D20871500B3238C0ABB26D4B5D109619ECD853A3579AF479C2C37F8F481D4025D08CA9870D93766AB5967E03895F8E69B74D3275DBD214A664D2A6716539C4E347B10EA93FFF92CE4938EE3DA6CA96E49C2D0F3247657C9F27F2E8AF5E915F7F2E926CA433BBC5028BD8B72B30D80CA6C6A15A7CE9281F01E064D6DC13F92E0B7093BA1201C669732E8859CE8179220DF153A6408BCBE76EC2D4C358D9EC8C729908983ED2CBDDA5698AEB0A2A0D2E1D275FE02EE92F1144974BC3C4D6E08F6B9ADBD2ABEFF46A4716FD7B4C0DC87C55D7ACCF48DE28FEF87AC68A670FCD376B6A078CE93AB6AE8177FD62F212F1CDD398012BED1267D0D8D654E1411B5B1667F0E5E3490EE860EC718D1DB88B13E9690476D66B061E4EE99B4412FCB75568CE7B316AFD2D490EC7BB3CA898E3B9B3F71D59528559C03235FC71168846D457B1C4DD18DF8C1E88A6ADE5BB3742B42149FBAC6511F09896444E53A3F2BA1F8DCA482E136352905CB1041C4D3CDB1E65B54BD964FB098AF366669FD106C0200E2EE02A84BA8521D0859EAB355C41B0DC7B3E90830143B7410BDE6DC71515360F43F26AFBF4BE08F82867762578BB40D89D20936EE25BDB30B998190412262DBCCE76F18BE3211ACF05E694F082E7031FAB6089C33FB02377EA0324EC005898CA6524CBA882AABEE2D12D9B6B7CA23CE689BE7B4681A2A442F969AAB9F02376B241C18997D1F3059154CF1D04C304F72A5BD38FFD972584014DF1A845B0DECF3706FD162C11E7C7A6CE4C0E2E9FB894CEAC45E5FF7F9C6979528DC61541EFB581E6903568F43452D7EF6480F15F75DBC7F5A8FF416C94D36E4D576D3E7BB462B5F4193D5A010C9ACB0DF5BEF154536F5ADFFF302EAA5C2CDFC692960535DE5EF03371D38600A22EE6C17F4111D9D807C9F2A0A72EE26E8BD489B4C2072290136EF1D3F81890FA6AC30FA0AB682B84720AED9B100292D45DE099F336C87E067E5E8EA517BF13AC9D8A9A198E1D7D03E8612770B3E3CC36CE71A3EDB633036529CDC33BFEDDFB69771ABDE64C31A84D970DD7A8A807FE8CE6C08097A60ADCF7D7A32C1D4777E0C28798645A721EF75076F2C08392374F97DDBE05B2D010BDC35D70045235C51EE772FB95CF09765FE678079CB2FA3818A4F1CC9B9382A926FE57DEEC2B94CEC417D314A722C49A9AC5103B483454A380E6D95F6C9417BDE9041C2DE6387380E186C2AFCD81DD8C5D4AD0B63C3A0139776A739B4786938B0BE6A2DDB83828A415F37B7A11CB071CFA4E0E7C31A56AA9C63E0067F5F429D2742535C0C5A32DE0E1F7E14F8D7D10591302FD832C67665CC06434DC4A3D899A263B5716BEC17C5A0EA232D066EEBC0D433BB8CCA0260048A5DE18387A280D86B9053B18281E7DA5F2F2A6BE9D5D88B72F0EBE23B551B88BFB6F38AEAAE3A51F9FEF226495E4817B0A7863D0F8DEE8124998F8730C5D5F12121C510D1F39B69E0BA1CEDF2E83BE1DCEE7C61435B2715555CFBBEE7A5839EA7AB4D258F181EC0117C0F8382587C4DDCE98F9FB7BFE3A299DFDE8C41D6C19BEEFBEE8411C31CD24BA65C577BA0DAD43143DD43EE453B4C78DD0A314BBA5D21E8E61A35056EC8904BCF012C070FC913C2A92FC74A308B9FF7CB7E74F0F3A09A3247E11D1A28822BF2208D48F234ADECA798ECE2ADF3B6168DB1A348706626B354C42F1F7C746589A2A5877FA181029FD1609CFACF123327F77CE2E364840A47F3508DF53D8C1BB36C9DAA33DE74D086F1D6BF99B7E49A438086D4227A32B7952E6E2E0FDD63A242804F351FAC8224159713186A6A5E7D362E07A5273279B7BDAF2919FAD26BCCEF4EA13A8575917B0F85293A3F7FF8F3A4FEBB1B1F0E9239B59A64D3F488F09EB3090319CBE15BF06E263757A8198A5DEF1DFE1A3EC2093242767607FE20299F18D1651991DF32F4546767134033D0099BAEEFEA962F9325206FA75F4F959A606B72F07C5ABBE3ACABA79859F385B1AC4E5026BDD6958FAE6FC2315A17D2A4E06B2783BF55B85589C433AB566CC36506F4297D65D00E83EF7BEA328F44E99282E3D6B07CEA2A53104D18372DE42CB6D69FE36E4145711AFF96E961EE45EF884C64343F0D5C76028AB566EFF5784C4747093618A022AC328C7FB2B0C5F983880CAD1012FC136D91FF213432203DCFFEB7ADAE746421165A1CC9E6205739F8EBD421850A13805E1103BDEE2F046CCE7E3FD6FC3BE2D1C389528ECA43A4277139F44F773F746155CC85339FF0B94BBD74F25049980C5DE443E401B3D3803204BF5A11C95048840A5D9CF3B5C6E817A30390A615CC0DDE12403A6EA25E61B47D9C2172AAE665CDDCF833E7C1299167B1AF43D603900F5C1FF29DB1EFD5D601B8D3A45F2AD361363E936A590D7B6BF17ECF9F6CF5A24AE73D4AC536F2A44DCFAF59C195C40E8554DFFEB0B8C61B021C52CDD3B0B91F4EB5AC74C88FA302A014377928A8B20E10567CF92066FB937CF1F70E605831E5D25E51177D14190F7934854B4CFDDDA8C22146E40965BCEC08DDF0478823646D3C0DDB1F242244C1D4BA28D883DA7124B6C42C2B789AA068DE2273C1FE7A8B624C46D2AAF6933994B8045D7FD3A73A7C9CC7D04671178AA3F341AC59E7FA7B6947A579BB988A2E8DCC37ADD2B6EDF01C91DA93C19BF4712457D81DE1389AF90F4EAFBBC5C84990B14A7850391A85355D9DE9B4CA2C2D06E82064FBF580A893BE1736C8FFC0FED9C2E7DA7FACE4BE2FA3EB0FED6CA451982CB5DC29B116328F9EE9C792E45000F101A54575F8EB2C3C5D5D7DFEC031D31323A4348568298B4BAD2F4FD15202B3E414B505356606D7984898A8F92B5D0F5154E75797B8192A5A7BEC1F30000000000000000000000000000000000000F1E323E7034C561F002F0F1744F8225C50093D3DEA3F919DEB2F37D238A01DBF0B207337F0E357A31FBD12876419E40D15480CD3872C2B25A84E22E6CE010ADD03C53BEEAD08F3E969C35A4A110092442FA5BE3CF9AD62EC824BFEBFF6CB23B7C3482F159AF8485B75DB56DDE8738ED2288E6C934990A24076B0F9180508FE232131767F92CF4E7AD87B9D65BB2607D3FEE3B581AE539915144A30E93F9C03B84F9A1F8259750F1A27CD92DA8898D3E851FF1E6E33AB34B5F099CA5EC499046D1D2F674669D194E745EAED3D013720D76134DD58CCB49DF77638E76FB2075C1D56E86BA0E9CA8615159BB3C19E1769D99BDE3BEFF8C6E8840A290CDFCC56F5385DA2FD57239C11142AE4228FB38B17B5626769DD3D376FF221D602CCA57B28866077E6A9596A5E16F75E325017FA96C4F36F8FD4D9C8F3429A284D8A78847136BD5DC20BA8DE2762D152F85E7F5D289C3826C0BC0DF23549A1797304930651E43AACBF32BD1C76ED1DD4E7B744782949423D683F99AD34A8F44EB64A6D5C6185323673E4E7901A157181C725BBD0F253EDE5B5203F29C7862B882CF30EF5D175CD5FFD347E4A0F8C12E20F6D6D97B850BC0E8B3177C331CF3F66135698804A29C2657EB7B843CE75D905F10DFD320C45FA30A8C3BFC9695D3368FDA3E81D273A0227F191B8FCC9B8225A0CD73922D18D3E34868F04186F620ECFE5E7CF296E27D4EFB2BDF6414B699618F9975ADA3EBDE0C6BF51E9E1AE436537BF222B67075DA9BF7E87EBD1777EE69591C18795431F9D85E0D8A12915DDE0933B949DC80470B54AC428E9E1DB043160440E9DB81329132BF6083E7B8237C378D024EEE7FBDF2122138A9CA1D4E0093F4D72F567FBE36D5A390B2BE46BAD53E2A1D12496189B6951C15BB3BF8A18F196CFC8354B45DAC1C74A8D2596BB2C3F2F8AD45F848A4332E7ECAC016753274735B980B8279859B575C615078019F6000786DEC9CFC5754CE03BEC21E7A643DB4804DB70F33E80EB10F77C652EC6B3A0C2F53EDAC5A7B75F59CA92256FB964FD360D096E17B465FCE8DBEBC56428FCDD6FD275D3A708CA9ED49D283E49909D62A4AD4B8CDC12E9DD8E216B98C665B9B15DBD89450E64E58CAB9CF6BCA406FE2C39957334721509F8EE29E927EC9643D6D4A6B2E8CBF29A99401ED28B68BA4BA7CC307976DABCC11EB1DEE9B193A872BA8C0543036E0943506ACD8053D46229CA1BD1E1457B1D1C464AFEA3A64C3717DE5000C5896435B4104022382FF54E942B1F2345FA7EF5A7814A3C4D253A4E25129D7272148288E66AA747BA92494051F6AD289FF414BAFC3613BF35141CF7336A07D2C45BAACE81779541341D141D6BDC523E4B7ED099D8D33FCD84E7F676F9571531DF9E6CA5F496DDFEE8B0FB770DDB60F490D7343FE9838413032D671FC1A27E380F1CB6F81CC3819BA74C842044FC732B7BD315C652C3CCE80967AC2CB22E4D319FDD09925724564E7B15A84D7E36F7711AF0F3A2C2DA75B2EF3A3B941D672355AE0E7F36C0F106914C0824992DEA2BB4BB3DF49936D1D26924CEB0A981689D65EE1087BA4B069D1474309F53C929037067BF058603FFC77ED3BF44D2C66BD952C49813BF0CA315EDFBAF5E0A1F4F97575793052DE5DBF8CAB2E3BEF719B0F27508117B323E9198E133394A456F37276AA182B67B10028A90BAF075CE0B137DB15B3CD0E2F1EFD59FBBB0834E6E3375B8161346B3C0171FE25E5177F9E12033F97068D9F4FBEF1FDD1E0A9A6D8F30501EF67C81BC07ED156BE22A2B5A42F19E3C90D28CABC47888B79DA7420860F0F4665E52EC13034F4AC7CDD5FC0AE0D8FF983E9ED9687DB4B3905085C8AB805CF8114B3539D11684768BE80E2CC926B3470A3D4C334C0",
+  "DEC30836A409FFF612B92020E60783BBFA8B6F4DF956AB2CD4036307F8056B9E": "12004722000100002400000008201B0000003C68400000000000003C732102946C91981B7CE1420D662336EDACF82184D72E57B51B22AB712A92EC4CC02350744730450221008AC7613E64CF73660F942939E9B6E3D900013F4BE887A07E47F9B003C0FAA4C702201D3580BAE5EA82680C5CBC07A1B95CCD59E019FE0C4A4D057DD4820ED5F1A8538114A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CCF01EE022120000224000000024000000096140000000001E848068400000000000000073008114A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CC8314F37C77DDE7571A714730608EC0C99F5B4934F459E1E022120000224000000024000000246140000000000F424068400000000000000073008114F37C77DDE7571A714730608EC0C99F5B4934F4598314A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CCE1F1F01FE0238114F37C77DDE7571A714730608EC0C99F5B4934F459F3E01073C55F249740D3A8010261EC36C3112047AA82343E37C9CB28E5FA853D04774824A78F2121BFA747FE24134A552E315B34593BCD6EE91D9F52BAAEC14E7018F1CE6F3FA10A7A6D8991828B6A5B8560DAA99AFBC83ED7B53794E8BE88AB44279471FEDDDAB1E5AC238ED21AD08737E7799C7BB1AF1BBBA9143420B90F7CFD126B425D5FB43EF7379A05F19CBDD9808F9A062765ACE4AF8A5984C9E109FFA438CF5EAE3146BF37CF50B5B32FC2A6E9ECC0F23EE14A09A0217937E47C699F144DEB5F52897D7E89EDA3EA7EB21751C90AFD93168576E6022C707C6B6B43424156339F358ACFDD148E493D75B1B71A6762DC3F4F67BCF36CF2BCBA0864AD6E52068BC8DA58E801578F06EF5C6EE676B4306EDDDCFDF4240C284641F762BA155C92EC9150204765DBAA29250D68DB66B1AB59F071A56FFC2DE3657340DBEFCFA18D80AA1E7FDE14E9606633E523833125CDFF18F4E4F7D30067E5D5989CCDBCF1AED038B58FC706751CC9FB363F4009E5C91497D14DB87F4ADEA1E313382034E1414DBB5284F84044FBA68E2947E7EF1EDB445589B35070CF68313396101F7EC1C1D195B5544834461D1F14D25AAEEBB03F7D002780998EB6E836543EBC89BDBE73A06D700395ABB1DF64B59A12ECD5A05D0FC5B430CF6FD24A5223DC59F3EF653C89FC50FAE026BB42165EDB792F6247E2727A528A5126AE3E185AC1BFA9E841538C4309718A1B1A73CB3124D676530782F327DF8B80F6C41E249DBAC6E0E6A42D802206C375BCB0004F482CEE6327FE8A79FB50813711807EE395F6A46728243AB2922E31961229789804CAE00520AD5D28E1706ABFF9EC9E6150672075624DAB54C5B65A555158C0FD1A58B67EA4BE6AEB5841B1A3EC45BF281590B309599C5F6CE2ADB2AABDED721103D8CE19EEE316A59702A9A9D702DC148493A48A8BF1B08ACE4765EF9BB62BBE2AE64E6CD538EB9C277074BDF6867A6FB331BE5DA3E57BEB756C75BBB49B200E2A4DFA2182917177C7AD1D52D7D7CD0D1327C0E7ABF95A51D83B7E735B28923FBA44974DE394790FDF11D8C0DB99EB718FAA66D3000B953F8E4332387FD7FD65AE070E761ED097F35380A0D77765894C0F3E778622AAD1C85F71BE520446BCDEE7B3C33BAAA5B4CAABF7144271CA2133085F28DB3707CEE5397F91CEFEDD0CF51CF1F00689206A21B5D4AD9E70C4F2A8661683824763DEF2AA1F0A7C6302F21903905B01FD9839417C2E41FDCA178E742C05E0023A16F59074DB8926C352BD7BFE61BAFD12D4908F24872BB6A07D012A1C75DC64F557FE7537DE12C854F8594FC352A74954AD94BD7C56EE12CC891F90FBA62DEB2D8ED6011A72CD5EA8B782C0299A8C376C5FEA3D10DEA18411A7DD8653E6796E564CD0D09171771F8783EB00B1088B9C7318DE8704AACD51AECCE1BAD7B60E32A43FE066DB69DE8BB5D08657ECC4047C8347C607E159CD561DDE40D0B8893228F447B1C8EB378529293EA9F518BDACCE6B210423C9105B4E4E5D33B3FF3A59A5681740FDBEECFA566E21D7C11FF4D245149A7DB67155379BBBF3385830E3433BE3FDEA18275A50BD42F7AB2221B32E2C85FA2A543CFB382CBFCD7E56EE36766012328B2E55AFEA6253B8D7D6FBD4E8DF4391B3C10B84D51182959F37173D0F74583028F1F5B7BC11D587012BE67E8D395144C3A94F8DB1A3E521AD60484335E80C03BE5B593927AC9DBEFF7DEEA4F3BA5B49751084469CFE4CD528B215FE564448AF93405D845C8BD119C7EC77E69D594B6131E026402ACA2188A944793219470D0C8F5341728DD4F9161B6677DD4EDD228C9BF3ACC3C52538739B9DC915F100AFCFC00CE5524274C9B3931A8FA30ED17E86392F215C77BF0A249B1A64102EB83DBBDC38B4F839030B6F05D38C332A72BCD8CD2ED2E2A3AA7777C198A22E42FE10DEE3EA6804C0BD6250857E3F13A8B8B1AC15CC04E3942C81301974475DCD713AE8A6B0EED653C01A01CE0FD48AAEE8AC984ED7955082EDC0D2DF44848C18119B15AB7E32B818CB02F9EEEF138B26F603D2F08A6BBFFD02A9D8D9F6AEB806E1D6CE4065BA2385086D7C33B4A6B186551C52ADBA8E3F13EC535222E4143615C2FA0484BEAEBD4EE92929D4BDE51A0832A49D6B674AE754B0083747D1ACF3A9748779E63162BB0463D5E3E6ADF2DE2092AA1EEBD6EF85C5109C28A68214FB99E88E2D183395CB4F2027C70240348D98BE7E10EFF0D1BB4353CF476B2A0AEB042451D9132B1AED820976BAD2CD12684B1182BFF4C63D391E34D7708B94BB19EB1BFD5A62A5B0826688EE488658C9E4C6EF5A9ADFCC5AE8490F9AD6A136B986292024EBDCB753DD8BBDEFA37D60639958447A1CA9DEB013260DFD22F4291434D3827412E3ECA2B1B5E22E94C0C27B9E6459D289EE718ADBC7775015513DFE5225461360F3E40C3DC354A708B9E8FABC3920770F82B2B86340D5FB57A7E0A35536F35D6B041AFD4871736DDED8EC39F355D94E29B76FF45B64EA032D49B23A9CEC926D0D6366D1F611BB6B52252E3944D65D8D2B213C788CD3035426B89FE7986959FB43F8A81F6D2AC6BCD8ACE15CFD7F7CE3B57ECF1E9B41D7017933589DD69B82870BF17E7142A6A5AC4E1F16E9EA139B3B3075FF011961BE9D44A1E318C14D5F48606CEF758367DC4E52D047223CD445CFDD0D192D0C51474DFD4FC753F91AE6AAA2534B351F03BB55F0170C6C6F5F583A3551CAE91A12FC59D857FB11F00C21FB29E90E437877DA9A17C5650BEFBC705A1145307B43764E1DFC52077C957ECC7A36D1F43029F4B3A0373CEC7B3A0F980A2DDCFA745E4058914A0D3150A8492537AF8D329A8406540FAFAB65B8FD0BAC4BD380E2758DA384F391158572442C01647AEF397F68B4843BBEA78A1BBEE8E3DC6EE218FF13DA53F94712D9ECEF736256AE45143A1854C4456CAA21CD37289C156FCF8C43D5D87CC6DC8F8C5792A342F1799E29B89AA29A3DBE5FC253549F95F203BB8470863D139F9134499E5DE49A4F7699DDDD2FC550CE3527E0039F21AC95E4254728C35D6C0C17CE8555E214672BEB0F8081ACB9CC28D25E52FB706B280075A87B8AB260693279EF41C25346E2262ABDC99A6D62F50DB048C3C2520A9CCE4EED49C327E4C64FEA6B712DB31FA94A9E5D365FB44584E57F28908047C33080B8060AA1F1808C233B61A0F2A1CBD4B7BB4B099492AC07154B209B85CC9F70004A9E081A3EB8B8881FAC02251D8BAC838C043FDC900CA76015FD35BA5DDFF9C2CFDF3ED3AFFA22927D20EF5305D2BE1D6FD20C633359DE8A5AFE38F46B6AFFF9C9FC8DB1D7D5D4147343C7B521CDC1960711BD6007CA2A7B6B50DBDD390F6C1007F7223AF66F8440A853FDAF77A73CEE7DB6531C2655F03F85B3E90C2D5C7FDE4106B3885FB5EE7966D70EC1557D14B081030161021F7E726396A56A0104B1590CF1BEB25D32B194EBECC3FC4405867FDE2F711EEA97EF15C0894B9BC73602D92D73EC7DB459E7D8C07831E21DA1FD176893E3458AFAC69CF93C866553C6430F5D7BF4639FA7094FDFF06B935B3DA38C803188D4EFB4C70928BCE994D1376E630D2972E34C0D59FB540E17A6AC54B0267DB81B7DB465016EF751B92CD7767A61D686C1653052CDA3A0D00B0DA7F63EC027E392446648494D85AA21176C2406CE26311B4B6DCBB88011FABFA27455C953340C30C9C74A5954C39A8C25D8CE1F7ACE7C3B76059F174DA425D5C937B58675CDD37030954FC0A8AB76D080DCD2096FEFECBA6C492C04829F20EFF42B68F5E64E3236FADA3E1D7A0A90F1F01289C47E31464AE21FD65C5F121135701E9BC1263B02304DF40FBF731F2920FFC224C6444F8545B282B6D36BF2720197F23B0EB16296759D916A238FC7EA50D5215966EC84F8697E93AE2A1A92EE2233A41C24D42FE3A19CDA205F78EB81D7CD9FDBE78171557EA6E21499E9AE3BC1172FCA2094D280F5B89CED13B465EF7E44B73839298F03A94E6FCB2ADB6F45E4F8364EE4C844E5171FC690E58075935953827A1488F445451FD96797026C8D54F214D3C0711ADC3A867930F260B2D611253128345E6E20CDD0EDDE39D446046CE52A24C333F00F72073E114BD80491225238E9B7DBA103B0E21C7F10005B7066ECA1457FC384DE0DEAEC5B2326CCC0CCCC40769686D6B766B085E01F9FD7917500653ACF1B6A8B6AA053BAE460F407DBE37129AF4E4BF9DEFAF56E8C5E76D71E2479658A02E4FC2F7C72EA86BCAAE121606B92336C81941F2C9FB68E6A460DA1D4BD0E1FD9577F4854A46DD77A6978D66B3F92D8D43C4504DF2E2FA665FB9B459107C0F8D1CCC20D6865C19BA5DB50697DBB46E02FBDF205794ECBE524C5DA8DE0B6F62C3FD5162AC5FA0136609E99916F79393D84C3ECFDC67CFD29A84A70F7D016D68927FE4BF62844DD463DC37D1E8C672B12B014B286959DB50334FA271D4AC475B39E9784DB703E07A9D13F21E8B50A5C224C257EC707C5E443022199178162093B6079C736B083011F6735E4B9C476DCF9A1E6C72D5ADDCDF5B046A5E841BA7E9B60A827DA67AB1D5FB69B1341EA4699587E2F5B9A7B8FB797517D9A6C1ABA7643BC2B96E650A706756ACDEAE4CA2273355EB28C5CD636E784837DDEEEE4ED513E18D83DA12CC0CF4AE89DC94AC644607B7768EC697382745513F3683C4F5E97182A29E58156E12C99B1625EE3D51DD014E5076A59D638C911FAD8DC5AF5C01A5636D1E14A95B5975BC347B3B9214CD444CD3AC9DE3ADC41A7198E93FD3AAA3B44321D7643AC9BF456CB7F1D280234CD419E24215F7E985A222F5E50AD76D1BEA3D2078F0357839AD4E75B02C7DD84121E408F30039F9B32D9CAB25E130B6AFEF92B2A7369F2BE6EE072721EDD93F9E092981E62EFB1F874B577465B3D2F1D1A0FE65AAF74F28796B55477C3E7CFE0B2034C311DF390464C44276935A95499BD02A2D651FAF7D97AE1A8028CB36DAC1DF545CBBCA3510A9BE2C76AE07E20E08D4AEACD15ECD0A0D317BE8D8B04FEA934F9A50CC01C6B256FB46A18182938328DBF35B14969535DF208B941FE67845DC7B903089E0EE2435D2EB95B31CFD58ECF87605954900068E96130FDE052BA97DDCA30471F062ADC69E7EA6AF1E815730B97980B87F260AC94A6ACEF0D2F32393F5D747F8EA4EFFF001046898B93BFC3EDFC00060C1D31384B5C6D7D848894A7B0B1C3E3E513576B898B9EB3BEE2E3F9FF0000000000000000000000000000000000000000000000000000000C16293581143868C8749FD45040AD2F8F9FB5A4B4D745F82C0AE1E01073C55F0EFEF03DEBB4E810F8CCA5D5B25039F0E41DE67F1BF5A81D4F6E6731C2B051289FDE2354A6E1FADE699C6D6B620704FF220484150715E20C0BFA8DD48D446E653060F856B5C553E6E4C592560F7FFD0AC1FF57D4675910B6F3B9B00D16FAA4DC4D6221BA96DBD6CDC695847F54866177E4906CE3B3FD933CC95B08301D4938F68A48AD91FBCEF61A57820ED11BB067FC5674714D57BA8E21A6B48652DDA698034C8A3CC484E54EB7294BEAEBE9E423341FA8FCBD745A328F2CECDC31A45DF28A8AEA75CD937207EE81BB8BB33582170ED69860D3E8C25197DB6D45D166B607D0A8D371C2B4E0F3873B6B95FB754A99EB477C18A8A732FC59DFC3882BBCDB5D76C54E6E4CEF932583DC195A5A17E7D301247ABC894E55A49452700EFE91A282033E079258CDD93280D8F82F0E530406245EE41ECC2008C4888ED0C990A42C8761BCB447649F1B37AF1677600BCA55607B3B160C293254F1B065231434E2C44B89974B765B3F2E274ABC32CA6BA706607DC8F9669455F4C99BA46E90C30E7F292E40B483FFB524F41A9AFAAD0E4980DE56CEE442E1FFF033890A1A30CC111C184038678784E21D80E29266E26022EEF8F52D07E57C05856EEDAF20EAFDAE5824C24FB7799C1B807421F21BDFFFD25C3B931BCF2FD52ED09DEB53D7F52B9A4F360D0C5B12AAFCD5C75CC057834B19F06F1BCF0EF90DDD74958D1144E14BA61A119E51BF3B65C6B30A1BB1DFAEE41C79C9020A27439D5D0BE84FE2B03E7A9B0CF13822DBEF2D29339EC45FB90B8D689CE15B8495E00FA1EA29A8ABC840042BB3287A39BAB7D3E63E1822044F2259FA79C35E647F5FAAE29A54779F051C297C1C7E73767D4493727F07601F0A81FF82875EBEE77F107B250B1FB966BB49B7EA6A66DDC0A58326B9996C8614B040800215CA728260D81DC3F3E47FC55D3DF84F5C13DF052716622A1B87F58980377B7B49E54CDC83796DE8F150506C055AB1AB40CA08CAA338FBFE8938C2FA2AD374B9A49E1950E271D95CA615E22ADD2547CC392191C5CF8FB9834D9F242611AA367260A3C4958CEEC38FE9BBFCEF56C4CF0AF507AA57C75819C7FBD5CDB820ADC31F5C6034A7763E9CCF161E67C2598582BAD02BA37203D8B241F9B69B000E78B77B0F49E0A17C591AD0D7F3392F76CF1C72AD7D26A0235161B10A87EC5C9C8BF4BA42AE950707A779130DD5144D2B6CA1EFADF08078D1D56B6E78860D8D3588B225A7D5F5C9045D41E6FA0F380E86D6CA098EC9647D9036E3A7ECCBCFC88E0731269DA07D06B91F89682892E14DEEC1AB95B8C68E464ECE00F0B215E6F944A4E8E15A6850E5EF5D7BEA4EC201229A4FD26244F08B90BA834534A2BC190AB9E94FBD0D4260B254994FB50610D97C339C05E126679CDAECA1300CC6BD4CD531348A7B47651A6F63B7E990E1571DE998E23C383003A46AA3C5FC94D6B920D31F4D9BD1A3DA2203918E611F39189B75678EAD62716448BAC099D757837CBE81A1031BDF5D67294FE61B0D127A598E5EC5B774F115FF456B48DC3D31423066C4A7A3AB671F39CCD3E217B914FF967E93D434FF5A0561BB17D5A1F3B91F610630D75A39E577A03C545C0230998E5AA6C3199049C23A46A03801D2F9852697D0FEE14FE7A513175C14977EE0E029A1F041F074F1034DB48DA01305FCDEB6BE372CBAF27D90A736DDCC20AA2BB9CE9335F7162F74276A98F4002CF8C0EB1CA962DAEC32E6B3BE29A11F3B9A0EF66B7D26FB46B19499B481CB900C2B579929ECB5F4AAE1EF859EF8B867F769607412DEB44E1422DB8CD7B12F47F1136DABD2F203A3B0ABA9EE6703C9610A47D1F73904256BC7C9B746EFE86874C9B3BC4B06B97E73AE75E7AAD95B60B92792FD8B4ADC1FCF166B4E8A8B28093A008C83F54F5368307E930C06FFCD6EECA7973C2C6F8AB5843EC3C5F1A338F800FA73EB3254D37E2655495BB8D2870C977B1762770F7275446B744B8B0F7B451214BDCBD74E095E44737D30F86CF7A19A115B6A23535D36651C1A82343BFC6B40FDD4863EAB6E26D7DDE8AB8415AD8351E3F186ED14C036BFBD933C7233137535996A65029FC3490481618BF1540FC83266207FB3D03D6B4E26677735EB5C36ACECB7BB1E9362AA0FE6AD556243FECC636D82AFB70929F3E7425C4B6624CA5D0CEBDB25AD7A9DDF9CAE8AAD70DDF32B2D2460427BE69B9B23B851190FDD37C86257AD21C51DF22B759E07B00CBD80C03F0D07EDF62E8FED99E5EC015F4DEEB983C0915E034CDBC001DB29D99D068F7A09B2A8234CD63D49D8118381A47C1C44F29C2509C832EA7EBC75D2AF49D81DB4E125329DF4F30D6CE8B895D5DCD4E1CFBA34BC2AD2FA2497C028ECF03286EFA2F2CD483B995390CD1CB50439F69F6F80CD08E057341ABCCBA318BF5BE78DA607B3BEE1216FED1E3D9B478FB943E9BEA9BB14A6C1E60674EE10AD4FA709424892441B29F7E781C7ADE7DEA6CD2974F9DC5A465DD9483E35D7672758AF00B493DBE521D13DF6C415189011B135D37890EC3AFAE487823DCFF898263A7F66B54FE2810530D306EA8E7FC6D5E460723B9208821A28CA7CF143D41F193CC65ADBBB3245149B9E43A6F9882099D58C94DA3353FBBC8FA7172F57B4FF65A81483F0F2A4A63695112763B1BAC6F490893979F9E3C9294735FBE74A12CAD2A6497D60E5F8BE2362BEAD481EEC5511437DA18D82CED77467A1D3CC0DD5E437A706C2BF72391F8A12F802F9EEC7C6B741E763B2548860888381777F95837EAD918FDF07C06A4D5FA2B0F987FEB7B49F35A7B4CC17C717419286D684459F4EE718A814A58AA68BE237A11867069181CB9D24274C04810DEF040E2647ADF5854E538A63B69B08D860EAC501FE6D325314A86D033ED8DAEC8F5BD548CFD868866C79626B445263F0C18E2744169F33BABBDA7A10FC985448666BD1B3F7B76A81C465381B30CD56D544795DDC41DEC66983F0426DF0E990EDCF6F59444621565C5DC7931E30FF70785C1ACAB6463A6EAA6651530523D90786202E849F1455918727819CCB38E9ED8E3C6788CD08422EF3B61DAE37B08F9CA140BF0126773F35CE47A75C4A0F55DD1FF3FD0B2BE62ABD77421C7F1851A7CF25E2031D854967B9ED703611A0307AF4FBEB285D94075F2DE8B8E3A1D82F2CF5EF015699537DF5D21ECDFC404044CF2200B437EC7559C5A657FABF6339A86EEE5D48F4C3839F58EC796A6DEB26A895D3BB7F61454D1C801F03B089661FCACEAADC1776406F02D68F3C4C2A65E2A35C2E7F15B97586CABC295ABEBAFB9B697C9D5F8FF0F28AB6CA03D223ADE7304FB0B1A87212B75A6676D3BE9D3DF52434A2AF03FDC8A3893679A74AC97516E65ABE414BA83DB7930E03074E1B9EFC799DDB50BC833190E7C035EC1B94CE1C0CFFE6B0F645E8E5114D4F8191D232636356AB6E338047CB9296043BFC8654FF090FBB689501504092C81B7851E31EA6ADF7BEDB99ED0FE2E13F7ED175CC1CCA0728B639FA5D479C5675B3B49DD0FEA1420F3BF8361ED7CA7CCBD524EE01C2863870A630E719135DE24814B37162176C1929E59D9616F1FB86EA07BA18973AF7D4420A4EB8CED698FEFD1F0B2AEC452720E9769EAAEDE4AEDD8CEE61F16D64485649347F8DA4B06906144887B91C3C16FF1C34B978A35DD23AB3C137FA40955939B5DC3D20F9898CE06DBD208E1DBA09F16F590C4FAC9B26016AEDE82CDE66B8A4488A5760BC56B943AA137BE0371D27F878DECCCFFAD8491F541121FDF85FCC27341281E37F568742F340CBF55B391CCEA63487AA10F3A0B1CB235B3A378C8F5980006CB433961931C0348E417085D51E04702097F5646725D166C5771F8610E622EA3FEBE9140C1EA0E1114E8668CC740A35B8847564E7395017438486AF0ADCB6C22FC9265DE28B0A95186879E096AE5AE30370038C28C7936EF9D777B63EDC35D3F4109D636318F3B814F0FC3731A28E9F467EC43FCF8F1EA13A3D351D840FAD9F0B1D034A0FCD266C38258C96128B25584993B786259A5D8F4E08B66EC91A9AD98A717297DAA8ADB434A72488627E030BDD15F6406E34E477C838E48946C225CAC94B7B5CABA76C1A19EFC9ECE9DD99FD8E05F5A9DBDFB7B238A174A1E28111B519BEA0836F99F4DAEDBA1E3E92A08C01D0D856CF2C29A0D18D5C8A68CB28D57F2FDD6500A04957819B5465B0B66DADD6B6209D9C85A871E13CA99B770FD763D8CB4FFAA5B641DA917EE2E4A04D0437B825820B727B2CC144AD47C950056FDCE01CB5FAFBD4008744E0E4EA3D829AB4FA221980182BA684F91C615CC34EB844053A6665ED24A79AD2B870E9EB429E45CE171CA1EA2D1EF9B555A4DFB33942CCE1497FF875A336BC21C2C6212C1E24426DACF02CA621149C7A2E9744EF876FEBE12EC9CD74DE9CBA8A073F0C62B0FD17444F6659B5018850182DA78A0AC99D4BF6CD153D7B1E99358F4B638F0E75F2717C974978D5C20987D5E4FC94AA6276EA7C33FF1DCB4C4B741C33C01D845784EA25DA6E4011CE0833B373DDC24BC016D8466D67DEB11761756A58AD700A0190EE68694E6C2049D5DE6BA428CA4ABF39195CDBF0EDF4F4909A1102F46BF18AC32D3F1AF112B6EBADF820F90EB4A294A05B28C1DC0514D8D2DC0B12DAF0F17EA545D0FC5E019DB59757D041DBBD154E5E7711E9516DA1AC233B6F8A2376CB2A06A383E203C99B8B74CBE8916B9E84D99491309F0AA5ED3C031261D5596F028C00030ECF70C82A57A975E98DB6C4E2DC105FD32E740F34E0502071C57CB2A295CB02478AC88D652BAB7253C16874F631546BE4B9AACACCF05B17153098A83201131D981A5A16490C5C20A9E9AF740FAE79637DACE7DF5BA404270CD4261C770A968AAB91353F06ECDB2F4D5EC67D440A219A3A835C801476B28C0725B2AEEE13A3C4D7947D4A94DEE6C737EA64CC52501ABCE38A2BD4800896A7885C10E745252CAB0DD2639B32DDB38041440ECF0308614A4B33DC825558BE11F4338B1A6C46D3E153BD6630A992A3EB5AFC100D110209AB7334BC7ADF6F4F93E23EF650B3318FF1B8BD080D9AB35D9FB16A77C58D6E9C4BD8AAE4C8F8738949C1883FB4AC1A9E1FCBD9A902144D690332748570FFB10AA10A30E0BE31EF89B49D5D6E37E3F3C60C9FDD1B23C30227282C2D363E4151686D8090949BA4BCC0D1E0E60E11182126292F484C5B6B7178AAB9CAD7DDE3E4F7F80210171F343846626466AAC8DFE0E5EFF21325425354658B8D8E92ACB4BDE5FD0000000000152B3C4B8114EE66132CB5FE7ABEEDAD2769E8CE7EABC0ECF2B6E1F1E1F1",
+  "01F22B81B522480DB34DEEB03A2E8729D8F9FA0CD17B6607189894302C207FC2": "1200472200010000240000000A201B0000004568400000000000003C732102946C91981B7CE1420D662336EDACF82184D72E57B51B22AB712A92EC4CC0235074473045022100B8A72110A9E39D974E4EB113EAB66652F3C2063E5B16ACB7BA42B397CA21C4660220772D15D593E04926A9AD6D41A0232676B8BC58D47720B471ED76C28008FC91C88114A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CCF01EE0221200002240000000240000000B6140000000001E848068400000000000000073008114A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CC83145EC3A47775373979D1BD2D36D54CE15BF6B7183DE1E0221200002240000000240000002C6140000000000F4240684000000000000000730081145EC3A47775373979D1BD2D36D54CE15BF6B7183D8314A10A468B33C0E0DE1B36EFFEBBECBBCA34A455CCE1F1F01FE02381145EC3A47775373979D1BD2D36D54CE15BF6B7183DF3E0107315F1B2AEFD710BF7CACCA65990D6EEE69EF386E8A3BB74C9B36CB32E24D8F7EADE683809D95AC1162CCD3D4FCDBEEF57A8855E1229BBFC2AE91C1B37E622CD6A4A3D584F9EB0840772C7390F05F049FD6921A9F551DB7AA68A8C752A69B2857F68A8EFE6607A0B3DECB2592D9266DA8556124BE7B69335DDEEAFD8CFA38223B740EB880F0D995328387B9E763B8F57C79622DC3B37260AC440897B566901DDBAA200E5A584CB27F22B6F5E4A7EE9124D428CC14F3D9C2230399E67819C44B4F7CB66DEFB36CC70BA600169200A19B7E8595A8D9DD867E1FC3DC8A5A0424F8E15415256711C6DDC6444342A7DC717CC77B084D82C7C89778CAB1511AE3F7D0503F1A5685B45266A1F96B900EA41D4781D223C5FDF37EB63893A1EBEB1EE4B4518BC1B1611D2BF1274EECF9CED8EB9670E26489FB0610AE9B6CB30EDE76DC0A2DD6386E927631BE5E824E2643E654734ED5DC2834A3843A645E0439EA7677B9AB568DB664054834CA6E40E5D0F512C1F4D42CECE2E4B87EDF44326252E23E23BE6CF677E35C578926125382807115F388223AB0B75198716ED44029BFFE84D90B8823D1EFF53D953E51798BAFF9A63FDB20A11A042F84A1DF53474119E39E71CC05B07EC75D94992A0E86B662C01546620D023C8EFE5D75B84238D08C4B8D04EFCD8B9934171E18FD1F53539046D1566C7552B646807FEBB126964104F3B1DD8E42812FE358A48D0C4EFDFEB1F8FC79024B4A6A0DB78F65866B1A5E40C0BEC2529C0CB6728F04CAD0840A0AF3FD61092DF75EC33A3F7AC2A5CEBBD93D49D7ACD9D7B2397234F76315F84ABB86BC39FFFBEE7709F3D8E88183F471ABEC77B4DD7720D49B4953CA8C551B763C42696D575DB9EFD0FA582DB9517E93D92FCA8B77AED03D6F18990FA2B7B385D4E4382AA617C7D9E63344871E7332B166866AB4D5631333BD25A492233F86F163BC8C67094EFBB25AF265482973EDB4E3C524A01FF466105D98D691DDF5D6FB3B7F5D7AAC2A169131966FD926050BFC60C417C14B84F66BD9A27D8F6518B7B68FB64E21D8BBB54FC46B9CDF88C8105258A4A7829321A7EB6C81DEAEAF4DAF11BCE7C5F1F6DDB7B530221B15261373702160AB7C65B2A9C0B6DC0859D870FF8049E6BB13300176557FB8AFF70D89BCA95FC21273046C6B2667C695B46262466F141F2056446E7D9E02931C9FFA376CC433C9819F6700D51CB7A05AC91EAF8C3E86FFC4539EBA2E7F26DED5133D07F1CD2445BB8A030CB572BC4DF388D879CF1F361862C91AA89DF6D13B2A637227A3D497D68C46961F057AA36EF3473A199AB349261155A86BC9273364A54E5E5D8B9B7C6F4D5895D453631A6010833E37BEE74E1436621411FAEFC0B20B040720223607FE109F0180D121556B65E64BA34AB6D8587780DAA5DAF2C51F717A81225D58BF4BA2BAC9E2DB04163DA89D4D9117C98D5689D7FA190DD8708B673AE8C658A30F6CE34BFDEAD0984894E63F0C3441035F81022346017B98C7230906B3443C98FEDFDB7E37DAE36D792D8E8CB0F7EA46631EEA2E9891A5D47816341F54C56173387765A6DE1B21F8AF0032B57D19800714BA92196369C1B75F3D58C7A1BBBCF432BAE9CAEDDF6C5F46946D69A988CD22FB7032376D934AD221F456BBCF6C69FE4A728A5B8E5114CF75DC6266663B4CCA63A4BFF9D414D78D92574E8CB0900B6C36A0BA997C893A0D6D7B792BCA3BD02908852351BC355E6F6BD91A421FE1D08F7F7A78B76D555102BFB0C0EB9870A845190C06B175BC7C8B7DE09E76ECB4996B28794CA9304604F8F5DB246ED070B75655D49D74D237EDAA2BAE97442EE3E4D733A37A99D70133CDC7742606B54ECF5042FE2495946DD3B94848F94BF794BAA48CC72CF0084274552443385F374F9FBF46C9C489EDE9A6F3B385314ACCFF629BFAFDAB8E3D6C2FF72177312DCABFB9DEE492A9BA317F2B2E5A05D16102F0D9D4F01B6763A49A002C9069938BC6A81F1EB4389C7258C2F906CF3AE62122D77B8AD9127448B639BD6E0BA4D0DD3F136FFC2225869FA411346BAD26F60150AA1AC412037AA6F7E000D8CF48DCD4BED184C7C89AD8E275DE806C207C4871A01E7CD77349E359A6307DCF593DD881829DE33B07CF44F9E0A41CB02713B70E73EB90668A7812ACADF806DCD10CD2103D827A285AD7C622B466582D9F12E8823666F82E8D643D73D69453F6075F73D32A662DE689F73555CB799DFF4692B429AA32A0C85D67421A6BB1C5BABC25D2E462AEFDE74E39131F9FBA1E816B131783A133AEFEF70077F7D742B61DC08D2CC2BB6DA52ABA18591E3BD645737B07738EB14A79F4737593ED6A20AA491E1875A5E4A065B89DA40E7068A4BDC4619171BDB497DAAEA779E8AB623F3041CEBEF0DF0227CE8D6CB168FBF6EEC6CCF2BC69E2DB262B7B7DC7E60D24420E65E8C813D507AFD5AAEEBCB24AD821B55FFEA2F5132F5A4C070CB9C698788AF607546C7A92913BD0E2F8FF66D9186D1F9E632ACA60D80B2EB48C7C5C338847B8BC77F59E5B2C1C8DD812A159D6BA854E117D079CAAA84C859235C5FD1624F550096A6DBEFD904D149CCE3EA428831B9F8A13F8E5F049CDEB596747A419A2D950A882D84F14C6C785F48EAE40B90BA2E54C288FF5C6D83C7919611F65621CB343FD09AAB159E9C4F12D7632F3D7073466CA64D9DC56E5FE4F3A28FD99A793A88A96EA0A2EE028EB9E235E0963C517E4563AD7BCE4FEF8BFC7C3968F5C932B261F021FED62D2BDEA921C9165181F9F86FE08F69A950358EFB64637A2EA94EDA63324EDF6CC4FBC2276446BBD393520FDCDDE637D3F7538FB8D9D1BBE18A7BF2755C0AF637E1D3C6735BB72512BF0B5E351BAD8D5A2B93D1C62275B84F4B549E8AE584C8DFEAD7FC821254D075AE62094FE784D32695B9DFB43980883442F4E06D2C525FD4FFD1305978EEDC74A14C39193BAE4C1225567850E41064F48B40144121A7B4B7BF0ACAC17915939CF6EB79252ECEB037B18155F7DFB54D2E7B8CE7143EA1E713ADBE5E405732F41AE39F099B9947DCD891A49467C599D4DC9D1F0820B52E37CDF35D9DCDDA086F82F6CC1C24573CEE8B152ADA1B328BF9AE7B24FEF94ED9F1799667433C8D63474B628438E519544D08011E1BEC84A39CE01C89A5C2BABB9920ACC8A48FEB3AB6BA2F1DCE5201D2293068DF0B77B9469BC4F41CF1DF261373A000EAE2E99DB3878D84E62755FF4269AD8A2E829A18174D575F803585D6DF172481043F410C2FDF5392AEAEFFF38990020BD6EC6C6DACF3C67C825A4DD473EBA780D40D67C98E23A3E28271720F63F4D11ADC5CC0A200022024737C8B92969CA9BBC3C4C9F0F9FA0F182A2E3C49586C74838C8E93A1B8C4CFE0E4FD040B0E111A1F2426346D9AABB3C9FB02161D477B99ACB3C4C9F9FB000000000000000000000000000000122635418114B2AEFD710BF7CACCA65990D6EEE69EF386E8A3BBE1E0107315F1B3539D11684768BE80E2CC926B3470A3D4C334C074C9B36C5360129254371933893EB4A95F72FE1FC2524FCE34F444C13D3B31C454540E32C5E87B064AC7A994CAF517C83CBCD569DBF5A3B95E85BBC8A1665C6C034EACBB7AEB10935BD19DE46EE5C789ECA4939DB6690A2CB8DE5657528DA5C3069F5D376D28F3E44FF7015A4FD6C099C8FE0EA75ABEB710277573A1D0684EC302E8349E4FFBDAFE0C11690AFC121D11EE7AEAE50D6B0D5F6F2E311FDD5F01872CA8C1BD97A72289819593FBDF327158A68F82A57B3DF1CCAB5F2AB587D61F88D8AC188E7FA4F3BA1D02278A74CA26092ADC49A22F8E1B549CDA3F26CA2BFD6F32A09BEFE8D0F1244BC559C92F0F81CDFD9B9C6604F043200F93532A900E28274664B7FD744560893730E20855A2EF3ABC6DB4190B35D80510B33D022D1064A8CC09FE4EA720E36FF8F6EB850AFFC2240370CE44D76C057CF31E7BCAE01C430922CBD7562AA35EA127807B531B6344EA74211D7245C853C3FF5218D412CD54127523032EE24052C1781AFAD0630F50D293439F8AD9D55495205F41046AC29A5433A8F64BB2FCF9C7C5D6754E8E854CCD1B66E86E62E06958EB171BEC17F9ADD6EE1477F28A723E43DCCBA810564408C7923AB7258974182B33FC447DDE47BF8223F00C57B2CE38F09162FBB623E3A08C985B03AFB0C508B5C62107E607A75ED77E8FA1D2EDF08962E734A5319469D4443E14135B7395FBD4A1D830D7BCC336F51559D1612538F2EF5BE64E94712242677D8D02285487D0291F7E978E11814A743087C3C99B981B355DD04BDF4FA3D440320603F8AD890003E18AB03435525FE4180CEA076CCA2CF95D918054ADC57D25803AC4480B1C9405094280634A89C94C8D6D6E7EC9090F76928C8FC9BCFD6167DB81F6472E53FF4E65724AB0066F2A0A42CD04F7B262EE35407B37D5920EA088500516CB0C7058FDBE420D9A0E24D382BE2F4A75EF0656B8145FC385D6C67C7EF0FE7F38A67FEDEAA2C7A066C52861A1683D82DDFFB8472C2932658B8C50AFFAF19784A973112E9E3178CD3C673F2380026F099F42B219E534011A771BCF2014A950C29139CD12EEAC3257A22EF9C2FB636C44B82937F9B444D3A302DC4A90B1BF6FDD4005D474A0E367CF158D5A9F06FDF781EF7C9C8A084F1E7303E15AE479DA07396D00125EC260A2F9BF0A8242104456CF2C95EEB46A0C2C1DFF16CC5303D761FFACF14A1DD3432299710FA2D37755DDB5F270D9C755EA3ACFB9311EACB193FA3258DCF0F882CB4B54F75A240235046908F77D3E41E1D680090D05D7F8A9E8E780F56C9DCD0EEBBBBD12C9E78421A97AED6C7E7166C4411710E57A4087072D192102624DEB86FB8791C624A59F3637FB9AAB9F0EECD491516D523BAF07AB3B95B9EAEDB04FBA8640CC8B2DA1BBDD0455D36A3D5F0BCC625BE0C1C1B41B261B87968DE1E0FC36822F5AC26B4E684BD4D1CAD7484188B50669027BD18286A29A6BDD0F4BCC33FB2256D2F779AB0EF58CD07AA5D6987027CA177192718F6A6968A50B77A26BD1B09F764B3B3A4349744A07AF33156B1C944C594ADDF64BB64FD4777CED50261C5A4F691CC0E0A1540DD1186818878A7F280DE449DD096779F094A6ED96EBB2F52DEB1705B398C946852703A5933BB89A0604E3B880543C4CB41FF2C34755B3B73C58A2F09DDB007F63A929E8DFB838D360A96444E63FB805EC3BCE90FF0B37FF6FF6A1E8DFA4A3C7EFAF2D1BC84941AB69E0771E248B23492698E7EECB64ACC2D30466E5ADCDFC48247114E87342C733FE2ABEE5A4460F11B9DE7B7A436DDCD50C90E0A88E7A167A1C4D993AAA134F2CC2965F1D2E0944009E398B35762AF0358774D20BCEFC833242513278F1ACD93BB9848FBF0822D42E657534DC0863BBF1EB4F9B47C9C73FBD5579AA53F163F4FC07527516526D65EE31EA11BA34FC0399EE0CD96875983F2B2F9883B895350A3553F78625793D062EB288C2490154F748ED7E5EF4CC0A7E826A974AEAD5F18597D74706843D29DEB2AC2CDA1F81EF6103E71F8609F188078D6A85E3D52F930C643432DD942AB5A47BF43308F53725919007754B71174326C95BC014D93C300D8B2A9F78B0AD4DE7B297EF018364D3394ABE3BAD3DC872BFE79C2AC56217743E3AA8E55350938CE1EED1E0EDCFCB1A43BC3D2DF707F80756775BC6FAFCDC6B8F8CCD385DCAF289C6CA0ED1260DA8CA0FBD559641CE77E41A4F2F1FB4A69DDD4EDADA0541D77A4C81016C5DA95CF0ED6617A48A92E3F4D4D67B2ADE18F800711BE3912DA1A82553834349FD51EEC64247230C1968DFB7BAED9A7D892EA9B8FBC5E2B6B7EC8A1E21A254E12289CE66B7F8866F1C79945839D4864E6D9AB21D49DBCB4A54F2E7CC75E91721785A607EBE4E0D82DAC8815693D4EF5D79159DE94D1C77D869C6CDE40269E4C354937F1F3752A4DC7C76830C7CA78516C31439E5D8014EF27F54813F3EEBF3A5B417CEFEF7AF4488FBC0C59CDB29CD1A390E17C01C75162A86637DB7551EFF8297FFB4E916A98CD58E95DEEBFED7601E29A65348C3285FBCF512706F0BB21EB817D695A41E204AC832BDBE9688D2D12D6FB20E01778E7E87FA51D91941B58EC770152B60F9678CA24A02C19F4B3D6E16D3D8CF00B04ADDDD3F7756FC46C92160467C623AE5D9E8FB5705FCA1762A69D14FB9D5828F89EB3F1B9E1DB2239786C71A5298037A8FF8D9E17EE8C26701B49D808F1E59A93C2787B34C731FC774E4F7017BB935CDAEA635CC49AB21A87C5F7653EB483AF61741DFCBD667D610CE866A3CD1C48C1DD1A6D468E0052BF62803A9C1EE7355486085E0B9DF7EA885E67364ABE8ADB413F2DD3ADAA54567D7523F895022037D60E49E808CBC266E4EF61AFF5151128D14B2A874B2C68DB95C004658C1A95AC0C68048F9BC15DDB33E5A0AF49A0281A9476E25386A9D56DDBE6CE73729013CC4D55C2A0C1F59AB7FC56F1F9F697EEDBFF8EBC2CAD9C769F498D007B4B59E380317DA460795722D7F0DAEAB6DD7E839D90347B551F20329CCA012B43B4E6AD571C8848E8B398CDCD2E0B63BEDEE514531F2CE1AFF83A837C43CB5E91E69560F2C4900257FD0C600E356E93ED77F6D767F3E07B1A6F65AE90D5345BB572199E98D083001864022C5B1A6F50A6F1A1F374C55F88BF4F8F4A795C4AAC669EEA10CFDA8407A238D2213BFE776FF8A98B56B2FF166E4812BBAE0F11B9EACF94A2172AED6B185D14757877D2FC8E13FDD5585291326F0615CD3A16FD594836AC130C75B393C5BF60248C8451C90AAD21D53C81B4792DB06F27E6988CF75678629780F0E172E474A61667D9398BAF6F8FA0519262C353FAED8E7F734444C4D627071888E96A4ACD3F14A5A60667E90A7B2000000000000000000000000000000000000000000000000000000000000000000000E18262E8114B3539D11684768BE80E2CC926B3470A3D4C334C0E1F1E1F1",
+  "4BCB4C2A36956C5C1467B88D1B6BA94B43B47D86CEE034E09FE7CB463F5DC8EE": "120003240000003A201B00000054204A0000000168400000000000001E7321ED66F39A43B6FD96F35BD72FA129EAE6E39156C02EBF25CC0EB30F8D11994F48FC74405A136F14A9B7D4DBDD51B696834939DFDF7866D3B3C92E6C83E5ECAC91C4CCC30DF35896C52129A5EFA810D3A8EB03523932AE4B57BFEEB8E6A8D6AB968DD2008114EF6D30FF728633B134E5C7A9E7B0C5E6F37FF77F801B149CC1A58FF24C307DB8AB6422906E89B2EBCA8B5DE026F3E01073C55F5D6CE9591B3289F8099EB8439FA08D33F4A1F5B13D26CECC826EB04797A1195707880884C03CB5936F55F885AC164FE33E0B13CFCB8FE66567EB8B8EB92779ED2006E3277B1D4B59909741FDA355724ACB109E93DEF2F28C0D5152860381AE5D102E8B8239E6158712BAEDCB647B157CEF3B2989BEE46A8E53947695021C2B2DB386752A84665CD1CEDFAB38F8C3F203EC0566A61BF91E076C880C98FE404361EC66065200696CF46414C3C29FD6C143E692B3EE330B0AA03CD5E998CB375821699E0B37385A39344B5432B90A8FBCB015C3CFD8673EE0E1EB358B02B0583A4573A9910DC124DC586B0B1874226B2E620697BF56C649AE2475E151FBD46C1155B5431E0A3104B5BCBD7EE9C827DF68598AD21106F741276BD13DB6FEE12B6B23C2BF43F2F7003D5BB1F388939FE64F8417345DCCA85DAFF849B7D4521E0CC44056A581BD651D78E98F6FAFB530C24E96CCE8AA29A030E3C8CB867A26D6FBF0F4326CF03631CB1BF6A9C0C9B684CA6C83695E7DF245D642BD86177FE91E0F2CCAE7767EC07A3914E6039052E3DABB9C9DB2F39B8EF3A7FF8B63A75E6E8ADDD6204DC2EA3F30463850C3F5FA4052372E6DAADC3AEAD7E04E5CF3EF43A0D31187F0E786327F763928CB1DB60B3A76CB30F5C4E506182645A5178D9C368857214C2B9D8F0B57610060A538E1A3C5C4BC28E8045DD07AC421150CA2D166D63C898326B554367921CBC0B23AE282A8F99F1A39FEB257F73B5859385038EF7183997351F0D01155BCC53D844E97F6408B4FF4C4D37A2561C2A45E317705247875580B9490AACC84020BE3C53C6221BDAEDC13A41B8062A879FDDE5287BA8FC395FEAC72390DD7D96BEC5B0F48D72C5A5611C470D040DED0E79FB5B8A673511EFE86707E0541E88F29565DFB07199E925D6DB12B6B99BE9AE33E0457DFB9A12CB911D5A0291B1B7DB1D068B6AF89BA1E365C36C1E566FF051AC81A8DCD2360B4AFD6D437EB7A9F3A4F51A31FC562ECA76FC1020C4EC48604788443F3C2B4F156DAC1197B101BA6C101F493F47AFB7A7A36D26A8EC809E1A0A491767D0B3AEB83086A087311B130E8E01A966D6704FF32B9F4445772D3162BA7BFB88709CA6BCA05170BFDE966695E9E703DA260235DCD2A7BDBAD8FBDF4243E6C45BB38C3BF8201252338D80847153FCCCAB2E8B4C0D3EA4EE4845D20EF4361D8B50D848A78A6B11C702643B6AFCF12ED21D5363BA8E3C65B3726C4447B64B470E37DE8905B6945434BCDA595F4B85F01A530D3554927EA61ED1DB0A0ADB632DBE5E1C75D9E5E6925B3FD3024EF260703EE3571779FD121813D26EA1A3D9D12092957E7416C3100F1ACEFAA2EBA4521382A8DD1290D5635490DC88BEAA41D0D663A026C0ACD2CF2D82D7296F845A6CFC762E9B0E2BC589490A7BC370AD93AC85E181D7CDAD7A3605E48403678217B2FC2CA5FD6561ACCFFC1CE06F683DCB6CCAC2FB90DB36D8910B152F88B2670F2BAFDA3C4176C9AD4F0B053205CB22C95880D2D6624D55AAF3D17C72308435C6F8BB2DDA3D481FE2DBA9BA8DCE3724BF4ECF2BFF5F9F54B6BB94C243D192B63CC211AC0F56A2895539A0FC1B3B3FE8BD7530528A5CC6F4934D70449FD1894A277197013858C64F643C87296C0B1C81E5877E2E722375CE2C3288D68E88C1009A56DEB3CAB53D5872C6ED858D11A4EF5C5A8F85B87BBA3DB69232ED928F8BE791B8A7D596A77E6D5A63953D01D2B8D94D0044AB70701DD01921DBB1340FD50954F2930BB5BE273557B8D6772D8613416F2CB2A54011DEF1769D6900287E315013C67F7DB63A87D1B4BA6CC50D35134E6E61E6E419F7712D932D825F85274C9B37A56A31A358495D1D63E640E5B381A7AF6F7FF97B18CF5BEFEF04707154CF71EEE3FC9C7B93B1A7B6645F1B4A88C2A6B79297D9709A90BBA6F9B7906B07DFC2FED5D110E7B63D9E7661F3B2AF4E3C5AE7587DBB97A86138D72F907162FAF0DD815F13D1CF73A2D29F0D90318BDD38136B3DBBCEFFF86039BAE07FE7F00797974931CF8F51D92F45B3DA2CCA23EB5539E3F6F9BFC053105C56AFF0FD9CA3207DFC42BDEB1C1C692B8BAA3494CF9B180F078FC2178A559E9AA791D10319ABF0600740EE7D3467EE430D652D2B6948E197206885514728494E53ACADB251ECD01256658E49147440760A0227F0AB55D13AF1F76EF8970C7D5432D144660BB30B2C519CD2F04222249A21D37255D2E6FA5002A412A7C5124CBD9741089EE6BD50166BA2A5B4724AE823390E0A38A8AF908228A2995615387FE0D0485E7669092F58F4387895F231C09E0F99E052B2B1BFCCBCA768B53FB2EBC278DB5E7CA900AE610A36A1353CC3E691CD9D826D55C83E7FA189F7ECCE7E8D711407BD434D73E3F85D2ED5E7BFEB74603D456A584DF7F0BA13C7CAF39E73916D84545CF7FD475830B6F21954D89CBB1F477515BFEC560C37C4FBC9BB1DAE03439DCE0569B2B3A26FAF5B38546DB7392065F5FB59B02AFDEF47A5784DA59C1F4A6FE212DAA14C860682FD5DA8A5240316C279D3ACAB28A83B070676618B41A13E2743A8B4E07CC2B260A9AF39D6FE4F248FCA94D178CC2DC1BC6089AD479231F288761AF3DC4511BD1A65E4D50981D141E1A2EC51BEF4A78B205DF7EC40C5F94D2BCB9DC429F689D54C43A906590E05B3EB5ADF653B6643896B49B676EA5E8A732A0973EA51FB1EA940D0796994631507F351DE1004D13D04CECA97BC5E280F8B20947ED2BC1755D3F3E20049D8926761BA921BA2327D1562FD2E1314DAF0E0B0D3F7252F22771733385863C64A7A87D3FC1980ABCED4DC0B16FDC6C972163E54F066829C208E932D2002B285D03939FDE5D6B5F4E83A15DC1BD5731A8B95188C4CA4C837A05204A771B49BF136C15A4664EF1B8C680EF1F375E581CDFBB2DCBD6D9C048738D05DE28CF6C0F7830035CFAC849467A71AC6A35F1DB38B7CE4F69E93B37E458E3E845B82601E0416A475C1F991B5384E531743627A84FB08BD79C7A881388034BED405CC3E5FC0115987042BA50BAE920C9B70ED08B0D8CA7F9BC710262E45EA3E534A7561E512200F3F4D20E055B29569ABFB68225941D5FD031757A7612008B3D70CDB55628C284091F633D26FEBF80F302DA8D8AB16BA36401C9E6FAD922D020437F7F9ED301A34A8DEAD82D192B0F202DB95D1859A4A319E5C241085AD2138B30231227106EC84A3D4C2BEBF4F24A706601C892336DF0EC4C67C45E2F1497F89D4CE00D2C486861082B30BCBD2CE04AFD85BC60577050A242790CB12DAB33AC223AF3868EDCAF01E4637F4D5BB750ABE47DDFC0E3EE697F6E4A0081D1094A6B7950218EFDE817AABD34CCF9DA7C51B880EC1B4C8FFE9BEA7CE8F4FF9B5CCF241B9D34960E7627E5F7BE751DD2E1E4EE5FE645B6D8D38D422A465DDC4D5A55A2DF22771AB17E2D6C64A2AF23FD3B9BC5016DE823DD11DF219CB8D1799F892EB3994EA564F26AB0C04B25C52EC2835004DB11AEDC8D5AB6EBFA3F0A4ED8B8111C487F421CC5E2AA1C18BF73FB93C66F9A2B185F7737C4E45DF8F323FB9959FC7DAE878FE1C1238401B45E069B1A1D027C5F29BF7F8AA4E9EDFF5FDECD1C6AF2D514CBEE071325820189A1E2A65EAEB66C6CCD0CF8056F504A68285AA974FEFD441F89EABDD7FA98DF02EB1D19421F4FF886ED090A83C7AD6532B086D4CD1A3F05683CE8ED50575C5AC69A3F97AC9242C9C21B563E324BD967F4874875EE4C0DF805D08C873136CDF66F6DD1E9182CDDEA170F4217B69FF46CD5E89E070A206FD9AEEF25D40C0B77DC98583F136682439DB1DD0D3D09506E40C5BDD11332C2AB9AB631A5BF03E4BB636450E1D6A0BCE76BC28660C16F11F9D592EF9963831F675E1E19BA7F194F7CF04EA8C6C8072A9F1A783494DDFC98F57F9ADAE3FBA783B98FD70776333AB156797D928AF25DE2F78C15277A4A0BDDDEE74BFF7EF248D061AFAFEF4FE1FB2E35A78E68816D6249FCA1A633BF59FC6A4E4A035589BC24AF18C15784E867C92511E0F54501D431921EFDE20063425B347B0A58522DDEA7C6F751E4994989AEA7B768A98DAD5785269C7FE5E960617D5A7EB6F9228702AE5FF1D820462ED8F2EBE517B88E0B1E71FD48D2F15EE80294988D5EEC4919AE974794088BD3F10D2B11B567BEDBABDFAE5A19E1825530B6A97D9844AAD8FE852A568A93E85E3239AE46BA18638B295386E5D1077E9DD1FAD31CBAE9905125D9AAD4267B84D94DAFF60600947B691D03CFCA7BE932B9D94CE0144CCA4179C64DA63F62F64E0D368A0A742C7F8BE81086128B3A201278E202A6F53775AB5945392366119BBBECB851EAF17AD60A2C680ECB45FA65447F5B10CB3F5D31E3BD679729B6E16C6BCF86C713F0462719AD2737B2E598238221D102781FB58ABC612C57EC59B31A1B0A62B66FB1273E3B6C5F709D012355A47528A4EE7A0983FA30B6B574831485B1C3ACD1B4651FF8FFB28DF987ACE21342B8E5FABA3E7AFC77BA882C55D59DA2537E22A5E294E1EC5D40EB0E8DEE01B5D09D9E160372875F2F5F30FF92AFE61C1D6B7DFD9A1181421476D1AEF91C620A72B58323AB469344D5D89E35E2B800D217137D466142BFD8E34C80B0FCC012177BBD82BAE5499B2FDE2F7F12080739A0BF712E59C3448D33238D184397CA6A318E55C90C996ABC3ECA2725116F472450AF5C2161A185400B033461B3E9905A696943A83ABE3A89FAF9201F12C42317AC6E2885C48DE9B419866B02F3E3024C760734568223809004E0C0B6CCC1A63A6D7B8AFE62EA6ABA88C541E7FEAF245C113DDB018142107EC67E4CBF91446E25AFB646BAC8F8F1BEA2A2ED0DC66AAE8E54F0262AF0D07B2B5FEE9FFA42D8243A70451144F68AAD209EE9217915C7EEBDC1A1BA42A78ADAEF9ADD234EDA3A3CB5A4A173B137AC8523DEC04D4F79CE47CA13DAA41C4143468F4DB2991520B4FA91822BCF79C8E2A08418CE65B80F654AA6F95A093456750F2650C2E3F08ECA6DEB08D8600BA99E3710AAF55B3BE0B1B0FF05FE28D48FE0442183F685FDDA4958875F1CCFC2B72B1E6E504E77BEE1BAD9ED6E7FE5265BE6D977BF0C682879124E3A3848549BA8261DD44D2F6C7EA45899EA8E189CCB45D9BD395A9F73F7F6F223CEC39446162A31374D717E898E9AA1C3CFD5DDE31C2E33414E6475A3B4DCFA050F11172E3237404346656B7C7D7E8A8C8DC8E60D1A2225282B3E5F6675788DA5BECAD2E0F1000000000000000000000000000000101B2F41811497BB5CAE0405EB42D3282983043DFC08361BDEADE1E01073210261DF507DD8C0AD6DCB7497D97CFB0E86DC0FCFB098B48C66F520F994CD13F3C574473045022100D02D765D871C075B020F6F5E92D679D2792EFD788D4989EA1D9E39F091FEDE1702202975B475A60D0148193A8FA6E5914FD04FBEC357B661BD3CC7ACFEA39D2AA3AB8114F9B6C31AADEF51ED416BD9B162B63CAEAB2B7B1DE1F1E1",
+  "37EEC1413F53CCF84C837C2DE505CAB25CD2A57EF979700239B0B74BB8F155DF": "120003240000003B201B00000057204A0000000168400000000000001E7321ED66F39A43B6FD96F35BD72FA129EAE6E39156C02EBF25CC0EB30F8D11994F48FC7440CBAF10A26685BA41C12249EB4330C18E2958ECD7C4C1855324AA3AEC29BD8BEE2360F4FE38F90B9F228696993247CB523E876038E2AEC66E8DF385F4677618058114EF6D30FF728633B134E5C7A9E7B0C5E6F37FF77F801B149CC1A58FF24C307DB8AB6422906E89B2EBCA8B5DE0267300F3E01073C55F5D6CE9591B3289F8099EB8439FA08D33F4A1F5B13D26CECC826EB04797A1195707880884C03CB5936F55F885AC164FE33E0B13CFCB8FE66567EB8B8EB92779ED2006E3277B1D4B59909741FDA355724ACB109E93DEF2F28C0D5152860381AE5D102E8B8239E6158712BAEDCB647B157CEF3B2989BEE46A8E53947695021C2B2DB386752A84665CD1CEDFAB38F8C3F203EC0566A61BF91E076C880C98FE404361EC66065200696CF46414C3C29FD6C143E692B3EE330B0AA03CD5E998CB375821699E0B37385A39344B5432B90A8FBCB015C3CFD8673EE0E1EB358B02B0583A4573A9910DC124DC586B0B1874226B2E620697BF56C649AE2475E151FBD46C1155B5431E0A3104B5BCBD7EE9C827DF68598AD21106F741276BD13DB6FEE12B6B23C2BF43F2F7003D5BB1F388939FE64F8417345DCCA85DAFF849B7D4521E0CC44056A581BD651D78E98F6FAFB530C24E96CCE8AA29A030E3C8CB867A26D6FBF0F4326CF03631CB1BF6A9C0C9B684CA6C83695E7DF245D642BD86177FE91E0F2CCAE7767EC07A3914E6039052E3DABB9C9DB2F39B8EF3A7FF8B63A75E6E8ADDD6204DC2EA3F30463850C3F5FA4052372E6DAADC3AEAD7E04E5CF3EF43A0D31187F0E786327F763928CB1DB60B3A76CB30F5C4E506182645A5178D9C368857214C2B9D8F0B57610060A538E1A3C5C4BC28E8045DD07AC421150CA2D166D63C898326B554367921CBC0B23AE282A8F99F1A39FEB257F73B5859385038EF7183997351F0D01155BCC53D844E97F6408B4FF4C4D37A2561C2A45E317705247875580B9490AACC84020BE3C53C6221BDAEDC13A41B8062A879FDDE5287BA8FC395FEAC72390DD7D96BEC5B0F48D72C5A5611C470D040DED0E79FB5B8A673511EFE86707E0541E88F29565DFB07199E925D6DB12B6B99BE9AE33E0457DFB9A12CB911D5A0291B1B7DB1D068B6AF89BA1E365C36C1E566FF051AC81A8DCD2360B4AFD6D437EB7A9F3A4F51A31FC562ECA76FC1020C4EC48604788443F3C2B4F156DAC1197B101BA6C101F493F47AFB7A7A36D26A8EC809E1A0A491767D0B3AEB83086A087311B130E8E01A966D6704FF32B9F4445772D3162BA7BFB88709CA6BCA05170BFDE966695E9E703DA260235DCD2A7BDBAD8FBDF4243E6C45BB38C3BF8201252338D80847153FCCCAB2E8B4C0D3EA4EE4845D20EF4361D8B50D848A78A6B11C702643B6AFCF12ED21D5363BA8E3C65B3726C4447B64B470E37DE8905B6945434BCDA595F4B85F01A530D3554927EA61ED1DB0A0ADB632DBE5E1C75D9E5E6925B3FD3024EF260703EE3571779FD121813D26EA1A3D9D12092957E7416C3100F1ACEFAA2EBA4521382A8DD1290D5635490DC88BEAA41D0D663A026C0ACD2CF2D82D7296F845A6CFC762E9B0E2BC589490A7BC370AD93AC85E181D7CDAD7A3605E48403678217B2FC2CA5FD6561ACCFFC1CE06F683DCB6CCAC2FB90DB36D8910B152F88B2670F2BAFDA3C4176C9AD4F0B053205CB22C95880D2D6624D55AAF3D17C72308435C6F8BB2DDA3D481FE2DBA9BA8DCE3724BF4ECF2BFF5F9F54B6BB94C243D192B63CC211AC0F56A2895539A0FC1B3B3FE8BD7530528A5CC6F4934D70449FD1894A277197013858C64F643C87296C0B1C81E5877E2E722375CE2C3288D68E88C1009A56DEB3CAB53D5872C6ED858D11A4EF5C5A8F85B87BBA3DB69232ED928F8BE791B8A7D596A77E6D5A63953D01D2B8D94D0044AB70701DD01921DBB1340FD50954F2930BB5BE273557B8D6772D8613416F2CB2A54011DEF1769D6900287E315013C67F7DB63A87D1B4BA6CC50D35134E6E61E6E419F7712D932D825F85274C9B3D8333DBBE766312A2744FE050134DC597E1B724CE4CB787B40DD9E6E4C3B5B2AEB86791228343DA7D173330B8F56F5B8A0F5761A058428E132213E3B2057A765BB552B9AD716BB27FBDF3048FB6D33B0FE3837F63E14126A02CE6166AF3CF93997B68817645512ED7988A438B66A89BBDB791104548E0AB5D47744444343B5EC554A63787D5CBFC199BC8D789EA6A6B75C82BF86BC2C78D754FB5B0B90DC8D4C5D9D5CDA5930F357FC6D4F34819F16C181897F9D484E219369772EDCFF7257F5A71452A4DF7AB8422460981F64CAFF477B46B567D622439269EB0AF3D44F1133EB62E341BBAE47297FA388A090D93EAC821020DB0D38567CE5916E1B7FBA20B7F5A248117BBA621B511A76FDA90ADC0740EDE11A2833BC3EADA0C390C57F929B37C2757673AF3762A1C94C25F06A80FE2500574EFA4D16353D03281B52560872536BF6EAA6252F8F3DF7F23EB6B01C7C41F97AAB50015620D537C627FC7E7F6A08442A6EAD82AF3A8DAA09C397B0830BDCD89AE84854CAD0F368CCD25D1831EB3845C52A3DD2D506DEEEA86B03BB589F92535F376C1A7406BB27E6A8264907340AA615E2D6E79B19C8DA4DB5F8406877F65F789D587558D1CEC51F7A12B547F2A78F14B7BC06AFFAE2B5FA620EB4AAA53C46DB150EA24B636871172DB76257703A191DC4DC9FAA26DF6AC76B447327D19B78169BB10274636A563BD1564B4A3394B13B2CF41E39014A1C4E272208B08EE4F82225F8FCA5466F6F0D2126E4B050B0E3929D91D114DE21FFD5237180ADB40A4232D9DCAF7C0F51AEC3E025451213B370B127AF2751762CFFC75C19425546F8ABC76B603AA879A4FCC6CDAA2DC271668DF718F7A969CD3C44EC7F6D51726D8F791080EB909424648119131EB0D0522BA1E27DCDCC52FFF0172C7AC9F9FF0C9DB6111FA0272D43C0EEBCC31E89C7849836A744D2042A5E63D95E5EF573C6ED20B99918CEC75C78D046592CFCD1F76B01F4B818A298A5DAC528403633CEEEE2FC1D1BE793933D7999FE1CB2016F01F854D35C4E81C3ED0F837FA8612DE64D4606DE12DFDF4D42AF6BA3680AD7BF8B16E6E512F4D4E439553866E3C4EE96C01DFEA66096555C3204C5B3B48090076D581D0295D81DEF2CB174B795F9421655B3AEB6A3460EAB7726112DB7DF027CFE0B1DEA42A8799AC92D59AA1DC818AE17C2E155E3D01F58A9BA98DD074F32646AC3F8B06796063159C3CBBB5A144D483C01AE123E446CAC69E438BD63BF6CB2A2FCFAF71E56534C54D2EAC027C2A6165585B750BF9882A7A026A409CD7586DB28F521F2EC5ADCFBFEE16B864D5968A695ED07FF085D5C76DAC54A88C5A55DFA0DDB3483AE8DD6812B5181C8CA4CB8FA32C77835AC265AAD7572E1055BACE0DC074F91075AA9AECA674E2D97EDDB118DCCDECD70C6FDA1463185C57A8C318F0B9BF203B452E3526283FCD4204E590C1368DAF4AEB97DCD1F67AF707E104866425E44F8DEDEAC5832F55E9D8305632A70208E76A4D8CC87CA34A7E7AC13A89753637CFB6E0A232809BE4EF131C81E4D26F5BE24B033B2B2B808737F646C0552D69F6B8B02A95D12CC500712BE9461D054C29BCC41AFB81E48E62D70DDB4D2F02E44D44F19876129DCCDBCBD987145645A133E5A2E0051364305CB6B0E7D2CB51F7CAF42CB2D63DFB55E40E1E5B4E3162E36AF605B10C66584783DB740276DAA9D683B046A7C6434B97B7D58362503685D86839204BC1C48CA9F8E6EE4E471A3F8675765626D48BDF5689A3CD3E49CB3808D87903368D6A7E5FC087A2B989770D5B9834AFEEC7F7D07709A561E0314ACDE53FDEF360D280DCC5741236A67001070034D2024398C9FFE93ED9E210FBC87839021FD7CAB273E49946A8CAD70D131F579CA3E92F284257EC0F545E81BBA2929B9684F91BF94B038499EA6AE22C9C606F0E7076B21F37935580B5F8406F5FD01E52DB5FCEFB5E426A89A8A31A50D5938D36B94FBB4E3C4E4D6ED0B2AC1A10B474DDD8D8A9EACD5A6D248AB2198EBB79325EA3A994D8F6B7CAF845E9BD90EC4332246AA2BF0821FD940CE1232CF570AACA3F08FBB5A9F050023C5299EC332BA4644B629B59241582D0C172BADA46AF90B9676800660418D731B81DBA7BA6FD67252DF643D889F37B5B49E1AD9021D4028F0B6513C2495E24FF0421E0E7A0688B2F43B758C7059A569DD1334E71F30FAB94697352929E6D7113BF96D9E467A195561473793AFD7FB5EAE5CC5594D5AFB3097D9B5D3F9568524E66F2E7C12E4055AE90917FC33DA8C59B37C9D11EE591F665E602BECB3E72F2B07F28877CBC350F86139CF24876C1062700EF91777DEC20E23190F689D6EA3C6001980CCA1EB1F4CECA7EA2AFD84329974A32B6C24BEC354A259BC5DDCFC3AFE59C3587C49E134559BC6CC96654E63408633183F107B4A0459FA33F84A4DF7F32609AD2773A828625F882B16073ABD62B05D63F8D6124620574E45A76AABBEE7EF4BB0F67520A8FBE1F6F4092C2B9D8DF344E3929ADB6C4BCE77E3A59B3D33FFCE0738F7DAD0E7B67C09A31DC013AEE8331D4BFB25F9E7F59D95377D4A6538559862A2E47CD354315B1C71FB79A096C6F8DFF7BDF78278E098A8CE630C81DA31C41C827BA4EFCB96AC78BD5C931895E2079602EF1348FFF537C9AD7DAFEDC897071B7B71D2F54B6C49FA08FD8ACBE0AAF7FFD8C6754647364DF15400928A0ECF02A374BADBDA7B8182F76E7F6AEDF85FA8CBD0088226379E0A2150EFAB37558BF9E0B75CDF647586C9ED435A124D12856DD4A3D26D3B8866F88145982A5E896D575DF044A7576E153BA9D93AC66884992F43DA277E58145CDF2F4A4F7BB4E22C1F3BD4D06E41AF287B75EAED727D91B25BF909CEC1BCD5D3AEB12AD1036100B1A6C6EBABEA873E7BA8236BECCDC114B470FA4A8BA0A57D5264F5E73DEF2A6E7129B553B27BCBE95CCAC867C50196704289CA617D590BC4EB20CFCE799842CE71F9A11103ED84A7E112A088852F63A99471AA80617FDBF10DC5610872AD45487364226C3ACF65838F3DFC43B5FF9E81EA3F4BD3210E1F14D3D3D55121D47EBEB42066DE5DCA973EC3585F84641C4A5F495133EF6AB8A906880E6C7707FA4ECBB9CA60137D7C82729DE3B5B0BECF757A126C573C5EF75D839E3BEC43A54F24C3595B4A6D17A7905E61999A89E31871033E63896450FF4CCC40A497525B9DADAAC67A06E0006759990DCB55F75E1EF8F9BD6D97E171A52709059AA1B93B0AFF671DC9AAFBEED9899FBE97F2106144F8293A61360F84A866840666723D3F4A768FA6A7AFB6D0D4FE0A24667987A0A6AAAEDDE2EE080B42484A677D97B3C5D10B41516B6C84929EB2B4B9BBD8F4000000000000000000000000000000000000000000000000000000000000000C182331811497BB5CAE0405EB42D3282983043DFC08361BDEADE1E01073210261DF507DD8C0AD6DCB7497D97CFB0E86DC0FCFB098B48C66F520F994CD13F3C57446304402201B72BD3EB59E84530CA8B0584B0A4DD885C25C2D016F8A2AAF233543EC09433402200260BD26EA2D74F476A5E55FDDBC0CD79048167218E5B30F2E66A5251DC913928114F9B6C31AADEF51ED416BD9B162B63CAEAB2B7B1DE1F1E1"
+ }
+}

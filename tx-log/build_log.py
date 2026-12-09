@@ -198,7 +198,10 @@ def sig_kind(sig):
 
 def signer_kind(obj):
     if obj.get(SIGNERS):
-        return "multi-sign (" + " + ".join(key_kind(o.get(SPK, b"")) or "?" for _, o in obj[SIGNERS]) + ")"
+        # A BatchSigner or SponsorSignature with a present but empty SigningPubKey beside its Signers: the form xrpld
+        # refuses once fixCleanup3_5_0 is enabled (our SDK wrote it in BatchSigners before 0.9.0). Absent is the rule.
+        empty = ' with an empty SigningPubKey' if SPK in obj and not obj[SPK] else ""
+        return "multi-sign (" + " + ".join(key_kind(o.get(SPK, b"")) or "?" for _, o in obj[SIGNERS]) + ")" + empty
     return key_kind(obj.get(SPK, b"")) or "?"
 
 

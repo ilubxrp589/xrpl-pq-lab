@@ -1,0 +1,5 @@
+xrpld xrpld version 0.0.0-dev+ab28517, sha256 b06458921fd72d070aa3d9e8e59a36448ac966296402eb98dce1876b6bb12a6f, pid 828184, config xrpld-fix350.cfg, record sdk-e2e-fix350-ab28517-2026-12-09-004643.json
+sockets of pid 828184 before the tests:
+tcp   LISTEN    0      4096                                127.0.0.1:15905                  0.0.0.0:*     users:(("xrpld-main",pid=828184,fd=14))     
+sockets of pid 828184 after the tests:
+tcp   LISTEN    0      4096                                127.0.0.1:15905                  0.0.0.0:*     users:(("xrpld-main",pid=828184,fd=14))     
