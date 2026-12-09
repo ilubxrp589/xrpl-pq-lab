@@ -1,0 +1,171 @@
+# xrpld log excerpts: xrplf/quantum @683bd971f0 (the control), private network, 2026-12-09 (UTC). Counts per node, then the first and last 3 lines of each kind.
+
+## rolling n1: 36276 lines, 2026-Dec-09 03:27:11.758156075  … 2026-Dec-09 03:43:07.004801012 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        4 x Bowing out of consensus
+        0 x Need consensus ledger
+       10 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        2 x ERR / FTL
+   -- Bowing out of consensus:
+      2026-Dec-09 03:34:18.997938440 UTC LedgerConsensus:NFO Bowing out of consensus
+      2026-Dec-09 03:34:18.998387580 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Set network adjusted time to 2026-Dec-09 03:34:18.000000000 UTC. Phase open. checkLedger. network ledgerid 2E5169B1AFDDA1B8301A28AC65D1ACE7B41747BE87CD59CBD4D2EE2FE1138F90,  previou
+      2026-Dec-09 03:35:39.026345452 UTC LedgerConsensus:NFO Bowing out of consensus
+      2026-Dec-09 03:35:39.026831193 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Set network adjusted time to 2026-Dec-09 03:35:39.000000000 UTC. Phase open. checkLedger. network ledgerid 0E8423DB1B3D1F6777DD034E217310D6DABA4B360A1B3D79EDAAEE9ADCEFD925,  previou
+   -- ERR / FTL:
+      2026-Dec-09 03:32:51.424229303 UTC LedgerHistory:ERR MISMATCH: seq=69 built:8CA6267FB7F0B2F8C3AD15AE9313C26DC794CF268E2CE766FD5E00F14EE6432F then:2E5169B1AFDDA1B8301A28AC65D1ACE7B41747BE87CD59CBD4D2EE2FE1138F90
+      2026-Dec-09 03:32:51.424392113 UTC LedgerHistory:ERR MISMATCH cannot be analyzed: builtLedger: 8CA6267FB7F0B2F8C3AD15AE9313C26DC794CF268E2CE766FD5E00F14EE6432F -> 0 validLedger: 2E5169B1AFDDA1B8301A28AC65D1ACE7B41747BE87CD59CBD4D2EE2FE1138F90 -> 0x7effb000e790
+
+## rolling n2: 32601 lines, 2026-Dec-09 03:27:11.777454282  … 2026-Dec-09 03:43:06.963268768 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+       11 x Proposal: malformed
+        0 x Bowing out of consensus
+        1 x Need consensus ledger
+        7 x STATE->syncing
+        5 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+   -- Proposal: malformed:
+      2026-Dec-09 03:31:20.932002151 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+      2026-Dec-09 03:31:32.937161578 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+      2026-Dec-09 03:31:36.939151354 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+            … 5 more …
+      2026-Dec-09 03:32:24.957089372 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+      2026-Dec-09 03:32:36.961037223 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+      2026-Dec-09 03:32:40.963024884 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+   -- Need consensus ledger:
+      2026-Dec-09 03:31:55.366309086 UTC LedgerConsensus:WRN Need consensus ledger 13386112632C93A8EBA7F1CEB4C0F704D83908835C04BE2798106D4DE744BA7E
+   -- Dilithium key before featureQuantum:
+      2026-Dec-09 03:31:35.939532700 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:31:51.946223326 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:32:07.951268656 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:32:23.957171915 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:32:39.963497861 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+
+## rolling n3: 33429 lines, 2026-Dec-09 03:27:11.801709106  … 2026-Dec-09 03:43:06.944364503 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+       11 x Proposal: malformed
+        0 x Bowing out of consensus
+        5 x Need consensus ledger
+        2 x STATE->syncing
+        7 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        1 x ERR / FTL
+   -- Proposal: malformed:
+      2026-Dec-09 03:33:00.970740313 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+      2026-Dec-09 03:33:12.974512165 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+      2026-Dec-09 03:33:20.977198615 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+            … 5 more …
+      2026-Dec-09 03:34:18.998241590 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+      2026-Dec-09 03:34:40.005487301 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+      2026-Dec-09 03:34:52.009485349 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+   -- Need consensus ledger:
+      2026-Dec-09 03:27:45.029318864 UTC LedgerConsensus:WRN Need consensus ledger E195A95FDE0E03A9AD8FE7CCBACD66188C07C98D2023581E30F73DB7DB43BA27
+      2026-Dec-09 03:33:25.176095009 UTC LedgerConsensus:WRN Need consensus ledger 11D9D0EE3D68D88339BCA7717E6A8A3358503B683AD02AB532B8232B19448039
+      2026-Dec-09 03:33:45.182356107 UTC LedgerConsensus:WRN Need consensus ledger 09E1279BB7E96E37711E30C8C490DB13C1B9718E3CE1C9A4A18AAECF4D48EC28
+      2026-Dec-09 03:34:05.188560596 UTC LedgerConsensus:WRN Need consensus ledger 4F456EC86E0CFA3C2D9CC976B2142A52514109544D8440BEA897A28CFF315F7B
+      2026-Dec-09 03:40:26.427427738 UTC LedgerConsensus:WRN Need consensus ledger 1C2A78F536CB917D3637D1DC07E0075899AD89B2213B84D751AC253BF73EF3C4
+   -- Dilithium key before featureQuantum:
+      2026-Dec-09 03:33:07.405853427 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:33:23.413302757 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:33:39.419249438 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:33:55.424463210 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:34:11.431760411 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:34:27.436775496 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:34:43.506119064 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+   -- ERR / FTL:
+      2026-Dec-09 03:34:25.194405095 UTC NetworkOPs:ERR JUMP last closed ledger to 2E5169B1AFDDA1B8301A28AC65D1ACE7B41747BE87CD59CBD4D2EE2FE1138F90
+
+## rolling n4 (the joining node, E): 5029 lines, 2026-Dec-09 03:40:26.873215772  … 2026-Dec-09 03:43:06.990955544 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+      150 x Proposal: malformed
+        0 x Bowing out of consensus
+        6 x Need consensus ledger
+        1 x STATE->syncing
+      150 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+   -- Proposal: malformed:
+      2026-Dec-09 03:40:30.388505667 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+      2026-Dec-09 03:40:30.469293672 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+      2026-Dec-09 03:40:30.469722633 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+            … 144 more …
+      2026-Dec-09 03:42:58.318768321 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+      2026-Dec-09 03:42:58.318924881 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+      2026-Dec-09 03:42:58.319032191 UTC Protocol:WRN [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Proposal: malformed
+   -- Need consensus ledger:
+      2026-Dec-09 03:41:05.038674004 UTC LedgerConsensus:WRN Need consensus ledger 9D441B3D85DAE1689178002B8C0EE69575F13A5C6A7C1FE83195A4C6FC7DB856
+      2026-Dec-09 03:41:25.045161129 UTC LedgerConsensus:WRN Need consensus ledger 05797E3021D317A9DB516598BDE9FF79FC463E59CD6583C69CCD4F9D219BBD36
+      2026-Dec-09 03:41:45.051204924 UTC LedgerConsensus:WRN Need consensus ledger AD2073D065FF8043ECD5DD9FC70049C95C95383DF6895A5BBBB49F472A48E046
+      2026-Dec-09 03:42:05.057204728 UTC LedgerConsensus:WRN Need consensus ledger AD089A0FD40060E0760F646AFF5C54E3B39712633F383B3CF95EED066533F0EB
+      2026-Dec-09 03:42:25.133588766 UTC LedgerConsensus:WRN Need consensus ledger FE4D8C3A630C8C43CE53E946E29B3B44417A37975977E17B1175964E70815C8D
+      2026-Dec-09 03:42:45.069896834 UTC LedgerConsensus:WRN Need consensus ledger 1B79767AE6CC28BE8AB694D582C7D4CF05435973CAD49AD5375283672140343A
+   -- Dilithium key before featureQuantum:
+      2026-Dec-09 03:40:32.408376658 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:40:32.503777943 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:40:32.518842803 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+            … 144 more …
+      2026-Dec-09 03:43:00.335217574 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:43:00.350528044 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 03:43:00.352948837 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9MLCD6DHtjW…, Id: 1] Validation: Dilithium key before featureQuantum
+
+## fresh n1: 12970 lines, 2026-Dec-09 03:43:14.253335567  … 2026-Dec-09 03:47:28.553782163 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+
+## fresh n2: 13077 lines, 2026-Dec-09 03:43:14.272782072  … 2026-Dec-09 03:47:28.547294635 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+
+## fresh n3: 12757 lines, 2026-Dec-09 03:43:14.294760031  … 2026-Dec-09 03:47:28.589017909 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+

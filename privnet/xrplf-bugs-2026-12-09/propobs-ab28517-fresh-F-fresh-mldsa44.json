@@ -1,0 +1,633 @@
+{
+ "what": "proposal-flow observation (propobs.py)",
+ "label": "ab28517-fresh-F-fresh-mldsa44",
+ "window_utc": [
+  "2026-12-09T02:59:02Z",
+  "2026-12-09T03:02:03Z"
+ ],
+ "secs": 181.0,
+ "nodes": {
+  "n1": {
+   "closed_ledgers": [
+    {
+     "closed_seq": 15,
+     "proposers": 0,
+     "converge_time_s": 15.006,
+     "validated_seq": 15,
+     "t": 1796785157.3
+    },
+    {
+     "closed_seq": 16,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 16,
+     "t": 1796785173.0
+    },
+    {
+     "closed_seq": 17,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 17,
+     "t": 1796785188.8
+    },
+    {
+     "closed_seq": 18,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 18,
+     "t": 1796785205.6
+    },
+    {
+     "closed_seq": 19,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 19,
+     "t": 1796785221.4
+    },
+    {
+     "closed_seq": 20,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 20,
+     "t": 1796785237.2
+    },
+    {
+     "closed_seq": 21,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 21,
+     "t": 1796785253.0
+    },
+    {
+     "closed_seq": 22,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 22,
+     "t": 1796785268.8
+    },
+    {
+     "closed_seq": 23,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 23,
+     "t": 1796785285.6
+    },
+    {
+     "closed_seq": 24,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 24,
+     "t": 1796785301.4
+    },
+    {
+     "closed_seq": 25,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 25,
+     "t": 1796785317.2
+    },
+    {
+     "closed_seq": 26,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 26,
+     "t": 1796785322.4
+    }
+   ],
+   "summary": {
+    "closed_ledgers_seen": 11,
+    "proposers": {
+     "0": 11
+    },
+    "converge_time_s": {
+     "min": 15.004,
+     "median": 15.005,
+     "max": 15.005
+    },
+    "validated_advanced": 11,
+    "seconds_per_validated_ledger": 16.5,
+    "state_end": "proposing",
+    "peers_end": 2,
+    "validation_quorum": 2
+   },
+   "traffic_in_delta": {
+    "proposals": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "proposals_untrusted": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "proposals_duplicate": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "validations": {
+     "messages_in": 22,
+     "bytes_in": 85052
+    },
+    "validations_untrusted": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "unknown": {
+     "messages_in": 46,
+     "bytes_in": 175444
+    },
+    "total": {
+     "messages_in": 194,
+     "bytes_in": 267690
+    }
+   },
+   "log": {
+    "onMessageRejected_propose": 46,
+    "onMessageRejected_any": 46,
+    "rejections_by_size": {
+     "propose: 3814 wire bytes, 3814 uncompressed, oversized message": 46
+    },
+    "proposal_malformed": 0,
+    "examples": [
+     "2026-Dec-09 02:59:02.776569088 UTC Protocol:DBG [IP Address: 127.0.0.1:15912, Public Key: p3DZUv5FQ5P3NYdnQTSBxP8pnRJHii22m3gcnvVZEucB376juRcj2rbFMNt9YM7V5dPcVvRkU39reARUsDCUMAJxKsL62kMr521WASdjoVDusSsBeZzRnhLnd3B5NQ3jgsg4f2oH8Em9bPpDrswSDQo2k3jEfNPNSvUsDJAKFShcC3dxU83f5HoMPBSQAFvCqa5H7CyUHP5bC7kAHudFx5vT9GE3TA8qa3z4X9VovTHd4YSka5Vs5gYjfcMZsLze317yLqN7MF3Dsu5oPutrpqzvbqLHTqeEkEBgVJFmZBfAgx4YUnErEh",
+     "2026-Dec-09 02:59:02.841900747 UTC Protocol:DBG [IP Address: 127.0.0.1:55974, Public Key: pfk3vT95XAHvt3YeCh3CE2NVgnjEgJNQixgbmz9FEHT7bUnM3vAhm9gQqDnbbD8fkgsmPq6Jpd9CScMWq5eX45kUGdakhN2TFBdcugLJ5ufLL4BiU4N9vjXSqp21Dz6DHtQ9WJZNEXawzW8nAfMorY8jm9zyfWujWJW1xtyJXjJZQW79ZUiVwoKGLMtV8C2zqxXnuXrDPS5C26pEUAq33qzCLc4cAvtvuS75pA3sVhSDxgSB8WhS66yt5yXkU7td6uStskYRAPPbVfXr7sHzZNAfF7i1wjD2GpoEiSejN6uDQCo1XNCLW2"
+    ]
+   }
+  },
+  "n2": {
+   "closed_ledgers": [
+    {
+     "closed_seq": 15,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 15,
+     "t": 1796785157.3
+    },
+    {
+     "closed_seq": 16,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 16,
+     "t": 1796785173.1
+    },
+    {
+     "closed_seq": 17,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 17,
+     "t": 1796785188.8
+    },
+    {
+     "closed_seq": 18,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 18,
+     "t": 1796785205.7
+    },
+    {
+     "closed_seq": 19,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 19,
+     "t": 1796785221.4
+    },
+    {
+     "closed_seq": 20,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 20,
+     "t": 1796785237.2
+    },
+    {
+     "closed_seq": 21,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 21,
+     "t": 1796785253.0
+    },
+    {
+     "closed_seq": 22,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 22,
+     "t": 1796785268.8
+    },
+    {
+     "closed_seq": 23,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 23,
+     "t": 1796785285.6
+    },
+    {
+     "closed_seq": 24,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 24,
+     "t": 1796785301.4
+    },
+    {
+     "closed_seq": 25,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 25,
+     "t": 1796785317.2
+    },
+    {
+     "closed_seq": 26,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 26,
+     "t": 1796785322.4
+    }
+   ],
+   "summary": {
+    "closed_ledgers_seen": 11,
+    "proposers": {
+     "0": 11
+    },
+    "converge_time_s": {
+     "min": 15.004,
+     "median": 15.004,
+     "max": 15.005
+    },
+    "validated_advanced": 11,
+    "seconds_per_validated_ledger": 16.5,
+    "state_end": "proposing",
+    "peers_end": 1,
+    "validation_quorum": 2
+   },
+   "traffic_in_delta": {
+    "proposals": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "proposals_untrusted": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "proposals_duplicate": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "validations": {
+     "messages_in": 22,
+     "bytes_in": 85052
+    },
+    "validations_untrusted": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "unknown": {
+     "messages_in": 23,
+     "bytes_in": 87722
+    },
+    "total": {
+     "messages_in": 108,
+     "bytes_in": 189395
+    }
+   },
+   "log": {
+    "onMessageRejected_propose": 23,
+    "onMessageRejected_any": 23,
+    "rejections_by_size": {
+     "propose: 3814 wire bytes, 3814 uncompressed, oversized message": 23
+    },
+    "proposal_malformed": 0,
+    "examples": [
+     "2026-Dec-09 02:59:02.730676874 UTC Protocol:DBG [IP Address: 127.0.0.1:42960, Public Key: p3UHSX4h3azf3jXvghfL3cntUdGRt3EsLoBuqNGZmQiLnLbbBtkbnfXm6RhhQt7EiBegwxMf9w6ctzhvohivwdkQzBRExgGAEuU3MJr253Db58Xe3TUahyCXLpqUBD45Dc84693vznXAV7ci1dTnrfSMBsVh4eQwKzRNqvJULmG2vyeeRoZ146U3QdLeH6oReaLgPs6ZRLnUXkLatV6dfY6f1LUSXQpe1F2UzYtbHDpnXt4uhVitEzk1ZX7Wpfr5UDJd6mg6CrTStpK7EdUfFzecVnfWuovqMdzJcRNS5HNHPSfDov2fBY",
+     "2026-Dec-09 02:59:14.734456811 UTC Protocol:DBG [IP Address: 127.0.0.1:42960, Public Key: p3UHSX4h3azf3jXvghfL3cntUdGRt3EsLoBuqNGZmQiLnLbbBtkbnfXm6RhhQt7EiBegwxMf9w6ctzhvohivwdkQzBRExgGAEuU3MJr253Db58Xe3TUahyCXLpqUBD45Dc84693vznXAV7ci1dTnrfSMBsVh4eQwKzRNqvJULmG2vyeeRoZ146U3QdLeH6oReaLgPs6ZRLnUXkLatV6dfY6f1LUSXQpe1F2UzYtbHDpnXt4uhVitEzk1ZX7Wpfr5UDJd6mg6CrTStpK7EdUfFzecVnfWuovqMdzJcRNS5HNHPSfDov2fBY"
+    ]
+   }
+  },
+  "n3": {
+   "closed_ledgers": [
+    {
+     "closed_seq": 15,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 15,
+     "t": 1796785157.3
+    },
+    {
+     "closed_seq": 16,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 16,
+     "t": 1796785173.1
+    },
+    {
+     "closed_seq": 17,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 17,
+     "t": 1796785188.8
+    },
+    {
+     "closed_seq": 18,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 18,
+     "t": 1796785205.7
+    },
+    {
+     "closed_seq": 19,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 19,
+     "t": 1796785221.5
+    },
+    {
+     "closed_seq": 20,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 20,
+     "t": 1796785237.2
+    },
+    {
+     "closed_seq": 21,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 21,
+     "t": 1796785253.0
+    },
+    {
+     "closed_seq": 22,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 22,
+     "t": 1796785268.8
+    },
+    {
+     "closed_seq": 23,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 23,
+     "t": 1796785285.6
+    },
+    {
+     "closed_seq": 24,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 24,
+     "t": 1796785301.4
+    },
+    {
+     "closed_seq": 25,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 25,
+     "t": 1796785317.2
+    },
+    {
+     "closed_seq": 26,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 26,
+     "t": 1796785322.5
+    }
+   ],
+   "summary": {
+    "closed_ledgers_seen": 11,
+    "proposers": {
+     "0": 11
+    },
+    "converge_time_s": {
+     "min": 15.004,
+     "median": 15.004,
+     "max": 15.005
+    },
+    "validated_advanced": 11,
+    "seconds_per_validated_ledger": 16.5,
+    "state_end": "proposing",
+    "peers_end": 1,
+    "validation_quorum": 2
+   },
+   "traffic_in_delta": {
+    "proposals": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "proposals_untrusted": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "proposals_duplicate": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "validations": {
+     "messages_in": 22,
+     "bytes_in": 85052
+    },
+    "validations_untrusted": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "unknown": {
+     "messages_in": 23,
+     "bytes_in": 87722
+    },
+    "total": {
+     "messages_in": 108,
+     "bytes_in": 189395
+    }
+   },
+   "log": {
+    "onMessageRejected_propose": 23,
+    "onMessageRejected_any": 23,
+    "rejections_by_size": {
+     "propose: 3814 wire bytes, 3814 uncompressed, oversized message": 23
+    },
+    "proposal_malformed": 0,
+    "examples": [
+     "2026-Dec-09 02:59:02.730676144 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: p3UHSX4h3azf3jXvghfL3cntUdGRt3EsLoBuqNGZmQiLnLbbBtkbnfXm6RhhQt7EiBegwxMf9w6ctzhvohivwdkQzBRExgGAEuU3MJr253Db58Xe3TUahyCXLpqUBD45Dc84693vznXAV7ci1dTnrfSMBsVh4eQwKzRNqvJULmG2vyeeRoZ146U3QdLeH6oReaLgPs6ZRLnUXkLatV6dfY6f1LUSXQpe1F2UzYtbHDpnXt4uhVitEzk1ZX7Wpfr5UDJd6mg6CrTStpK7EdUfFzecVnfWuovqMdzJcRNS5HNHPSfDov2fBY",
+     "2026-Dec-09 02:59:14.734460121 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: p3UHSX4h3azf3jXvghfL3cntUdGRt3EsLoBuqNGZmQiLnLbbBtkbnfXm6RhhQt7EiBegwxMf9w6ctzhvohivwdkQzBRExgGAEuU3MJr253Db58Xe3TUahyCXLpqUBD45Dc84693vznXAV7ci1dTnrfSMBsVh4eQwKzRNqvJULmG2vyeeRoZ146U3QdLeH6oReaLgPs6ZRLnUXkLatV6dfY6f1LUSXQpe1F2UzYtbHDpnXt4uhVitEzk1ZX7Wpfr5UDJd6mg6CrTStpK7EdUfFzecVnfWuovqMdzJcRNS5HNHPSfDov2fBY"
+    ]
+   }
+  }
+ },
+ "traffic_start": {
+  "n1": {
+   "unknown": {
+    "messages_in": 48,
+    "bytes_in": 183072
+   },
+   "total": {
+    "messages_in": 218,
+    "bytes_in": 291700
+   },
+   "validations_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "validations": {
+    "messages_in": 26,
+    "bytes_in": 100414
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals": {
+    "messages_in": 0,
+    "bytes_in": 0
+   }
+  },
+  "n2": {
+   "unknown": {
+    "messages_in": 24,
+    "bytes_in": 91536
+   },
+   "total": {
+    "messages_in": 121,
+    "bytes_in": 206039
+   },
+   "validations_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "validations": {
+    "messages_in": 26,
+    "bytes_in": 100414
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals": {
+    "messages_in": 0,
+    "bytes_in": 0
+   }
+  },
+  "n3": {
+   "unknown": {
+    "messages_in": 24,
+    "bytes_in": 91536
+   },
+   "total": {
+    "messages_in": 122,
+    "bytes_in": 206453
+   },
+   "validations_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "validations": {
+    "messages_in": 26,
+    "bytes_in": 100380
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals": {
+    "messages_in": 0,
+    "bytes_in": 0
+   }
+  }
+ },
+ "traffic_end": {
+  "n1": {
+   "unknown": {
+    "messages_in": 94,
+    "bytes_in": 358516
+   },
+   "total": {
+    "messages_in": 412,
+    "bytes_in": 559390
+   },
+   "validations_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "validations": {
+    "messages_in": 48,
+    "bytes_in": 185466
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals": {
+    "messages_in": 0,
+    "bytes_in": 0
+   }
+  },
+  "n2": {
+   "unknown": {
+    "messages_in": 47,
+    "bytes_in": 179258
+   },
+   "total": {
+    "messages_in": 229,
+    "bytes_in": 395434
+   },
+   "validations_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "validations": {
+    "messages_in": 48,
+    "bytes_in": 185466
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals": {
+    "messages_in": 0,
+    "bytes_in": 0
+   }
+  },
+  "n3": {
+   "unknown": {
+    "messages_in": 47,
+    "bytes_in": 179258
+   },
+   "total": {
+    "messages_in": 230,
+    "bytes_in": 395848
+   },
+   "validations_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "validations": {
+    "messages_in": 48,
+    "bytes_in": 185432
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals": {
+    "messages_in": 0,
+    "bytes_in": 0
+   }
+  }
+ }
+}

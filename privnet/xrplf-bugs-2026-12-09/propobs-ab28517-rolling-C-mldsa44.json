@@ -1,0 +1,623 @@
+{
+ "what": "proposal-flow observation (propobs.py)",
+ "label": "ab28517-rolling-C-mldsa44",
+ "window_utc": [
+  "2026-12-09T02:47:47Z",
+  "2026-12-09T02:50:48Z"
+ ],
+ "secs": 180.2,
+ "nodes": {
+  "n1": {
+   "closed_ledgers": [
+    {
+     "closed_seq": 90,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 90,
+     "t": 1796784481.3
+    },
+    {
+     "closed_seq": 91,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 91,
+     "t": 1796784497.8
+    },
+    {
+     "closed_seq": 92,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 92,
+     "t": 1796784513.2
+    },
+    {
+     "closed_seq": 93,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 93,
+     "t": 1796784529.7
+    },
+    {
+     "closed_seq": 94,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 94,
+     "t": 1796784545.1
+    },
+    {
+     "closed_seq": 95,
+     "proposers": 0,
+     "converge_time_s": 15.003,
+     "validated_seq": 95,
+     "t": 1796784561.6
+    },
+    {
+     "closed_seq": 96,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 96,
+     "t": 1796784578.1
+    },
+    {
+     "closed_seq": 97,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 97,
+     "t": 1796784593.5
+    },
+    {
+     "closed_seq": 98,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 98,
+     "t": 1796784610.0
+    },
+    {
+     "closed_seq": 99,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 99,
+     "t": 1796784625.4
+    },
+    {
+     "closed_seq": 100,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 100,
+     "t": 1796784641.9
+    },
+    {
+     "closed_seq": 101,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 101,
+     "t": 1796784647.1
+    }
+   ],
+   "summary": {
+    "closed_ledgers_seen": 11,
+    "proposers": {
+     "0": 11
+    },
+    "converge_time_s": {
+     "min": 15.003,
+     "median": 15.004,
+     "max": 15.004
+    },
+    "validated_advanced": 11,
+    "seconds_per_validated_ledger": 16.4,
+    "state_end": "syncing",
+    "peers_end": 2,
+    "validation_quorum": 2
+   },
+   "traffic_in_delta": {
+    "proposals": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "proposals_untrusted": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "proposals_duplicate": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "validations": {
+     "messages_in": 22,
+     "bytes_in": 85052
+    },
+    "validations_untrusted": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "unknown": {
+     "messages_in": 46,
+     "bytes_in": 175444
+    },
+    "total": {
+     "messages_in": 194,
+     "bytes_in": 307552
+    }
+   },
+   "log": {
+    "onMessageRejected_propose": 46,
+    "onMessageRejected_any": 46,
+    "rejections_by_size": {
+     "propose: 3814 wire bytes, 3814 uncompressed, oversized message": 46
+    },
+    "proposal_malformed": 0,
+    "examples": [
+     "2026-Dec-09 02:47:49.778041837 UTC Protocol:DBG [IP Address: 127.0.0.1:41236, Public Key: n9KYsUty4KtfDz1tEcqTwiVcJEJeW2GdURFrvwCyXTSEPDjNj8Zw, Id: 5] onMessageRejected: propose, 265 of 3814 wire bytes received, 3814 uncompressed, oversized message",
+     "2026-Dec-09 02:47:50.388633514 UTC Protocol:DBG [IP Address: 127.0.0.1:50198, Public Key: n9JtRQTBkmc8s6BJmuptZox5WvRFtf4WzQn75oqbgpXqwaZmWq2u, Id: 3] onMessageRejected: propose, 504 of 3814 wire bytes received, 3814 uncompressed, oversized message"
+    ]
+   }
+  },
+  "n2": {
+   "closed_ledgers": [
+    {
+     "closed_seq": 90,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 90,
+     "t": 1796784473.0
+    },
+    {
+     "closed_seq": 91,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 91,
+     "t": 1796784488.5
+    },
+    {
+     "closed_seq": 92,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 92,
+     "t": 1796784505.0
+    },
+    {
+     "closed_seq": 93,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 93,
+     "t": 1796784520.4
+    },
+    {
+     "closed_seq": 94,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 94,
+     "t": 1796784536.9
+    },
+    {
+     "closed_seq": 95,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 95,
+     "t": 1796784553.4
+    },
+    {
+     "closed_seq": 96,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 96,
+     "t": 1796784568.8
+    },
+    {
+     "closed_seq": 97,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 97,
+     "t": 1796784585.3
+    },
+    {
+     "closed_seq": 98,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 98,
+     "t": 1796784600.7
+    },
+    {
+     "closed_seq": 99,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 99,
+     "t": 1796784617.2
+    },
+    {
+     "closed_seq": 100,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 100,
+     "t": 1796784632.6
+    },
+    {
+     "closed_seq": 101,
+     "proposers": 0,
+     "converge_time_s": 15.006,
+     "validated_seq": 101,
+     "t": 1796784647.1
+    }
+   ],
+   "summary": {
+    "closed_ledgers_seen": 11,
+    "proposers": {
+     "0": 11
+    },
+    "converge_time_s": {
+     "min": 15.004,
+     "median": 15.005,
+     "max": 15.006
+    },
+    "validated_advanced": 11,
+    "seconds_per_validated_ledger": 16.4,
+    "state_end": "proposing",
+    "peers_end": 1,
+    "validation_quorum": 2
+   },
+   "traffic_in_delta": {
+    "proposals": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "proposals_untrusted": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "proposals_duplicate": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "validations": {
+     "messages_in": 11,
+     "bytes_in": 42526
+    },
+    "validations_untrusted": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "unknown": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "total": {
+     "messages_in": 104,
+     "bytes_in": 86539
+    }
+   },
+   "log": {
+    "onMessageRejected_propose": 0,
+    "onMessageRejected_any": 0,
+    "rejections_by_size": {},
+    "proposal_malformed": 0,
+    "examples": []
+   }
+  },
+  "n3": {
+   "closed_ledgers": [
+    {
+     "closed_seq": 90,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 90,
+     "t": 1796784472.0
+    },
+    {
+     "closed_seq": 91,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 91,
+     "t": 1796784488.5
+    },
+    {
+     "closed_seq": 92,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 92,
+     "t": 1796784504.0
+    },
+    {
+     "closed_seq": 93,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 93,
+     "t": 1796784520.4
+    },
+    {
+     "closed_seq": 94,
+     "proposers": 0,
+     "converge_time_s": 15.006,
+     "validated_seq": 94,
+     "t": 1796784535.9
+    },
+    {
+     "closed_seq": 95,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 95,
+     "t": 1796784552.3
+    },
+    {
+     "closed_seq": 96,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 96,
+     "t": 1796784568.8
+    },
+    {
+     "closed_seq": 97,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 97,
+     "t": 1796784584.3
+    },
+    {
+     "closed_seq": 98,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 98,
+     "t": 1796784600.7
+    },
+    {
+     "closed_seq": 99,
+     "proposers": 0,
+     "converge_time_s": 15.004,
+     "validated_seq": 99,
+     "t": 1796784616.2
+    },
+    {
+     "closed_seq": 100,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 100,
+     "t": 1796784632.7
+    },
+    {
+     "closed_seq": 101,
+     "proposers": 0,
+     "converge_time_s": 15.005,
+     "validated_seq": 101,
+     "t": 1796784647.1
+    }
+   ],
+   "summary": {
+    "closed_ledgers_seen": 11,
+    "proposers": {
+     "0": 11
+    },
+    "converge_time_s": {
+     "min": 15.004,
+     "median": 15.005,
+     "max": 15.006
+    },
+    "validated_advanced": 11,
+    "seconds_per_validated_ledger": 16.4,
+    "state_end": "proposing",
+    "peers_end": 1,
+    "validation_quorum": 2
+   },
+   "traffic_in_delta": {
+    "proposals": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "proposals_untrusted": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "proposals_duplicate": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "validations": {
+     "messages_in": 11,
+     "bytes_in": 42526
+    },
+    "validations_untrusted": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "unknown": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "total": {
+     "messages_in": 86,
+     "bytes_in": 46979
+    }
+   },
+   "log": {
+    "onMessageRejected_propose": 0,
+    "onMessageRejected_any": 0,
+    "rejections_by_size": {},
+    "proposal_malformed": 0,
+    "examples": []
+   }
+  }
+ },
+ "traffic_start": {
+  "n1": {
+   "unknown": {
+    "messages_in": 66,
+    "bytes_in": 251724
+   },
+   "total": {
+    "messages_in": 448,
+    "bytes_in": 473356
+   },
+   "validations_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "validations": {
+    "messages_in": 41,
+    "bytes_in": 125763
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals": {
+    "messages_in": 14,
+    "bytes_in": 2568
+   }
+  },
+  "n2": {
+   "unknown": {
+    "messages_in": 22,
+    "bytes_in": 83912
+   },
+   "total": {
+    "messages_in": 219,
+    "bytes_in": 197953
+   },
+   "validations_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "validations": {
+    "messages_in": 19,
+    "bytes_in": 58897
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals": {
+    "messages_in": 1,
+    "bytes_in": 183
+   }
+  },
+  "n3": {
+   "unknown": {
+    "messages_in": 2,
+    "bytes_in": 7628
+   },
+   "total": {
+    "messages_in": 101,
+    "bytes_in": 65862
+   },
+   "validations_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "validations": {
+    "messages_in": 13,
+    "bytes_in": 50258
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals": {
+    "messages_in": 0,
+    "bytes_in": 0
+   }
+  }
+ },
+ "traffic_end": {
+  "n1": {
+   "unknown": {
+    "messages_in": 112,
+    "bytes_in": 427168
+   },
+   "total": {
+    "messages_in": 642,
+    "bytes_in": 780908
+   },
+   "validations_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "validations": {
+    "messages_in": 63,
+    "bytes_in": 210815
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals": {
+    "messages_in": 14,
+    "bytes_in": 2568
+   }
+  },
+  "n2": {
+   "unknown": {
+    "messages_in": 22,
+    "bytes_in": 83912
+   },
+   "total": {
+    "messages_in": 323,
+    "bytes_in": 284492
+   },
+   "validations_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "validations": {
+    "messages_in": 30,
+    "bytes_in": 101423
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals": {
+    "messages_in": 1,
+    "bytes_in": 183
+   }
+  },
+  "n3": {
+   "unknown": {
+    "messages_in": 2,
+    "bytes_in": 7628
+   },
+   "total": {
+    "messages_in": 187,
+    "bytes_in": 112841
+   },
+   "validations_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "validations": {
+    "messages_in": 24,
+    "bytes_in": 92784
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals": {
+    "messages_in": 0,
+    "bytes_in": 0
+   }
+  }
+ }
+}

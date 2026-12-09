@@ -1,0 +1,143 @@
+== step 3 falcon-token all (8b755ae) start 2026-12-08T22:47:33-05:00
+lock holder 25231 waiting 22:47:33
+lock holder 25231 owns the lock 23:02:55
+== falcon-token 2026-12-08-2302, modes: qf qf-uov qf-quantum qf-seed
+   xrpld xrpld version 0.0.0-dev+8b755ae, sha256 e9f62ece04bfceb9…
+   pq_referee_algos sha256 135ce0691d0dfc1a…
+== validator keys and tokens (pq_referee falcon-keygen, falcon-validator-token)
+   n1: master hfaMod… signing hfaAKC…, manifest 3144 bytes, n2: master hfaqV1… signing hfacD8…, manifest 3144 bytes, n3: master hfaKA6… signing hfaFZL…, manifest 3144 bytes
+== qf: a brand-new network of three Falcon validators (validator tokens, Falcon/Falcon manifests)
+   started 04:02:59Z; sockets at start (expect only 127.0.0.1):
+   n1: proposing, 2 peers, validated 0
+   n2: proposing, 1 peers, validated 0
+   n3: proposing, 1 peers, validated 0
+   -> qf: NOT formed in 150s
+   observed falcon-token-qf for 60.7 s -> ~/pq-work/privnet/falcon-token-out/2026-12-08-2302/qf/propobs.json
+   n1: 0 closed ledgers; proposers {}; converge_time_s -; validated +0 (None s each); None, None peers
+       traffic in: proposals 15 msgs (untrusted 15), validations 8 msgs (untrusted 8), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   n2: 0 closed ledgers; proposers {}; converge_time_s -; validated +0 (None s each); None, None peers
+       traffic in: proposals 8 msgs (untrusted 8), validations 8 msgs (untrusted 8), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   n3: 0 closed ledgers; proposers {}; converge_time_s -; validated +0 (None s each); None, None peers
+       traffic in: proposals 8 msgs (untrusted 8), validations 8 msgs (untrusted 8), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   state after 218s:
+   n1: proposing, 2 peers, validated 0, quorum 2, signs as n1, last_close {'converge_time_s': 15.012, 'proposers': 0}
+       validators: trusts ['n1', 'n2', 'n3']; signing keys known for ['n1']
+       manifest RPC: n1 details (signing key as expected), n2 details, n3 details
+       amendments {'QuantumFalcon': False, 'QuantumUOV': False, 'Quantum': False}
+       log: 2 x 'Malformed manifest #i: <hex>' [('n2', 3144), ('n3', 3144)], 0 x 'a key the rules do not accept', 0 x 'fails handshake', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+       e.g. 2026-Dec-09 04:02:59.735724448 UTC Protocol:DBG [IP Address: 127.0.0.1:59400, Public Key: hfa1LPm8RNmR8YB87WynjS8tsy4JHY…
+   n2: proposing, 1 peers, validated 0, quorum 2, signs as n2, last_close {'converge_time_s': 15.012, 'proposers': 0}
+       validators: trusts ['n2', 'n1', 'n3']; signing keys known for ['n2']
+       manifest RPC: n1 details, n2 details (signing key as expected), n3 details
+       amendments {'QuantumFalcon': False, 'QuantumUOV': False, 'Quantum': False}
+       log: 1 x 'Malformed manifest #i: <hex>' [('n1', 3144)], 0 x 'a key the rules do not accept', 0 x 'fails handshake', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+       e.g. 2026-Dec-09 04:04:00.670517628 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: hfa3ooqcmiNSmNxTvoVQXm3ugJQCBL…
+   n3: proposing, 1 peers, validated 0, quorum 2, signs as n3, last_close {'converge_time_s': 15.011, 'proposers': 0}
+       validators: trusts ['n3', 'n1', 'n2']; signing keys known for ['n3']
+       manifest RPC: n1 details, n2 details, n3 details (signing key as expected)
+       amendments {'QuantumFalcon': False, 'QuantumUOV': False, 'Quantum': False}
+       log: 1 x 'Malformed manifest #i: <hex>' [('n1', 3144)], 0 x 'a key the rules do not accept', 0 x 'fails handshake', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+       e.g. 2026-Dec-09 04:02:59.735727928 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: hfa3ooqcmiNSmNxTvoVQXm3ugJQCBL…
+== qf-uov: a brand-new network of three Falcon validators (validator tokens, Falcon/Falcon manifests)
+   started 04:06:44Z; sockets at start (expect only 127.0.0.1):
+   n1: proposing, 2 peers, validated 4
+   n2: proposing, 1 peers, validated 4
+   n3: proposing, 1 peers, validated 4
+   -> qf-uov: FORMED in 39s (all three proposing, validated >= 3)
+   observed falcon-token-qf-uov for 60.7 s -> ~/pq-work/privnet/falcon-token-out/2026-12-08-2302/qf-uov/propobs.json
+   n1: 20 closed ledgers; proposers {'2': 20}; converge_time_s min 2.004 median 2.004 max 2.004; validated +20 (3.0 s each); proposing, 2 peers
+       traffic in: proposals 42 msgs (untrusted 0), validations 40 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   n2: 20 closed ledgers; proposers {'2': 20}; converge_time_s min 2.003 median 2.004 max 2.004; validated +20 (3.0 s each); proposing, 1 peers
+       traffic in: proposals 42 msgs (untrusted 0), validations 40 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   n3: 20 closed ledgers; proposers {'2': 20}; converge_time_s min 2.004 median 2.004 max 2.004; validated +20 (3.0 s each); proposing, 1 peers
+       traffic in: proposals 42 msgs (untrusted 0), validations 40 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   state after 99s:
+   n1: proposing, 2 peers, validated 24, quorum 2, signs as n1, last_close {'converge_time_s': 2.004, 'proposers': 2}
+       validators: trusts ['n1', 'n2', 'n3']; signing keys known for ['n1', 'n2', 'n3']
+       manifest RPC: n1 details (signing key as expected), n2 details (signing key as expected), n3 details (signing key as expected)
+       amendments {'QuantumFalcon': True, 'QuantumUOV': True, 'Quantum': False}
+       log: 0 x 'Malformed manifest #i: <hex>' [], 0 x 'a key the rules do not accept', 0 x 'fails handshake', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+   n2: proposing, 1 peers, validated 24, quorum 2, signs as n2, last_close {'converge_time_s': 2.004, 'proposers': 2}
+       validators: trusts ['n2', 'n1', 'n3']; signing keys known for ['n1', 'n2', 'n3']
+       manifest RPC: n1 details (signing key as expected), n2 details (signing key as expected), n3 details (signing key as expected)
+       amendments {'QuantumFalcon': True, 'QuantumUOV': True, 'Quantum': False}
+       log: 0 x 'Malformed manifest #i: <hex>' [], 0 x 'a key the rules do not accept', 0 x 'fails handshake', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+   n3: proposing, 1 peers, validated 24, quorum 2, signs as n3, last_close {'converge_time_s': 2.004, 'proposers': 2}
+       validators: trusts ['n3', 'n1', 'n2']; signing keys known for ['n1', 'n2', 'n3']
+       manifest RPC: n1 details (signing key as expected), n2 details (signing key as expected), n3 details (signing key as expected)
+       amendments {'QuantumFalcon': True, 'QuantumUOV': True, 'Quantum': False}
+       log: 0 x 'Malformed manifest #i: <hex>' [], 0 x 'a key the rules do not accept', 0 x 'fails handshake', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+== qf-quantum: a brand-new network of three Falcon validators (validator tokens, Falcon/Falcon manifests)
+   started 04:08:30Z; sockets at start (expect only 127.0.0.1):
+   n1: proposing, 2 peers, validated 4
+   n2: proposing, 1 peers, validated 4
+   n3: proposing, 1 peers, validated 4
+   -> qf-quantum: FORMED in 43s (all three proposing, validated >= 3)
+   observed falcon-token-qf-quantum for 60.7 s -> ~/pq-work/privnet/falcon-token-out/2026-12-08-2302/qf-quantum/propobs.json
+   n1: 20 closed ledgers; proposers {'2': 20}; converge_time_s min 2.003 median 2.004 max 2.004; validated +20 (3.0 s each); proposing, 2 peers
+       traffic in: proposals 40 msgs (untrusted 0), validations 40 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   n2: 20 closed ledgers; proposers {'2': 20}; converge_time_s min 2.003 median 2.004 max 2.004; validated +20 (3.0 s each); proposing, 1 peers
+       traffic in: proposals 40 msgs (untrusted 0), validations 40 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   n3: 20 closed ledgers; proposers {'2': 20}; converge_time_s min 2.003 median 2.004 max 2.004; validated +20 (3.0 s each); proposing, 1 peers
+       traffic in: proposals 40 msgs (untrusted 0), validations 40 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   state after 104s:
+   n1: proposing, 2 peers, validated 24, quorum 2, signs as n1, last_close {'converge_time_s': 2.004, 'proposers': 2}
+       validators: trusts ['n1', 'n2', 'n3']; signing keys known for ['n1', 'n2', 'n3']
+       manifest RPC: n1 details (signing key as expected), n2 details (signing key as expected), n3 details (signing key as expected)
+       amendments {'QuantumFalcon': True, 'QuantumUOV': False, 'Quantum': True}
+       log: 0 x 'Malformed manifest #i: <hex>' [], 0 x 'a key the rules do not accept', 0 x 'fails handshake', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+   n2: proposing, 1 peers, validated 24, quorum 2, signs as n2, last_close {'converge_time_s': 2.004, 'proposers': 2}
+       validators: trusts ['n2', 'n1', 'n3']; signing keys known for ['n1', 'n2', 'n3']
+       manifest RPC: n1 details (signing key as expected), n2 details (signing key as expected), n3 details (signing key as expected)
+       amendments {'QuantumFalcon': True, 'QuantumUOV': False, 'Quantum': True}
+       log: 0 x 'Malformed manifest #i: <hex>' [], 0 x 'a key the rules do not accept', 0 x 'fails handshake', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+   n3: proposing, 1 peers, validated 24, quorum 2, signs as n3, last_close {'converge_time_s': 2.004, 'proposers': 2}
+       validators: trusts ['n3', 'n1', 'n2']; signing keys known for ['n1', 'n2', 'n3']
+       manifest RPC: n1 details (signing key as expected), n2 details (signing key as expected), n3 details (signing key as expected)
+       amendments {'QuantumFalcon': True, 'QuantumUOV': False, 'Quantum': True}
+       log: 0 x 'Malformed manifest #i: <hex>' [], 0 x 'a key the rules do not accept', 0 x 'fails handshake', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+== qf-seed: a brand-new network of three Falcon validators ([validation_seed], no manifest)
+   started 04:10:20Z; sockets at start (expect only 127.0.0.1):
+   n1: proposing, 2 peers, validated 4
+   n2: proposing, 1 peers, validated 4
+   n3: proposing, 1 peers, validated 4
+   -> qf-seed: FORMED in 42s (all three proposing, validated >= 3)
+   observed falcon-token-qf-seed for 60.7 s -> ~/pq-work/privnet/falcon-token-out/2026-12-08-2302/qf-seed/propobs.json
+   n1: 19 closed ledgers; proposers {'2': 19}; converge_time_s min 2.003 median 2.004 max 2.004; validated +20 (3.0 s each); proposing, 2 peers
+       traffic in: proposals 40 msgs (untrusted 0), validations 40 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   n2: 20 closed ledgers; proposers {'2': 20}; converge_time_s min 2.003 median 2.004 max 2.004; validated +20 (3.0 s each); proposing, 1 peers
+       traffic in: proposals 42 msgs (untrusted 0), validations 40 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   n3: 20 closed ledgers; proposers {'2': 20}; converge_time_s min 2.003 median 2.004 max 2.004; validated +20 (3.0 s each); proposing, 1 peers
+       traffic in: proposals 42 msgs (untrusted 0), validations 40 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   state after 103s:
+   n1: proposing, 2 peers, validated 24, quorum 2, signs as n1, last_close {'converge_time_s': 2.004, 'proposers': 2}
+       validators: trusts ['n1', 'n2', 'n3']; signing keys known for []
+       manifest RPC: n1 details, n2 details, n3 details
+       amendments {'QuantumFalcon': True, 'QuantumUOV': False, 'Quantum': False}
+       log: 0 x 'Malformed manifest #i: <hex>' [], 0 x 'a key the rules do not accept', 0 x 'fails handshake', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+   n2: proposing, 1 peers, validated 24, quorum 2, signs as n2, last_close {'converge_time_s': 2.004, 'proposers': 2}
+       validators: trusts ['n2', 'n1', 'n3']; signing keys known for []
+       manifest RPC: n1 details, n2 details, n3 details
+       amendments {'QuantumFalcon': True, 'QuantumUOV': False, 'Quantum': False}
+       log: 0 x 'Malformed manifest #i: <hex>' [], 0 x 'a key the rules do not accept', 0 x 'fails handshake', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+   n3: proposing, 1 peers, validated 24, quorum 2, signs as n3, last_close {'converge_time_s': 2.004, 'proposers': 2}
+       validators: trusts ['n3', 'n1', 'n2']; signing keys known for []
+       manifest RPC: n1 details, n2 details, n3 details
+       amendments {'QuantumFalcon': True, 'QuantumUOV': False, 'Quantum': False}
+       log: 0 x 'Malformed manifest #i: <hex>' [], 0 x 'a key the rules do not accept', 0 x 'fails handshake', 0 x signing gate, 0 x 'Proposal: malformed', 0 ERR/FTL
+== falcon-token rc 0, out ~/pq-work/privnet/falcon-token-out/2026-12-08-2302
+all xrpld stopped
+lock holder 25231 released 23:12:14
+== step exit 0 2026-12-08T23:12:14-05:00

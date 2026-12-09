@@ -1,0 +1,177 @@
+# xrpld log excerpts: xrplf/alphanet-uov-falcon @8b755aec22, Falcon validator tokens, private network, 2026-12-09 (UTC). Counts per node, then the first and last 3 lines of each kind; a manifest's hex is shortened to its size.
+
+## qf n1: 6349 lines, 2026-Dec-09 04:02:58.498433811  … 2026-Dec-09 04:06:38.053470497 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        2 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+   -- Malformed manifest #i: <hex> (a peer's manifest that did not parse):
+      2026-Dec-09 04:02:59.735724448 UTC Protocol:DBG [IP Address: 127.0.0.1:59400, Public Key: hfa1LPm8RNmR…, Id: 3] Malformed manifest #1: <3144 bytes, hex starts 240000000171C3C0093CDC8E…>
+      2026-Dec-09 04:04:00.669849341 UTC Protocol:DBG [IP Address: 127.0.0.1:50488, Public Key: hfaeqrGBN5qS…, Id: 4] Malformed manifest #1: <3144 bytes, hex starts 240000000171C3C009967EF4…>
+
+## qf n2: 6023 lines, 2026-Dec-09 04:02:58.505761123  … 2026-Dec-09 04:06:38.052192911 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        1 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+   -- Malformed manifest #i: <hex> (a peer's manifest that did not parse):
+      2026-Dec-09 04:04:00.670517628 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: hfa3ooqcmiNS…, Id: 3] Malformed manifest #1: <3144 bytes, hex starts 240000000171C3C00942816C…>
+
+## qf n3: 6252 lines, 2026-Dec-09 04:02:58.545512079  … 2026-Dec-09 04:06:38.026918957 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        1 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+   -- Malformed manifest #i: <hex> (a peer's manifest that did not parse):
+      2026-Dec-09 04:02:59.735727928 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: hfa3ooqcmiNS…, Id: 1] Malformed manifest #1: <3144 bytes, hex starts 240000000171C3C00942816C…>
+
+## qf-uov n1: 4828 lines, 2026-Dec-09 04:06:43.067596688  … 2026-Dec-09 04:08:24.278009776 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+
+## qf-uov n2: 4952 lines, 2026-Dec-09 04:06:43.108111832  … 2026-Dec-09 04:08:24.265989139 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+
+## qf-uov n3: 4944 lines, 2026-Dec-09 04:06:43.150445750  … 2026-Dec-09 04:08:24.244059800 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+
+## qf-quantum n1: 4864 lines, 2026-Dec-09 04:08:29.340258808  … 2026-Dec-09 04:10:14.772550820 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+
+## qf-quantum n2: 5063 lines, 2026-Dec-09 04:08:29.380312518  … 2026-Dec-09 04:10:14.707920585 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+
+## qf-quantum n3: 5250 lines, 2026-Dec-09 04:08:29.420971417  … 2026-Dec-09 04:10:14.752271935 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+
+## qf-seed n1: 5123 lines, 2026-Dec-09 04:10:19.832474107  … 2026-Dec-09 04:12:04.153490695 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+
+## qf-seed n2: 4658 lines, 2026-Dec-09 04:10:19.888453612  … 2026-Dec-09 04:12:04.128787221 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+
+## qf-seed n3: 4624 lines, 2026-Dec-09 04:10:19.910630802  … 2026-Dec-09 04:12:04.134106881 
+        0 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+        0 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+

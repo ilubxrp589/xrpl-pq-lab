@@ -1,0 +1,203 @@
+{
+ "nodes": {
+  "n1": {
+   "server_state": "proposing",
+   "peers": 2,
+   "validated_seq": 0,
+   "complete_ledgers": "empty",
+   "last_close": {
+    "converge_time_s": 15.012,
+    "proposers": 0
+   },
+   "validation_quorum": 2,
+   "pubkey_validator_is": "n1",
+   "pubkey_node_chars": 1232,
+   "trusted_validator_keys": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "signing_keys_known_for": [
+    "n1"
+   ],
+   "manifest_rpc": {
+    "n1": {
+     "has_manifest": true,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": true,
+     "seq": 1,
+     "error": null
+    },
+    "n2": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    },
+    "n3": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    }
+   },
+   "amendments": {
+    "QuantumFalcon": false,
+    "QuantumUOV": false,
+    "Quantum": false
+   },
+   "log": {
+    "malformed_manifest_lines": 2,
+    "malformed_manifests": [
+     [
+      "n2",
+      3144
+     ],
+     [
+      "n3",
+      3144
+     ]
+    ],
+    "malformed_example": "2026-Dec-09 04:02:59.735724448 UTC Protocol:DBG [IP Address: 127.0.0.1:59400, Public Key: hfa1LPm8RNmR8YB87WynjS8tsy4JHY\u2026",
+    "a_key_the_rules_do_not_accept": 0,
+    "fails_handshake": 0,
+    "signing_gate_waits": 0,
+    "proposal_malformed": 0,
+    "untrusted_validation_lines": 0,
+    "err_ftl": 0
+   }
+  },
+  "n2": {
+   "server_state": "proposing",
+   "peers": 1,
+   "validated_seq": 0,
+   "complete_ledgers": "empty",
+   "last_close": {
+    "converge_time_s": 15.012,
+    "proposers": 0
+   },
+   "validation_quorum": 2,
+   "pubkey_validator_is": "n2",
+   "pubkey_node_chars": 1232,
+   "trusted_validator_keys": [
+    "n2",
+    "n1",
+    "n3"
+   ],
+   "signing_keys_known_for": [
+    "n2"
+   ],
+   "manifest_rpc": {
+    "n1": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    },
+    "n2": {
+     "has_manifest": true,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": true,
+     "seq": 1,
+     "error": null
+    },
+    "n3": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    }
+   },
+   "amendments": {
+    "QuantumFalcon": false,
+    "QuantumUOV": false,
+    "Quantum": false
+   },
+   "log": {
+    "malformed_manifest_lines": 1,
+    "malformed_manifests": [
+     [
+      "n1",
+      3144
+     ]
+    ],
+    "malformed_example": "2026-Dec-09 04:04:00.670517628 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: hfa3ooqcmiNSmNxTvoVQXm3ugJQCBL\u2026",
+    "a_key_the_rules_do_not_accept": 0,
+    "fails_handshake": 0,
+    "signing_gate_waits": 0,
+    "proposal_malformed": 0,
+    "untrusted_validation_lines": 0,
+    "err_ftl": 0
+   }
+  },
+  "n3": {
+   "server_state": "proposing",
+   "peers": 1,
+   "validated_seq": 0,
+   "complete_ledgers": "empty",
+   "last_close": {
+    "converge_time_s": 15.011,
+    "proposers": 0
+   },
+   "validation_quorum": 2,
+   "pubkey_validator_is": "n3",
+   "pubkey_node_chars": 1232,
+   "trusted_validator_keys": [
+    "n3",
+    "n1",
+    "n2"
+   ],
+   "signing_keys_known_for": [
+    "n3"
+   ],
+   "manifest_rpc": {
+    "n1": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    },
+    "n2": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    },
+    "n3": {
+     "has_manifest": true,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": true,
+     "seq": 1,
+     "error": null
+    }
+   },
+   "amendments": {
+    "QuantumFalcon": false,
+    "QuantumUOV": false,
+    "Quantum": false
+   },
+   "log": {
+    "malformed_manifest_lines": 1,
+    "malformed_manifests": [
+     [
+      "n1",
+      3144
+     ]
+    ],
+    "malformed_example": "2026-Dec-09 04:02:59.735727928 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: hfa3ooqcmiNSmNxTvoVQXm3ugJQCBL\u2026",
+    "a_key_the_rules_do_not_accept": 0,
+    "fails_handshake": 0,
+    "signing_gate_waits": 0,
+    "proposal_malformed": 0,
+    "untrusted_validation_lines": 0,
+    "err_ftl": 0
+   }
+  }
+ }
+}

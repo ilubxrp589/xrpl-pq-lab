@@ -1,0 +1,345 @@
+{
+ "what": "proposal-flow observation (propobs.py)",
+ "label": "falcon-token-qf",
+ "window_utc": [
+  "2026-12-09T04:05:36Z",
+  "2026-12-09T04:06:37Z"
+ ],
+ "secs": 60.7,
+ "nodes": {
+  "n1": {
+   "closed_ledgers": [],
+   "summary": {
+    "closed_ledgers_seen": 0,
+    "proposers": {},
+    "converge_time_s": null,
+    "validated_advanced": 0,
+    "seconds_per_validated_ledger": null,
+    "state_end": null,
+    "peers_end": null,
+    "validation_quorum": null
+   },
+   "traffic_in_delta": {
+    "proposals": {
+     "messages_in": 15,
+     "bytes_in": 24675
+    },
+    "proposals_untrusted": {
+     "messages_in": 15,
+     "bytes_in": 24675
+    },
+    "proposals_duplicate": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "validations": {
+     "messages_in": 8,
+     "bytes_in": 13304
+    },
+    "validations_untrusted": {
+     "messages_in": 8,
+     "bytes_in": 13304
+    },
+    "unknown": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "total": {
+     "messages_in": 43,
+     "bytes_in": 39323
+    }
+   },
+   "log": {
+    "onMessageRejected_propose": 0,
+    "onMessageRejected_any": 0,
+    "rejections_by_size": {},
+    "proposal_malformed": 0,
+    "examples": []
+   }
+  },
+  "n2": {
+   "closed_ledgers": [],
+   "summary": {
+    "closed_ledgers_seen": 0,
+    "proposers": {},
+    "converge_time_s": null,
+    "validated_advanced": 0,
+    "seconds_per_validated_ledger": null,
+    "state_end": null,
+    "peers_end": null,
+    "validation_quorum": null
+   },
+   "traffic_in_delta": {
+    "proposals": {
+     "messages_in": 8,
+     "bytes_in": 13160
+    },
+    "proposals_untrusted": {
+     "messages_in": 8,
+     "bytes_in": 13160
+    },
+    "proposals_duplicate": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "validations": {
+     "messages_in": 8,
+     "bytes_in": 13304
+    },
+    "validations_untrusted": {
+     "messages_in": 8,
+     "bytes_in": 13304
+    },
+    "unknown": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "total": {
+     "messages_in": 26,
+     "bytes_in": 27136
+    }
+   },
+   "log": {
+    "onMessageRejected_propose": 0,
+    "onMessageRejected_any": 0,
+    "rejections_by_size": {},
+    "proposal_malformed": 0,
+    "examples": []
+   }
+  },
+  "n3": {
+   "closed_ledgers": [],
+   "summary": {
+    "closed_ledgers_seen": 0,
+    "proposers": {},
+    "converge_time_s": null,
+    "validated_advanced": 0,
+    "seconds_per_validated_ledger": null,
+    "state_end": null,
+    "peers_end": null,
+    "validation_quorum": null
+   },
+   "traffic_in_delta": {
+    "proposals": {
+     "messages_in": 8,
+     "bytes_in": 13160
+    },
+    "proposals_untrusted": {
+     "messages_in": 8,
+     "bytes_in": 13160
+    },
+    "proposals_duplicate": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "validations": {
+     "messages_in": 8,
+     "bytes_in": 13304
+    },
+    "validations_untrusted": {
+     "messages_in": 8,
+     "bytes_in": 13304
+    },
+    "unknown": {
+     "messages_in": 0,
+     "bytes_in": 0
+    },
+    "total": {
+     "messages_in": 26,
+     "bytes_in": 27136
+    }
+   },
+   "log": {
+    "onMessageRejected_propose": 0,
+    "onMessageRejected_any": 0,
+    "rejections_by_size": {},
+    "proposal_malformed": 0,
+    "examples": []
+   }
+  }
+ },
+ "traffic_start": {
+  "n1": {
+   "unknown": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "total": {
+    "messages_in": 76,
+    "bytes_in": 71392
+   },
+   "validations_untrusted": {
+    "messages_in": 13,
+    "bytes_in": 21619
+   },
+   "validations": {
+    "messages_in": 13,
+    "bytes_in": 21619
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 25,
+    "bytes_in": 41125
+   },
+   "proposals": {
+    "messages_in": 25,
+    "bytes_in": 41125
+   }
+  },
+  "n2": {
+   "unknown": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "total": {
+    "messages_in": 40,
+    "bytes_in": 43848
+   },
+   "validations_untrusted": {
+    "messages_in": 12,
+    "bytes_in": 19956
+   },
+   "validations": {
+    "messages_in": 12,
+    "bytes_in": 19956
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 12,
+    "bytes_in": 19740
+   },
+   "proposals": {
+    "messages_in": 12,
+    "bytes_in": 19740
+   }
+  },
+  "n3": {
+   "unknown": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "total": {
+    "messages_in": 51,
+    "bytes_in": 50872
+   },
+   "validations_untrusted": {
+    "messages_in": 13,
+    "bytes_in": 21619
+   },
+   "validations": {
+    "messages_in": 13,
+    "bytes_in": 21619
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 15,
+    "bytes_in": 24675
+   },
+   "proposals": {
+    "messages_in": 15,
+    "bytes_in": 24675
+   }
+  }
+ },
+ "traffic_end": {
+  "n1": {
+   "unknown": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "total": {
+    "messages_in": 119,
+    "bytes_in": 110715
+   },
+   "validations_untrusted": {
+    "messages_in": 21,
+    "bytes_in": 34923
+   },
+   "validations": {
+    "messages_in": 21,
+    "bytes_in": 34923
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 40,
+    "bytes_in": 65800
+   },
+   "proposals": {
+    "messages_in": 40,
+    "bytes_in": 65800
+   }
+  },
+  "n2": {
+   "unknown": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "total": {
+    "messages_in": 66,
+    "bytes_in": 70984
+   },
+   "validations_untrusted": {
+    "messages_in": 20,
+    "bytes_in": 33260
+   },
+   "validations": {
+    "messages_in": 20,
+    "bytes_in": 33260
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 20,
+    "bytes_in": 32900
+   },
+   "proposals": {
+    "messages_in": 20,
+    "bytes_in": 32900
+   }
+  },
+  "n3": {
+   "unknown": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "total": {
+    "messages_in": 77,
+    "bytes_in": 78008
+   },
+   "validations_untrusted": {
+    "messages_in": 21,
+    "bytes_in": 34923
+   },
+   "validations": {
+    "messages_in": 21,
+    "bytes_in": 34923
+   },
+   "proposals_duplicate": {
+    "messages_in": 0,
+    "bytes_in": 0
+   },
+   "proposals_untrusted": {
+    "messages_in": 23,
+    "bytes_in": 37835
+   },
+   "proposals": {
+    "messages_in": 23,
+    "bytes_in": 37835
+   }
+  }
+ }
+}

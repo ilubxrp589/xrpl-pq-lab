@@ -1,0 +1,211 @@
+# xrpld log excerpts: xrplf/quantum @ab285170bf, private network, 2026-12-09 (UTC). Counts per node, then the first and last 3 lines of each kind.
+
+## rolling n1: 33743 lines, 2026-Dec-09 02:36:17.707433511  … 2026-Dec-09 02:55:05.240044284 
+      164 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        6 x Bowing out of consensus
+        1 x Need consensus ledger
+       21 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+       65 x ERR / FTL
+   -- onMessageRejected: propose (3.5.0 size check, before parsing):
+      2026-Dec-09 02:42:02.256617656 UTC Protocol:DBG [IP Address: 127.0.0.1:50198, Public Key: n9JtRQTBkmc8…, Id: 3] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:42:14.261144166 UTC Protocol:DBG [IP Address: 127.0.0.1:50198, Public Key: n9JtRQTBkmc8…, Id: 3] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:42:18.262587901 UTC Protocol:DBG [IP Address: 127.0.0.1:50198, Public Key: n9JtRQTBkmc8…, Id: 3] onMessageRejected: propose, 3689 of 3814 wire bytes received, 3814 uncompressed, oversized message
+            … 158 more …
+      2026-Dec-09 02:54:50.526588246 UTC Protocol:DBG [IP Address: 127.0.0.1:33578, Public Key: n9KYsUty4Ktf…, Id: 2] onMessageRejected: propose, 2 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:55:02.498412307 UTC Protocol:DBG [IP Address: 127.0.0.1:15912, Public Key: n9JtRQTBkmc8…, Id: 1] onMessageRejected: propose, 755 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:55:02.530461651 UTC Protocol:DBG [IP Address: 127.0.0.1:33578, Public Key: n9KYsUty4Ktf…, Id: 2] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+   -- Bowing out of consensus:
+      2026-Dec-09 02:40:45.953952332 UTC LedgerConsensus:NFO Bowing out of consensus
+      2026-Dec-09 02:40:45.954221912 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Set network adjusted time to 2026-Dec-09 02:40:45.000000000 UTC. Phase establish. checkLedger. network ledgerid 71E6AA005D2EBDCC3C394C19E7AFA31339AE67B272CFE8E370A6BBF8C1D831BD,  pr
+      2026-Dec-09 02:44:17.027240994 UTC LedgerConsensus:NFO Bowing out of consensus
+      2026-Dec-09 02:44:17.027554714 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.001s. mode: proposing. Consensus<Adaptor>::timerEntry. Set network adjusted time to 2026-Dec-09 02:44:17.000000000 UTC. Phase establish. checkLedger. network ledgerid 9E084F63E74DB2828E102860882FBC91E10C6A59608E829C803F93CB08FDAFF5,  pr
+      2026-Dec-09 02:44:57.041120088 UTC LedgerConsensus:NFO Bowing out of consensus
+      2026-Dec-09 02:44:57.041635728 UTC NetworkOPs:NFO ConsensusLogger Heartbeat Timer: duration 0.000s. mode: proposing. Consensus<Adaptor>::timerEntry. Set network adjusted time to 2026-Dec-09 02:44:57.000000000 UTC. Phase open. checkLedger. network ledgerid 92ADE9BF0FEE81652BBF98C779FDC6F801B636EA3962293B1370B11F08F54278,  previou
+   -- Need consensus ledger:
+      2026-Dec-09 02:44:57.041247048 UTC LedgerConsensus:WRN Need consensus ledger 92ADE9BF0FEE81652BBF98C779FDC6F801B636EA3962293B1370B11F08F54278
+   -- ERR / FTL:
+      2026-Dec-09 02:42:17.304271879 UTC LedgerHistory:ERR MISMATCH: seq=70 built:344E8D6532FE743D5A0D0CCB576EB9F05FC8FB50DDB29B47DC10C7C6C6839265 then:9E084F63E74DB2828E102860882FBC91E10C6A59608E829C803F93CB08FDAFF5
+      2026-Dec-09 02:42:17.304429549 UTC LedgerHistory:ERR MISMATCH cannot be analyzed: builtLedger: 344E8D6532FE743D5A0D0CCB576EB9F05FC8FB50DDB29B47DC10C7C6C6839265 -> 0 validLedger: 9E084F63E74DB2828E102860882FBC91E10C6A59608E829C803F93CB08FDAFF5 -> 0x775c78009280
+      2026-Dec-09 02:45:22.051247764 UTC NetworkOPs:ERR JUMP last closed ledger to FFE845BBBEB4642DAC0B5B260AA6BB65C04B147BC5C9F741D9EF26AD4A60E47B
+            … 59 more …
+      2026-Dec-09 02:50:42.147819567 UTC NetworkOPs:ERR JUMP last closed ledger to B00456DB22DE9552931C73E0251E65E66051FB848E66DC9E752282F626C7E64E
+      2026-Dec-09 02:50:42.147993259 UTC LedgerHistory:ERR MISMATCH: seq=101 built:D65E30B9E64C1B6850E10D0C84CA8666FB9575A65366839B14DA83D48F6F01BC then:B00456DB22DE9552931C73E0251E65E66051FB848E66DC9E752282F626C7E64E
+      2026-Dec-09 02:50:42.148201651 UTC LedgerHistory:ERR MISMATCH on close time
+
+## rolling n2: 28538 lines, 2026-Dec-09 02:36:17.726133172  … 2026-Dec-09 02:55:05.251168674 
+       54 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+       41 x STATE->syncing
+        4 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+   -- onMessageRejected: propose (3.5.0 size check, before parsing):
+      2026-Dec-09 02:40:30.948591036 UTC Protocol:DBG [IP Address: 127.0.0.1:35980, Public Key: n9KHbpVLp9Hc…, Id: 2] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:40:42.952599428 UTC Protocol:DBG [IP Address: 127.0.0.1:35980, Public Key: n9KHbpVLp9Hc…, Id: 2] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:40:45.954024972 UTC Protocol:DBG [IP Address: 127.0.0.1:35980, Public Key: n9KHbpVLp9Hc…, Id: 2] onMessageRejected: propose, 3818 of 3818 wire bytes received, 3818 uncompressed, oversized message
+            … 48 more …
+      2026-Dec-09 02:54:46.491081590 UTC Protocol:DBG [IP Address: 127.0.0.1:60540, Public Key: n9KHbpVLp9Hc…, Id: 1] onMessageRejected: propose, 343 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:54:50.493132489 UTC Protocol:DBG [IP Address: 127.0.0.1:60540, Public Key: n9KHbpVLp9Hc…, Id: 1] onMessageRejected: propose, 703 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:55:02.497938144 UTC Protocol:DBG [IP Address: 127.0.0.1:60540, Public Key: n9KHbpVLp9Hc…, Id: 1] onMessageRejected: propose, 143 of 3814 wire bytes received, 3814 uncompressed, oversized message
+   -- Dilithium key before featureQuantum:
+      2026-Dec-09 02:41:19.967229516 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 02:41:35.972411790 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 02:41:51.978930576 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 02:42:07.985008260 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+
+## rolling n3: 28127 lines, 2026-Dec-09 02:36:17.752745882  … 2026-Dec-09 02:55:05.285338459 
+       49 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        7 x Need consensus ledger
+       34 x STATE->syncing
+        7 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+   -- onMessageRejected: propose (3.5.0 size check, before parsing):
+      2026-Dec-09 02:41:16.963781349 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 2] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:41:20.965791978 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 2] onMessageRejected: propose, 2458 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:41:32.969918465 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 2] onMessageRejected: propose, 2372 of 3814 wire bytes received, 3814 uncompressed, oversized message
+            … 43 more …
+      2026-Dec-09 02:54:46.510866157 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] onMessageRejected: propose, 790 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:54:50.526096423 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] onMessageRejected: propose, 262 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:55:02.497938504 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] onMessageRejected: propose, 790 of 3814 wire bytes received, 3814 uncompressed, oversized message
+   -- Need consensus ledger:
+      2026-Dec-09 02:42:55.371345657 UTC LedgerConsensus:WRN Need consensus ledger C244947847897AF73C0D47283AF62703668F7FED718D99118C4AEF2852DD7BFE
+      2026-Dec-09 02:43:15.376756209 UTC LedgerConsensus:WRN Need consensus ledger 451D6B11AD0D82FF96694C2FCDD4D4C6740C6AE583FE0B34A4AACBFEC332960D
+      2026-Dec-09 02:43:35.382872282 UTC LedgerConsensus:WRN Need consensus ledger 8EABB989B686A266FDDB5B91D7C36979179D178FDE7B8A58A83BF419C4B644EC
+      2026-Dec-09 02:43:55.389307642 UTC LedgerConsensus:WRN Need consensus ledger 235B87596AE346AEED9C72161FFFDED95C4093CC4B758D91EC23A9456292D7F3
+      2026-Dec-09 02:44:15.452524845 UTC LedgerConsensus:WRN Need consensus ledger 9E8E69AD3394CB90129F0C323590710A18163CA891F0950C1F4EA1E5332D989F
+      2026-Dec-09 02:51:07.350318143 UTC LedgerConsensus:WRN Need consensus ledger 22208AA41280FE67A16A472CB93A89BF979EC08E56D1F23AF2C38B728B04326A
+      2026-Dec-09 02:52:05.467970232 UTC LedgerConsensus:WRN Need consensus ledger 6A0866A901892C4CD5288B57D29C2189E3D6AE4B97640A47391E8545D33546C2
+   -- Dilithium key before featureQuantum:
+      2026-Dec-09 02:42:33.286963423 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 02:42:49.292824003 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 02:43:05.300316212 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 02:43:21.346474268 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 02:43:37.312496417 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 02:43:53.318762729 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 02:44:09.323526734 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+
+## rolling n4 (the joining node, E): 4687 lines, 2026-Dec-09 02:52:05.836350185  … 2026-Dec-09 02:55:05.275728709 
+       22 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        6 x Need consensus ledger
+        1 x STATE->syncing
+       27 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+   -- onMessageRejected: propose (3.5.0 size check, before parsing):
+      2026-Dec-09 02:52:10.427531810 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:52:22.432762046 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:52:26.434681147 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] onMessageRejected: propose, 766 of 3814 wire bytes received, 3814 uncompressed, oversized message
+            … 16 more …
+      2026-Dec-09 02:54:46.491121390 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:54:50.493159959 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] onMessageRejected: propose, 45 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:55:02.497942494 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] onMessageRejected: propose, 185 of 3814 wire bytes received, 3814 uncompressed, oversized message
+   -- Need consensus ledger:
+      2026-Dec-09 02:52:45.969165573 UTC LedgerConsensus:WRN Need consensus ledger 50015380DF5C760683D3D2846C2ED5ECEAEC23AF3871507D740B7F24AE72319F
+      2026-Dec-09 02:53:05.976108511 UTC LedgerConsensus:WRN Need consensus ledger EDE9951A51B7CE2777C9712560C21566F0930AD2466B5DB298DCA8CD4A89ED71
+      2026-Dec-09 02:53:25.982436078 UTC LedgerConsensus:WRN Need consensus ledger 6575DD034BE671B76637491FBFD3318CF5122086DFF9EF12AA811874C892F503
+      2026-Dec-09 02:53:45.989994515 UTC LedgerConsensus:WRN Need consensus ledger F0CCB89C1A1E1CEA826C1C5884742615070055DF3A2CF19DD726C0A05CFA5C0A
+      2026-Dec-09 02:54:06.049449751 UTC LedgerConsensus:WRN Need consensus ledger C0DAD450D932E3B16E513C361C5B5D835907F89C0B2498465074764513F90244
+      2026-Dec-09 02:54:26.003320972 UTC LedgerConsensus:WRN Need consensus ledger 239A52AD1392AFFEFBE0950B7AC81B4DE3F2034A37F81E2FA5AE63C77942C536
+   -- Dilithium key before featureQuantum:
+      2026-Dec-09 02:52:25.435739577 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 02:52:25.461745379 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 02:52:25.491076927 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+            … 21 more …
+      2026-Dec-09 02:54:33.487088098 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 02:54:33.506513357 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+      2026-Dec-09 02:54:33.536299124 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KHbpVLp9Hc…, Id: 1] Validation: Dilithium key before featureQuantum
+
+## fresh n1: 11491 lines, 2026-Dec-09 02:55:12.517469868  … 2026-Dec-09 03:02:03.610671479 
+       94 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+       22 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+   -- onMessageRejected: propose (3.5.0 size check, before parsing):
+      2026-Dec-09 02:55:50.705796604 UTC Protocol:DBG [IP Address: 127.0.0.1:15912, Public Key: p3DZUv5FQ5P3…, Id: 1] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:55:50.733195995 UTC Protocol:DBG [IP Address: 127.0.0.1:55974, Public Key: pfk3vT95XAHv…, Id: 2] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:56:02.709725405 UTC Protocol:DBG [IP Address: 127.0.0.1:15912, Public Key: p3DZUv5FQ5P3…, Id: 1] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+            … 88 more …
+      2026-Dec-09 03:01:54.857941134 UTC Protocol:DBG [IP Address: 127.0.0.1:55974, Public Key: pfk3vT95XAHv…, Id: 2] onMessageRejected: propose, 520 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 03:01:58.860044999 UTC Protocol:DBG [IP Address: 127.0.0.1:55974, Public Key: pfk3vT95XAHv…, Id: 2] onMessageRejected: propose, 304 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 03:01:58.877843702 UTC Protocol:DBG [IP Address: 127.0.0.1:15912, Public Key: p3DZUv5FQ5P3…, Id: 1] onMessageRejected: propose, 304 of 3814 wire bytes received, 3814 uncompressed, oversized message
+
+## fresh n2: 9940 lines, 2026-Dec-09 02:55:12.535369479  … 2026-Dec-09 03:02:03.629743145 
+       47 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        1 x Need consensus ledger
+       22 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+   -- onMessageRejected: propose (3.5.0 size check, before parsing):
+      2026-Dec-09 02:55:50.656339214 UTC Protocol:DBG [IP Address: 127.0.0.1:42960, Public Key: p3UHSX4h3azf…, Id: 1] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:56:02.660594802 UTC Protocol:DBG [IP Address: 127.0.0.1:42960, Public Key: p3UHSX4h3azf…, Id: 1] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:56:06.662602644 UTC Protocol:DBG [IP Address: 127.0.0.1:42960, Public Key: p3UHSX4h3azf…, Id: 1] onMessageRejected: propose, 468 of 3814 wire bytes received, 3814 uncompressed, oversized message
+            … 41 more …
+      2026-Dec-09 03:01:42.788019385 UTC Protocol:DBG [IP Address: 127.0.0.1:42960, Public Key: p3UHSX4h3azf…, Id: 1] onMessageRejected: propose, 705 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 03:01:54.792061012 UTC Protocol:DBG [IP Address: 127.0.0.1:42960, Public Key: p3UHSX4h3azf…, Id: 1] onMessageRejected: propose, 469 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 03:01:58.794233358 UTC Protocol:DBG [IP Address: 127.0.0.1:42960, Public Key: p3UHSX4h3azf…, Id: 1] onMessageRejected: propose, 241 of 3814 wire bytes received, 3814 uncompressed, oversized message
+   -- Need consensus ledger:
+      2026-Dec-09 02:55:45.703896734 UTC LedgerConsensus:WRN Need consensus ledger 126D542973C1E67E0F24C219FD57B09CDA082C28B057F81537A8E2A567FFCC6B
+
+## fresh n3: 9885 lines, 2026-Dec-09 02:55:12.558434183  … 2026-Dec-09 03:02:03.658792997 
+       47 x onMessageRejected: propose (3.5.0 size check, before parsing)
+        0 x onMessageRejected: any other type
+        0 x Proposal: malformed
+        0 x Bowing out of consensus
+        0 x Need consensus ledger
+       23 x STATE->syncing
+        0 x Dilithium key before featureQuantum
+        0 x Malformed manifest #i: <hex> (a peer's manifest that did not parse)
+        0 x Manifest: a key the rules do not accept
+        0 x fails handshake
+        0 x Not validating: … waits for Quantum (signing gate)
+        0 x ERR / FTL
+   -- onMessageRejected: propose (3.5.0 size check, before parsing):
+      2026-Dec-09 02:55:50.696893742 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: p3UHSX4h3azf…, Id: 1] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:56:02.660591532 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: p3UHSX4h3azf…, Id: 1] onMessageRejected: propose, 3814 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 02:56:06.702871515 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: p3UHSX4h3azf…, Id: 1] onMessageRejected: propose, 502 of 3814 wire bytes received, 3814 uncompressed, oversized message
+            … 41 more …
+      2026-Dec-09 03:01:42.827867338 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: p3UHSX4h3azf…, Id: 1] onMessageRejected: propose, 1150 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 03:01:54.792048582 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: p3UHSX4h3azf…, Id: 1] onMessageRejected: propose, 402 of 3814 wire bytes received, 3814 uncompressed, oversized message
+      2026-Dec-09 03:01:58.833865067 UTC Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: p3UHSX4h3azf…, Id: 1] onMessageRejected: propose, 491 of 3814 wire bytes received, 3814 uncompressed, oversized message
+

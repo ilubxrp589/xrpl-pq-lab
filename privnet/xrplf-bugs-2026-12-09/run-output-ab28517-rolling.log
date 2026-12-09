@@ -1,0 +1,108 @@
+keys: n1s n9MBiwT6… (52 chars), n1d p9y7dHBg… (1799 chars), n2s n94Po4ED… (52 chars), n2d p3nqDuVU… (1799 chars), n3s n9LEfmG4… (52 chars), n3d p3AnGHFi… (1799 chars)
+== A. three secp256k1 validators from one genesis ledger
+   xrpld xrpld version 0.0.0-dev+ab28517
+   sockets at start (expect only 127.0.0.1):
+   n1: proposing, 2 peers, validated 5 (48s)
+   n2: proposing, 1 peers, validated 5 (1s)
+   n3: proposing, 1 peers, validated 5 (1s)
+   Quantum enabled in the validated ledger: True
+== observe A-secp256k1
+   observed ab28517-rolling-A-secp256k1 for 181.0 s -> ~/pq-work/privnet/propsize-out/ab28517-2026-12-08-2136/propobs-rolling-A-secp256k1.json
+   n1: 60 closed ledgers; proposers {'2': 60}; converge_time_s min 2 median 2.0 max 2.001; validated +60 (3.0 s each); proposing, 2 peers
+       traffic in: proposals 124 msgs (untrusted 0), validations 120 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   n2: 60 closed ledgers; proposers {'2': 60}; converge_time_s min 2 median 2.0 max 2.001; validated +60 (3.0 s each); proposing, 1 peers
+       traffic in: proposals 121 msgs (untrusted 0), validations 120 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   n3: 60 closed ledgers; proposers {'2': 60}; converge_time_s min 2 median 2.0 max 2; validated +60 (3.0 s each); proposing, 1 peers
+       traffic in: proposals 122 msgs (untrusted 0), validations 120 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+== B. rolling switch to Dilithium validator keys
+   n1: proposing, 2 peers, validated 69 (67s)
+   -> B1 (switch n1 while a secp256k1 validator is still up): ok
+   n2: proposing, 1 peers, validated 70 (59s)
+   -> B2 (switch n2 while a secp256k1 validator is still up): ok
+   n3: TIMEOUT at connected, 1 peers, validated 0
+     n3 log: 7 x 'Dilithium key before featureQuantum', 0 x 'Proposal: malformed', 0 x 'Unsupported public key type'
+   -> B3 (switch n3 last, no [features]): stuck
+   n3: proposing, 1 peers, validated 80 (34s)
+   -> B3f (switch n3 last, with [features] Quantum): ok
+== C. record 10 validated ledgers of the all-Dilithium network
+  [start] n1:syncing/peers 2/val 80  n2:proposing/peers 1/val 80  n3:proposing/peers 1/val 80
+...................
+  [end] n1:syncing/peers 2/val 90  n2:proposing/peers 1/val 90  n3:proposing/peers 1/val 90
+  ok    n1: network_id 24199
+  FAIL  n1: server_state syncing (a validator taking part in consensus)
+  ok    n1: 2 peer(s), all local
+  ok    n1: Quantum enabled
+  ok    n1: its validator key is a 1799-char Dilithium node key (n1d)
+  ok    n1: trusts all 6 listed keys
+  info  n1: peer identity (pubkey_node) 52 chars 'n…' (kept from the node's first start; the validator key is separate)
+  ok    n2: network_id 24199
+  ok    n2: server_state proposing (a validator taking part in consensus)
+  ok    n2: 1 peer(s), all local
+  ok    n2: Quantum enabled
+  ok    n2: its validator key is a 1799-char Dilithium node key (n2d)
+  ok    n2: trusts all 6 listed keys
+  info  n2: peer identity (pubkey_node) 52 chars 'n…' (kept from the node's first start; the validator key is separate)
+  ok    n3: network_id 24199
+  ok    n3: server_state proposing (a validator taking part in consensus)
+  ok    n3: 1 peer(s), all local
+  ok    n3: Quantum enabled
+  ok    n3: its validator key is a 1799-char Dilithium node key (n3d)
+  ok    n3: trusts all 6 listed keys
+  info  n3: peer identity (pubkey_node) 52 chars 'n…' (kept from the node's first start; the validator key is separate)
+  ok    10 ledgers validated while recording (19 ledgerClosed events)
+  FAIL  0 of 10 validated ledgers carry a validation from each of n1d, n2d, n3d
+  ok    all 20 validations are from n1d, n2d, n3d
+  ok    every validation signature is exactly 2420 bytes
+  ok    every validation carries our network_id
+  ok    for each ledger, all validations name the same ledger hash
+FAIL: 20 validations over 10 ledgers, 0 manifests → ~/pq-work/privnet/privnet-capture-2026-12-08-2136.json
+== observe C-mldsa44
+   observed ab28517-rolling-C-mldsa44 for 180.2 s -> ~/pq-work/privnet/propsize-out/ab28517-2026-12-08-2136/propobs-rolling-C-mldsa44.json
+   n1: 11 closed ledgers; proposers {'0': 11}; converge_time_s min 15.003 median 15.004 max 15.004; validated +11 (16.4 s each); syncing, 2 peers
+       traffic in: proposals 0 msgs (untrusted 0), validations 22 msgs (untrusted 0), unknown 46 msgs / 175444 bytes
+       log: 46 x 'onMessageRejected: propose, … oversized message' (46 rejections in all), 0 x 'Proposal: malformed'
+         46 x propose: 3814 wire bytes, 3814 uncompressed, oversized message
+   n2: 11 closed ledgers; proposers {'0': 11}; converge_time_s min 15.004 median 15.005 max 15.006; validated +11 (16.4 s each); proposing, 1 peers
+       traffic in: proposals 0 msgs (untrusted 0), validations 11 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   n3: 11 closed ledgers; proposers {'0': 11}; converge_time_s min 15.004 median 15.005 max 15.006; validated +11 (16.4 s each); proposing, 1 peers
+       traffic in: proposals 0 msgs (untrusted 0), validations 11 msgs (untrusted 0), unknown 0 msgs / 0 bytes
+       log: 0 x 'onMessageRejected: propose, … oversized message' (0 rejections in all), 0 x 'Proposal: malformed'
+   sockets at the end of C:
+== D. full restart of the all-Dilithium network: all three stop, then start together
+   n1: proposing, 2 peers, validated 104 (50s)
+   -> D1 (full restart, n1 with --load, no [features]): ok
+   n2: proposing, 1 peers, validated 104 (1s)
+   -> D2 (full restart, n2 with --load, no [features]): ok
+   n3: proposing, 1 peers, validated 104 (1s)
+   -> D3 (full restart, n3 with --load, no [features]): ok
+   n1: proposing, 2 peers, validated 104 (20s)
+   -> D1f (full restart, n1 with --load, with [features] Quantum): ok
+   n2: proposing, 1 peers, validated 104 (1s)
+   -> D2f (full restart, n2 with --load, with [features] Quantum): ok
+   n3: proposing, 1 peers, validated 104 (1s)
+   -> D3f (full restart, n3 with --load, with [features] Quantum): ok
+== E. a brand-new tracking node (n4, empty database, no validator key) joins
+   n4: TIMEOUT at connected, 1 peers, validated 0
+     n4 log: 27 x 'Dilithium key before featureQuantum', 0 x 'Proposal: malformed', 0 x 'Unsupported public key type'
+   -> E (brand-new tracking node n4, no [features]): stuck
+   n4: full, 1 peers, validated 115 (24s)
+   -> Ef (brand-new tracking node n4, with [features] Quantum): ok
+== Results
+B1=ok | switch n1 while a secp256k1 validator is still up
+B2=ok | switch n2 while a secp256k1 validator is still up
+B3f=ok | switch n3 last, with [features] Quantum
+B3=stuck | switch n3 last, no [features]
+D1f=ok | full restart, n1 with --load, with [features] Quantum
+D1=ok | full restart, n1 with --load, no [features]
+D2f=ok | full restart, n2 with --load, with [features] Quantum
+D2=ok | full restart, n2 with --load, no [features]
+D3f=ok | full restart, n3 with --load, with [features] Quantum
+D3=ok | full restart, n3 with --load, no [features]
+Ef=ok | brand-new tracking node n4, with [features] Quantum
+E=stuck | brand-new tracking node n4, no [features]
+all xrpld stopped
+rolling exit=1

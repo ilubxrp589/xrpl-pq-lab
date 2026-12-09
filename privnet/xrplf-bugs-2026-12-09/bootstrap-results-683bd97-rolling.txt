@@ -1,0 +1,12 @@
+B1=ok | switch n1 while a secp256k1 validator is still up
+B2=ok | switch n2 while a secp256k1 validator is still up
+B3f=ok | switch n3 last, with [features] Quantum
+B3=stuck | switch n3 last, no [features]
+D1f=ok | full restart, n1 with --load, with [features] Quantum
+D1=ok | full restart, n1 with --load, no [features]
+D2f=ok | full restart, n2 with --load, with [features] Quantum
+D2=ok | full restart, n2 with --load, no [features]
+D3f=ok | full restart, n3 with --load, with [features] Quantum
+D3=ok | full restart, n3 with --load, no [features]
+Ef=ok | brand-new tracking node n4, with [features] Quantum
+E=stuck | brand-new tracking node n4, no [features]

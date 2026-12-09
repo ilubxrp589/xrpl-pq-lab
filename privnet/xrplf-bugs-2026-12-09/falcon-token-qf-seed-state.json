@@ -1,0 +1,178 @@
+{
+ "nodes": {
+  "n1": {
+   "server_state": "proposing",
+   "peers": 2,
+   "validated_seq": 24,
+   "complete_ledgers": "5-24",
+   "last_close": {
+    "converge_time_s": 2.004,
+    "proposers": 2
+   },
+   "validation_quorum": 2,
+   "pubkey_validator_is": "n1",
+   "pubkey_node_chars": 1232,
+   "trusted_validator_keys": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "signing_keys_known_for": [],
+   "manifest_rpc": {
+    "n1": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    },
+    "n2": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    },
+    "n3": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    }
+   },
+   "amendments": {
+    "QuantumFalcon": true,
+    "QuantumUOV": false,
+    "Quantum": false
+   },
+   "log": {
+    "malformed_manifest_lines": 0,
+    "malformed_manifests": [],
+    "malformed_example": null,
+    "a_key_the_rules_do_not_accept": 0,
+    "fails_handshake": 0,
+    "signing_gate_waits": 0,
+    "proposal_malformed": 0,
+    "untrusted_validation_lines": 0,
+    "err_ftl": 0
+   }
+  },
+  "n2": {
+   "server_state": "proposing",
+   "peers": 1,
+   "validated_seq": 24,
+   "complete_ledgers": "5-24",
+   "last_close": {
+    "converge_time_s": 2.004,
+    "proposers": 2
+   },
+   "validation_quorum": 2,
+   "pubkey_validator_is": "n2",
+   "pubkey_node_chars": 1232,
+   "trusted_validator_keys": [
+    "n2",
+    "n1",
+    "n3"
+   ],
+   "signing_keys_known_for": [],
+   "manifest_rpc": {
+    "n1": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    },
+    "n2": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    },
+    "n3": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    }
+   },
+   "amendments": {
+    "QuantumFalcon": true,
+    "QuantumUOV": false,
+    "Quantum": false
+   },
+   "log": {
+    "malformed_manifest_lines": 0,
+    "malformed_manifests": [],
+    "malformed_example": null,
+    "a_key_the_rules_do_not_accept": 0,
+    "fails_handshake": 0,
+    "signing_gate_waits": 0,
+    "proposal_malformed": 0,
+    "untrusted_validation_lines": 0,
+    "err_ftl": 0
+   }
+  },
+  "n3": {
+   "server_state": "proposing",
+   "peers": 1,
+   "validated_seq": 24,
+   "complete_ledgers": "5-24",
+   "last_close": {
+    "converge_time_s": 2.004,
+    "proposers": 2
+   },
+   "validation_quorum": 2,
+   "pubkey_validator_is": "n3",
+   "pubkey_node_chars": 1232,
+   "trusted_validator_keys": [
+    "n3",
+    "n1",
+    "n2"
+   ],
+   "signing_keys_known_for": [],
+   "manifest_rpc": {
+    "n1": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    },
+    "n2": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    },
+    "n3": {
+     "has_manifest": false,
+     "details": true,
+     "ephemeral_key_is_expected_signing_key": false,
+     "seq": null,
+     "error": null
+    }
+   },
+   "amendments": {
+    "QuantumFalcon": true,
+    "QuantumUOV": false,
+    "Quantum": false
+   },
+   "log": {
+    "malformed_manifest_lines": 0,
+    "malformed_manifests": [],
+    "malformed_example": null,
+    "a_key_the_rules_do_not_accept": 0,
+    "fails_handshake": 0,
+    "signing_gate_waits": 0,
+    "proposal_malformed": 0,
+    "untrusted_validation_lines": 0,
+    "err_ftl": 0
+   }
+  }
+ }
+}

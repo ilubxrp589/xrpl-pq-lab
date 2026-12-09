@@ -97,6 +97,11 @@ Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
   - The rows added, all in agreement: multi-signatures with signers of each of the five key types, `Batch`es with batch signers of every type, a forgery of each, Batch's rules, and the classic refusals (a used sequence, an unfunded account, the `NetworkID` rule, an oversized memo, a bad flag, a fee above the balance, the owner-reserve fee).
   - Full log: [`privnet/mempool-drill-2026-12-09.md`](privnet/mempool-drill-2026-12-09.md). All 118 rows are in [`tx-log/`](tx-log/), each with its screenshot.
 
+**Two potential bugs in XRPLF's post-quantum code, checked live (9 December).** Two places where the code read as if it would refuse honest post-quantum validators were each tested on a private network of our own, against a control. Both reproduced:
+  - on `xrplf/quantum` @ab285170bf (rippled 3.5.0 merged in), every ML-DSA-44 proposal (3,814 bytes) appears to be dropped by 3.5.0's 1 KiB proposal bound: 0 proposers and 15-second rounds on every node, against 2 proposers and 2-second rounds at the previous head;
+  - on `xrplf/alphanet-uov-falcon` @8b755aec22, a network with `QuantumFalcon` alone appears to refuse its validators' Falcon manifests from peers (3,144 bytes against a 358-byte bound): validators on tokens are never trusted and no ledger validates, while the same network with `QuantumUOV` or `Quantum` also on, or without manifests, forms in about 40 seconds.
+  - Each has a public page with the reproduction and a possible fix direction, worded as a question, in [`findings/`](findings/README.md). Full log: [`privnet/xrplf-bugs-2026-12-09.md`](privnet/xrplf-bugs-2026-12-09.md). The referee's standalone checks at ab285170bf: [`referee/catchup-2026-12-09.md`](referee/catchup-2026-12-09.md).
+
 ## What's here
 
 - [`research/rippled-dilithium-spec.md`](research/rippled-dilithium-spec.md): exactly what XRPLF's code does with ML-DSA-44, byte for byte, with `file:line` citations at pinned commits. It covers which FIPS 204 variant, the key and signature encodings, seed → key derivation, what gets signed on each surface, and where the XLS draft text and the code differ.
@@ -106,6 +111,7 @@ Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
 - [`referee/`](referee/): the referee harness (`run.sh`, `referee.py` with its ML-DSA-44, UOV and Falcon suites and their xrpl.js cross-checks, `xrpld.cfg`, `xrpld-alphanet.cfg`), the xrpl.js driver (`xrpljs_tool.cjs`, ML-DSA-44, UOV and Falcon-512), the AlphaNet scripts (`alphanet_proof.py`, `alphanet_drill.py`) and the full request/response transcripts of every run. Throwaway test secrets are redacted; everything needed to check the signatures is kept.
 - [`tx-log/`](tx-log/): every transaction the lab has submitted (referee runs, AlphaNet, the private-network drill), one row per submission, refused ones included, with its hash, signer, key types, results and source record, as CSV and JSON, and a picture of each (and of each AlphaNet transaction's page on the public explorer). `build_log.py` rebuilds it from the records.
 - [`alphanet/`](alphanet/): our engine listening to the public AlphaNet (`listen.sh`, `compare_ledgers.py`, the run's summary and log).
+- [`findings/`](findings/README.md): potential bugs in XRPLF's post-quantum branches that we confirmed live, each with its reproduction, worded as a question.
 - [`privnet/`](privnet/): the private post-quantum network: `run.sh` (rolling switch, restart, join, and brand-new-network modes, localhost only), `capture.cjs`, every run's log, the recorded validations and proposals, and the [full log](privnet/README.md).
 - [`sdk-test-build/PLAN.md`](sdk-test-build/PLAN.md): the byte rules, the libraries (RustCrypto `ml-dsa` 0.1.2, cross-checked against `fips204` 0.5.0) and the four proofs.
 
