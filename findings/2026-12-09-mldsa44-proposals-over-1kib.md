@@ -22,6 +22,8 @@ Three validators, each measured for 180 s (`server_info` every second, the overl
 | `ab285170bf` | three validators switched from secp256k1 to ML-DSA-44 | **0, on 11 of 11 ledgers, every node** | **15.003–15.006** | **16.4** | 46 / 0 / 0 |
 | `ab285170bf` | three brand-new ML-DSA-44 validators | **0, on 11 of 11 ledgers, every node** | **15.004–15.005** | **16.5** | 46 / 23 / 23 |
 
+The drop counts differ by node because of our layout: n2 and n3 were connected only through n1, so n1 receives both peers' proposals and each of the others only n1's. In the switched network n1 had stopped proposing (below), so n2 and n3 had nothing to drop in that window.
+
 At `ab285170bf` the overlay's `proposals` counter did not move on any node in the ML-DSA-44 windows, and its `unknown` counter grew by exactly the dropped messages (46 messages, 175,444 bytes = 46 × 3,814). Each drop is logged at debug level, for example:
 
 ```text
