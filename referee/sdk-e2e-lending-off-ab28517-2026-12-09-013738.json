@@ -1,0 +1,1384 @@
+{
+ "amendments_on": [
+  "BatchV1_1",
+  "LendingProtocol",
+  "MPTokensV1",
+  "OnChainManifests",
+  "Quantum",
+  "SingleAssetVault",
+  "Sponsor",
+  "WitnessSeparation",
+  "fixBatchV1_2",
+  "fixCleanup3_1_3",
+  "fixCleanup3_4_0",
+  "fixRemoveNFTokenAutoTrustLine"
+ ],
+ "base_fee": 10,
+ "build_version": "0.0.0-dev+ab28517",
+ "checks": [
+  {
+   "check": "LoanSet with a multi-signed CounterpartySignature",
+   "result": {
+    "broker": "2F0619AAE7D47201C7B6ECC2FC93A12FBBAD1CEC550630B3C60FF35A41B0C666",
+    "fee": "30",
+    "fixCleanup3_5_0": false,
+    "old_form": "tesSUCCESS",
+    "old_form_ledger": 23,
+    "rules": "Current",
+    "sdk_form": "tesSUCCESS",
+    "sdk_form_ledger": 20,
+    "vault": "092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D"
+   },
+   "test": "loan_counterparty"
+  },
+  {
+   "check": "weak Ed25519 signing keys",
+   "result": {
+    "fixCleanup3_5_0": false,
+    "outcomes": [
+     {
+      "account": "r3rAk2rbTQ3inkutmWZcugaFs52BHGVSE8",
+      "case": "identity",
+      "key": "ED0100000000000000000000000000000000000000000000000000000000000000",
+      "sdk_signs": "its public key is a weak Ed25519 key (a point of small order, or a y that is not reduced): anyone can make a signature that verifies against it, and rippled 3.5.0 refuses it once fixCleanup3_5_0 is enabled",
+      "sdk_verifies": false,
+      "xrpld": "tesSUCCESS"
+     },
+     {
+      "account": "rHCBtBQBwgBFVRmGt2Zf42vnXgUA7nu9xG",
+      "case": "unreduced",
+      "key": "EDEEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F",
+      "sdk_signs": "its public key is a weak Ed25519 key (a point of small order, or a y that is not reduced): anyone can make a signature that verifies against it, and rippled 3.5.0 refuses it once fixCleanup3_5_0 is enabled",
+      "sdk_verifies": false,
+      "xrpld": "tesSUCCESS"
+     },
+     {
+      "case": "multisigned",
+      "member": "r3rAk2rbTQ3inkutmWZcugaFs52BHGVSE8",
+      "sdk_signs": "its public key is a weak Ed25519 key (a point of small order, or a y that is not reduced): anyone can make a signature that verifies against it, and rippled 3.5.0 refuses it once fixCleanup3_5_0 is enabled",
+      "sdk_verifies": false,
+      "xrpld": "tesSUCCESS"
+     }
+    ]
+   },
+   "test": "weak_ed25519"
+  }
+ ],
+ "label": "the control: the SDK's end-to-end weak-Ed25519 and LoanSet tests (pq_xrpld.rs) against the same xrpld (xrplf/quantum ab285170bf) without fixCleanup3_5_0",
+ "ledger_entries": [],
+ "network_id": 0,
+ "numbering": "Quantum",
+ "server": "http://127.0.0.1:15905",
+ "started_unix_time": 1796798277,
+ "tests": {
+  "loan_counterparty": {
+   "finished": true
+  },
+  "weak_ed25519": {
+   "finished": true
+  }
+ },
+ "transactions": [
+  {
+   "blob": "1200002400000001201B0000001861400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD020744630440220538BE2C5AA470B905EE4FC0BAB5BA035A7B985C24F2F072D588F7AB337379AF3022043F0D6927A22B307154750D1850522966F3C33F9FC499F4DEB1E4C63214C6AE58114B5F762798A53D543A014CAF8B297CFF8F2F937E88314AD083587D62E3E4D3C5A6D2F146C75286F35D27D",
+   "close_time_iso": "2026-12-09T06:37:42Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "D6B84526FA646658CE8A094D86B9215E30E4CB727D1D6AF3BCD4419B47AF161D",
+   "id": "loan_counterparty-1",
+   "intent": "genesis funds the owner of the vault and the loan broker (secp256k1) (rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn)",
+   "ledger_index": 4,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999998999999990",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 2
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "100000000000000000",
+        "Sequence": 1
+       }
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "AB7726F30616F98CE0E70F6B2AD1A2EEB13C8ECAA3D225B63EEA78A789D9617F",
+       "NewFields": {
+        "Account": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "Balance": "1000000000",
+        "Sequence": 4
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "loan_counterparty",
+   "tx_type": "Payment",
+   "unix_time": 1796798261,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000002201B0000001A61400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD0207446304402206F04F0FE1784D012FA778F3B7D6F35AD1D3947532ABFA0B320EBF9645A2895580220767DE86D189D1178644EA525531385C1AD456CEA902D68F5EF4321FCD3675B308114B5F762798A53D543A014CAF8B297CFF8F2F937E8831487E458CA1A7B9CA2E6F5C751F8FBECFC7CA0CDA4",
+   "close_time_iso": "2026-12-09T06:37:44Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "A1F6A7F63B0FCF5CA5BB928E33B0C2C9E99EE4C87098C35573F9318CF863EFB8",
+   "id": "loan_counterparty-2",
+   "intent": "genesis funds the borrower (Ed25519) (rDPXm54SPj6hL5meUeDkTJo4AAVFCymePU)",
+   "ledger_index": 6,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999997999999980",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 3
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999998999999990",
+        "Sequence": 2
+       },
+       "PreviousTxnID": "D6B84526FA646658CE8A094D86B9215E30E4CB727D1D6AF3BCD4419B47AF161D",
+       "PreviousTxnLgrSeq": 4
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "D9F1FA2D97384087EE91A6E16B68B6FC63DC6EF558F54AEAB9645A72460A9CE1",
+       "NewFields": {
+        "Account": "rDPXm54SPj6hL5meUeDkTJo4AAVFCymePU",
+        "Balance": "1000000000",
+        "Sequence": 6
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "loan_counterparty",
+   "tx_type": "Payment",
+   "unix_time": 1796798263,
+   "validated": true
+  },
+  {
+   "blob": "12000C2400000004201B0000001D20230000000268400000000000000A732103EC4E5BF284008EA005E6FBA955B0EC24CE0A63AF2694E0AD993CF8A692C94E16744630440220796D8CE6E7E60005788FD4716D3CE90EA06C9E40D7B757ADFBEC4A508F1B8C6602206D385752B17224A24523768A10BAF84457AAE0517D701215051A54082F83D9A38114AD083587D62E3E4D3C5A6D2F146C75286F35D27DF4EB1300018114A31C3593F0CD8DCB6425326536EAF9503877DCE4E1EB130001811443256CA7040C5B370D91DF34EDC127F46E9810C3E1F1",
+   "close_time_iso": "2026-12-09T06:37:50Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "157B5008FD1CDB8322F7FC9C70070480A0EF0032B84380715F6C07D2999EFEC6",
+   "id": "loan_counterparty-3",
+   "intent": "SignerListSet for the broker's owner: a secp256k1 and an ML-DSA-44 member, quorum 2",
+   "ledger_index": 9,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "82D630EA2A9509B9EF0388173B639CA305986D260847944607EDBA31DC90412B",
+       "NewFields": {
+        "Owner": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "RootIndex": "82D630EA2A9509B9EF0388173B639CA305986D260847944607EDBA31DC90412B"
+       }
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "Balance": "999999990",
+        "Flags": 0,
+        "OwnerCount": 1,
+        "Sequence": 5
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "AB7726F30616F98CE0E70F6B2AD1A2EEB13C8ECAA3D225B63EEA78A789D9617F",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "OwnerCount": 0,
+        "Sequence": 4
+       },
+       "PreviousTxnID": "D6B84526FA646658CE8A094D86B9215E30E4CB727D1D6AF3BCD4419B47AF161D",
+       "PreviousTxnLgrSeq": 4
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "SignerList",
+       "LedgerIndex": "E22E0B0B2D1A2CEB541E836414FD513F966B87A2993BFF98E3FF5319E31FCFF1",
+       "NewFields": {
+        "Flags": 65536,
+        "SignerEntries": [
+         {
+          "SignerEntry": {
+           "Account": "rf3sf9Yhu2vM5pUyu9rEew86aArpa5XDt6",
+           "SignerWeight": 1
+          }
+         },
+         {
+          "SignerEntry": {
+           "Account": "rE1SAH76KnxzfRyF4v4h7QV9q7fy2d7RKh",
+           "SignerWeight": 1
+          }
+         }
+        ],
+        "SignerQuorum": 2
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "signer-list",
+   "submitted_as": "submit (tx_blob)",
+   "test": "loan_counterparty",
+   "tx_type": "SignerListSet",
+   "unix_time": 1796798265,
+   "validated": true
+  },
+  {
+   "blob": "1200412400000005201B0000002068400000000000000A732103EC4E5BF284008EA005E6FBA955B0EC24CE0A63AF2694E0AD993CF8A692C94E1674473045022100C7E70DAA7AAA93E185D3528B31AFD2554C527E8EF498C4C7A38BD57474776DD4022036155FFDFDDCB8A2CF9E8B6185833B9B945B2B3164704573251E7BC9091B9B9E8114AD083587D62E3E4D3C5A6D2F146C75286F35D27D03180000000000000000000000000000000000000000",
+   "close_time_iso": "2026-12-09T06:37:53Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "CB8CD0E77096F5E56A342939CFC7F85A1998DDA48359B23C54B94F153B120973",
+   "id": "loan_counterparty-4",
+   "intent": "VaultCreate: an XRP vault (open ended) for the loan broker",
+   "ledger_index": 12,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "Vault",
+       "LedgerIndex": "092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D",
+       "NewFields": {
+        "Account": "rJhfd4XFGX1iyF9AnzgLFJtYfneUjaqQX",
+        "Owner": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "Sequence": 5,
+        "ShareMPTID": "000000010339ABC6E944E405F48A91DB98A8EE969FCC63F3",
+        "WithdrawalPolicy": 1
+       }
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "21FBF55E53AD15E79DA40C8754C2A01C4CC4766D8171776B8A3DF616E9BF36AF",
+       "NewFields": {
+        "Owner": "rJhfd4XFGX1iyF9AnzgLFJtYfneUjaqQX",
+        "RootIndex": "21FBF55E53AD15E79DA40C8754C2A01C4CC4766D8171776B8A3DF616E9BF36AF"
+       }
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "MPTokenIssuance",
+       "LedgerIndex": "3C5C5F71FAC129254AC474DF2CA9D22D26F5EB39353C85E59F7B425B937145B2",
+       "NewFields": {
+        "Flags": 56,
+        "Issuer": "rJhfd4XFGX1iyF9AnzgLFJtYfneUjaqQX",
+        "Sequence": 1
+       }
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Flags": 0,
+        "Owner": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "RootIndex": "82D630EA2A9509B9EF0388173B639CA305986D260847944607EDBA31DC90412B"
+       },
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "82D630EA2A9509B9EF0388173B639CA305986D260847944607EDBA31DC90412B"
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "Balance": "999999980",
+        "Flags": 0,
+        "OwnerCount": 4,
+        "Sequence": 6
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "AB7726F30616F98CE0E70F6B2AD1A2EEB13C8ECAA3D225B63EEA78A789D9617F",
+       "PreviousFields": {
+        "Balance": "999999990",
+        "OwnerCount": 1,
+        "Sequence": 5
+       },
+       "PreviousTxnID": "157B5008FD1CDB8322F7FC9C70070480A0EF0032B84380715F6C07D2999EFEC6",
+       "PreviousTxnLgrSeq": 9
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "E3C76D06AD3B450FB1466C9546DBFA6CA48027C15962B7615584ABEA40C366C9",
+       "NewFields": {
+        "Account": "rJhfd4XFGX1iyF9AnzgLFJtYfneUjaqQX",
+        "Flags": 26214400,
+        "OwnerCount": 1,
+        "VaultID": "092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D"
+       }
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "MPToken",
+       "LedgerIndex": "FA02540EC3C556B3DCAE81A07516B85868B13227A7EAB006C0FF05CF23CFEF0D",
+       "NewFields": {
+        "Account": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "MPTokenIssuanceID": "000000010339ABC6E944E405F48A91DB98A8EE969FCC63F3"
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "vault",
+   "submitted_as": "submit (tx_blob)",
+   "test": "loan_counterparty",
+   "tx_type": "VaultCreate",
+   "unix_time": 1796798267,
+   "validated": true
+  },
+  {
+   "blob": "1200442400000006201B000000235023092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D614000000002FAF08068400000000000000A732103EC4E5BF284008EA005E6FBA955B0EC24CE0A63AF2694E0AD993CF8A692C94E1674473045022100FEC636CBDFE2A7E51EB6E7097E6AC47BAA2D0F8682910D6BFA50FEA07F145F0202204BBAFED79AF212631B8A808DC5ADC9C3ED4866D648931144114B3F29B05CF3B68114AD083587D62E3E4D3C5A6D2F146C75286F35D27D",
+   "close_time_iso": "2026-12-09T06:37:56Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "875855BDD36DAD49C7C23330FECDC1CE2D02AE5B659856298BC5A7F2DAFBFCB7",
+   "id": "loan_counterparty-5",
+   "intent": "VaultDeposit: 50 XRP into the vault",
+   "ledger_index": 15,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rJhfd4XFGX1iyF9AnzgLFJtYfneUjaqQX",
+        "Asset": {
+         "currency": "XRP"
+        },
+        "AssetsAvailable": "50000000",
+        "AssetsTotal": "50000000",
+        "Flags": 0,
+        "Owner": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "OwnerNode": "0",
+        "Sequence": 5,
+        "ShareMPTID": "000000010339ABC6E944E405F48A91DB98A8EE969FCC63F3",
+        "WithdrawalPolicy": 1
+       },
+       "LedgerEntryType": "Vault",
+       "LedgerIndex": "092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D",
+       "PreviousFields": {},
+       "PreviousTxnID": "CB8CD0E77096F5E56A342939CFC7F85A1998DDA48359B23C54B94F153B120973",
+       "PreviousTxnLgrSeq": 12
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Flags": 56,
+        "Issuer": "rJhfd4XFGX1iyF9AnzgLFJtYfneUjaqQX",
+        "OutstandingAmount": "50000000",
+        "OwnerNode": "0",
+        "Sequence": 1
+       },
+       "LedgerEntryType": "MPTokenIssuance",
+       "LedgerIndex": "3C5C5F71FAC129254AC474DF2CA9D22D26F5EB39353C85E59F7B425B937145B2",
+       "PreviousFields": {
+        "OutstandingAmount": "0"
+       },
+       "PreviousTxnID": "CB8CD0E77096F5E56A342939CFC7F85A1998DDA48359B23C54B94F153B120973",
+       "PreviousTxnLgrSeq": 12
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "Balance": "949999970",
+        "Flags": 0,
+        "OwnerCount": 4,
+        "Sequence": 7
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "AB7726F30616F98CE0E70F6B2AD1A2EEB13C8ECAA3D225B63EEA78A789D9617F",
+       "PreviousFields": {
+        "Balance": "999999980",
+        "Sequence": 6
+       },
+       "PreviousTxnID": "CB8CD0E77096F5E56A342939CFC7F85A1998DDA48359B23C54B94F153B120973",
+       "PreviousTxnLgrSeq": 12
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rJhfd4XFGX1iyF9AnzgLFJtYfneUjaqQX",
+        "Balance": "50000000",
+        "Flags": 26214400,
+        "OwnerCount": 1,
+        "Sequence": 0,
+        "VaultID": "092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D"
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "E3C76D06AD3B450FB1466C9546DBFA6CA48027C15962B7615584ABEA40C366C9",
+       "PreviousFields": {
+        "Balance": "0"
+       },
+       "PreviousTxnID": "CB8CD0E77096F5E56A342939CFC7F85A1998DDA48359B23C54B94F153B120973",
+       "PreviousTxnLgrSeq": 12
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "Flags": 0,
+        "MPTAmount": "50000000",
+        "MPTokenIssuanceID": "000000010339ABC6E944E405F48A91DB98A8EE969FCC63F3",
+        "OwnerNode": "0"
+       },
+       "LedgerEntryType": "MPToken",
+       "LedgerIndex": "FA02540EC3C556B3DCAE81A07516B85868B13227A7EAB006C0FF05CF23CFEF0D",
+       "PreviousFields": {},
+       "PreviousTxnID": "CB8CD0E77096F5E56A342939CFC7F85A1998DDA48359B23C54B94F153B120973",
+       "PreviousTxnLgrSeq": 12
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "deposit",
+   "submitted_as": "submit (tx_blob)",
+   "test": "loan_counterparty",
+   "tx_type": "VaultDeposit",
+   "unix_time": 1796798269,
+   "validated": true
+  },
+  {
+   "blob": "12004A2400000007201B000000265023092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D68400000000000000A732103EC4E5BF284008EA005E6FBA955B0EC24CE0A63AF2694E0AD993CF8A692C94E1674473045022100F89BAB556157CCE15168E8087A312AFB9F4F8C577A58784CFB8B7B08CA2721CA022035A6028E690E5DC9DD1A34ECD3028AA94B4F54F22B6941E0C31CC4EAF9BE54068114AD083587D62E3E4D3C5A6D2F146C75286F35D27D",
+   "close_time_iso": "2026-12-09T06:37:59Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "254FF75B30F17AD15B148A79A7D4C67B483E949316EAFFC2357E9C75249B12E3",
+   "id": "loan_counterparty-6",
+   "intent": "LoanBrokerSet: the loan broker that lends from the vault",
+   "ledger_index": 18,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Flags": 0,
+        "Owner": "rJhfd4XFGX1iyF9AnzgLFJtYfneUjaqQX",
+        "RootIndex": "21FBF55E53AD15E79DA40C8754C2A01C4CC4766D8171776B8A3DF616E9BF36AF"
+       },
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "21FBF55E53AD15E79DA40C8754C2A01C4CC4766D8171776B8A3DF616E9BF36AF"
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "LoanBroker",
+       "LedgerIndex": "2F0619AAE7D47201C7B6ECC2FC93A12FBBAD1CEC550630B3C60FF35A41B0C666",
+       "NewFields": {
+        "Account": "rpYze7XRWwQ6KQdSBx53FnJFfVcGi36sMG",
+        "LoanSequence": 1,
+        "Owner": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "Sequence": 7,
+        "VaultID": "092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D"
+       }
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Flags": 0,
+        "Owner": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "RootIndex": "82D630EA2A9509B9EF0388173B639CA305986D260847944607EDBA31DC90412B"
+       },
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "82D630EA2A9509B9EF0388173B639CA305986D260847944607EDBA31DC90412B"
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "Balance": "949999960",
+        "Flags": 0,
+        "OwnerCount": 6,
+        "Sequence": 8
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "AB7726F30616F98CE0E70F6B2AD1A2EEB13C8ECAA3D225B63EEA78A789D9617F",
+       "PreviousFields": {
+        "Balance": "949999970",
+        "OwnerCount": 4,
+        "Sequence": 7
+       },
+       "PreviousTxnID": "875855BDD36DAD49C7C23330FECDC1CE2D02AE5B659856298BC5A7F2DAFBFCB7",
+       "PreviousTxnLgrSeq": 15
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "F2C0419EB2460C388FD5538299150DAC9EFEECD48A1659253FBCB7972D2DA7F5",
+       "NewFields": {
+        "Account": "rpYze7XRWwQ6KQdSBx53FnJFfVcGi36sMG",
+        "Flags": 26214400,
+        "LoanBrokerID": "2F0619AAE7D47201C7B6ECC2FC93A12FBBAD1CEC550630B3C60FF35A41B0C666"
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "broker",
+   "submitted_as": "submit (tx_blob)",
+   "test": "loan_counterparty",
+   "tx_type": "LoanBrokerSet",
+   "unix_time": 1796798271,
+   "validated": true
+  },
+  {
+   "blob": "hex-blob:sha256:9F44DC2C7BD4F1710D01332C1626D145325E640B6F9B395F3625A543D6A29051",
+   "close_time_iso": "2026-12-09T06:38:01Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "B8B366DE87B12C5D453A16E392DBE40D6A1B5A6E9D9313B31234250B513A902A",
+   "id": "loan_counterparty-7",
+   "intent": "LoanSet for 10 XRP: the broker owner's CounterpartySignature multi-signed by its two members (secp256k1 + ML-DSA-44), with no SigningPubKey of its own",
+   "ledger_index": 20,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rJhfd4XFGX1iyF9AnzgLFJtYfneUjaqQX",
+        "Asset": {
+         "currency": "XRP"
+        },
+        "AssetsAvailable": "40000000",
+        "AssetsTotal": "50000003",
+        "Flags": 0,
+        "Owner": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "OwnerNode": "0",
+        "Sequence": 5,
+        "ShareMPTID": "000000010339ABC6E944E405F48A91DB98A8EE969FCC63F3",
+        "WithdrawalPolicy": 1
+       },
+       "LedgerEntryType": "Vault",
+       "LedgerIndex": "092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D",
+       "PreviousFields": {
+        "AssetsAvailable": "50000000",
+        "AssetsTotal": "50000000"
+       },
+       "PreviousTxnID": "875855BDD36DAD49C7C23330FECDC1CE2D02AE5B659856298BC5A7F2DAFBFCB7",
+       "PreviousTxnLgrSeq": 15
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rpYze7XRWwQ6KQdSBx53FnJFfVcGi36sMG",
+        "DebtTotal": "10000003",
+        "Flags": 0,
+        "LoanSequence": 2,
+        "Owner": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "OwnerCount": 1,
+        "OwnerNode": "0",
+        "Sequence": 7,
+        "VaultID": "092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D",
+        "VaultNode": "0"
+       },
+       "LedgerEntryType": "LoanBroker",
+       "LedgerIndex": "2F0619AAE7D47201C7B6ECC2FC93A12FBBAD1CEC550630B3C60FF35A41B0C666",
+       "PreviousFields": {
+        "LoanSequence": 1
+       },
+       "PreviousTxnID": "254FF75B30F17AD15B148A79A7D4C67B483E949316EAFFC2357E9C75249B12E3",
+       "PreviousTxnLgrSeq": 18
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "7A87BD4A895F11D97D4FC223EB3ED48DBF106A794D728098944A035A654B6D13",
+       "NewFields": {
+        "Owner": "rpYze7XRWwQ6KQdSBx53FnJFfVcGi36sMG",
+        "RootIndex": "7A87BD4A895F11D97D4FC223EB3ED48DBF106A794D728098944A035A654B6D13"
+       }
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "A7DEA7D0D972A3034CD7E0881D0D1E1D15A4AF9ABD954B3AF35706457361A1E2",
+       "NewFields": {
+        "Owner": "rDPXm54SPj6hL5meUeDkTJo4AAVFCymePU",
+        "RootIndex": "A7DEA7D0D972A3034CD7E0881D0D1E1D15A4AF9ABD954B3AF35706457361A1E2"
+       }
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rDPXm54SPj6hL5meUeDkTJo4AAVFCymePU",
+        "Balance": "1009999970",
+        "Flags": 0,
+        "OwnerCount": 1,
+        "Sequence": 7
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "D9F1FA2D97384087EE91A6E16B68B6FC63DC6EF558F54AEAB9645A72460A9CE1",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "OwnerCount": 0,
+        "Sequence": 6
+       },
+       "PreviousTxnID": "A1F6A7F63B0FCF5CA5BB928E33B0C2C9E99EE4C87098C35573F9318CF863EFB8",
+       "PreviousTxnLgrSeq": 6
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "Loan",
+       "LedgerIndex": "DDD499E863D6021F36BDE8FC16328818A9319D2F164A4D8EA7A32A5FE24FAC93",
+       "NewFields": {
+        "Borrower": "rDPXm54SPj6hL5meUeDkTJo4AAVFCymePU",
+        "GracePeriod": 60,
+        "InterestRate": 10000,
+        "LoanBrokerID": "2F0619AAE7D47201C7B6ECC2FC93A12FBBAD1CEC550630B3C60FF35A41B0C666",
+        "LoanSequence": 1,
+        "NextPaymentDueDate": 850113550,
+        "PaymentInterval": 60,
+        "PaymentRemaining": 2,
+        "PeriodicPayment": "5000001.426935004274",
+        "PrincipalOutstanding": "10000000",
+        "StartDate": 850113490,
+        "TotalValueOutstanding": "10000003"
+       }
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rJhfd4XFGX1iyF9AnzgLFJtYfneUjaqQX",
+        "Balance": "40000000",
+        "Flags": 26214400,
+        "OwnerCount": 1,
+        "Sequence": 0,
+        "VaultID": "092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D"
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "E3C76D06AD3B450FB1466C9546DBFA6CA48027C15962B7615584ABEA40C366C9",
+       "PreviousFields": {
+        "Balance": "50000000"
+       },
+       "PreviousTxnID": "875855BDD36DAD49C7C23330FECDC1CE2D02AE5B659856298BC5A7F2DAFBFCB7",
+       "PreviousTxnLgrSeq": 15
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK loan::sign_for_counterparty per member, add_counterparty_signers; the borrower sign_transaction (Ed25519)",
+   "signing_tool": "our SDK",
+   "step": "loan",
+   "submitted_as": "submit (tx_blob)",
+   "test": "loan_counterparty",
+   "tx_type": "LoanSet",
+   "unix_time": 1796798273,
+   "validated": true
+  },
+  {
+   "blob": "hex-blob:sha256:771B6F9A1BBE2DA6B50EC086C3903E262E3C34F1F619DEDEEE4A0957A3E4F8A4",
+   "close_time_iso": "2026-12-09T06:38:04Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "5036400663CE0E461F12EE1A9B6A1DD20B9CCD259C5201FF162FC0DFA597D7CB",
+   "id": "loan_counterparty-8",
+   "intent": "the same kind of LoanSet in the old form: its multi-signed CounterpartySignature (secp256k1 + ML-DSA-44) carries SigningPubKey \"\" beside its Signers",
+   "ledger_index": 23,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rJhfd4XFGX1iyF9AnzgLFJtYfneUjaqQX",
+        "Asset": {
+         "currency": "XRP"
+        },
+        "AssetsAvailable": "30000000",
+        "AssetsTotal": "50000006",
+        "Flags": 0,
+        "Owner": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "OwnerNode": "0",
+        "Sequence": 5,
+        "ShareMPTID": "000000010339ABC6E944E405F48A91DB98A8EE969FCC63F3",
+        "WithdrawalPolicy": 1
+       },
+       "LedgerEntryType": "Vault",
+       "LedgerIndex": "092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D",
+       "PreviousFields": {
+        "AssetsAvailable": "40000000",
+        "AssetsTotal": "50000003"
+       },
+       "PreviousTxnID": "B8B366DE87B12C5D453A16E392DBE40D6A1B5A6E9D9313B31234250B513A902A",
+       "PreviousTxnLgrSeq": 20
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rpYze7XRWwQ6KQdSBx53FnJFfVcGi36sMG",
+        "DebtTotal": "20000006",
+        "Flags": 0,
+        "LoanSequence": 3,
+        "Owner": "rGmujZ8MDrFLF8fxoMaPkpVGZ3mPERCXmn",
+        "OwnerCount": 2,
+        "OwnerNode": "0",
+        "Sequence": 7,
+        "VaultID": "092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D",
+        "VaultNode": "0"
+       },
+       "LedgerEntryType": "LoanBroker",
+       "LedgerIndex": "2F0619AAE7D47201C7B6ECC2FC93A12FBBAD1CEC550630B3C60FF35A41B0C666",
+       "PreviousFields": {
+        "DebtTotal": "10000003",
+        "LoanSequence": 2,
+        "OwnerCount": 1
+       },
+       "PreviousTxnID": "B8B366DE87B12C5D453A16E392DBE40D6A1B5A6E9D9313B31234250B513A902A",
+       "PreviousTxnLgrSeq": 20
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "Loan",
+       "LedgerIndex": "463144DFE3008E409044F68E34E404B2AFC94DC0C8C04FC3B75815B114A6E426",
+       "NewFields": {
+        "Borrower": "rDPXm54SPj6hL5meUeDkTJo4AAVFCymePU",
+        "GracePeriod": 60,
+        "InterestRate": 10000,
+        "LoanBrokerID": "2F0619AAE7D47201C7B6ECC2FC93A12FBBAD1CEC550630B3C60FF35A41B0C666",
+        "LoanSequence": 2,
+        "NextPaymentDueDate": 850113553,
+        "PaymentInterval": 60,
+        "PaymentRemaining": 2,
+        "PeriodicPayment": "5000001.426935004274",
+        "PrincipalOutstanding": "10000000",
+        "StartDate": 850113493,
+        "TotalValueOutstanding": "10000003"
+       }
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Flags": 0,
+        "Owner": "rpYze7XRWwQ6KQdSBx53FnJFfVcGi36sMG",
+        "RootIndex": "7A87BD4A895F11D97D4FC223EB3ED48DBF106A794D728098944A035A654B6D13"
+       },
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "7A87BD4A895F11D97D4FC223EB3ED48DBF106A794D728098944A035A654B6D13"
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Flags": 0,
+        "Owner": "rDPXm54SPj6hL5meUeDkTJo4AAVFCymePU",
+        "RootIndex": "A7DEA7D0D972A3034CD7E0881D0D1E1D15A4AF9ABD954B3AF35706457361A1E2"
+       },
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "A7DEA7D0D972A3034CD7E0881D0D1E1D15A4AF9ABD954B3AF35706457361A1E2"
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rDPXm54SPj6hL5meUeDkTJo4AAVFCymePU",
+        "Balance": "1019999940",
+        "Flags": 0,
+        "OwnerCount": 2,
+        "Sequence": 8
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "D9F1FA2D97384087EE91A6E16B68B6FC63DC6EF558F54AEAB9645A72460A9CE1",
+       "PreviousFields": {
+        "Balance": "1009999970",
+        "OwnerCount": 1,
+        "Sequence": 7
+       },
+       "PreviousTxnID": "B8B366DE87B12C5D453A16E392DBE40D6A1B5A6E9D9313B31234250B513A902A",
+       "PreviousTxnLgrSeq": 20
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rJhfd4XFGX1iyF9AnzgLFJtYfneUjaqQX",
+        "Balance": "30000000",
+        "Flags": 26214400,
+        "OwnerCount": 1,
+        "Sequence": 0,
+        "VaultID": "092E9194D3EB10FB8E1862BC1FEBB77BF7A2507D1FDFA6BF8FB2C6F2A838176D"
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "E3C76D06AD3B450FB1466C9546DBFA6CA48027C15962B7615584ABEA40C366C9",
+       "PreviousFields": {
+        "Balance": "40000000"
+       },
+       "PreviousTxnID": "B8B366DE87B12C5D453A16E392DBE40D6A1B5A6E9D9313B31234250B513A902A",
+       "PreviousTxnLgrSeq": 20
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK (the members' and the borrower's signatures); the empty SigningPubKey put into the CounterpartySignature by hand",
+   "signing_tool": "our SDK",
+   "step": "old-form",
+   "submitted_as": "submit (tx_blob)",
+   "test": "loan_counterparty",
+   "tx_type": "LoanSet",
+   "unix_time": 1796798275,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000003201B0000002F61400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074463044022029CF7F4EA9F68CD25E81EC42AA661D1D5077067C5680EAACD9AC9D83F771233802200CCA795A54DE22B2A7B233E9DF1D9423B59F3CB38815BDF997D9B9519CC2301B8114B5F762798A53D543A014CAF8B297CFF8F2F937E883144CF695A07ACD9EB4FE381B2C3F9BACE73E444FBE",
+   "close_time_iso": "2026-12-09T06:38:08Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "1701C1E4D7E93E1286FC91F5D7C45BFE8C7F082B65CF65EE604D123383AC0185",
+   "id": "weak_ed25519-1",
+   "intent": "genesis funds the account whose master key is a weak Ed25519 key: the identity point (y = 1, ED01 00\u202600), one of rippled's ten small-order encodings (r3rAk2rbTQ3inkutmWZcugaFs52BHGVSE8)",
+   "ledger_index": 27,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999996999999970",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 4
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999997999999980",
+        "Sequence": 3
+       },
+       "PreviousTxnID": "A1F6A7F63B0FCF5CA5BB928E33B0C2C9E99EE4C87098C35573F9318CF863EFB8",
+       "PreviousTxnLgrSeq": 6
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "B1355BC8B305ABCBCEB552E31E12775D463D0197A723FE3BDBBF7B061453A2FC",
+       "NewFields": {
+        "Account": "r3rAk2rbTQ3inkutmWZcugaFs52BHGVSE8",
+        "Balance": "1000000000",
+        "Sequence": 27
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "weak_ed25519",
+   "tx_type": "Payment",
+   "unix_time": 1796798277,
+   "validated": true
+  },
+  {
+   "blob": "120000240000001B201B000000316140000000000F424068400000000000000A7321ED010000000000000000000000000000000000000000000000000000000000000074405866666666666666666666666666666666666666666666666666666666666666010000000000000000000000000000000000000000000000000000000000000081144CF695A07ACD9EB4FE381B2C3F9BACE73E444FBE8314B5F762798A53D543A014CAF8B297CFF8F2F937E8",
+   "close_time_iso": "2026-12-09T06:38:10Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "BEBFB988018C2E26A371337FF73F2436928A8F0AE452CE5B5AD0C36A1465D0C8",
+   "id": "weak_ed25519-2",
+   "intent": "Payment of 1 XRP signed with a weak Ed25519 master key, the identity point (y = 1, ED01 00\u202600), one of rippled's ten small-order encodings; the signature is R = the base point, S = 1, which verifies for it without a secret key",
+   "ledger_index": 29,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999997000999970",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 4
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999996999999970"
+       },
+       "PreviousTxnID": "1701C1E4D7E93E1286FC91F5D7C45BFE8C7F082B65CF65EE604D123383AC0185",
+       "PreviousTxnLgrSeq": 27
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "r3rAk2rbTQ3inkutmWZcugaFs52BHGVSE8",
+        "Balance": "998999990",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 28
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "B1355BC8B305ABCBCEB552E31E12775D463D0197A723FE3BDBBF7B061453A2FC",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "Sequence": 27
+       },
+       "PreviousTxnID": "1701C1E4D7E93E1286FC91F5D7C45BFE8C7F082B65CF65EE604D123383AC0185",
+       "PreviousTxnLgrSeq": 27
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "by hand: the SDK refuses to sign with a weak key (SigningKeyFailed), so the key and the signature were put in by hand; the SDK's autofill and encoding",
+   "signing_tool": "our SDK",
+   "step": "identity",
+   "submitted_as": "submit (tx_blob)",
+   "test": "weak_ed25519",
+   "tx_type": "Payment",
+   "unix_time": 1796798279,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000004201B0000003461400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074463044022051AF58BFFBEF04A754B57E7152E15284CEEE12376CDD9EB3CF6F1BD179AF916902206B4FD183EC90F14F6EDAAF757E7755F2C7045C8BA14B4A3D5DD3207D42B839C58114B5F762798A53D543A014CAF8B297CFF8F2F937E88314B6BAE73C0B780F744887B68E468816EB2ADB7133",
+   "close_time_iso": "2026-12-09T06:38:13Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "1310922B595CA7204071AA45E9CEE30342B1027ADE247199F7E35FC419520BBC",
+   "id": "weak_ed25519-3",
+   "intent": "genesis funds the account whose master key is a weak Ed25519 key: y = p + 1 (EDEE FF\u2026FF 7F): the identity point again, its y not reduced (rHCBtBQBwgBFVRmGt2Zf42vnXgUA7nu9xG)",
+   "ledger_index": 32,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999996000999960",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 5
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999997000999970",
+        "Sequence": 4
+       },
+       "PreviousTxnID": "BEBFB988018C2E26A371337FF73F2436928A8F0AE452CE5B5AD0C36A1465D0C8",
+       "PreviousTxnLgrSeq": 29
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "B490E30DCD0D1A6ACB3D9D7FFCDE1262CBE886569653EE76E976BB46E9073DE1",
+       "NewFields": {
+        "Account": "rHCBtBQBwgBFVRmGt2Zf42vnXgUA7nu9xG",
+        "Balance": "1000000000",
+        "Sequence": 32
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "weak_ed25519",
+   "tx_type": "Payment",
+   "unix_time": 1796798281,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000020201B000000376140000000000F424068400000000000000A7321EDEEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F7440586666666666666666666666666666666666666666666666666666666666666601000000000000000000000000000000000000000000000000000000000000008114B6BAE73C0B780F744887B68E468816EB2ADB71338314B5F762798A53D543A014CAF8B297CFF8F2F937E8",
+   "close_time_iso": "2026-12-09T06:38:16Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "413F3277D8A0D8B7C82F26D71ECF6541676C6B4BA0C3BD82E70927F57D658FF4",
+   "id": "weak_ed25519-4",
+   "intent": "Payment of 1 XRP signed with a weak Ed25519 master key, y = p + 1 (EDEE FF\u2026FF 7F): the identity point again, its y not reduced; the signature is R = the base point, S = 1, which verifies for it without a secret key",
+   "ledger_index": 35,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999996001999960",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 5
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999996000999960"
+       },
+       "PreviousTxnID": "1310922B595CA7204071AA45E9CEE30342B1027ADE247199F7E35FC419520BBC",
+       "PreviousTxnLgrSeq": 32
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHCBtBQBwgBFVRmGt2Zf42vnXgUA7nu9xG",
+        "Balance": "998999990",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 33
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "B490E30DCD0D1A6ACB3D9D7FFCDE1262CBE886569653EE76E976BB46E9073DE1",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "Sequence": 32
+       },
+       "PreviousTxnID": "1310922B595CA7204071AA45E9CEE30342B1027ADE247199F7E35FC419520BBC",
+       "PreviousTxnLgrSeq": 32
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "by hand: the SDK refuses to sign with a weak key (SigningKeyFailed), so the key and the signature were put in by hand; the SDK's autofill and encoding",
+   "signing_tool": "our SDK",
+   "step": "unreduced",
+   "submitted_as": "submit (tx_blob)",
+   "test": "weak_ed25519",
+   "tx_type": "Payment",
+   "unix_time": 1796798283,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000005201B0000003A61400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074463044022042328663131B824053A0BD512F85CBD2ECA1FD75B983A364196AA042A8BCA9550220258DB99DEAC5DB63ED4A18ABBE17E0502759296597258BAA90153B9FD49A40868114B5F762798A53D543A014CAF8B297CFF8F2F937E88314A8431846C6E2457B023A37D3EEE3B0524E908552",
+   "close_time_iso": "2026-12-09T06:38:19Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "0C0C68AC3858236FD42293EB8C26F0AE91A33429F4888546851863BC75612B6B",
+   "id": "weak_ed25519-5",
+   "intent": "genesis funds an account whose signer list's one member is the identity-key account (secp256k1) (rGLguh4UDGPcA7sXgLL6NRDxYP78FauD6x)",
+   "ledger_index": 38,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999995001999950",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 6
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999996001999960",
+        "Sequence": 5
+       },
+       "PreviousTxnID": "413F3277D8A0D8B7C82F26D71ECF6541676C6B4BA0C3BD82E70927F57D658FF4",
+       "PreviousTxnLgrSeq": 35
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "86D467BD4219CAFD1C3547238D9AC1EF9CE65C97BBCA4D2259A768AC0CF9E1E1",
+       "NewFields": {
+        "Account": "rGLguh4UDGPcA7sXgLL6NRDxYP78FauD6x",
+        "Balance": "1000000000",
+        "Sequence": 38
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "weak_ed25519",
+   "tx_type": "Payment",
+   "unix_time": 1796798285,
+   "validated": true
+  },
+  {
+   "blob": "12000C2400000026201B0000003D20230000000168400000000000000A73210260FEAD631BE8060791772AA91666EA64340576AC1D62D24E48A84E7A3D3A50C37446304402206EEFFD5D7B2468B23176428A6ECCD1A0CA1F0B549932F6C8674B88B4F96E03B702202E365187C82C1421AB02E22BFD2A25CC1452F5E33DD2012A893E30D8FEFFEEB38114A8431846C6E2457B023A37D3EEE3B0524E908552F4EB13000181144CF695A07ACD9EB4FE381B2C3F9BACE73E444FBEE1F1",
+   "close_time_iso": "2026-12-09T06:38:22Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "A634AD62CEC0A095AF031BC008A594B9E5F88945861952AEDED396DBB20ED7A2",
+   "id": "weak_ed25519-6",
+   "intent": "SignerListSet: one member, the account whose master key is the identity point, quorum 1",
+   "ledger_index": 41,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "SignerList",
+       "LedgerIndex": "01D683263636B040349B6853FB11F04E13A4B2EB002B6A773A31A3A45AE64C1A",
+       "NewFields": {
+        "Flags": 65536,
+        "SignerEntries": [
+         {
+          "SignerEntry": {
+           "Account": "r3rAk2rbTQ3inkutmWZcugaFs52BHGVSE8",
+           "SignerWeight": 1
+          }
+         }
+        ],
+        "SignerQuorum": 1
+       }
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "DirectoryNode",
+       "LedgerIndex": "3DBD33B55465B2561AC4DCF5B15A8A5FBA1CF3145DB04CDE032F8056F48E35C1",
+       "NewFields": {
+        "Owner": "rGLguh4UDGPcA7sXgLL6NRDxYP78FauD6x",
+        "RootIndex": "3DBD33B55465B2561AC4DCF5B15A8A5FBA1CF3145DB04CDE032F8056F48E35C1"
+       }
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rGLguh4UDGPcA7sXgLL6NRDxYP78FauD6x",
+        "Balance": "999999990",
+        "Flags": 0,
+        "OwnerCount": 1,
+        "Sequence": 39
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "86D467BD4219CAFD1C3547238D9AC1EF9CE65C97BBCA4D2259A768AC0CF9E1E1",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "OwnerCount": 0,
+        "Sequence": 38
+       },
+       "PreviousTxnID": "0C0C68AC3858236FD42293EB8C26F0AE91A33429F4888546851863BC75612B6B",
+       "PreviousTxnLgrSeq": 38
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "signer-list",
+   "submitted_as": "submit (tx_blob)",
+   "test": "weak_ed25519",
+   "tx_type": "SignerListSet",
+   "unix_time": 1796798287,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000027201B000000406140000000000F424068400000000000001473008114A8431846C6E2457B023A37D3EEE3B0524E9085528314B5F762798A53D543A014CAF8B297CFF8F2F937E8F3E0107321ED010000000000000000000000000000000000000000000000000000000000000074405866666666666666666666666666666666666666666666666666666666666666010000000000000000000000000000000000000000000000000000000000000081144CF695A07ACD9EB4FE381B2C3F9BACE73E444FBEE1F1",
+   "close_time_iso": "2026-12-09T06:38:25Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "30CE2CB3651DFFDA0CA07D2DF84EE8669F77BCCADBC6CA3B2DCAAEFD742ABF6C",
+   "id": "weak_ed25519-7",
+   "intent": "Payment of 1 XRP multi-signed by the one member of its signer list, whose key is the identity point (weak); the signature R = the base point, S = 1",
+   "ledger_index": 44,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999995002999950",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 6
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999995001999950"
+       },
+       "PreviousTxnID": "0C0C68AC3858236FD42293EB8C26F0AE91A33429F4888546851863BC75612B6B",
+       "PreviousTxnLgrSeq": 38
+      }
+     },
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rGLguh4UDGPcA7sXgLL6NRDxYP78FauD6x",
+        "Balance": "998999970",
+        "Flags": 0,
+        "OwnerCount": 1,
+        "Sequence": 40
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "86D467BD4219CAFD1C3547238D9AC1EF9CE65C97BBCA4D2259A768AC0CF9E1E1",
+       "PreviousFields": {
+        "Balance": "999999990",
+        "Sequence": 39
+       },
+       "PreviousTxnID": "A634AD62CEC0A095AF031BC008A594B9E5F88945861952AEDED396DBB20ED7A2",
+       "PreviousTxnLgrSeq": 41
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "by hand: the SDK refuses to multi-sign with a weak key (SigningKeyFailed); the SDK's autofill_for_multisigning and encoding",
+   "signing_tool": "our SDK",
+   "step": "multisigned",
+   "submitted_as": "submit (tx_blob)",
+   "test": "weak_ed25519",
+   "tx_type": "Payment",
+   "unix_time": 1796798289,
+   "validated": true
+  }
+ ],
+ "hex_blobs": {
+  "9F44DC2C7BD4F1710D01332C1626D145325E640B6F9B395F3625A543D6A29051": "1200502400000006201B0000002820370000003C203C0000000220410000271050252F0619AAE7D47201C7B6ECC2FC93A12FBBAD1CEC550630B3C60FF35A41B0C66668400000000000001E7321ED87E07D1C348B4D405D99DA676261CBC0D193887C621654D7013EAF373771925774409F75DE383BF90BC5D6F86A3C4FC9015194BCC1162F900FA1EAC8F916EB74E8DFD423BC5796D007660381AADA296DF4FB5C80BD127CDBF82C219F8DB91CBF7B0B811487E458CA1A7B9CA2E6F5C751F8FBECFC7CA0CDA49E0DE0B6B3A7640000FFFFFFF5E025F3E01073C55F0CF714DE6B8D49E0069BC3EA68BA41CDCCF86E4572E5CC0C89CAE8C5C5D10E9D4AD44A556C61FCF902E4EED9B1CACD22D4F683F94AAF7763F9F20E0B751A0A78EC9CF70A2236F0222339046F57129B3F8635CC91CA11D149C5EB6E01EFC82628AE0B9238EB104141B11671C166011CBB558C059D621466FA42DBC6389704709E0D4DF9B527B9E6A1C8464392C48D79243C0D9B74CA6DDFEE6857D2FE39AD1F0CBAE836C8ACB2813CA47F6615EDAD9E31BFDA9A6140D79D5B795CC555D611300182107C014C412423F8597E0A4868E6A80C7E17A43B9A632519E0814554A09684654BD6C6966C88E22F6F049C3D716F918C3976964183485EF918064F3A7712BAFEC958953C21F7269F64828D014AA81AB92C931ECAC88DF8767A088AC909B9AB3D7580EADAD2B95F30942D991F7FC1CA120B5114FEBE734CD59014B6EF72A2927D13EC570A81A78A3B9947BFD04A2882B1FCAFFB69A87A9A04BA454AE828DCB0D1B80164582D94B627B1F2418E54848E12270DD6EA2894A50BCA7A011BF104406CD2D789A84EE1C39967A72E22360FAC9D3A1D9E2D657F2586771766A64A2787CFD591061A2FB495749777A26381A98AB731D549439FED429B4CF5130D05BF79B103A33EB3BC9AA9C3AF0E07A5A5639097E21EB17C23DCF86B04CEE313291706C84B720C5C8662A272E0A769C13B0B8180A4B85B60C969A43F9FF50085EF070F7F9AC13C9CA32CF5EB8441379D9F534B7C99EF807F7626F1E64A946FFBA8899621312E4CEC876C7017B60D8409E767B572F6D18E0CD7589EEA1644B05F5B53718755F78F9C418040C794C282323C76E635C3FF989D9FB6CE1C370416430159563B44D44D35BC658DE90BA80D717A6007E4CD21ED286E0079610D7B5EBADF2F8209DB967D3F34A7FBAFE0AFF47F78BB2680B0709F2A6B5E5061F63FEF275C551706162E18C0D87242FBEFA2722670414428FEB8A6A631F69136E79D9B9D6D9B01EF4D94F7FDE3A62E70006940B6AC4B39C35C04281A34D38F266893AEBB5A5C1FCCAE5572436DAAB8E7D2255E4363CCC4FC4BCB773E1616F48D8D52C1310ECD104671CB0001F18A1C6C512113B9EBBC9D18D2B9ECA0F2DBD1707D7882D301E732059C130F5B7C0C032FCC5314C48C298082C2E6E01D4E38DE538F69BA2C50357C5D2D2649E1111C154202D99CBF640BA16DEB07D5424D3D3723FE066121E6F0DC50D34A6DE5621D4A32803C729C8CB8B0F05B6213CF464E18CFA3688D10C9F15B59A2D9F3C973C09DF0B187062153C88E1E3B71EE3A0172EBE68B66427A1B2924F09939B10AD6AA8E73FCFD5E0FFEF9753CD9D4D62351D841AEC15B65A4897870B52DD2AD0C1F2491256C92C961D7B68CA917397CBFDB198FC6E493B955B0160CA6DEB8EA80D4B3C4D09FC21F656B904412465BE075FC135A15A933F385996538680D7E8651D572BDBB1AC072D0DB4F0564D1407E616545C7D6271A327ADDD531E5B197B138C489A2E6D2430F968340E4506FC1679C95AFF2DD317029E10BB32C84E883C0679CE3960804C219E819C204FBE1F386EC10558B9287F1842AC8D5F737DC9F9AEC137A8633AB938893799B4E566D7BAD0DE4927F9C8DEFFAEDA35E6A543975F690B69C8669A42C1C5535B63A8A8A92539D4BF315133EE2BAE14D0C6B4B5A211F43BAC90AB3EBED87D21735A6240372C2F907A413B4D68759D667CC5AAA82E3033041C566D7E07C5913577A983DDD79046553C501D4B92B84BCBF44391A5A612D583EFBF41C4CD344CAE12B821C91B9A10BADDCF0BFD04569E4EA190B673586977B096FE2BC96A4115D7DE1C448ACD2BA3FBD2DF27F46878974AEB80B74C9B3B51C9E5F6EF852A37E4D389E7D5F7051C571FBA32C14D0ACDE31F5458F703041BB1E395D1B2E3D711A187D5F8AF727BB2688B981B934A907CFAAA59B8C99AE370B7D5BA7B79963BF1D3FCA60242B94AAEAB9F30F73C6D04C2039D3F5A299F82EAA14A47181B4A4C879EBDE61D04FAF18CD55CF120A1145700EA62236BAB10FF149133BD827FB0D8794EB1021EFB07ED413F775D420921509AD81BFB65172C6A7CDBB16A8B566F1E436CA650B6DC4932070AA266B95CEE48D0C69E32F1702EA99B2FEBB729FA4C47645064B9DD1D59FC576A186A5D7CA75B6C2F5310E6D9703AC7151C3CA25DF709DF1619DAD36A668484626A9DF2349F8E1B223B2B0464700458D5C12FC91C809939C35B10F48879DA97209840CA1846B7BC23045AD1AF2DBAA20E1227BD290A4466EC835D889FE2E2EECA18FB716A9AB0A4E792BAACD0033FC6A4A345A300D14B7B818F2B6117C604983AB7DC19D2F87E3D78F664E672BA3300EE19C8CC5D1924DFDA78CDD10CE249A235D12EE5538E00474D367B450FB8E4DEF36C4DBF087E00C1163CA26D0886E007ED0F17F4A4984BED74752DF50F3AEB7DE6F46F559AAD0C13A46035FB1F61EAAA774F39F4F6940A92BEDEC7C6AF1F9A86AB474F24C49A6549CBC190BF400A406274103D7A1D87DFDB710515DD29D103A994BDE6FFC1BEAA1C51CAF0D4AFDCA4ECF2D0DB98C95F3109459F3AB30A59956F14ED0F9DEEB27E3F11503914A57F9192ED5D002ED740A6DE6126CBB1FEBAAB43491A488E4C9E6E91D9B70E0AA51278A9C8AA233D50F5DB8EC91346D3F35EA1EFB0EFD8CE2C2184907467343A2F66A34318262C19E563264FF5C1DB2AB298F4EF7CAE1349D1E5F1682F9D6EF263016B89386801B71D13EBB6C5484DFD6992A8E4605B1814CE8508D0055460390A1E2E1EA89F221F2849CFD8359038A3B5BB2C6DD8C108D6D5744E4A471289B7E9B816D30204683664345BF35F0E355C2E5141ED86DBE912CA401523FACA5B9DDA2D45093B50F802AC33B461406FAED3A7A8CC08DBC932B2659C1E7DA550E4F7AF597E716A92FA08C94363673DBF352C15DDEA51237644257548E04F85D8731766F672BD01A65DCA9678EED5D53274E598B652062BF92B372F542858FE5C42BDED1B29A8F369BEB56380755FF76A952E44BBC7A21DE92ACBF278E416C824C7632A594E51658D93E14E75F8A5103E11264FA4BD5774209AA2A3043EBDB5CCE191E20E620EDC3EBEF898E0428D9876024FEC31D2353F863A25A07DB10BED63AE48A27CCE6FCE90BF7F08637906ABA264CDD63A5904519A512BD80EEC9662777580F854705291A23B0847CB4BAD56640269FD304F931DC61264A7D690DB006F96FBEA6DA92F900DD5064D20FCE34ECBA14AB5F4E554B9C73EE8A149355C2D392B344CBBA93242ABE7992EA74F64220F12E5E921334C8BC1F5BAF14496080CB21EE88DBFFE862688E8760C562EE56950EF6373C4FE4B883BC04F2F533DE31E210DD4530155580E3849611368ED1E4750483E8BF63E4447AC000EDA80BC37A85E08E8A4257B3C6EA9FE4A1FD0BBF8B3FD36A34475835FEAE34A26ABCA63BFC29E0346446895CD0C26C35989E5ECF02A1D9A287AE74BB9D23201C5BA85B2D83186463185B9B24FB3E5022A3402D5F85887CD6320E6DEB7F216EE9980502D04C31A77ED02711E358C7FD1119FCEE6A77ACBE5EF65AFFAEB80D701045BD53762E453327CDE5FB1A88A4B3A0CFA581E040368FC075785D67C15B58E152BACFBE442FE152C27488E8252BEA52A42BD0BA8B9D1031EEF731FB59A1BB5B5866A55BCB221CCB2F06978BBF32047B1243B942E5FFE92E0B011026CEAED389B13FAD6060DBFCEC8748D6CCB5CBBE74C4E9D24FC9311D331BA10A6E4064115FBA39D35626522FD54F036F66D6C3EA9BD0C1CF92F0838CB6C39D5AB4701630F74960D6F36D2EFAD595C79D22C89363C39BDB33BDC1525D3D967935E2449A0DBBE566E4085C40D9814E9FBBDBD09258B1169A1B5B9F341C1D20E4437E8419E756C6C88AE84DCA2723A6D1E7A01B6A37A975F7EF1DF8735E9CA3B7C6779135C3F0C935DD0724189BE2249E9346086F278D62EDFB240FB06313F1149668CE8BB53863B82C76DBADF61C310923C1CC100D1912422D77397FC6903B6D8DCB2D6A8A4EDB03A8CBBDFB227889BC44C8615AC45E2AC35BD269FBD1C27E8B0244FF645EF7CD75AE4E6A7920ED1561D3BAF33D52F1F14C550D4DDA11E16ACC6476979F1BCCEE2DA3302B89D6442C694060E63BFC34772F8D399F862D5DF9498CC70075E7FB6895EDFB55A2BF2D052DDCF5DC342EF8431DE008B097FC10D7A8B3B21EB50124CC1CAA1216F7A51CB4CB52DA6B748763F64C7FB6E59840FB1A8EBCB9F901FD64A111789975A3317235BBAF90B2C6B2A518051F7B7690BEA579FDE4151F01365C8694C89611B778628D3611C03F243660849E8BC5D0EB9E12C16F4D07E9DEB4B6C39F931DF6E3083CF9F4467944ED5585563B221B936DEA2F30BD0114D2BB3E04BE47ADDB78AB56525C961136FE0763F93D2A9164FFD3DC7304763FFB2D43107F7924D818E31D341E5983E791C2171D2190F3E9C98306CCC2BD2B0C66C0AD70CED3425B3E331209CBC3572008B8CA6B400E517E7B33EFEC7A8A264ADE12FCC561B525836DC6790E9F106A660D9C35361C99255C5E5282AF5B1162BD7F2D5BD1995E514A0AA7945CF71F51DDF608C27280CB04BE12050A937DC48ADA3C39F84B843B0AD83A954F5B19051E855713A7DCBB9B1262D1F6924557883F485D16FAFFB5A1C513AFF957EA13D001491D29824A19971DB4E72A28576E7BC0B6B693B154E534CAA89A35D94C24E33124606794F749339002652E0638C2468F1C7FBE56C32C71A7EF3E550204181F36B58B292D63FCB609804712457862D982592D2E2F3BEAEA1F833E72B0DEBF97A78AAF4B015D2B768AB6112CEC408AF0A2C62F0FFF02C6AED034D08D2201C8D9ACA45EE98BC57B9D4F8986CB2A8DB0EB3D263D3B96B8DA6CCED62E5DBB7062575406D25F656EF5B960AD654959A305C816110A5853C4DA493F6A6EDEA9FDF87AEB3D4F17BACCA65E4146DF56AF65B09CF025D4E43BB5F53A15015DB088D2B1C1BD8B69FBD71D247A5176D9C03F8E58228F957E0E3F6CCBEAE190E67A36E1859B5EDBA60BC23DD013C8ADFDE8C161E1400DD41880401957AD300DA45835846029E8F1F53F348458342D848C1AD2A0E95FE783882AECA88CFE586C8FB62B63400D7917197716EB10958987BB01735BCA05C0F2540104050E161B2C5E6A7685D5DFE3EAFA0413151D2122264E5459646584E8EA1025477786A6B5BABEED071322242D2E393B40424D53676D76868E9DA9D4F2000000000000000000000000000000000000101F293E811443256CA7040C5B370D91DF34EDC127F46E9810C3E1E010732103E399BD1ED88EED244554C32F31B3CC33DB6B30AA088973CC0781823DECBFAF1D74473045022100F782831A14C0CF3E55D58217D778377BA936474BB0818F174C00690EEC53873E0220454F72A7228C1D83C6CAFAEAEEAFD013640C94F64B71F96EF91FBF0A54061FC58114A31C3593F0CD8DCB6425326536EAF9503877DCE4E1F1E1",
+  "771B6F9A1BBE2DA6B50EC086C3903E262E3C34F1F619DEDEEE4A0957A3E4F8A4": "1200502400000007201B0000002B20370000003C203C0000000220410000271050252F0619AAE7D47201C7B6ECC2FC93A12FBBAD1CEC550630B3C60FF35A41B0C66668400000000000001E7321ED87E07D1C348B4D405D99DA676261CBC0D193887C621654D7013EAF3737719257744059ACD72D7D562E8824D6D9ED5DEA3C22DB09948BEE3DA29BAEAB95155F87479B45199E9CF86A5C171E500CB5AB5BD0464B649B1455B08751227B7C9CAD31540F811487E458CA1A7B9CA2E6F5C751F8FBECFC7CA0CDA49E0DE0B6B3A7640000FFFFFFF5E0257300F3E01073C55F0CF714DE6B8D49E0069BC3EA68BA41CDCCF86E4572E5CC0C89CAE8C5C5D10E9D4AD44A556C61FCF902E4EED9B1CACD22D4F683F94AAF7763F9F20E0B751A0A78EC9CF70A2236F0222339046F57129B3F8635CC91CA11D149C5EB6E01EFC82628AE0B9238EB104141B11671C166011CBB558C059D621466FA42DBC6389704709E0D4DF9B527B9E6A1C8464392C48D79243C0D9B74CA6DDFEE6857D2FE39AD1F0CBAE836C8ACB2813CA47F6615EDAD9E31BFDA9A6140D79D5B795CC555D611300182107C014C412423F8597E0A4868E6A80C7E17A43B9A632519E0814554A09684654BD6C6966C88E22F6F049C3D716F918C3976964183485EF918064F3A7712BAFEC958953C21F7269F64828D014AA81AB92C931ECAC88DF8767A088AC909B9AB3D7580EADAD2B95F30942D991F7FC1CA120B5114FEBE734CD59014B6EF72A2927D13EC570A81A78A3B9947BFD04A2882B1FCAFFB69A87A9A04BA454AE828DCB0D1B80164582D94B627B1F2418E54848E12270DD6EA2894A50BCA7A011BF104406CD2D789A84EE1C39967A72E22360FAC9D3A1D9E2D657F2586771766A64A2787CFD591061A2FB495749777A26381A98AB731D549439FED429B4CF5130D05BF79B103A33EB3BC9AA9C3AF0E07A5A5639097E21EB17C23DCF86B04CEE313291706C84B720C5C8662A272E0A769C13B0B8180A4B85B60C969A43F9FF50085EF070F7F9AC13C9CA32CF5EB8441379D9F534B7C99EF807F7626F1E64A946FFBA8899621312E4CEC876C7017B60D8409E767B572F6D18E0CD7589EEA1644B05F5B53718755F78F9C418040C794C282323C76E635C3FF989D9FB6CE1C370416430159563B44D44D35BC658DE90BA80D717A6007E4CD21ED286E0079610D7B5EBADF2F8209DB967D3F34A7FBAFE0AFF47F78BB2680B0709F2A6B5E5061F63FEF275C551706162E18C0D87242FBEFA2722670414428FEB8A6A631F69136E79D9B9D6D9B01EF4D94F7FDE3A62E70006940B6AC4B39C35C04281A34D38F266893AEBB5A5C1FCCAE5572436DAAB8E7D2255E4363CCC4FC4BCB773E1616F48D8D52C1310ECD104671CB0001F18A1C6C512113B9EBBC9D18D2B9ECA0F2DBD1707D7882D301E732059C130F5B7C0C032FCC5314C48C298082C2E6E01D4E38DE538F69BA2C50357C5D2D2649E1111C154202D99CBF640BA16DEB07D5424D3D3723FE066121E6F0DC50D34A6DE5621D4A32803C729C8CB8B0F05B6213CF464E18CFA3688D10C9F15B59A2D9F3C973C09DF0B187062153C88E1E3B71EE3A0172EBE68B66427A1B2924F09939B10AD6AA8E73FCFD5E0FFEF9753CD9D4D62351D841AEC15B65A4897870B52DD2AD0C1F2491256C92C961D7B68CA917397CBFDB198FC6E493B955B0160CA6DEB8EA80D4B3C4D09FC21F656B904412465BE075FC135A15A933F385996538680D7E8651D572BDBB1AC072D0DB4F0564D1407E616545C7D6271A327ADDD531E5B197B138C489A2E6D2430F968340E4506FC1679C95AFF2DD317029E10BB32C84E883C0679CE3960804C219E819C204FBE1F386EC10558B9287F1842AC8D5F737DC9F9AEC137A8633AB938893799B4E566D7BAD0DE4927F9C8DEFFAEDA35E6A543975F690B69C8669A42C1C5535B63A8A8A92539D4BF315133EE2BAE14D0C6B4B5A211F43BAC90AB3EBED87D21735A6240372C2F907A413B4D68759D667CC5AAA82E3033041C566D7E07C5913577A983DDD79046553C501D4B92B84BCBF44391A5A612D583EFBF41C4CD344CAE12B821C91B9A10BADDCF0BFD04569E4EA190B673586977B096FE2BC96A4115D7DE1C448ACD2BA3FBD2DF27F46878974AEB80B74C9B35A0B585336DA2BD95DE76B1CDDB69FD550E069B1F596DDF6AF5198ACDD2AD5F235E02E58D9D4CE7466B97014E8928A93A71847956048509E65B6CB726DFF85F3F2FF881E64A8F6385C6F1402B151B03A994806D7CD0C9CB2B3A50C2D2C72E5A2945384696C9D4C430D0621E5F18CF12D775064BB2EF61DDD3350F0FAFCDE28990B0246766AEE0CEA2F948E2621ADDE6FDC327B8CED9CFF61D51EBCC55A65521BB0AD59039E71AA48E576115A2DD315B1C00551CF6E110693998E57F4664CFEDAD5879DE289D0C8D949BA126BF72D6652734EA014456D57F25C619656FE844132EEF3C88727BDAE3225D4E427446404D7892A8BFA02657C95670381CDCE4B698418B1F192F5C2A38AF7225431EFA84D7C917B85C539C6A729D5B41528EDFB1FA8000759A63EB6497B11E44CA70EFA258BAF1A56A608DC81B6B089C4ED3A51716F92B1A06E0571863086FFB8E5402C60772A6029A86A88F577A8833029A9C578D2CC847A554989B8B7179B8A7639DAA0179BD74AC1D99CF79CC8A01D8EDFCC2D3DA5D2637F06E8DDF0EFF4F5EF61202C700ABD6081CC9E810F58A2DD4E404EDC4EBB0AA398A7541B2616E6B3BF825B81898500C599D0D91C9ABBE0B9797F86F33E521B60B877D3A2A687810B5EECD686CABF3F70080FF5198CFEEB14E18CDDB267A3351FAD2F9FCC2319848051FF7A28990643F683BA7458CA1796AB42FF9686FA5F5696909713C87D8A59CEE434848AFBB41FD0B92DD7E2FF20D2A5F24FC5E192EE02C2E1B0ADEE9C6694843FEA4C6FDB3B9B73220BB8282ACC39A4A07DA243287D884B85466CAFE07C9977C679C91095B64FC29C48258B8F84148628EA8DA892F887FB4D039BBBC25883AAAB8DABB02E0188468E38247CD97935C745322D5AB952A2ED874978CDBC8BD29D21ED3492C4A2248A262753BDD3811A938E45AE513C6A82DF53F7CFDB30AD1E03E010785687C0F1B77CDA3238987BC90514FB97CEC2386B745C67638450844E34F68F92F18D020E2246B7A4C2AC31D6FEE400477F1CF23F8BCC6FDD28309ED9E503F022C539437DFCADDAB7E08D6C2028402FEC16FF3B47CD413BBE93F17FFB5EF2AE511E952799E5DE2BD7002AA695F15043806D4D0B58DD18CE34E2BF5CEED4C3395B48CDF202A3675F1C2FC2AA2B369EA2CC07603CF66F509CAC4EACE849D7CAF6D16BFBA31DB6EA92BF1F00AC65F8D1308617D5C19E2B3EB2166A8216B9C195B7298737826CC0705E849953972778367C5C4AF4E7B12755B7D10EA409A60BA5292AAB1D69F6CE517E05AF2A8A1649F40DF39B2FBD742D015DF411AC7FB3F82B714FED399AEB9590639B1656BCAA84EF67153883BADB87D0E3FEC5725CC4BD015C15FC310EAFFB3EDEA343AD9142307F06160A10483032BD2066F6046221B96FAE1F99F00565772DA0FEB8659266F27FB1F2B541B57FE7963FA33398F5FE2FAF89EAFDED26085C2CD01E6D9761D143958148CF009D08AFF09B9EA6DDE14FB32D59493A53E7A600EDDEC3F31022786E4B6A209F7546CAABF7A02AA8FF75764A33A8F9781F265AAD0934C191809EEADA6ABF8FA0BD10CDED54001413F73ACA073D4F1BC0E0F0CCC55EF645CE96CAE2B8A9C9C3B05A2B933A481D3C0895EA62758602D2B37C651344974A9714F127510541D2A8C27458A26F66AC40D003659E9497589CECC2599F5BA225235898B7E598629275EC91597A3B2DE26526E20355FD81955D09C7DA7A6119E32C3C4205C3E6CF6D8C372FAAE36B61FAC814F57CE777C896173CD85D6E58F98234BF20247BF500A8DFED1023B994EEAFDE0A11FE95B036927A5F1FB9D7B401D93213780816931C339532924101215F726185A02BC9571FACA4511DC5509016365AE681F4AD6AE57AEFF9C5E27FAE9707E248E08CE6D8842AD931F335D3FB46FDF51953494B864868F0B237BB431CFFB2A477320A61DB4ED7B684FFFE656BBDDFAFCDD77178EEF3BED39F50A1A41C5BA8CB7D367074632F1300CEB8307B1E7FF569D7021813CD76F20CC363D78177535C21B12A1AC6BAD5E653FDE4D7A98701D4FA9D8706EBF7B8FBEE77668AEA4AE23AA13B1A52BE283FBC33E4688AB27E78E96B74DA9BB93B436C486C72207D033539E31DD71F6097C9E527988F9CC044D252D6725F4232F615F41B070348A7FC01258D365D88EF219EC62FB52CB74E0E3437EB3675A57AB2A2D490DD57315F513DA1286491AAD72B2C7D0AAEB4FC31F22F061DF50B0E10705A571EEE8D06C730EA8FD3A7EDD7156B816B4137F13D7D257210F49D8323EBB5A8F66026224E3CE9B44EFBB686D758E2CFF63C289AEBC4C89EDAF8BF1C6212DEF546958C5788DE3FC4DD186DDF9BFF6B25DBC89084162C9DF9A684B0F86557DDC68DE0FA37FFD787795B0E1A787F70FCD3C7FAFE5878EEF25613CEBF5029782D784BF82EAAFD14F23C30B56962AF7D558D2A71031D0312E18911467E0513DBBFE324B34FD367DBCCCC7AA3B22F4357857948C39D93C98968B7D2F9A60A85C166496545E84432007B9703D08A994E14604F8BB1485E2B74899ABA4D3197483B882F3DB5B5D9A8B0B64B2CA04E1CCE406706F663802A40F085FEAABC4CAC703B27A08E339EDB3D2B87500C3E155F947AB1E8EDBB58899CCDB07CBF3BC69FCAA17B2CA5E48A6140A620A562FC2B47DDB4CD2487658567064C8B53EA23D8EFBBA11CC71B0C4A2E3E8560B434C4D874D3A21081B44A038164961AE76C16FD79953382C7424B22149E4842D88C6DCD754BF8D4FB9B38042D4F92E356D9CAC6BD6B9A262081A22C079C954A11C53941B46AC27423927409ACF6D36FB4A9E6003877FA05FBD5471BC3AC230A3C51F995303F42D274716065EF4C0D0A222903E102D022ED4F3306E7D96E5B4BFF9E4925C4EBA1E222D6D762B3D1C8F197A2DEEFECB2C57012E0C2BBCF3A92980F208F1DC78F5B04AB7C80D4519AE050D2268FEB5A0B0C354671410A709B4D0A03D8A05359C5AAC7E97AE3C27DB14A74BBDB0D6E0DE69242EF39E9C45A6DEA5F60514614373544CF6B7011DF161D377C1794C5D7FDEA41F0A256F4ABED08EB342125C6D516333D3D3D8A03972206B8680F2DBD0B885E601D23375504D3546D84D33135BC4C783587D4421038E471D0054B8579D6FE64513BF95A8F84DDE4D568588782201435AE4E48D0521D457C8285A4E354377F8110B11D209212BA116122E4D1A553F992B6B1DE1C859A25C4611DED29162A1BF9B830FB0AAABE66C8EBCAAAE5F576AA32DB593AE213846DFC7A27B39DA5E4E933156BA9CC6F21480203232D3D565D788DA6AFB3BBCBCED9E3E7E8EEF40117244253578D94D4D5DDE9F0FE133438557A7FB3B4CACBE7E8EAF002081119505357697C7E9CB6C9FF00000000000000000000000000000000001523313F811443256CA7040C5B370D91DF34EDC127F46E9810C3E1E010732103E399BD1ED88EED244554C32F31B3CC33DB6B30AA088973CC0781823DECBFAF1D74463044022073F1914C22AFB1A812236A9CB792D26D35DCB646BF6006C82B45B229786AE6AB0220226448A585E7987B336B0614FD9FAF8B4D380A46BCB11FB1B200114F05BBE17F8114A31C3593F0CD8DCB6425326536EAF9503877DCE4E1F1E1"
+ }
+}

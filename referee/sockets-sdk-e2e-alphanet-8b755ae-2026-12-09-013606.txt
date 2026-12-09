@@ -1,0 +1,6 @@
+xrpld xrpld version 0.0.0-dev+8b755ae, sha256 e9f62ece04bfceb9bc8d740b58e0ec4b5e04a379e56a73b98f94a3e0e6cff05f, pid 1178282, config xrpld-alphanet.cfg, record sdk-e2e-alphanet-8b755ae-2026-12-09-013606.json
+network_id 24100
+sockets of pid 1178282 before the tests:
+tcp   LISTEN    0      4096           127.0.0.1:15905        0.0.0.0:*     users:(("xrpld-main",pid=1178282,fd=14))    
+sockets of pid 1178282 after the tests:
+tcp   LISTEN    0      4096           127.0.0.1:15905        0.0.0.0:*     users:(("xrpld-main",pid=1178282,fd=14))    

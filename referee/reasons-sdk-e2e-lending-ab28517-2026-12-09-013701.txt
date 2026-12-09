@@ -1,0 +1,5 @@
+2026-Dec-09 06:37:11.019260096 UTC OpenLedger:DBG BatchTrace[4B2820E102F202D88D23FD3CDEC27E539854198311FDA9667F914463BB2ED309]: inner txn preflight failed: Transactions submitted to this node/network must NOT include a NetworkID field. txID: 45F2145781C232A68A0063745AE3A7E7CF4F6BECED368D6425E425A728FEC1B2
+2026-Dec-09 06:37:25.213682467 UTC OpenLedger:DBG preflightCheckSigningKeys: empty SigningPubKey in inner signature
+2026-Dec-09 06:37:29.280387306 UTC OpenLedger:DBG preflightCheckSigningKeys: weak Ed25519 signing key
+2026-Dec-09 06:37:31.292550561 UTC OpenLedger:DBG preflightCheckSigningKeys: weak Ed25519 signing key
+2026-Dec-09 06:37:35.315336350 UTC OpenLedger:DBG preflightCheckSigningKeys: weak Ed25519 multi-sig signing key

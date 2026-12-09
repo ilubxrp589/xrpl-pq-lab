@@ -1,0 +1,3 @@
+2026-Dec-09 06:35:14.658022718 UTC OpenLedger:DBG BatchTrace[1DBC73844783DB7B03731037A276958EADA036F09975365A2812E8D1A02C98D3]: inner txn preflight failed: Transactions submitted to this node/network must include a correct NetworkID field. txID: B3A7D73A4666150D0F72CE0459C3305AF4B4029BAF57D18FC8364C5434AEB7F5
+2026-Dec-09 06:35:14.661410201 UTC OpenLedger:DBG BatchTrace[8A08A6EF911710B702CB3B020EB194BD4A3693DBC12561E2B1EC747680AE6B56]: inner txn preflight failed: Transaction specifies a Network ID that differs from that of the local node. txID: D1941D873363382BC157D676E7DE504A8EECB94903A8F6B064BF235DF4F00603
+2026-Dec-09 06:35:49.110113312 UTC OpenLedger:DBG preflightCheckSigningKeys: empty SigningPubKey in inner signature

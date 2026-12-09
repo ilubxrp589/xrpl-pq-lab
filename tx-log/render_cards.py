@@ -38,6 +38,7 @@ import re
 import shutil
 import sys
 from collections import Counter, OrderedDict
+from decimal import Decimal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -84,12 +85,16 @@ FIELD_NAMES = {
     (14, 40): "Manifest", (15, 3): "Signers", (15, 4): "SignerEntries", (15, 8): "AffectedNodes", (15, 9): "Memos",
     (15, 30): "RawTransactions", (15, 31): "BatchSigners", (16, 3): "TransactionResult", (16, 23): "PQPublicKeyType",
     (17, 5): "PQKeyID", (19, 1): "Indexes", (19, 2): "Hashes",
+    # A vault, a loan broker and a loan (SingleAssetVault, LendingProtocol), 12-09.
+    (5, 35): "VaultID", (5, 37): "LoanBrokerID", (2, 55): "PaymentInterval", (2, 60): "PaymentTotal",
+    (2, 65): "InterestRate", (9, 14): "PrincipalRequested", (14, 37): "CounterpartySignature", (24, 3): "Asset",
 }
 TX_TYPE_NAMES = {0: "Payment", 1: "EscrowCreate", 2: "EscrowFinish", 3: "AccountSet", 4: "EscrowCancel",
                  5: "SetRegularKey", 7: "OfferCreate", 8: "OfferCancel", 10: "TicketCreate", 12: "SignerListSet",
                  13: "PaymentChannelCreate", 14: "PaymentChannelFund", 15: "PaymentChannelClaim", 16: "CheckCreate",
                  17: "CheckCash", 18: "CheckCancel", 19: "DepositPreauth", 20: "TrustSet", 21: "AccountDelete",
-                 25: "NFTokenMint", 71: "Batch", 96: "PQKeySet", 97: "SetManifest"}
+                 25: "NFTokenMint", 65: "VaultCreate", 68: "VaultDeposit", 71: "Batch", 74: "LoanBrokerSet",
+                 80: "LoanSet", 96: "PQKeySet", 97: "SetManifest"}
 ENTRY_NAMES = {97: "AccountRoot", 67: "Check", 100: "DirectoryNode", 117: "Escrow", 77: "Manifest", 111: "Offer",
                146: "PQPublicKey", 120: "PayChannel", 114: "RippleState", 83: "SignerList", 84: "Ticket"}
 RESULT_NAMES = {0: "tesSUCCESS", 139: "tecNO_PERMISSION", 140: "tecNO_ENTRY", 141: "tecINSUFFICIENT_RESERVE",
@@ -163,6 +168,15 @@ def to_json(key, v):
         return amount(v)
     if t == 8:
         return address(v)
+    if t == 9:                                        # Number: a signed 64-bit mantissa and a 32-bit exponent
+        mantissa, exponent = int.from_bytes(v[:8], "big", signed=True), int.from_bytes(v[8:], "big", signed=True)
+        return format(Decimal(mantissa).scaleb(exponent).normalize(), "f")
+    if t == 24:                                       # Issue: XRP, an issued currency, or an MPT
+        if v == bytes(20):
+            return OrderedDict([("currency", "XRP")])
+        if len(v) == 44:
+            return OrderedDict([("mpt_issuance_id", (v[40:44] + v[:20]).hex().upper())])
+        return OrderedDict([("currency", v[:20].hex().upper()), ("issuer", address(v[20:40]))])
     if t == 19:
         return [v[i:i + 32].hex().upper() for i in range(0, len(v), 32)]
     return v.hex().upper()

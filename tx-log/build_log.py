@@ -113,6 +113,7 @@ SPK, TXNSIG, PUBKEY, SIGNATURE, PQSIG = (7, 3), (7, 4), (7, 1), (7, 6), (7, 53)
 SIGNERS, BATCHSIGNERS, MANIFEST, TTYPE = (15, 3), (15, 31), (14, 40), (1, 2)
 PQSIG_AN, MANIFEST_AN = (7, 247), (14, 240)   # PQKeySignature and Manifest on AlphaNet's numbers
 SPONSORSIG = (14, 38)   # SponsorSignature (the Sponsor amendment), on the develop numbers
+COUNTERPARTYSIG = (14, 37)   # a LoanSet's CounterpartySignature (LendingProtocol), on the develop numbers
 NUMBERING = [None]   # "AlphaNet" while reading a run on AlphaNet's numbers (its F1 and F2 references are UOV)
 
 
@@ -142,6 +143,12 @@ def _field(b, i):
     if t == 6:                                 # Amount: XRP 8 bytes, MPT 33, issued 48
         n = 48 if b[i] & 0x80 else (33 if b[i] & 0x20 else 8)
         return (t, f), b[i:i + n], i + n
+    if t == 24:                                # Issue (a vault's Asset): XRP 20 bytes, issued 40, MPT 44
+        if b[i:i + 20] == bytes(20):           # (STIssue: an MPT is its issuer, then noAccount 00…01, then a sequence)
+            n = 20
+        else:
+            n = 44 if b[i + 20:i + 40] == bytes(19) + b"\x01" else 40
+        return (t, f), b[i:i + n], i + n
     if t in (7, 8, 19):                        # VL, AccountID, Vector256
         n, i = _vl(b, i)
         return (t, f), b[i:i + n], i + n
@@ -165,13 +172,38 @@ def fields(hexstr):
     return out
 
 
+# rippled 3.5.0's kEd25519SmallOrderPoints (PublicKey.h): the ten encodings isWeakEd25519Key lists.
+WEAK_ED25519 = {bytes.fromhex(h) for h in (
+    "ED0100000000000000000000000000000000000000000000000000000000000000",
+    "ED0100000000000000000000000000000000000000000000000000000000000080",
+    "EDECFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7F",
+    "EDECFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+    "ED0000000000000000000000000000000000000000000000000000000000000000",
+    "ED0000000000000000000000000000000000000000000000000000000000000080",
+    "ED26E8958FC2B227B045C3F489F2EF98F0D5DFAC05D3C63339B13802886D53FC05",
+    "EDC7176A703D4DD84FBA3C0B760D10670F2A2053FA2C39CCC64EC7FD7792AC037A",
+    "ED26E8958FC2B227B045C3F489F2EF98F0D5DFAC05D3C63339B13802886D53FC85",
+    "EDC7176A703D4DD84FBA3C0B760D10670F2A2053FA2C39CCC64EC7FD7792AC03FA")}
+
+
+def weak_ed25519(pk):
+    """Why a 33-byte Ed25519 key is weak, as rippled 3.5.0's isWeakEd25519Key decides (refused under
+    fixCleanup3_5_0), or "" for a key that is not: a listed small-order encoding, or a y that is not reduced."""
+    if bytes(pk) in WEAK_ED25519:
+        return "a small-order point"
+    y = bytearray(pk[1:])
+    y[31] &= 0x7F
+    return "y not reduced" if int.from_bytes(y, "little") >= 2 ** 255 - 19 else ""
+
+
 def key_kind(pk):
     """What a SigningPubKey (or PublicKey) is, by its length and first byte. Add new algorithms here."""
     n = len(pk)
     if n == 0:
         return ""
     if n == 33 and pk[0] == 0xED:
-        return "ed25519"
+        weak = weak_ed25519(pk)
+        return f"ed25519 (weak: {weak})" if weak else "ed25519"
     if n == 33 and pk[0] in (2, 3):
         return "secp256k1"
     uov = " (UOV)" if NUMBERING[0] == "AlphaNet" else ""
@@ -198,8 +230,9 @@ def sig_kind(sig):
 
 def signer_kind(obj):
     if obj.get(SIGNERS):
-        # A BatchSigner or SponsorSignature with a present but empty SigningPubKey beside its Signers: the form xrpld
-        # refuses once fixCleanup3_5_0 is enabled (our SDK wrote it in BatchSigners before 0.9.0). Absent is the rule.
+        # A BatchSigner, SponsorSignature or CounterpartySignature with a present but empty SigningPubKey beside its
+        # Signers: the form xrpld refuses once fixCleanup3_5_0 is enabled (our SDK wrote it in BatchSigners before
+        # 0.9.0). Absent is the rule.
         empty = ' with an empty SigningPubKey' if SPK in obj and not obj[SPK] else ""
         return "multi-sign (" + " + ".join(key_kind(o.get(SPK, b"")) or "?" for _, o in obj[SIGNERS]) + ")" + empty
     return key_kind(obj.get(SPK, b"")) or "?"
@@ -227,6 +260,8 @@ def describe_keys(fs, tx_type):
         parts.append("BatchSigners: " + " + ".join(signer_kind(o) for _, o in fs[BATCHSIGNERS]))
     if fs.get(SPONSORSIG) is not None and NUMBERING[0] != "AlphaNet":
         parts.append("SponsorSignature: " + signer_kind(fs[SPONSORSIG]))
+    if tx_type == "LoanSet" and fs.get(COUNTERPARTYSIG) is not None:
+        parts.append("CounterpartySignature: " + signer_kind(fs[COUNTERPARTYSIG]))
     if tx_type == "PaymentChannelClaim" and SIGNATURE in fs:
         parts.append("claim signature " + sig_kind(fs[SIGNATURE]))
     if tx_type == "PaymentChannelCreate" and PUBKEY in fs:

@@ -1,0 +1,6 @@
+xrpld xrpld version 0.0.0-dev+ab28517, sha256 b06458921fd72d070aa3d9e8e59a36448ac966296402eb98dce1876b6bb12a6f, pid 1177863, config xrpld-fix350-net1024.cfg, record sdk-e2e-net1024-ab28517-2026-12-09-013554.json
+network_id 1024
+sockets of pid 1177863 before the tests:
+tcp   LISTEN    0      4096           127.0.0.1:15905        0.0.0.0:*     users:(("xrpld-main",pid=1177863,fd=14))    
+sockets of pid 1177863 after the tests:
+tcp   LISTEN    0      4096           127.0.0.1:15905        0.0.0.0:*     users:(("xrpld-main",pid=1177863,fd=14))    

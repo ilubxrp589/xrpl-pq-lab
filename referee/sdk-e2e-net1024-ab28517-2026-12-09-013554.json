@@ -1,0 +1,244 @@
+{
+ "amendments_on": [
+  "BatchV1_1",
+  "OnChainManifests",
+  "Quantum",
+  "Sponsor",
+  "WitnessSeparation",
+  "fixBatchV1_2",
+  "fixCleanup3_1_3",
+  "fixCleanup3_4_0",
+  "fixCleanup3_5_0",
+  "fixRemoveNFTokenAutoTrustLine"
+ ],
+ "base_fee": 10,
+ "build_version": "0.0.0-dev+ab28517",
+ "checks": [
+  {
+   "check": "Batch inner transactions and NetworkID",
+   "result": {
+    "network_id": 1024,
+    "outcomes": [
+     {
+      "case": "autofill",
+      "fee": "50",
+      "inner": [
+       "absent",
+       "absent"
+      ],
+      "ledger": 9,
+      "outer": "absent",
+      "result": "tesSUCCESS"
+     },
+     {
+      "case": "inner-present",
+      "inner": [
+       1024,
+       1024
+      ],
+      "outer": "absent",
+      "result": "temINVALID_INNER_BATCH"
+     }
+    ]
+   },
+   "test": "batch_network_id"
+  }
+ ],
+ "label": "the SDK's end-to-end inner-NetworkID test (pq_xrpld.rs) against the same xrpld (xrplf/quantum ab285170bf) on network 1024",
+ "ledger_entries": [],
+ "network_id": 1024,
+ "numbering": "Quantum",
+ "server": "http://127.0.0.1:15905",
+ "started_unix_time": 1796798163,
+ "tests": {
+  "batch_network_id": {
+   "finished": true
+  }
+ },
+ "transactions": [
+  {
+   "blob": "1200002400000001201B0000001861400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD020744630440220158B410E99006659060F4686D3F0300AAEAA8895337B8F3DE13D2E7D66D7DF7B022021A9F881C54065E65DCB0870010D53C9BAAF309C7EC058984640A8990DB626B68114B5F762798A53D543A014CAF8B297CFF8F2F937E883140593DCD682A32BF64D0D6885D0AD88842C0CF538",
+   "close_time_iso": "2026-12-09T06:36:01Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "E7D589531A4D098BAD068F22D99DC079DFBE9F9E01B9C3E8BC074C2DC72F1923",
+   "id": "batch_network_id-1",
+   "intent": "genesis funds the Batch's outer account (secp256k1) (rWVWdt6EpwEyBZwjmaq6FKce4wJTeSRqK)",
+   "ledger_index": 4,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999998999999990",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 2
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "100000000000000000",
+        "Sequence": 1
+       }
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "4761B84290421952B20CD18486F10C04645692570FF27671697AD59A0464EDD3",
+       "NewFields": {
+        "Account": "rWVWdt6EpwEyBZwjmaq6FKce4wJTeSRqK",
+        "Balance": "1000000000",
+        "Sequence": 4
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_network_id",
+   "tx_type": "Payment",
+   "unix_time": 1796798157,
+   "validated": true
+  },
+  {
+   "blob": "1200002400000002201B0000001A61400000003B9ACA0068400000000000000A73210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD0207446304402203319F172945A043BC2D5653C77F00559BA656034F8EB45C6E020E77CCB6526DC022020BC1FF707CC933E00C83F571285554E538E99201B128979987750701521AD378114B5F762798A53D543A014CAF8B297CFF8F2F937E88314042252BEACDACF527FC56CB50304EABF9989173D",
+   "close_time_iso": "2026-12-09T06:36:03Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "75551E2833274376E759EC0A7792601BAD723D168D2BAE2786713EBCC1E6E017",
+   "id": "batch_network_id-2",
+   "intent": "genesis funds the other account of the Batch, which approves it with a BatchSigner (secp256k1) (r4iFbpJLqDTS1apMFbxMNz3anqYP4g6ct)",
+   "ledger_index": 6,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+        "Balance": "99999997999999980",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 3
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8",
+       "PreviousFields": {
+        "Balance": "99999998999999990",
+        "Sequence": 2
+       },
+       "PreviousTxnID": "E7D589531A4D098BAD068F22D99DC079DFBE9F9E01B9C3E8BC074C2DC72F1923",
+       "PreviousTxnLgrSeq": 4
+      }
+     },
+     {
+      "CreatedNode": {
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "F8329ACC35A16C3DFBDE2BAA463A6F6A1637D4487C2267E7A9240BA11F7328FC",
+       "NewFields": {
+        "Account": "r4iFbpJLqDTS1apMFbxMNz3anqYP4g6ct",
+        "Balance": "1000000000",
+        "Sequence": 6
+       }
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS",
+    "delivered_amount": "1000000000"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK sign_and_submit, the standalone genesis account (secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "fund",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_network_id",
+   "tx_type": "Payment",
+   "unix_time": 1796798159,
+   "validated": true
+  },
+  {
+   "blob": "12004722000100002400000004201B0000001D6840000000000000327321034A3785D4F2BFDD6CDE53CDC2E2B1C2BC838B715DC0E69A093C89E37F643FA00D744630440220382C1298E850142F879327B8F850B78B8D0C8CC26951403BD4F7450BCB7528E00220646EAEB3DB07A637350C8F1362923DA61468B76D6FAAA04F69F8ACA5E2706F8F81140593DCD682A32BF64D0D6885D0AD88842C0CF538F01EE022120000224000000024000000056140000000001E8480684000000000000000730081140593DCD682A32BF64D0D6885D0AD88842C0CF5388314042252BEACDACF527FC56CB50304EABF9989173DE1E022120000224000000024000000066140000000000F424068400000000000000073008114042252BEACDACF527FC56CB50304EABF9989173D83140593DCD682A32BF64D0D6885D0AD88842C0CF538E1F1F01FE023732103453907314AE46A0F9E10F4B9A85F12A5BF8FA99EE61BDDE77771FE6198F116FE7446304402207234B16E4CBE7BAD330BEA3E849A906CAFE0DB3F3254EABE26626DE4AFAAB6AB0220036ED3A3A38277FAC07761D93F1C81547B5A5984C9E8516299BC46A0693B0E408114042252BEACDACF527FC56CB50304EABF9989173DE1F1",
+   "close_time_iso": "2026-12-09T06:36:06Z",
+   "expected_final": "tesSUCCESS",
+   "expected_prelim": "tesSUCCESS",
+   "final": "tesSUCCESS",
+   "hash": "E339BB47F224CF513C639D0390F4115B11E78309EB2379353276C46CE1CCCE29",
+   "id": "batch_network_id-3",
+   "intent": "Batch (all or nothing): the two accounts pay each other, filled by autofill: no NetworkID on the outer or the inner transactions (network 1024)",
+   "ledger_index": 9,
+   "match": true,
+   "meta": {
+    "AffectedNodes": [
+     {
+      "ModifiedNode": {
+       "FinalFields": {
+        "Account": "rWVWdt6EpwEyBZwjmaq6FKce4wJTeSRqK",
+        "Balance": "999999950",
+        "Flags": 0,
+        "OwnerCount": 0,
+        "Sequence": 5
+       },
+       "LedgerEntryType": "AccountRoot",
+       "LedgerIndex": "4761B84290421952B20CD18486F10C04645692570FF27671697AD59A0464EDD3",
+       "PreviousFields": {
+        "Balance": "1000000000",
+        "Sequence": 4
+       },
+       "PreviousTxnID": "E7D589531A4D098BAD068F22D99DC079DFBE9F9E01B9C3E8BC074C2DC72F1923",
+       "PreviousTxnLgrSeq": 4
+      }
+     }
+    ],
+    "TransactionIndex": 0,
+    "TransactionResult": "tesSUCCESS"
+   },
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "signed_by": "our SDK autofill, batch::sign_batch (the other account), sign_transaction (the outer account, secp256k1)",
+   "signing_tool": "our SDK",
+   "step": "autofill",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_network_id",
+   "tx_type": "Batch",
+   "unix_time": 1796798161,
+   "validated": true
+  },
+  {
+   "blob": "12004722000100002400000006201B000000206840000000000000327321034A3785D4F2BFDD6CDE53CDC2E2B1C2BC838B715DC0E69A093C89E37F643FA00D7446304402200CC78CB2DEC00EEEAD0BE617D80AB0BF0F8FB98513336EE045B3747458EF8D54022035BAABCBC63C040B9016D0368B92C589AED691896C9AA08A4745CA0ACC0D492F81140593DCD682A32BF64D0D6885D0AD88842C0CF538F01EE0221200002100000400224000000024000000076140000000002DC6C0684000000000000000730081140593DCD682A32BF64D0D6885D0AD88842C0CF5388314042252BEACDACF527FC56CB50304EABF9989173DE1E02212000021000004002240000000240000000761400000000016E36068400000000000000073008114042252BEACDACF527FC56CB50304EABF9989173D83140593DCD682A32BF64D0D6885D0AD88842C0CF538E1F1F01FE023732103453907314AE46A0F9E10F4B9A85F12A5BF8FA99EE61BDDE77771FE6198F116FE74473045022100A287311461CDC9F375BCB3127C06D58F8B1569E479AA1DB4A73317D2E6D95A5E0220348FF229FA2EA6902123C31D2F1F3CF97EA8F84CA25EC51CABF3765AF1900F638114042252BEACDACF527FC56CB50304EABF9989173DE1F1",
+   "expected_final": "not in a validated ledger",
+   "expected_prelim": "temINVALID_INNER_BATCH",
+   "final": "not in a validated ledger",
+   "hash": "D9C70EE15CEE4DBE736FEE106D0B76E6333E703D5FE9BB8A1EA5B96325775EB9",
+   "id": "batch_network_id-4",
+   "intent": "the same kind of Batch with both inner transactions carrying NetworkID 1024, this network's own, which a network of 1024 or less refuses on any transaction (the outer has none): each inner transaction is preflighted, telNETWORK_ID_MAKES_TX_NON_CANONICAL",
+   "match": true,
+   "prelim": "temINVALID_INNER_BATCH",
+   "prelim_detail": "Malformed: Invalid inner batch transaction.",
+   "signed_by": "our SDK autofill, batch::sign_batch, sign_transaction; the inner NetworkID changed by hand before the signatures",
+   "signing_tool": "our SDK",
+   "step": "inner-present",
+   "submitted_as": "submit (tx_blob)",
+   "test": "batch_network_id",
+   "tx_status": "xrpld's `tx` knows it from its cache only: validated false, ledger_index null",
+   "tx_type": "Batch",
+   "unix_time": 1796798163,
+   "validated": false
+  }
+ ]
+}
