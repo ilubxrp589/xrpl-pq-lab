@@ -1093,7 +1093,9 @@ def drill_rows(path):
     notes = d.get("notes", {})
     build = str(notes.get("server_info_start", {}).get("n1", {}).get("build_version", "")).split("+")[-1]
     amend = ", ".join(k for k, v in notes.get("features", {}).items() if v)
-    base = {"network": "private network", "public": "no", "xrpld_build": build, "amendments_on": amend, "run": run,
+    # A drill record may say it ran on one standalone node (the codec-switch drill's quantum phase): the referee's class.
+    network = "standalone referee" if str(d.get("network", "")).startswith("standalone") else "private network"
+    base = {"network": network, "public": "no", "xrpld_build": build, "amendments_on": amend, "run": run,
             "source": src}
     rows, seen = [], {}
     pending_manifests = []
