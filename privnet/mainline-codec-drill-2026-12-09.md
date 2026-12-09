@@ -77,8 +77,10 @@ engine after the switch replayed every ledger of the run from xrpld's state and 
 xrpld did: no object differs by a byte.
 
 **Forgeries (X1-X3).** A byte flipped after signing, in the amount, in an Ed25519 signature, in an MPT payment's amount:
-refused by both. xrpld's answer is `invalidTransaction` ("fails local checks: Invalid signature."); the engine's RPC still
-answers a bad signature `temMALFORMED` (unchanged by this switch; noted in the engine's log as an open item).
+refused by both. xrpld's answer is `invalidTransaction` ("fails local checks: Invalid signature."); the drilled engine's
+RPC answered a bad signature `temMALFORMED`. Aligned afterwards on the same branch (`7c1319a`, 9 December): its RPC
+`submit` now answers it as the released xrpld 3.5.0 does, field for field (`invalidTransaction`, "fails local checks:
+Invalid signature.", checked against xrpld 3.5.0 in standalone mode); the rows above are the drilled build's answers.
 
 **An unknown field (U1-U2).** The finding of the soak's finding 2, and a sharper one: put into a transaction **after** it
 was signed, a field no rippled defines leaves the signature over the other fields intact. xrpld refuses the transaction
