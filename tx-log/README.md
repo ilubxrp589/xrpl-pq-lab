@@ -1,6 +1,6 @@
 # Transaction log
 
-Every transaction this lab has submitted to an `xrpld`, one row per submission, refused ones included: the standalone referee runs (3–8 December, among them the UOV and Falcon-512 suites against the post-quantum code AlphaNet runs, and the first two Falcon submissions), the two payments on XRPLF's public AlphaNet (4 December), the private-network drill (8 December), the drill of all three post-quantum algorithms on the public AlphaNet (8 December), the setup of the private network of UOV validators (8 December: three fundings and three `SetManifest`), the mempool drill (8 December: every algorithm's transactions on two private networks of AlphaNet's code, each also judged by our engine's mempool; [`mempool-drill-2026-12-08.md`](../privnet/mempool-drill-2026-12-08.md)) the xrpl.js cross-checks of UOV and Falcon-512 (8 December: transactions signed by our SDK, by XRPLF's xrpl.js, or by both together, on the standalone referee; [`xrpljs-crosscheck-2026-12-08.md`](../referee/xrpljs-crosscheck-2026-12-08.md)), the UOV network on which our engine learned the validators' manifests by itself (8 December: three attempts, each with the same three fundings and three `SetManifest`, two of them with a rotation and a revocation; [`uov-learn-2026-12-08.md`](../privnet/uov-learn-2026-12-08.md)), the SDK's end-to-end tests of its client helpers against standalone `xrpld`s of `xrplf/quantum` and of AlphaNet's code (the evening of 8 December, local time: early 9 December UTC; two attempts), the mempool drill run again against our engine's complete mempool check (9 December UTC: the same transactions on the same two networks, and 41 more; [`mempool-drill-2026-12-09.md`](../privnet/mempool-drill-2026-12-09.md)), the UOV network on which our engine counted validations that came before their manifests from their later copies (9 December UTC: two attempts, each with the same three fundings and three `SetManifest`; [`uov-unresolved-2026-12-09.md`](../privnet/uov-unresolved-2026-12-09.md)), and the SDK's end-to-end tests again after its post-quantum branch took in the 0.9.0 release (9 December UTC: `xrplf/quantum` @`ab285170bf` with `fixCleanup3_5_0` enabled, the same without it as the control, and AlphaNet's code; [`sdk-090-merge-2026-12-09.md`](../referee/sdk-090-merge-2026-12-09.md)), and the SDK's end-to-end tests of three items that merge left open (9 December UTC: a `Batch`'s inner `NetworkID` on networks 1025, 1024 and AlphaNet's 24100; weak Ed25519 signing keys and a `LoanSet`'s multi-signed `CounterpartySignature`, each with `fixCleanup3_5_0` on and off; [`sdk-batch-networkid-2026-12-09.md`](../referee/sdk-batch-networkid-2026-12-09.md)), and the same `Batch` fix carried over to the SDK's 0.9.x line, proven beside the released 0.9.0 (9 December UTC: one program built against each, on networks 1025 and 0; [`sdk-090fix-2026-12-09.md`](../referee/sdk-090fix-2026-12-09.md)), and the AlphaNet soak's four findings drilled live on a private network of AlphaNet's code, each transaction also judged by our engine's mempool (9 December UTC: `MPTokenIssuanceCreate` with a `MaximumAmount` signed with every key type, a field the engine's codec does not know, rippled 3.5.0's `VaultCreate` fields, and a `Batch` holding a UOV `PQKeySet` with its forgeries; [`soak-findings-drill-2026-12-09.md`](../privnet/soak-findings-drill-2026-12-09.md)).
+Every transaction this lab has submitted to an `xrpld`, one row per submission, refused ones included: the standalone referee runs (3–8 December, among them the UOV and Falcon-512 suites against the post-quantum code AlphaNet runs, and the first two Falcon submissions), the two payments on XRPLF's public AlphaNet (4 December), the private-network drill (8 December), the drill of all three post-quantum algorithms on the public AlphaNet (8 December), the setup of the private network of UOV validators (8 December: three fundings and three `SetManifest`), the mempool drill (8 December: every algorithm's transactions on two private networks of AlphaNet's code, each also judged by our engine's mempool; [`mempool-drill-2026-12-08.md`](../privnet/mempool-drill-2026-12-08.md)) the xrpl.js cross-checks of UOV and Falcon-512 (8 December: transactions signed by our SDK, by XRPLF's xrpl.js, or by both together, on the standalone referee; [`xrpljs-crosscheck-2026-12-08.md`](../referee/xrpljs-crosscheck-2026-12-08.md)), the UOV network on which our engine learned the validators' manifests by itself (8 December: three attempts, each with the same three fundings and three `SetManifest`, two of them with a rotation and a revocation; [`uov-learn-2026-12-08.md`](../privnet/uov-learn-2026-12-08.md)), the SDK's end-to-end tests of its client helpers against standalone `xrpld`s of `xrplf/quantum` and of AlphaNet's code (the evening of 8 December, local time: early 9 December UTC; two attempts), the mempool drill run again against our engine's complete mempool check (9 December UTC: the same transactions on the same two networks, and 41 more; [`mempool-drill-2026-12-09.md`](../privnet/mempool-drill-2026-12-09.md)), the UOV network on which our engine counted validations that came before their manifests from their later copies (9 December UTC: two attempts, each with the same three fundings and three `SetManifest`; [`uov-unresolved-2026-12-09.md`](../privnet/uov-unresolved-2026-12-09.md)), and the SDK's end-to-end tests again after its post-quantum branch took in the 0.9.0 release (9 December UTC: `xrplf/quantum` @`ab285170bf` with `fixCleanup3_5_0` enabled, the same without it as the control, and AlphaNet's code; [`sdk-090-merge-2026-12-09.md`](../referee/sdk-090-merge-2026-12-09.md)), and the SDK's end-to-end tests of three items that merge left open (9 December UTC: a `Batch`'s inner `NetworkID` on networks 1025, 1024 and AlphaNet's 24100; weak Ed25519 signing keys and a `LoanSet`'s multi-signed `CounterpartySignature`, each with `fixCleanup3_5_0` on and off; [`sdk-batch-networkid-2026-12-09.md`](../referee/sdk-batch-networkid-2026-12-09.md)), and the same `Batch` fix carried over to the SDK's 0.9.x line, proven beside the released 0.9.0 (9 December UTC: one program built against each, on networks 1025 and 0; [`sdk-090fix-2026-12-09.md`](../referee/sdk-090fix-2026-12-09.md)), and the AlphaNet soak's four findings drilled live on a private network of AlphaNet's code, each transaction also judged by our engine's mempool (9 December UTC: `MPTokenIssuanceCreate` with a `MaximumAmount` signed with every key type, a field the engine's codec does not know, rippled 3.5.0's `VaultCreate` fields, and a `Batch` holding a UOV `PQKeySet` with its forgeries; [`soak-findings-drill-2026-12-09.md`](../privnet/soak-findings-drill-2026-12-09.md)), and our deployed engine's move to the SDK's published codec drilled against XRPLF's released xrpld 3.5.0 on a private network, each transaction judged by the engine after the switch and before it (9 December UTC: `MPTokenIssuanceCreate` with a `MaximumAmount` of 7, 16, 19 and 3 digits, MPT holders and payments, forgeries, a field no rippled defines, and ordinary payments and offers; [`mainline-codec-drill-2026-12-09.md`](../privnet/mainline-codec-drill-2026-12-09.md)).
 
 The rows are not typed by hand. [`build_log.py`](build_log.py) reads them from the published records, so every hash, result, ledger index and time below comes from a record, and a cell stays empty when no record holds the value.
 
@@ -19,7 +19,7 @@ Generated by `build_log.py` from the rows. "Applied" means in a validated ledger
 
 <!-- BEGIN GENERATED by build_log.py: do not edit by hand -->
 
-**1156 rows**: 1121 submissions to `xrpld` and 35 inner transactions of a `Batch`. 1143 rows carry a transaction ID (1079 distinct); 13 have none because no record names one.
+**1180 rows**: 1145 submissions to `xrpld` and 35 inner transactions of a `Batch`. 1167 rows carry a transaction ID (1103 distinct); 13 have none because no record names one.
 
 328 rows are signed, at least in part, by an ML-DSA-44 key (directly, by F1 reference, by PQKeySignature or in a manifest); 233 of them were applied. 195 rows are signed, at least in part, by a UOV key (by F1 reference, by PQKeySignature or in a manifest); 129 of them were applied. 134 rows are signed, at least in part, by a Falcon-512 key (directly, as a signer, in a claim or in a manifest); 81 of them were applied.
 
@@ -28,7 +28,7 @@ Generated by `build_log.py` from the rows. "Applied" means in a validated ledger
 | Network | Public | Rows | Applied | Not applied |
 |---|---|---|---|---|
 | standalone referee | no | 783 | 657 | 126 |
-| private network | no | 339 | 226 | 113 |
+| private network | no | 363 | 245 | 118 |
 | AlphaNet | yes | 34 | 25 | 9 |
 
 ### By run
@@ -99,13 +99,14 @@ Generated by `build_log.py` from the rows. "Applied" means in a validated ledger
 | `sdk-090fix-v090-net0-ab28517-2026-12-09-021219` | 2026-12-09 07:12 | ab28517 | BatchV1_1, fixBatchV1_2, fixCleanup3_1_3, fixCleanup3_5_0, fixRemoveNFTokenAutoTrustLine | 3 | 3 | 0 | 0 | 0 | 0 | 3 |
 | `sdk-090fix-fixed-net0-ab28517-2026-12-09-021232` | 2026-12-09 07:12 | ab28517 | BatchV1_1, fixBatchV1_2, fixCleanup3_1_3, fixCleanup3_5_0, fixRemoveNFTokenAutoTrustLine | 3 | 3 | 0 | 0 | 0 | 0 | 3 |
 | `drill-2026-12-09-soak-findings` | 2026-12-09 10:23 | 8b755ae | Quantum, QuantumUOV, QuantumFalcon, OnChainManifests, BatchV1_1, MPTokensV1, SingleAssetVault, LendingProtocol, LendingProtocolV1_1, ConfidentialTransfer | 27 | 18 | 0 | 9 | 0 | 0 | 27 |
+| `drill-2026-12-09-mainline-codec` | 2026-12-09 15:15 | 3.5.0 | MPTokensV1, TokenEscrow, fixMPTDeliveredAmount | 24 | 19 | 0 | 5 | 0 | 0 | 24 |
 
 ### By outcome
 
 | Outcome | Rows |
 |---|---|
-| applied: tesSUCCESS | 893 |
-| refused at submit | 198 |
+| applied: tesSUCCESS | 912 |
+| refused at submit | 203 |
 | ter at submit, never applied | 22 |
 | unknown | 18 |
 | applied: tec (fee charged) | 15 |
@@ -116,7 +117,7 @@ Generated by `build_log.py` from the rows. "Applied" means in a validated ledger
 
 | Key type(s) | Rows | Applied |
 |---|---|---|
-| secp256k1 | 464 | 430 |
+| secp256k1 | 481 | 443 |
 | ML-DSA-44 raw | 131 | 101 |
 | F1 reference (UOV) | 96 | 63 |
 | F1 reference | 66 | 40 |
@@ -127,10 +128,10 @@ Generated by `build_log.py` from the rows. "Applied" means in a validated ledger
 | secp256k1 + PQKeySignature (ML-DSA-44) | 19 | 12 |
 | none (SetManifest envelope); manifest: ML-DSA-44 raw master + ML-DSA-44 raw signing key | 16 | 8 |
 | secp256k1; BatchSigners: secp256k1 | 15 | 8 |
+| ed25519 | 14 | 12 |
 | secp256k1 + PQKeySignature (UOV) | 13 | 8 |
 | Falcon-512; claim signature Falcon-512 | 12 | 6 |
 | none (SetManifest envelope); manifest: ed25519 master + UOV key form (46,593 bytes) signing key | 9 | 9 |
-| ed25519 | 7 | 6 |
 | none (SetManifest envelope); manifest: Falcon-512 master + Falcon-512 signing key | 7 | 5 |
 | none (SetManifest envelope); manifest: secp256k1 master + UOV key form (46,593 bytes) signing key | 7 | 7 |
 | secp256k1; BatchSigners: multi-sign (secp256k1 + secp256k1) | 7 | 7 |
@@ -208,6 +209,7 @@ Generated by `build_log.py` from the rows. "Applied" means in a validated ledger
 | xrpl.js | 49 |
 | none (inner; the Batch's signers cover it) | 35 |
 | xrpld `sign` | 27 |
+| xrpld (its sign method) | 24 |
 | none on the envelope (our SDK built it: SetManifest::envelope / autofill) | 10 |
 | our SDK + xrpl.js | 7 |
 | the engine's examples/pq_batch_pq_key_set.rs (branch pq/algorithms) | 7 |
@@ -219,7 +221,7 @@ Generated by `build_log.py` from the rows. "Applied" means in a validated ledger
 
 | As expected | Rows |
 |---|---|
-| yes | 1134 |
+| yes | 1158 |
 | no | 19 |
 | (no expectation recorded) | 3 |
 
@@ -289,9 +291,9 @@ Made on every rebuild; a check that fails is listed under Findings.
 - AlphaNet drill: tx date = its ledger header's close time: 19 checked
 - AlphaNet: tx date = its ledger header's close time: 2 checked
 - SDK end-to-end: hex blob hashes to its name: 141 checked
-- drill: ledger transaction has a row: 226 checked
-- drill: validated row found in its ledger: 227 checked
-- hash = SHA-512Half(blob): 1139 checked
+- drill: ledger transaction has a row: 245 checked
+- drill: validated row found in its ledger: 246 checked
+- hash = SHA-512Half(blob): 1163 checked
 - referee: check-j/U7 ledger transaction has a row: 185 checked
 - referee: hex blob hashes to its name: 158 checked
 - referee: validated row found in its check-j/U7 ledger: 185 checked

@@ -88,15 +88,23 @@ FIELD_NAMES = {
     # A vault, a loan broker and a loan (SingleAssetVault, LendingProtocol), 12-09.
     (5, 35): "VaultID", (5, 37): "LoanBrokerID", (2, 55): "PaymentInterval", (2, 60): "PaymentTotal",
     (2, 65): "InterestRate", (9, 14): "PrincipalRequested", (14, 37): "CounterpartySignature", (24, 3): "Asset",
+    # Multi-purpose tokens, trust lines and offers (the mainline codec drill), 12-09.
+    (1, 4): "TransferFee", (3, 24): "MaximumAmount", (3, 25): "OutstandingAmount", (3, 26): "MPTAmount",
+    (3, 29): "LockedAmount", (6, 3): "LimitAmount", (6, 4): "TakerPays", (6, 5): "TakerGets",
+    (7, 30): "MPTokenMetadata", (16, 5): "AssetScale", (21, 1): "MPTokenIssuanceID",
 }
+# The UInt64 fields rippled's JSON writes in base 10 (kSmdBaseTen in sfields.macro); every other UInt64 is hex.
+UINT64_BASE_TEN = {(3, 24), (3, 25), (3, 26), (3, 29), (3, 32)}
 TX_TYPE_NAMES = {0: "Payment", 1: "EscrowCreate", 2: "EscrowFinish", 3: "AccountSet", 4: "EscrowCancel",
                  5: "SetRegularKey", 7: "OfferCreate", 8: "OfferCancel", 10: "TicketCreate", 12: "SignerListSet",
                  13: "PaymentChannelCreate", 14: "PaymentChannelFund", 15: "PaymentChannelClaim", 16: "CheckCreate",
                  17: "CheckCash", 18: "CheckCancel", 19: "DepositPreauth", 20: "TrustSet", 21: "AccountDelete",
-                 25: "NFTokenMint", 65: "VaultCreate", 68: "VaultDeposit", 71: "Batch", 74: "LoanBrokerSet",
+                 25: "NFTokenMint", 54: "MPTokenIssuanceCreate", 55: "MPTokenIssuanceDestroy",
+                 56: "MPTokenIssuanceSet", 57: "MPTokenAuthorize", 65: "VaultCreate", 68: "VaultDeposit", 71: "Batch", 74: "LoanBrokerSet",
                  80: "LoanSet", 96: "PQKeySet", 97: "SetManifest"}
 ENTRY_NAMES = {97: "AccountRoot", 67: "Check", 100: "DirectoryNode", 117: "Escrow", 77: "Manifest", 111: "Offer",
-               146: "PQPublicKey", 120: "PayChannel", 114: "RippleState", 83: "SignerList", 84: "Ticket"}
+               146: "PQPublicKey", 120: "PayChannel", 114: "RippleState", 83: "SignerList", 84: "Ticket",
+               126: "MPTokenIssuance", 127: "MPToken"}
 RESULT_NAMES = {0: "tesSUCCESS", 139: "tecNO_PERMISSION", 140: "tecNO_ENTRY", 141: "tecINSUFFICIENT_RESERVE",
                 149: "tecDUPLICATE", 151: "tecHAS_OBLIGATIONS", 152: "tecTOO_SOON"}
 
@@ -163,7 +171,7 @@ def to_json(key, v):
     if t in (1, 2, 16):
         return int.from_bytes(v, "big")
     if t == 3:
-        return format(int.from_bytes(v, "big"), "X")
+        return str(int.from_bytes(v, "big")) if key in UINT64_BASE_TEN else format(int.from_bytes(v, "big"), "X")
     if t == 6:
         return amount(v)
     if t == 8:

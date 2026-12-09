@@ -1,0 +1,225 @@
+lock holder 2332017 waiting 10:14:26
+lock holder 2332017 owns the lock 10:14:26
+== mainline codec drill 2026-12-09-1014
+   xrpld xrpld version 3.5.0, sha256 f01fc87d519c0737…
+   mempool_check: new 57d1cfe66e12ddf2…, old 9646f5a68504cb45…
+   handshake_check: new a282340dc1809a09…, old 804e4e6b3a27314a…
+   state_replay: new 9ed6cae493fb9be5…, old f21eba5420a2dead…
+== validator keys (the package's validator-keys): an Ed25519 master and a secp256k1 signing key each
+   n1 nHUiPqaMmuzT…, n2 nHDUoy1b2trv…, n3 nHUXcCVJsh5i…
+== the network
+   sockets at start (expect only 127.0.0.1):
+     tcp   LISTEN    0      4096           127.0.0.1:16323        0.0.0.0:*     users:(("xrpld-main",pid=2332138,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:16333        0.0.0.0:*     users:(("xrpld-main",pid=2332138,fd=23))  
+     tcp   LISTEN    0      4096           127.0.0.1:16313        0.0.0.0:*     users:(("xrpld-main",pid=2332138,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:16322        0.0.0.0:*     users:(("xrpld-main",pid=2332111,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:16332        0.0.0.0:*     users:(("xrpld-main",pid=2332111,fd=23))  
+     tcp   LISTEN    0      4096           127.0.0.1:16312        0.0.0.0:*     users:(("xrpld-main",pid=2332111,fd=20))  
+     tcp   LISTEN    0      4096           127.0.0.1:16321        0.0.0.0:*     users:(("xrpld-main",pid=2332085,fd=21))  
+     tcp   LISTEN    0      4096           127.0.0.1:16331        0.0.0.0:*     users:(("xrpld-main",pid=2332085,fd=23))  
+     tcp   LISTEN    0      4096           127.0.0.1:16311        0.0.0.0:*     users:(("xrpld-main",pid=2332085,fd=20))  
+   n1: proposing, 2 peers, validated 4 (46s)
+   n2: proposing, 1 peers, validated 4 (1s)
+   n3: proposing, 1 peers, validated 4 (1s)
+== the drill (mainline_codec_drill.py run)
+== mainline codec drill: xrpld 3.5.0, validated 4, {'MPTokensV1': True, 'TokenEscrow': True, 'fixMPTDeliveredAmount': True, 'fixCleanup3_5_0': False}, 39 amendments in the ledger
+  ok    xrpld 3.5.0
+  ok    MPTokensV1 enabled
+  snapshot of n1's state at ledger 4: 4 objects
+accounts: {'G': 'rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh', 'A': 'rBnHEsg8VSrhRwnhGsy9foFs33RJ8KxfHk', 'B': 'r92Ki3r2hNFWgGj7vNCgUHBL5gw7wZ1GJi', 'C': 'r3vDGYeggQJ5k8aLgLvt6wHA1BgS99NgWx', 'D': 'rLqZVqJHejL4rVp3Wm14kJDKuCTkYfX4o7'}
+  ok    xrpld signed Payment: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    F1: both engines name the transaction 3AA6E21DDFCF5705…
+  ok    F1: xrpld's ID of the submitted transaction = the blob's
+  ok    F1   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    xrpld signed Payment: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    F2: both engines name the transaction 0434992FEE1AD47B…
+  ok    F2: xrpld's ID of the submitted transaction = the blob's
+  ok    F2   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    xrpld signed Payment: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    F3: both engines name the transaction D4C2AED2DC0DA83B…
+  ok    F3: xrpld's ID of the submitted transaction = the blob's
+  ok    F3   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    xrpld signed Payment: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    F4: both engines name the transaction FAAD9B34413214AA…
+  ok    F4: xrpld's ID of the submitted transaction = the blob's
+  ok    F4   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    xrpld signed TrustSet: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    T1: both engines name the transaction 32952976D10F4EF8…
+  ok    T1: xrpld's ID of the submitted transaction = the blob's
+  ok    T1   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    xrpld signed Payment: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    I1: both engines name the transaction 7C9DD9BDC6085541…
+  ok    I1: xrpld's ID of the submitted transaction = the blob's
+  ok    I1   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    xrpld signed OfferCreate: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    O1: both engines name the transaction 01D74C75F6C4C775…
+  ok    O1: xrpld's ID of the submitted transaction = the blob's
+  ok    O1   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    xrpld signed OfferCreate: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    O2: both engines name the transaction 3095509A2687CD20…
+  ok    O2: xrpld's ID of the submitted transaction = the blob's
+  ok    O2   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    xrpld signed Payment: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    C1: both engines name the transaction B3C7BBE24E48B6A3…
+  ok    C1: xrpld's ID of the submitted transaction = the blob's
+  ok    C1   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    xrpld signed MPTokenIssuanceCreate: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    M1: both engines name the transaction D0918496EC1E7AC7…
+  ok    M1: xrpld's ID of the submitted transaction = the blob's
+  ok    M1   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Invalid temMALFORMED [agree] 
+  ok    3018000000000012D687 is in the blob
+  ok    M1: MaximumAmount 1234567 on the wire as its 8 bytes
+  ok    M1: the issuance ID is Sequence ‖ issuer (000000076E807ADF…)
+  ok    xrpld signed MPTokenIssuanceCreate: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    M2: both engines name the transaction 06326E6A8E36F5EB…
+  ok    M2: xrpld's ID of the submitted transaction = the blob's
+  ok    M2   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Invalid temMALFORMED [agree] 
+  ok    301800038D7EA4C68000 is in the blob
+  ok    M2: MaximumAmount 1000000000000000 on the wire as its 8 bytes
+  ok    M2: the issuance ID is Sequence ‖ issuer (000000086E807ADF…)
+  ok    xrpld signed MPTokenIssuanceCreate: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    M3: both engines name the transaction E0A0DC66D1A42839…
+  ok    M3: xrpld's ID of the submitted transaction = the blob's
+  ok    M3   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Invalid temMALFORMED [agree] 
+  ok    30187FFFFFFFFFFFFFFF is in the blob
+  ok    M3: MaximumAmount 9223372036854775807 on the wire as its 8 bytes
+  ok    M3: the issuance ID is Sequence ‖ issuer (000000085E0E7732…)
+  ok    xrpld signed MPTokenIssuanceCreate: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    M4: both engines name the transaction BD106B29444F2C9B…
+  ok    M4: xrpld's ID of the submitted transaction = the blob's
+  ok    M4   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Invalid temMALFORMED [agree] 
+  ok    30180000000000000064 is in the blob
+  ok    M4: MaximumAmount 100 on the wire as its 8 bytes
+  ok    M4: the issuance ID is Sequence ‖ issuer (0000000A56D92AD3…)
+  ok    xrpld signed MPTokenAuthorize: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    Z1: both engines name the transaction 486B03720CD7D28A…
+  ok    Z1: xrpld's ID of the submitted transaction = the blob's
+  ok    Z1   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    xrpld signed MPTokenAuthorize: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    Z2: both engines name the transaction 7E561812BEC53208…
+  ok    Z2: xrpld's ID of the submitted transaction = the blob's
+  ok    Z2   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    xrpld signed Payment: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    P1: both engines name the transaction 37E93AFA08DF6A3D…
+  ok    P1: xrpld's ID of the submitted transaction = the blob's
+  ok    P1   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    xrpld signed Payment: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    P2: both engines name the transaction 91174826B98A1926…
+  ok    P2: xrpld's ID of the submitted transaction = the blob's
+  ok    P2   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    xrpld signed Payment: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    P3: both engines name the transaction 76B338E24EE6B899…
+  ok    P3: xrpld's ID of the submitted transaction = the blob's
+  ok    P3   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  ok    M1: xrpld's OutstandingAmount = MaximumAmount = 1234567
+  ok    xrpld signed MPTokenIssuanceCreate: ok
+  ok    301800038D7EA4C68000 is in the blob
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    X1: both engines name the transaction 00CDA78463453735…
+  ok    X1   xrpld invalidTransaction   → not in a validated ledger  new Invalid temMALFORMED       old Invalid temMALFORMED [agree] signature verification failed
+  ok    xrpld signed MPTokenIssuanceCreate: ok
+  ok    7321ED is in the blob
+  ok    7440 is in the blob
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    X2: both engines name the transaction 73F4E84F610E234E…
+  ok    X2   xrpld invalidTransaction   → not in a validated ledger  new Invalid temMALFORMED       old Invalid temMALFORMED [agree] signature verification failed
+  ok    xrpld signed Payment: ok
+  ok    616000000000000003E8 is in the blob
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    X3: both engines name the transaction B69A2FCA28C02A5E…
+  ok    X3   xrpld invalidTransaction   → not in a validated ledger  new Invalid temMALFORMED       old Invalid temMALFORMED [agree] signature verification failed
+  ok    xrpld signed Payment: ok
+  ok    81146E807ADF740302FA9B48 is in the blob
+  ok    81146E807ADF740302FA9B48 is in the blob
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    U1: both engines name the transaction BB804780D7BF5149…
+  ok    U1   xrpld invalidTransaction   → not in a validated ledger  new Invalid invalidTransaction old Valid   tesSUCCESS   [agree] invalidTransaction: Unknown field (type 7, field 9
+  ok    xrpld signed Payment: ok
+  ok    U2: the blob ends with the Memo's MemoData, E1, F1
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    U2: both engines name the transaction 5B9B63DA3BBA7E8F…
+  ok    U2   xrpld invalidTransaction   → not in a validated ledger  new Invalid invalidTransaction old Valid   tesSUCCESS   [agree] invalidTransaction: Unknown field (type 7, field 9
+  ok    xrpld signed MPTokenIssuanceDestroy: ok
+  ok    the new engine's checker answered
+  ok    the old engine's checker answered
+  ok    D1: both engines name the transaction 501ABAB681782C4E…
+  ok    D1: xrpld's ID of the submitted transaction = the blob's
+  ok    D1   xrpld tesSUCCESS           → tesSUCCESS                 new Valid   tesSUCCESS         old Valid   tesSUCCESS   [agree] 
+  waiting for ledger 47 (every refused row's LastLedgerSequence passed)
+  handshake new: accepted, 21 messages [['Manifests', 1], ['StatusChange', 5], ['ProposeSet', 9], ['Validation', 6]]
+  handshake old: accepted, 21 messages [['Manifests', 1], ['StatusChange', 5], ['ProposeSet', 9], ['Validation', 6]]
+  state_replay new: base root MATCH, 50 ledgers replayed, 50 MATCH, 0 MISMATCH (19 transactions); census 4 objects, 0 mismatches; exit 0
+  state_replay old: base root MATCH, 50 ledgers replayed, 50 MATCH, 0 MISMATCH (19 transactions); census 4 objects, 0 mismatches; exit 0
+
+24 rows, xrpld vs the engine after the switch: {'agree': 24}; as expected 24/24; the engine before the switch as expected 24/24
+  F1   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     3AA6E21DDFCF5705
+  F2   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     0434992FEE1AD47B
+  F3   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     D4C2AED2DC0DA83B
+  F4   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     FAAD9B34413214AA
+  T1   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     32952976D10F4EF8
+  I1   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     7C9DD9BDC6085541
+  O1   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     01D74C75F6C4C775
+  O2   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     3095509A2687CD20
+  C1   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     B3C7BBE24E48B6A3
+  M1   tesSUCCESS           tesSUCCESS                 new Valid   old Invalid agree     D0918496EC1E7AC7
+  M2   tesSUCCESS           tesSUCCESS                 new Valid   old Invalid agree     06326E6A8E36F5EB
+  M3   tesSUCCESS           tesSUCCESS                 new Valid   old Invalid agree     E0A0DC66D1A42839
+  M4   tesSUCCESS           tesSUCCESS                 new Valid   old Invalid agree     BD106B29444F2C9B
+  Z1   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     486B03720CD7D28A
+  Z2   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     7E561812BEC53208
+  P1   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     37E93AFA08DF6A3D
+  P2   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     91174826B98A1926
+  P3   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     76B338E24EE6B899
+  X1   invalidTransaction   not in a validated ledger  new Invalid old Invalid agree     00CDA78463453735
+  X2   invalidTransaction   not in a validated ledger  new Invalid old Invalid agree     73F4E84F610E234E
+  X3   invalidTransaction   not in a validated ledger  new Invalid old Invalid agree     B69A2FCA28C02A5E
+  U1   invalidTransaction   not in a validated ledger  new Invalid old Valid   agree     BB804780D7BF5149
+  U2   invalidTransaction   not in a validated ledger  new Invalid old Valid   agree     5B9B63DA3BBA7E8F
+  D1   tesSUCCESS           tesSUCCESS                 new Valid   old Valid   agree     501ABAB681782C4E
+   n1: proposing, 2 peers, validated 54
+   n2: proposing, 1 peers, validated 54
+   n3: proposing, 1 peers, validated 54
+== mainline codec drill rc 0, out ~/pq-work/privnet/mlcodec-out/2026-12-09-1014
+all xrpld stopped
+lock holder 2332017 released 10:17:49
