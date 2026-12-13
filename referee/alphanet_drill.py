@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The post-quantum transaction drill on XRPLF's public AlphaNet (2026-12-08): ML-DSA-44, UOV and Falcon-512.
+"""The post-quantum transaction drill on XRPLF's public AlphaNet (2026-12-08, run again 2026-12-13): ML-DSA-44, UOV
+and Falcon-512.
 
 Our Rust SDK (the `pq_referee` example of the pq/algorithms branch, built with --features falcon) signs every
 transaction; AlphaNet's public JSON-RPC server judges them. Account-level transactions only, from five accounts the
@@ -8,7 +9,8 @@ public faucet funds; no validator manifest and no SetManifest (we run no validat
     python3 -I alphanet_drill.py --sdk <pq_referee> --out <record.json> [--secrets <file>]
 
 Before anything is submitted it checks that AlphaNet still runs the build the SDK's AlphaNet profile was made for
-(server_definitions hash 3E5A4A09..., recomputed by the SDK from the live answer; build 3d9b1ab) and that Quantum,
+(server_definitions hash 3E5A4A09..., recomputed by the SDK from the live answer; build 3d9b1ab; or a build in
+KNOWN_BUILDS whose only difference is named there) and that Quantum,
 QuantumUOV, QuantumFalcon and BatchV1_1 are enabled. If not, it stops before the faucet.
 
 Steps (each waits for its result before the next, a few seconds apart; every transaction carries LastLedgerSequence):
@@ -38,8 +40,17 @@ RPC = "https://alphanet.rpc.xrplf.org"
 FAUCET = "https://alphanet.faucet.xrplf.org/accounts"
 EXPLORER = "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/"
 NETWORK_ID = 24100
-DEFS_HASH = "3E5A4A09365B9F7D3E2DC5186A946FF891F9E2566F2B308C769229EA1D8D8E2B"
+DEFS_HASH = "3E5A4A09365B9F7D3E2DC5186A946FF891F9E2566F2B308C769229EA1D8D8E2B"   # the SDK's bundled AlphaNet set
 BUILD = "3.5.0-alphanet.3+3d9b1ab"
+# The AlphaNet builds this drill accepts: build -> (its server_definitions hash, the FIELDS it has beyond the SDK's
+# bundled set). Anything else stops the drill before the faucet. 2026-12-13: AlphaNet runs 5f17c29 (adds the lattice
+# ConfidentialTransferLattice, QuantumMLDSA65 and QuantumSphincs work); its only definitions change against the bundled
+# set is the field ConfidentialAdds (UInt8 245), which no transaction of this drill carries.
+KNOWN_BUILDS = {BUILD: (DEFS_HASH, []),
+                "3.5.0-alphanet.3+5f17c29": ("42FEACC3E793389C5C866D7F34DB4B4BF6486468591DFA4AC634C9F43E64AEA7",
+                                             ["ConfidentialAdds"])}
+PQ_AMENDMENT_NAMES = ("Quantum", "QuantumUOV", "QuantumFalcon", "QuantumShrincs", "QuantumMLDSA65", "QuantumSphincs",
+                      "OnChainManifests", "ConfidentialTransferLattice")
 AMENDMENTS = {"Quantum": "8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B",
               "QuantumUOV": "B397C96A6B1C48824278F0D850D0A8C28CFDCFB0C6CB1225E29B2853674D542C",
               "QuantumFalcon": "8D0892BD662880DCB4ADA5A4B5D42C8CB6773E9C2A88FBBE63CBAC55B8CDA72D",
@@ -252,16 +263,27 @@ def main():
     # ---- 0. AlphaNet is still the network the SDK's profile describes
     si = rpc("server_info")["info"]
     need(si.get("network_id") == NETWORK_ID, f"AlphaNet: network_id {si.get('network_id')}")
-    need(si.get("build_version") == BUILD, f"AlphaNet still runs {BUILD} (got {si.get('build_version')})")
+    build = si.get("build_version")
+    need(build in KNOWN_BUILDS, f"AlphaNet runs a build this drill knows: {build} in {sorted(KNOWN_BUILDS)}")
+    want_hash, extra_fields = KNOWN_BUILDS[build]
     sd = rpc("server_definitions")
     tmp = tempfile.mkdtemp(prefix="drill-defs-")
     with open(os.path.join(tmp, "server_definitions.json"), "w") as fh:
         json.dump(sd, fh)
     dd = tool("uov-defs", "@" + os.path.join(tmp, "server_definitions.json"))
-    need(sd.get("hash") == DEFS_HASH and dd["sdk_reads_it"] and dd["sdk_hash"] == DEFS_HASH and dd["whole_hash_equal"]
-         and dd["sdk_profile"] == "AlphaNet" and dd["post_quantum_equal"],
-         f"server_definitions hash {str(sd.get('hash'))[:8]}…: the SDK recomputes it from the live answer, it is the "
-         f"SDK's bundled AlphaNet set ({DEFS_HASH[:8]}…), profile AlphaNet, the post-quantum numbers equal")
+    secs = dd.get("sections") or {}
+    only_server = sorted(f["name"] for f in secs.get("FIELDS", {}).get("only_server", []))
+    rest_equal = all(not v.get("differ") and not v.get("only_alphanet") and (k == "FIELDS" or not v.get("only_server"))
+                     for k, v in secs.items())
+    need(sd.get("hash") == want_hash and dd["sdk_reads_it"] and dd["sdk_hash"] == want_hash
+         and dd["sdk_profile"] == "AlphaNet" and dd["post_quantum_equal"]
+         and (dd["whole_hash_equal"] if not extra_fields else (only_server == sorted(extra_fields) and rest_equal)),
+         f"server_definitions hash {str(sd.get('hash'))[:8]}…: the SDK recomputes it from the live answer "
+         f"({want_hash[:8]}…), profile AlphaNet, the post-quantum numbers equal, and the only difference from the "
+         f"SDK's bundled AlphaNet set ({DEFS_HASH[:8]}…) is {extra_fields or 'none'}")
+    allf = rpc("feature").get("features", {})
+    pq_amendments = {v.get("name"): {"id": k, "enabled": v.get("enabled")} for k, v in allf.items()
+                     if v.get("name") in PQ_AMENDMENT_NAMES}
     feats = {}
     for name, fid in AMENDMENTS.items():
         v = rpc("feature", feature=name).get(fid) or {}
@@ -278,7 +300,8 @@ def main():
         "numbering": "AlphaNet", "rpc": RPC, "faucet": FAUCET, "explorer": EXPLORER,
         "server": si.get("build_version"), "server_definitions_hash": sd.get("hash"),
         "sdk_reads_definitions": {k: dd[k] for k in ("sdk_hash", "sdk_profile", "whole_hash_equal", "post_quantum_equal")},
-        "amendments": feats, "base_fee": vl.get("base_fee"), "reserve_base": vl.get("reserve_base"),
+        "amendments": feats, "pq_amendments_on_alphanet": pq_amendments,
+        "definitions_beyond_sdk_set": extra_fields, "base_fee": vl.get("base_fee"), "reserve_base": vl.get("reserve_base"),
         "reserve_inc": vl.get("reserve_inc"), "validated_ledger_at_start": vl.get("seq"),
         "load_factor_at_start": st.get("load_factor"), "pq_referee_sha256": sha,
         "fee_policy": f"{FEE} drops per signature-unit (AlphaNet's base fee is {vl.get('base_fee')}); PQKeySet at "

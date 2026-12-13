@@ -67,6 +67,12 @@ Full write-up: [`referee/results-2026-12-03.md`](referee/results-2026-12-03.md).
   - Every validated one was photographed on AlphaNet's public explorer the same day: 23 screenshots, beside the transactions' cards in [`tx-log/screenshots/`](tx-log/screenshots/README.md).
   - Full log, with every transaction and its explorer link: [`referee/alphanet-drill-2026-12-08.md`](referee/alphanet-drill-2026-12-08.md).
 
+**The same drill on AlphaNet's newer build (13 December).** By then AlphaNet's validators signed with SHRINCS keys, and ML-DSA-65, SLH-DSA-SHA2-128s and lattice confidential transfers were switched on (build `5f17c29`). The same 28 steps were signed by the same SDK binary.
+  - **All 28 as expected, step for step the same as on 8 December**: 19 applied (and 4 inner `Batch` payments), 9 forgeries refused at submit with the same answers, the same fees to the drop. The only definitions change the SDK found was one new lattice field, which no step carries.
+  - 23 explorer screenshots the same day, in [`tx-log/screenshots/`](tx-log/screenshots/README.md).
+  - Not covered: ML-DSA-65, SLH-DSA-SHA2-128s and SHRINCS account keys. Our SDK has none of them yet.
+  - Full log: [`referee/alphanet-drill-2026-12-13.md`](referee/alphanet-drill-2026-12-13.md).
+
 **The mempool drill: xrpld and our engine, verdict by verdict (8 December).** The last drill of the program. On a private network of the code AlphaNet runs (three validators on UOV validator tokens, every post-quantum amendment on), 57 transactions of every algorithm, all signed by our SDK, were each checked by our validator engine's mempool against the network's state at that moment, then submitted to xrpld; a second network with the amendments off took 11 more.
   - **Of 68 compared, 58 agree and 10 are known differences the mapping predicted (written before the run): 0 mismatches.** Every check the mempool makes agreed with xrpld: all three algorithms' signatures, valid and forged in every way (flipped byte, wrong length, swapped reference, Falcon's unpadded, non-zero-padded and wrong-header forms), `F1` references resolved from the live ledger, an unpublished one held with `terNO_PQ_KEY`, a forged `PQKeySignature`, the `SetManifest` envelope and the amendment gates.
   - The known differences are the mempool's documented limits, measured live for the first time: it verifies no multi-signature or `BatchSigner`, it has no open ledger, and it runs no preflight, fee floor or account check.
