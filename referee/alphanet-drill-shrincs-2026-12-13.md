@@ -57,7 +57,7 @@ every rule with its source line in xrpld, and the tests.
 | Signature | stateless: exactly 5,777 bytes (first byte `FF`); stateful: 548 to 4,619 bytes |
 | What is signed | SHA-512Half of the signing data, like secp256k1 (Falcon, ML-DSA and SLH-DSA sign the data itself) |
 | Keys | an account key from a family seed: SHA-512 of a role tag and the 16 seed bytes gives the 48-byte SHRINCS seed; the account tree has 32 stateful leaves |
-| Our SDK signs | **stateless only**: deterministic, 5,777 bytes, safe to repeat. It verifies both kinds |
+| Our SDK signs | **stateless only**: deterministic, 5,777 bytes, safe to repeat. It verifies both kinds. *Update, 14 December:* it now also signs statefully, with a crash-safe leaf counter ([the stateful drill](alphanet-drill-shrincs-stateful-2026-12-14.md)) |
 | Size of a signed Payment | 5,917 bytes |
 
 **Why stateless only.** A stateful SHRINCS signature uses up one leaf of the key's tree. Two different messages signed
@@ -65,6 +65,10 @@ with the same leaf let anyone watching forge signatures for that key. A program 
 restart or a restored backup can reuse a leaf without knowing it. XRPLF's xrpld signs only stateless too. Its
 validator-key tool keeps a counter file per key, and its xrpl.js branch counts in memory, so a new `Wallet` from the
 same seed starts at leaf 0 again. Our SDK makes no stateful signature until it has a crash-safe counter.
+
+*Update, 14 December:* the SDK now has that counter and signs statefully too, opt-in per key (a leaf file written
+to disk before each signature, one signer at a time). Drilled on AlphaNet the next night, 50 of 50 as expected:
+[`alphanet-drill-shrincs-stateful-2026-12-14.md`](alphanet-drill-shrincs-stateful-2026-12-14.md).
 
 **Checked before anything was submitted.**
 
@@ -188,7 +192,8 @@ SHRINCS regular key `K1`. No account of this drill is left on AlphaNet.
 4. **Damage to a SHRINCS signature or key is refused at submit**: a flipped byte, a signature one byte short, a changed
    key header. A forged claim signature is refused as malformed.
 5. **Not covered.**
-   - Stateful signing, by design (above). The SDK verifies stateful signatures but does not make them.
+   - Stateful signing, by design (above). The SDK verifies stateful signatures but does not make them. (*Update,
+     14 December:* it makes them now: [`alphanet-drill-shrincs-stateful-2026-12-14.md`](alphanet-drill-shrincs-stateful-2026-12-14.md).)
    - Validator manifests: this drill is account-level only. The SDK's tests build and check SHRINCS manifests
      offline, with stateless signatures (11,668 bytes for two SHRINCS keys, under xrpld's 11,802-byte bound);
      AlphaNet's are smaller because their master keys sign statefully.

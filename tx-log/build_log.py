@@ -231,8 +231,15 @@ def key_kind(pk):
     return f"unknown ({n}-byte key)"
 
 
-def sig_kind(sig):
+def sig_kind(sig, key=None):
+    """The kind of a signature. A SHRINCS stateful one is named only beside its SHRINCS key (`key`, 49 bytes, F7):
+    its length (548 to 4,619) overlaps other algorithms' forged and cut signatures."""
     n = len(sig)
+    if key is not None and len(key) == 49 and key[0] == 0xF7:
+        # SHRINCS: stateless is 5,777 bytes, first byte FF; stateful is one use-once leaf, its first byte the leaf's
+        # height (below 255), 548 to 1,031 bytes over an account key's 32 leaves, 548 to 4,619 from any tree.
+        return ("SHRINCS stateless" if n == 5777 and sig[0] == 0xFF
+                else "SHRINCS stateful" if 548 <= n <= 4619 and sig[0] < 0xFF else f"{n} bytes")
     return ("ML-DSA-44" if n == 2420 else "UOV" if n == 135 else "Falcon-512" if n == 666 and sig[0] == 0x39
             else "ML-DSA-65" if n == 3309 else "SLH-DSA-SHA2-128s" if n == 7856
             else "SHRINCS stateless" if n == 5777 and sig[0] == 0xFF
@@ -274,7 +281,7 @@ def describe_keys(fs, tx_type):
     if tx_type == "LoanSet" and fs.get(COUNTERPARTYSIG) is not None:
         parts.append("CounterpartySignature: " + signer_kind(fs[COUNTERPARTYSIG]))
     if tx_type == "PaymentChannelClaim" and SIGNATURE in fs:
-        parts.append("claim signature " + sig_kind(fs[SIGNATURE]))
+        parts.append("claim signature " + sig_kind(fs[SIGNATURE], fs.get(PUBKEY)))
     if tx_type == "PaymentChannelCreate" and PUBKEY in fs:
         parts.append("channel key " + key_kind(fs[PUBKEY]))
     return "; ".join(parts)
@@ -933,6 +940,8 @@ def alphanet_drill_rows(path):
     return {"run": run, "start": start, "rows": rows,
             "label": "XRPLF AlphaNet, public network: " + ("ML-DSA-65 and SLH-DSA-SHA2-128s drill"
                                                            if "mldsa65-slhdsa" in run else
+                                                           "SHRINCS stateful-signature drill"
+                                                           if "shrincs-stateful" in run else
                                                            "SHRINCS drill" if "shrincs" in run else
                                                            "ML-DSA-44, UOV and Falcon-512 drill")}
 
@@ -1325,6 +1334,19 @@ NOTABLE = [
     ("alphanet-drill-shrincs-2026-12-13#B2", "AlphaNet: a Batch signed with SLH-DSA, with a SHRINCS BatchSigner"),
     ("alphanet-drill-shrincs-2026-12-13#C3",
      "AlphaNet: a payment-channel claim with a 5,777-byte SHRINCS claim signature"),
+    ("alphanet-drill-shrincs-stateful-2026-12-14#S00",
+     "AlphaNet: a SHRINCS payment with a 548-byte stateful signature (leaf 0 of the key's 32), signed by our SDK"),
+    ("alphanet-drill-shrincs-stateful-2026-12-14#S31",
+     "AlphaNet: the same key's 32nd and last leaf: a 1,031-byte stateful signature"),
+    ("alphanet-drill-shrincs-stateful-2026-12-14#F1",
+     "AlphaNet: the same key with every leaf spent: our SDK signs statelessly, 5,777 bytes"),
+    ("alphanet-drill-shrincs-stateful-2026-12-14#R2",
+     "AlphaNet: an ML-DSA-65 account pays with its SHRINCS regular key, statefully (548 bytes)"),
+    ("alphanet-drill-shrincs-stateful-2026-12-14#M2",
+     "AlphaNet: one payment multi-signed by two SHRINCS keys, one stateful (548 bytes), one stateless"),
+    ("alphanet-drill-shrincs-stateful-2026-12-14#B2", "AlphaNet: a Batch with a stateful SHRINCS BatchSigner"),
+    ("alphanet-drill-shrincs-stateful-2026-12-14#C3",
+     "AlphaNet: a payment-channel claim with a 612-byte stateful SHRINCS claim signature"),
     # the mempool drill: each row also judged by our engine's mempool against the network's state
     ("drill-2026-12-08-mempool#M2",
      "Mempool drill: multi-signed by Falcon, UOV F1, ML-DSA-44 and secp256k1; xrpld and the engine both accept"),

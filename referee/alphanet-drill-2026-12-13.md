@@ -130,6 +130,7 @@ K2's `PQPublicKey`; they hold 991.99984 and 1,014.953317 XRP.
    *Update, the same night:* ML-DSA-65 and SLH-DSA-SHA2-128s were added to the SDK and drilled on AlphaNet, 31 of 31
    as expected: [`alphanet-drill-mldsa65-slhdsa-2026-12-13.md`](alphanet-drill-mldsa65-slhdsa-2026-12-13.md). Then
    SHRINCS, 21 of 21 as expected: [`alphanet-drill-shrincs-2026-12-13.md`](alphanet-drill-shrincs-2026-12-13.md).
+   And the next night, SHRINCS's stateful signatures, 50 of 50 as expected: [`alphanet-drill-shrincs-stateful-2026-12-14.md`](alphanet-drill-shrincs-stateful-2026-12-14.md).
 
 ## Failures and lessons
 

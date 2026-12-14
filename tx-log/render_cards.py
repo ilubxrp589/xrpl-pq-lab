@@ -555,9 +555,9 @@ def key_desc(hexkey):
     return B.key_kind(k), len(k)
 
 
-def sig_desc(hexsig):
+def sig_desc(hexsig, hexkey=None):
     s = bytes.fromhex(hexsig)
-    return B.sig_kind(s), len(s)
+    return B.sig_kind(s, bytes.fromhex(hexkey) if hexkey else None), len(s)
 
 
 def signer_rows(tx):
@@ -573,7 +573,7 @@ def signer_rows(tx):
         spk, sig = o.get("SigningPubKey"), o.get("TxnSignature")
         if spk:
             kk, kn = key_desc(spk)
-            sk, sn = sig_desc(sig) if sig else ("no signature", 0)
+            sk, sn = sig_desc(sig, spk) if sig else ("no signature", 0)
             out.append((role, kk, kn, sk, sn))
         elif spk == "" and not sig:
             out.append((role, "none (empty SigningPubKey)", 0, "none", 0))
@@ -601,7 +601,7 @@ def signer_rows(tx):
         out.append(("channel key (PublicKey)", kk, kn, "", 0))
     if tx.get("TransactionType") == "PaymentChannelClaim" and (tx.get("PublicKey") or tx.get("Signature")):
         kk, kn = key_desc(tx["PublicKey"]) if tx.get("PublicKey") else ("", 0)
-        sk, sn = sig_desc(tx["Signature"]) if tx.get("Signature") else ("", 0)
+        sk, sn = sig_desc(tx["Signature"], tx.get("PublicKey")) if tx.get("Signature") else ("", 0)
         out.append(("channel claim", kk, kn, sk, sn))
     if isinstance(tx.get("Manifest"), dict):
         out += manifest_rows(tx["Manifest"])
@@ -612,11 +612,11 @@ def manifest_rows(m):
     out = []
     if m.get("PublicKey"):
         kk, kn = key_desc(m["PublicKey"])
-        sk, sn = sig_desc(m["MasterSignature"]) if m.get("MasterSignature") else ("", 0)
+        sk, sn = sig_desc(m["MasterSignature"], m["PublicKey"]) if m.get("MasterSignature") else ("", 0)
         out.append(("manifest master key", kk, kn, sk, sn))
     if m.get("SigningPubKey"):
         kk, kn = key_desc(m["SigningPubKey"])
-        sk, sn = sig_desc(m["Signature"]) if m.get("Signature") else ("", 0)
+        sk, sn = sig_desc(m["Signature"], m["SigningPubKey"]) if m.get("Signature") else ("", 0)
         out.append(("manifest signing key", kk, kn, sk, sn))
     elif m.get("PublicKey"):
         out.append(("manifest signing key", "none (a revocation)", 0, "", 0))
@@ -790,8 +790,13 @@ def card_html(row, ev):
             foot.append("SLH-DSA-SHA2-128s (FIPS 205): a 33-byte key (F5 and the 32-byte key); a signature is exactly "
                         "7,856 bytes.")
         if any(kk.startswith("SHRINCS") or sk.startswith("SHRINCS") for _, kk, _, sk, _ in srows):
-            foot.append("SHRINCS: a 49-byte key (F7, pk_seed, and two 16-byte roots); a stateless signature is exactly "
-                        "5,777 bytes (a stateful one 548 to 4,619).")
+            if any(sk == "SHRINCS stateful" for _, _, _, sk, _ in srows):
+                foot.append("SHRINCS: a 49-byte key (F7, pk_seed, and two 16-byte roots). A stateful signature uses one "
+                            "leaf of the key's tree, once: 548 to 1,031 bytes over an account key's 32 leaves (548 to "
+                            "4,619 from any SHRINCS tree); a stateless one is exactly 5,777 bytes.")
+            else:
+                foot.append("SHRINCS: a 49-byte key (F7, pk_seed, and two 16-byte roots); a stateless signature is "
+                            "exactly 5,777 bytes (a stateful one 548 to 4,619).")
         H.append('<section><h2>Signing</h2><table><tr><th>Role</th><th>Key type</th><th class="num">Key size</th>'
                  f'<th>Signature</th><th class="num">Sig. size</th></tr>{body}</table>'
                  + (f'<p class="cap" style="margin:6px 0 0">{esc(" ".join(foot))}</p>' if foot else "") + '</section>')
