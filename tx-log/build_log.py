@@ -243,6 +243,9 @@ def sig_kind(sig, key=None):
         # height (below 255), 548 to 1,031 bytes over an account key's 32 leaves, 548 to 4,619 from any tree.
         return ("SHRINCS stateless" if n == 5777 and sig[0] == 0xFF
                 else "SHRINCS stateful" if 548 <= n <= 4619 and sig[0] < 0xFF else f"{n} bytes")
+    if key is not None and len(key) == 65 and key[0] == 0xF6:
+        # P-256 (Passkey): a DER ECDSA signature, about the length of a secp256k1 one, so named only beside its key.
+        return "P-256 (DER)" if 8 <= n <= 72 and sig[:1] == b"\x30" else f"{n} bytes"
     if key is not None and n == 64 and not (len(key) == 33 and key[0] == 0xED):
         # 64 bytes is an ed25519 signature only beside an ed25519 key: the 2026-12-14 key-type drill put 64 filler bytes
         # beside P-256 keys and UOV references, which xrpld refused by the key's type before reading the signature.
@@ -1162,6 +1165,11 @@ def drill_rows(path):
             as_, tool = "submit (tx_blob)", "our SDK"
         # A record may say how a row was submitted and signed (the UOV run: xrpld signs its fundings on submit).
         as_, tool = t.get("submitted_as") or as_, t.get("signing_tool") or tool
+        # The passkey drill (2026-12-14) signed its P-256 parts with the driver's own software authenticator, not our SDK
+        # (which makes no P-256 signature), though its record's signing_tool says "our SDK" for every row.
+        sb = t.get("signed_by", "")
+        if "software authenticator" in sb or "(this driver)" in sb:
+            tool = "this drill's software authenticator (P-256)" + (" and our SDK" if "our SDK" in sb else "")
         keys, tx_type = blob_info(blob, t.get("tx_type", ""), rid)
         if inner and keys == "none":
             keys = "none (inner transaction of a Batch)"

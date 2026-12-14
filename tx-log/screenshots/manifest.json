@@ -2722,6 +2722,646 @@
    "row": "drill-2026-12-14-keytypes-on#M9",
    "card_sha256": "dfc53c53ddf3e1696ee55805819700443cdb9e21c82d7e552455f734fe4a29cd"
   },
+  "drill-2026-12-14-passkey-off-run1/A1-EBD676BD53D2.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#A1",
+   "card_sha256": "84594119c5359e277a159ffe46318d3428ce3e4c1e497fc3b2471901d79a467e"
+  },
+  "drill-2026-12-14-passkey-off-run1/A2-937124539FAF.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#A2",
+   "card_sha256": "ab9ede1f566bc367d5ea7a5046980dc606eeab45a9fd26862618095956550a64"
+  },
+  "drill-2026-12-14-passkey-off-run1/A3-4349467ADA27.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#A3",
+   "card_sha256": "2fd465480c4bca1ed47f94c9c9dbc4b3c6189706ebce855d9da110f9c241cdba"
+  },
+  "drill-2026-12-14-passkey-off-run1/B1-99149B17FE83.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#B1",
+   "card_sha256": "f9e7125f8e2c67aa384d78e40c15c9368ab8cf982c2462149dccc1d365c56e2d"
+  },
+  "drill-2026-12-14-passkey-off-run1/B2-7D3F3F57B142.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#B2",
+   "card_sha256": "a50e58a66a28df1b337150f6b3d87e52738b3f60aa4a348003b2e831db965156"
+  },
+  "drill-2026-12-14-passkey-off-run1/B3-1DBE3DBBFDD5.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#B3",
+   "card_sha256": "6fdafaf869459368d98311f1ae3d694be640c00389b78c809621f7dec5d1a60c"
+  },
+  "drill-2026-12-14-passkey-off-run1/C0-2A7D1E388059.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#C0",
+   "card_sha256": "0d8bee8ac878d59f532605c42eb75f93a4f0a9cf7e7ea1d543e9548e7b68f7d9"
+  },
+  "drill-2026-12-14-passkey-off-run1/C1-918A87DCD4A1.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#C1",
+   "card_sha256": "b0ae85b1419c8a99c8b903a11e748f48ddc6be1de19d90298218f1b891553cf2"
+  },
+  "drill-2026-12-14-passkey-off-run1/C2-112ED0534BCB.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#C2",
+   "card_sha256": "b7f04320e852d87d7095b6e6c959f55cf5c1ff455e6e6a3834b37671814d13d5"
+  },
+  "drill-2026-12-14-passkey-off-run1/C3-ADCB1799ACC9.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#C3",
+   "card_sha256": "88f745251795d9e365e71020dad1e8ba05c67ec34638358b018eab8655de9067"
+  },
+  "drill-2026-12-14-passkey-off-run1/C4-A7B36580DB3B.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#C4",
+   "card_sha256": "48843b345241ff7fb59d8aa7333fc30ee285b1661cd6f4ded8e2b02a4e9eae54"
+  },
+  "drill-2026-12-14-passkey-off-run1/C5-02799BEF153B.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#C5",
+   "card_sha256": "5f88477bf3fd458ed9a981bd23c9679ef868bfb92354753930b36261ac441ef9"
+  },
+  "drill-2026-12-14-passkey-off-run1/F1-65270A47D0E5.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#F1",
+   "card_sha256": "28c0004af53f9b7bd2094a8bbecc55fdb9a6694e16471fc7f0da048c2bf746a5"
+  },
+  "drill-2026-12-14-passkey-off-run1/F2-F4C423D67F97.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#F2",
+   "card_sha256": "45ad779cde99f02f6f169688c3722a103680df3450d6dc7cca435de6daa6efc5"
+  },
+  "drill-2026-12-14-passkey-off-run1/F3-39101A1939EC.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#F3",
+   "card_sha256": "ba988eda7301555084a762e2f396f62d718fc6187d31ae1e7acec3858e959186"
+  },
+  "drill-2026-12-14-passkey-off-run1/F4-B9DCD87876B0.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#F4",
+   "card_sha256": "598c01fc14385bb52ce48d80f6bf9edaa99c4696e59e7b6215aee34f9639dce3"
+  },
+  "drill-2026-12-14-passkey-off-run1/F5-5A4A881FB695.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#F5",
+   "card_sha256": "2442a985f86470f759d046c3ec228233b8330d1ec1ebe83a67b8ce6227de28c1"
+  },
+  "drill-2026-12-14-passkey-off-run1/F6-30F7700B56E1.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#F6",
+   "card_sha256": "b76bfb2850661ae7f6d55986de3be9970f0ca8e4b37e6b52b19d9b8caa3b0e27"
+  },
+  "drill-2026-12-14-passkey-off-run1/F7-FBDF60F6229F.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#F7",
+   "card_sha256": "809b7b7138980f727839c6cb3a15b7c762a07a75e904b870f4e9654e7339d507"
+  },
+  "drill-2026-12-14-passkey-off-run1/J1-36CE7E6FE84F.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#J1",
+   "card_sha256": "cd57870f212971a4f7885b5d5e516dd79fd28413d84a4b20897b06e0004b2bb8"
+  },
+  "drill-2026-12-14-passkey-off-run1/J2-85A901CD8FA6.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#J2",
+   "card_sha256": "3ab95abf5572c50b7f5d2a2d5d028635d5453a65bba0dc67c890496658fb7c22"
+  },
+  "drill-2026-12-14-passkey-off-run1/J3-4E268334929B.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#J3",
+   "card_sha256": "132f2c99d92d629c6d510bd9a8d5793d05d01c5bab9ef01b412431a664fdf5a6"
+  },
+  "drill-2026-12-14-passkey-off-run1/J4-E03940474A47.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#J4",
+   "card_sha256": "cfa803a101d9eae75c3b5e2d5f7f2a5ada80f6df7c66e8262336b7b4a0689590"
+  },
+  "drill-2026-12-14-passkey-off-run1/J5-894B5401A041.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#J5",
+   "card_sha256": "3d1125abd4b58a5839bba747a983cd7603df31276a133836eef886c34dc130bd"
+  },
+  "drill-2026-12-14-passkey-off-run1/J6-505B128A70CA.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#J6",
+   "card_sha256": "dd8a3188cd1627dc3cb354cd420183897de9cfd07fc0d1d6e3ac9cb3778a739d"
+  },
+  "drill-2026-12-14-passkey-off-run1/L1-CDE8AC3FC88D.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#L1",
+   "card_sha256": "34829728af8f6ef1332858a203c489c7c379ed55e167ff0d08b1e1f499226d7d"
+  },
+  "drill-2026-12-14-passkey-off-run1/L2-22580CBB1049.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#L2",
+   "card_sha256": "88cad4d8de3103c89344da2255640cf68cdf8cedb255ef3e818917b97262828e"
+  },
+  "drill-2026-12-14-passkey-off-run1/L3-55FA05DDE4A8.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#L3",
+   "card_sha256": "2fc407dc7dd35093cbccf2baf0869de8bd99803727ac6a721b1cefe68e694a51"
+  },
+  "drill-2026-12-14-passkey-off-run1/L4-F241D6436BAE.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#L4",
+   "card_sha256": "4e7c72ec673638553e642de3b1127a4eda1da7e6805dd42cb78e1f4452e0faa6"
+  },
+  "drill-2026-12-14-passkey-off-run1/L5-7DF84EDAB871.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#L5",
+   "card_sha256": "d5ffc5b2d9e944e52cdb4429b1ec4ed5ae9fd4debf14661fac9eef63d4231be5"
+  },
+  "drill-2026-12-14-passkey-off-run1/L6-E904AA01A5D7.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#L6",
+   "card_sha256": "1c9bf87ab886b2e1027d035bc45912c2743fe29cd217ea1ecc788b7909ffddb8"
+  },
+  "drill-2026-12-14-passkey-off-run1/M1-24F1439D9B87.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#M1",
+   "card_sha256": "783a69caec2276df742ca23f8bbf00d55c1a179cac19c9c26a325a252df891d4"
+  },
+  "drill-2026-12-14-passkey-off-run1/M2-402EB796279C.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#M2",
+   "card_sha256": "2db0f5cec273433765d9127136ed1b91ffde25a8e178c8f75749a64d369a97c7"
+  },
+  "drill-2026-12-14-passkey-off-run1/M3-928C2A14B97C.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#M3",
+   "card_sha256": "48855df847252b937d541c6939b33d7bb9b7e59904e7b0990338db4b223916b4"
+  },
+  "drill-2026-12-14-passkey-off-run1/M4-3074B50D8ED1.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#M4",
+   "card_sha256": "b31124e851208fe7a4bdba0ace6ce03a7cb5c487087fc613a2de599d3e9cabbd"
+  },
+  "drill-2026-12-14-passkey-off-run1/P1-F4FD42C35C38.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#P1",
+   "card_sha256": "a49f0b09c6418e693fd412dd40f00b3d523ab90e078c96ca0eab6b4e3cdb7a53"
+  },
+  "drill-2026-12-14-passkey-off-run1/P2-916AB70F0624.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#P2",
+   "card_sha256": "92762c5796c54f521c079d37a2275a9efdb266b87e6b6ad4d2fb3c1f775fe687"
+  },
+  "drill-2026-12-14-passkey-off-run1/X1-E7F232E0F0B1.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#X1",
+   "card_sha256": "6bd484dbea44e497cc73a9087f1f1f41190f1d5778585a3294305a119e4b6417"
+  },
+  "drill-2026-12-14-passkey-off-run1/X2-DD729E9E2632.png": {
+   "row": "drill-2026-12-14-passkey-off-run1#X2",
+   "card_sha256": "7b98627b09c8d66b898ff674c52a2b611fe8b3046b3940bc11f9023ed2a94127"
+  },
+  "drill-2026-12-14-passkey-off/A1-45B56AD2EE7D.png": {
+   "row": "drill-2026-12-14-passkey-off#A1",
+   "card_sha256": "7e7c59aaf400b2f87f2acb6c11b51c794f15dc2d6a326bf512650339328a266e"
+  },
+  "drill-2026-12-14-passkey-off/A2-93FDBD8FE0EB.png": {
+   "row": "drill-2026-12-14-passkey-off#A2",
+   "card_sha256": "10b8bb3f6ec5d846e5d8003f1f90480648c9bb593216b22cb85dfe469d06b590"
+  },
+  "drill-2026-12-14-passkey-off/A3-5E9262672BCA.png": {
+   "row": "drill-2026-12-14-passkey-off#A3",
+   "card_sha256": "bb7713a2da61a31d11282020b822a2187b2000c692ae053857b7c3b0272495e9"
+  },
+  "drill-2026-12-14-passkey-off/B1-40E5E3C007A3.png": {
+   "row": "drill-2026-12-14-passkey-off#B1",
+   "card_sha256": "99a69137f17149a5487563131dc2d22b0464be3c6c901f17dd55512ba67607e9"
+  },
+  "drill-2026-12-14-passkey-off/B2-FDDF2847B917.png": {
+   "row": "drill-2026-12-14-passkey-off#B2",
+   "card_sha256": "4432dc40f3143cc8e4fa0c08ef1fe94e4c7c19c2a09f843c12b96a25bebbad64"
+  },
+  "drill-2026-12-14-passkey-off/B3-0C35B60A3B55.png": {
+   "row": "drill-2026-12-14-passkey-off#B3",
+   "card_sha256": "64cfd50175d2de16b77a588d11abf916f2d12d85047047bef5e22ffdb8ef29f0"
+  },
+  "drill-2026-12-14-passkey-off/C0-E7F206C35F45.png": {
+   "row": "drill-2026-12-14-passkey-off#C0",
+   "card_sha256": "674b9fd9662159a6f8d7cd6714811b24ebd7374a85e93ad38bc39d169ab38a01"
+  },
+  "drill-2026-12-14-passkey-off/C1-CA8724AAB624.png": {
+   "row": "drill-2026-12-14-passkey-off#C1",
+   "card_sha256": "ebc066f7eeacb9d8157ff280ac6b4d1062538bf339f57839ea014736c9e3c1c3"
+  },
+  "drill-2026-12-14-passkey-off/C2-1D5195307683.png": {
+   "row": "drill-2026-12-14-passkey-off#C2",
+   "card_sha256": "4fe68968e30148d39339c06c3b5450c6da5a8dddf6199e6d8f41420340a76f93"
+  },
+  "drill-2026-12-14-passkey-off/C3-669CDB9157F1.png": {
+   "row": "drill-2026-12-14-passkey-off#C3",
+   "card_sha256": "7a7331e023a0427bb297e8b5d9f140c473f72c4c6b7ca9085e11a326f6aebc81"
+  },
+  "drill-2026-12-14-passkey-off/C4-226FF588A16F.png": {
+   "row": "drill-2026-12-14-passkey-off#C4",
+   "card_sha256": "58ee34c6a7219dff8ac72b0415bc8b1a1ffbbb3a9b528baeea76d5eb288073bf"
+  },
+  "drill-2026-12-14-passkey-off/C5-091A81EF0EB3.png": {
+   "row": "drill-2026-12-14-passkey-off#C5",
+   "card_sha256": "3689d48313bbe5c0b9d016c92d42b5d3b208f589c7b15946c82938d3ea7bd6b4"
+  },
+  "drill-2026-12-14-passkey-off/F1-9C94E0993B1C.png": {
+   "row": "drill-2026-12-14-passkey-off#F1",
+   "card_sha256": "0f629f7914f190c52a44007194a263d7bfc5a82554912c50f1f8d3bc2f9d2cbd"
+  },
+  "drill-2026-12-14-passkey-off/F2-51C83CC3734E.png": {
+   "row": "drill-2026-12-14-passkey-off#F2",
+   "card_sha256": "d277b69a6628c750208d086d8f9d30d539838982aa97c48a242f89dfe4ebea3d"
+  },
+  "drill-2026-12-14-passkey-off/F3-B44B1BEF69EB.png": {
+   "row": "drill-2026-12-14-passkey-off#F3",
+   "card_sha256": "dea0fd5e6c367135f06a1a97200fcb810e94c5e84fb06f58cabf8f4639764e92"
+  },
+  "drill-2026-12-14-passkey-off/F4-C82D5DDB0FBF.png": {
+   "row": "drill-2026-12-14-passkey-off#F4",
+   "card_sha256": "e8801b7e6698977cb9a6853d00d9bc356a0fd3e7b3113a040fbe1984b840146d"
+  },
+  "drill-2026-12-14-passkey-off/F5-1640269626F3.png": {
+   "row": "drill-2026-12-14-passkey-off#F5",
+   "card_sha256": "8c9ff57e14c9328f73ea15e02fc9ee9035bf85e42e35c7dace19137f00d1943c"
+  },
+  "drill-2026-12-14-passkey-off/F6-9959F368214C.png": {
+   "row": "drill-2026-12-14-passkey-off#F6",
+   "card_sha256": "11b9add7a5073b487db855ad26ea6635d568f71aa46f185649a570eb5000abfa"
+  },
+  "drill-2026-12-14-passkey-off/F7-9F05363DA771.png": {
+   "row": "drill-2026-12-14-passkey-off#F7",
+   "card_sha256": "78d7e19c2ce7da7ccf16dd740217af5be8952e2a1a9d0aff8604c4851fc20a6d"
+  },
+  "drill-2026-12-14-passkey-off/J1-9E17401FE77A.png": {
+   "row": "drill-2026-12-14-passkey-off#J1",
+   "card_sha256": "2698f5ae77a172d82370aa9eb65bfec723f758d026d0ddb636ad8e0e83719119"
+  },
+  "drill-2026-12-14-passkey-off/J2-8994838DEDA7.png": {
+   "row": "drill-2026-12-14-passkey-off#J2",
+   "card_sha256": "06228c50d44dbca4acf07cf974437dccbec60bf76167d9d056315d86b6647a93"
+  },
+  "drill-2026-12-14-passkey-off/J3-6B1B92518AF0.png": {
+   "row": "drill-2026-12-14-passkey-off#J3",
+   "card_sha256": "9ee791fadabf9529d575b12028544c9c769f3ba4d55c10e7d739b31ba2486609"
+  },
+  "drill-2026-12-14-passkey-off/J4-991A8993EA1C.png": {
+   "row": "drill-2026-12-14-passkey-off#J4",
+   "card_sha256": "03c933f6721fb99b28eb0d6a02f541c426f1e9c2294fe0ba31db3ef9dbd261df"
+  },
+  "drill-2026-12-14-passkey-off/J5-7BC0D481BFDD.png": {
+   "row": "drill-2026-12-14-passkey-off#J5",
+   "card_sha256": "82b3a3782f80217f73280594f1ee2a8c22db245092d3825973de8f9dc030b14c"
+  },
+  "drill-2026-12-14-passkey-off/J6-83CEBF7DF317.png": {
+   "row": "drill-2026-12-14-passkey-off#J6",
+   "card_sha256": "278e876b50b26c941f98584e4b0f3c9cc05e31c68725c008b88ba178fe3a1387"
+  },
+  "drill-2026-12-14-passkey-off/L1-A7146B6FEEE5.png": {
+   "row": "drill-2026-12-14-passkey-off#L1",
+   "card_sha256": "86234db47b3d9e14c8b55a9ef3863cc8b810ce0eb039a2b7095a172c5dc93db6"
+  },
+  "drill-2026-12-14-passkey-off/L2-D874ED3EF23F.png": {
+   "row": "drill-2026-12-14-passkey-off#L2",
+   "card_sha256": "ea8b352093e0544982e785d01bf8e719aa39107d54bacd2e9da8e7d205a44b45"
+  },
+  "drill-2026-12-14-passkey-off/L3-E9B76DF220C1.png": {
+   "row": "drill-2026-12-14-passkey-off#L3",
+   "card_sha256": "bbba253403ca210f720b6de020a041667b9b449c9b7816517d3e2f5d08ef7b74"
+  },
+  "drill-2026-12-14-passkey-off/L4-A8820AC7BB41.png": {
+   "row": "drill-2026-12-14-passkey-off#L4",
+   "card_sha256": "7020ab72516c8ff07ceee1cc29651c178c111d3dee2d347aa669825761b83bf2"
+  },
+  "drill-2026-12-14-passkey-off/L5-FFC8130F51F0.png": {
+   "row": "drill-2026-12-14-passkey-off#L5",
+   "card_sha256": "0958ccd1e1c2a7abf02dc17e94200641d4ebc4a5a2a3c336dc446ee839df27bf"
+  },
+  "drill-2026-12-14-passkey-off/L6-7322592429A6.png": {
+   "row": "drill-2026-12-14-passkey-off#L6",
+   "card_sha256": "ed18eef8dcce5622e92582839bf9f1b6764c72f3be4aa9932c93d9928e312661"
+  },
+  "drill-2026-12-14-passkey-off/M1-74EDBD535D0F.png": {
+   "row": "drill-2026-12-14-passkey-off#M1",
+   "card_sha256": "79e370e6271e7aad7c2ba4e63ae36e6282da1ca17ffed73e0ea259e1bbb313f7"
+  },
+  "drill-2026-12-14-passkey-off/M2-2E521D4DB532.png": {
+   "row": "drill-2026-12-14-passkey-off#M2",
+   "card_sha256": "f2a0779238ade134a06d33dc1542bcea89e17fda654aade20d97ee7d8a4f3e18"
+  },
+  "drill-2026-12-14-passkey-off/M3-40E0C32A14CB.png": {
+   "row": "drill-2026-12-14-passkey-off#M3",
+   "card_sha256": "38d34d125d892d90971e7b17b7e29b5a8c70f91c51e00a555a3e95bf1a27f74c"
+  },
+  "drill-2026-12-14-passkey-off/M4-D28774CDE432.png": {
+   "row": "drill-2026-12-14-passkey-off#M4",
+   "card_sha256": "9833d48adba5c17bd1427d1d33cc0a6f74fff91ca03cb678d01796f82c4b167f"
+  },
+  "drill-2026-12-14-passkey-off/P1-A54622A35411.png": {
+   "row": "drill-2026-12-14-passkey-off#P1",
+   "card_sha256": "1779fe88c719ab0de80eb938414c6a3ee2a029153df2298cafb11262a4b675bb"
+  },
+  "drill-2026-12-14-passkey-off/P2-4B562B390AD2.png": {
+   "row": "drill-2026-12-14-passkey-off#P2",
+   "card_sha256": "d5bdfd2288584435b7f9f8721f46dcac9e246b555b71ff73b1edd69d3a8b34e0"
+  },
+  "drill-2026-12-14-passkey-off/X1-CCFD275F028B.png": {
+   "row": "drill-2026-12-14-passkey-off#X1",
+   "card_sha256": "5b2924a6169c97438ec11970e5eedd59e5632aad3b69c56ea7a8e52863eae9c9"
+  },
+  "drill-2026-12-14-passkey-off/X2-684064C2C491.png": {
+   "row": "drill-2026-12-14-passkey-off#X2",
+   "card_sha256": "7fd6cac7b2119a141bdbcd8c3e28c9cad58241bd4ccefabd01116c22703f8115"
+  },
+  "drill-2026-12-14-passkey-on-run1/A1-1C54672FBC98.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#A1",
+   "card_sha256": "d255712710e544eda0c8b40c042bce5da289dacf0e1b0a5723fd1b8ac6a632c1"
+  },
+  "drill-2026-12-14-passkey-on-run1/A2-96E42018E535.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#A2",
+   "card_sha256": "ed2f6e5af9609fb4166bbcb7c5f0155cd32c8cf0c5998214a0acfe2f34bd0421"
+  },
+  "drill-2026-12-14-passkey-on-run1/A3-C5B61B8A8CB7.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#A3",
+   "card_sha256": "602f358da294e47261b0d2182233035b0eddf872252c4e0f6dd6cd58c119b2f6"
+  },
+  "drill-2026-12-14-passkey-on-run1/B1-5055B78F4438.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#B1",
+   "card_sha256": "b013c99ed64ab02422c62608f5a914a7b6d09d593fbdeace3e72c50abba21b54"
+  },
+  "drill-2026-12-14-passkey-on-run1/B1.1-7F9B7F57E4E0.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#B1.1",
+   "card_sha256": "b369b387e2a22db4a0c6429cd48c981f0dc3149188ac169833a574b41bbce5b9"
+  },
+  "drill-2026-12-14-passkey-on-run1/B1.2-1C8E34E6F84B.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#B1.2",
+   "card_sha256": "ad9f9895d4b2e3b12b87495dc4d11c0838ab19273592d3e261803be178aa75b6"
+  },
+  "drill-2026-12-14-passkey-on-run1/B2-9E97D6460A4C.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#B2",
+   "card_sha256": "30f43386a0d8aafacc3937d48458b20c2862908b1661b6c30d44c4039edbadae"
+  },
+  "drill-2026-12-14-passkey-on-run1/B3-BC3B7510CB50.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#B3",
+   "card_sha256": "5b4977bc2487542dabb0fa5f219a95614641906d0cfd6e68f68a2edae5f35152"
+  },
+  "drill-2026-12-14-passkey-on-run1/C0-4A06DC90D1F7.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#C0",
+   "card_sha256": "bed8efea32b4f4bd6a1d90af27b8dd2bceaa45a6cacc5c375b4777f593820ee7"
+  },
+  "drill-2026-12-14-passkey-on-run1/C1-77F015B16734.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#C1",
+   "card_sha256": "d490dfaa8c1fff6516fadbbcebef925dd1ce96cde43e1b0534dbf398bc51eb11"
+  },
+  "drill-2026-12-14-passkey-on-run1/C2-FCB7BD28327D.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#C2",
+   "card_sha256": "92e88d60a4baff27e491d0b8b1048a926125ba3240163a8ef1b00839702a167d"
+  },
+  "drill-2026-12-14-passkey-on-run1/C3-B589ACF004B2.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#C3",
+   "card_sha256": "19b4d4c7c6d59b9dbe70cc65a7e93b92adc380983426a522bd007ab26abcbe54"
+  },
+  "drill-2026-12-14-passkey-on-run1/C4-9AD7362D14FC.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#C4",
+   "card_sha256": "570bd9066e6d991a187a0d8d8ef134e80b08cd2f580c5b87184fed511d0b28b4"
+  },
+  "drill-2026-12-14-passkey-on-run1/C5-BB861E2635DF.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#C5",
+   "card_sha256": "34e6a3fb7ff912a15d128b26e97f1ce3182fa13c76f9c5aee69921dfcc1f3e56"
+  },
+  "drill-2026-12-14-passkey-on-run1/F1-B5D426CB1677.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#F1",
+   "card_sha256": "043a5a6f045831791552a0c80a0001f171a830495f153170e11bf21456a7ae51"
+  },
+  "drill-2026-12-14-passkey-on-run1/F2-F16F72FFADBE.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#F2",
+   "card_sha256": "95e2cd4f7346aa72f7176c3be64315aef8c6b7054a10c43339f479d415410a14"
+  },
+  "drill-2026-12-14-passkey-on-run1/F3-AC6307300BC5.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#F3",
+   "card_sha256": "c2f63f3c0ae9271ea1845f336ce454bd83871896c25c81e6e928843151d49ebb"
+  },
+  "drill-2026-12-14-passkey-on-run1/F4-38F4F8AABAC3.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#F4",
+   "card_sha256": "c56a5dcba3df7c056aa1e310adbed204abec4f8e6d0f0be24800103f267a19ca"
+  },
+  "drill-2026-12-14-passkey-on-run1/F5-29425C0DD68B.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#F5",
+   "card_sha256": "efdb1a6c10d7c42544a9667850f536e4242debd8e5435a0ffbabc917bd5afdf5"
+  },
+  "drill-2026-12-14-passkey-on-run1/F6-426547B1ED87.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#F6",
+   "card_sha256": "8cb9c6e785c245045b18c6b43df8532402565158d1c2384f8aacfbaf4ba68027"
+  },
+  "drill-2026-12-14-passkey-on-run1/F7-2AB93A9AD707.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#F7",
+   "card_sha256": "6b30a1340b5f91f7a2ade23138c0d4a1b874744b2bfa374a4468aa7955cb1548"
+  },
+  "drill-2026-12-14-passkey-on-run1/J1-0BACCECC759B.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#J1",
+   "card_sha256": "20c212129566673adc74d5a8817d4d98b4638a7f0004414bc3e96ef202dd71f0"
+  },
+  "drill-2026-12-14-passkey-on-run1/J2-F241E1EEE0D1.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#J2",
+   "card_sha256": "7d936ba08688973ebc8b0e2fd2e0cabc721e867fe017222b0f47018063bcc94d"
+  },
+  "drill-2026-12-14-passkey-on-run1/J3-B4DF9D68FFFB.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#J3",
+   "card_sha256": "3e50669074e1fe96e6b09f887d796b963af64f512730b8f33b46b966f90d0ccb"
+  },
+  "drill-2026-12-14-passkey-on-run1/J4-DDDEFCEFF8C6.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#J4",
+   "card_sha256": "02dd9d14ce5ae521f8cf08364fc5fd7e2ca4bbedb23f88a37bcd9ed38514107e"
+  },
+  "drill-2026-12-14-passkey-on-run1/J5-ECD2996BB4C3.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#J5",
+   "card_sha256": "3887f2a8b29eeb8e7d9907d69ee1c0c286a56e99ab4176dfc495b8832e8f3f8b"
+  },
+  "drill-2026-12-14-passkey-on-run1/J6-9120E2413B82.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#J6",
+   "card_sha256": "b405fd29af49a991cac68f8af3cecb8d152ca3c9f46117a7c80282ceed5e37ee"
+  },
+  "drill-2026-12-14-passkey-on-run1/L1-0781EB438A58.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#L1",
+   "card_sha256": "823cec7d596855c70f9d17be63dc4d0cdba55405e4c7568132720d50aa4796e1"
+  },
+  "drill-2026-12-14-passkey-on-run1/L2-55251510C96E.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#L2",
+   "card_sha256": "d5a2f6a2c7a5cf38820febac81dc67b50f0ebd7252b35036006730db93e6dd1f"
+  },
+  "drill-2026-12-14-passkey-on-run1/L3-D435925D1F77.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#L3",
+   "card_sha256": "8e500bd55267f92ee1f82e96d4c3c997fd155f2cf16726707fbadf908d124245"
+  },
+  "drill-2026-12-14-passkey-on-run1/L4-D4C6E6DCFC82.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#L4",
+   "card_sha256": "f31b9bd2d3fbdb94a29395c09d1435d1cfb0f9e558aae335d40260e33bcd975f"
+  },
+  "drill-2026-12-14-passkey-on-run1/L5-CA31BECFD8CA.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#L5",
+   "card_sha256": "b38a568449f39c3a6f2339c117ad7f77e5e9867e40bb42262051e4f6871afd81"
+  },
+  "drill-2026-12-14-passkey-on-run1/L6-0E5F2A99B753.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#L6",
+   "card_sha256": "4a59bb9722616a01f4685cbad3d7b54971bfe9c0aa06140534d99404babde736"
+  },
+  "drill-2026-12-14-passkey-on-run1/M1-0BDCB7AC70F1.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#M1",
+   "card_sha256": "2709111a8886c902a6457c88794445669db0557d92a775cda97fcfa9f4543909"
+  },
+  "drill-2026-12-14-passkey-on-run1/M2-3C7D604FBA63.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#M2",
+   "card_sha256": "92b816fc23e5a5b07e9a2288da2813ed23f2a69ecd5bf7e17a6ba816ef3c5ac8"
+  },
+  "drill-2026-12-14-passkey-on-run1/M3-1EE7FB05656D.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#M3",
+   "card_sha256": "b2c51d3fafbd85be88e159b2bed5031ef39f1223e8c665912f77275cf7ec3ff7"
+  },
+  "drill-2026-12-14-passkey-on-run1/M4-2EDD3C160F42.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#M4",
+   "card_sha256": "5ec5466e5803bee2ee80cfa1fd4c5e673a73db400e7a4f8a7acc4da878a2fec0"
+  },
+  "drill-2026-12-14-passkey-on-run1/P1-3B0C816E253D.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#P1",
+   "card_sha256": "1893429b3506af932863755917b0d6e9aa102041a8af04cb61e0b2b540a254c2"
+  },
+  "drill-2026-12-14-passkey-on-run1/P2-AD4175215F06.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#P2",
+   "card_sha256": "bb30dcdbd642d4b53d52167fb02026452261f3e04acb3ff86ca7f474adb9b939"
+  },
+  "drill-2026-12-14-passkey-on-run1/X1-AE24C5A794FC.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#X1",
+   "card_sha256": "bdf4942e0462c63ef8490ae7afd47626c4c508a34cb4de13d7cb22695182bfc3"
+  },
+  "drill-2026-12-14-passkey-on-run1/X2-B8EE4923E1FC.png": {
+   "row": "drill-2026-12-14-passkey-on-run1#X2",
+   "card_sha256": "bee45bb1e104adf72c8f39557f2647dcbaee77b11c1b65211d9ab23c1d353c82"
+  },
+  "drill-2026-12-14-passkey-on/A1-FF74160E9FBA.png": {
+   "row": "drill-2026-12-14-passkey-on#A1",
+   "card_sha256": "0ba0890de83c45ac8072cf6543f8498408d6da24b9609db5c2c2ee5a9ea8993b"
+  },
+  "drill-2026-12-14-passkey-on/A2-764FEDC6C2E0.png": {
+   "row": "drill-2026-12-14-passkey-on#A2",
+   "card_sha256": "f6d54fccaa5957b6089936e667aecd5e564eaad9e57fcdbcf0c5596eedbc8985"
+  },
+  "drill-2026-12-14-passkey-on/A3-B115956D4EF6.png": {
+   "row": "drill-2026-12-14-passkey-on#A3",
+   "card_sha256": "c5130987fec6dc58e9cc473b32d45d0ddd8d355ec11a3cfa748baf416ee4cebb"
+  },
+  "drill-2026-12-14-passkey-on/B1-CBAFB7697D96.png": {
+   "row": "drill-2026-12-14-passkey-on#B1",
+   "card_sha256": "a680f7add3b7d26bd1c7509abc4430e48aa6e02ac20755a3c7a5acd16461299f"
+  },
+  "drill-2026-12-14-passkey-on/B1.1-0D3F3204A7F7.png": {
+   "row": "drill-2026-12-14-passkey-on#B1.1",
+   "card_sha256": "119612e85b737dc3606051811cb0077f3d7fa1f7e459f9e0ea08a04b129c99d5"
+  },
+  "drill-2026-12-14-passkey-on/B1.2-84F3805525F1.png": {
+   "row": "drill-2026-12-14-passkey-on#B1.2",
+   "card_sha256": "3a3311b42a6e89943540a73617f978aedcd221afa73750387c0d640a96c31745"
+  },
+  "drill-2026-12-14-passkey-on/B2-26194B39B295.png": {
+   "row": "drill-2026-12-14-passkey-on#B2",
+   "card_sha256": "9ea9513c31a52089921a0d2cf738b67bee38225b144e8111bfb7462c75e0517b"
+  },
+  "drill-2026-12-14-passkey-on/B3-F1412922FBC6.png": {
+   "row": "drill-2026-12-14-passkey-on#B3",
+   "card_sha256": "d23eb82601e0fc6564015eb86df48d1d97b9e09166ee47485ce6123e84e6b46d"
+  },
+  "drill-2026-12-14-passkey-on/C0-E5DCC3A5AAF1.png": {
+   "row": "drill-2026-12-14-passkey-on#C0",
+   "card_sha256": "abe676bdd2e4fa4523f87c2c79ba5f3928ce052bb1b14d76aa1fd11ae6b17e43"
+  },
+  "drill-2026-12-14-passkey-on/C1-301C5B0CB937.png": {
+   "row": "drill-2026-12-14-passkey-on#C1",
+   "card_sha256": "71060d17f75334429d3531b235b828369bdaa67d9eb0488bbe786d6ee2d40ff1"
+  },
+  "drill-2026-12-14-passkey-on/C2-A127886E765B.png": {
+   "row": "drill-2026-12-14-passkey-on#C2",
+   "card_sha256": "7fad64d260fef0303a86419449cc80240b55a7d36cbab2105a845e1d94224778"
+  },
+  "drill-2026-12-14-passkey-on/C3-220ED4D78E20.png": {
+   "row": "drill-2026-12-14-passkey-on#C3",
+   "card_sha256": "a718398b2f14999f2f85ba36dde3dfd35e9e7db3894f4c571cc3011876de5a8f"
+  },
+  "drill-2026-12-14-passkey-on/C4-E4D098D00FFE.png": {
+   "row": "drill-2026-12-14-passkey-on#C4",
+   "card_sha256": "579099a2f62035f4b38d72630cc11b3c372a91e9b9e32832b6ec10f44874ad02"
+  },
+  "drill-2026-12-14-passkey-on/C5-200BD71A9330.png": {
+   "row": "drill-2026-12-14-passkey-on#C5",
+   "card_sha256": "e200ad37ddb319e6ef0a12dd5bdbe0cfdef634bfad7b2934873b562b0b86b816"
+  },
+  "drill-2026-12-14-passkey-on/F1-4A56905F0A31.png": {
+   "row": "drill-2026-12-14-passkey-on#F1",
+   "card_sha256": "eaf149d32db634e029a6da71ec16a94a1de1750e34c543a85344447de3fdc483"
+  },
+  "drill-2026-12-14-passkey-on/F2-3D858F30D16C.png": {
+   "row": "drill-2026-12-14-passkey-on#F2",
+   "card_sha256": "07ecb1174985d7f1c6cb41035de44664c3f1871c78bb57997ffbbf396bd9fe37"
+  },
+  "drill-2026-12-14-passkey-on/F3-0C550F46C0E1.png": {
+   "row": "drill-2026-12-14-passkey-on#F3",
+   "card_sha256": "b7ef255280a8c84d43285a6e775fd39b3979b6c8b5549ab734cc80b8768b2fd0"
+  },
+  "drill-2026-12-14-passkey-on/F4-5CF74BBBE1FB.png": {
+   "row": "drill-2026-12-14-passkey-on#F4",
+   "card_sha256": "6b79209867bb52c30f2907098b15d80896ebf821582025fccd113f5c5b08d668"
+  },
+  "drill-2026-12-14-passkey-on/F5-A51E3A645C48.png": {
+   "row": "drill-2026-12-14-passkey-on#F5",
+   "card_sha256": "233c307123e8d98eeb3fd45cb1cdab7bf030ce1e49afbcf49ff88d8f3de95143"
+  },
+  "drill-2026-12-14-passkey-on/F6-069AE832F12E.png": {
+   "row": "drill-2026-12-14-passkey-on#F6",
+   "card_sha256": "d53d06be288219bfb701fd2ced814d8b8c2fa5f9fa5a844dbf948b683bb0cb98"
+  },
+  "drill-2026-12-14-passkey-on/F7-268BA6DADB5A.png": {
+   "row": "drill-2026-12-14-passkey-on#F7",
+   "card_sha256": "bf5bf566b35f7791704ce475a8999bc360e66ed8c8023baec00685c9003b9eb5"
+  },
+  "drill-2026-12-14-passkey-on/J1-10F4F34F03E6.png": {
+   "row": "drill-2026-12-14-passkey-on#J1",
+   "card_sha256": "4561b54061ea1c8d1f16e213d175af174e5a904fce2fc22c74da591c48d4bf06"
+  },
+  "drill-2026-12-14-passkey-on/J2-344A6F61A3B7.png": {
+   "row": "drill-2026-12-14-passkey-on#J2",
+   "card_sha256": "f113977b5e699ce191c4d1747adae67400da0882c2f0046f7c52a7f071fc001e"
+  },
+  "drill-2026-12-14-passkey-on/J3-0C857D324783.png": {
+   "row": "drill-2026-12-14-passkey-on#J3",
+   "card_sha256": "e43bdd2c326f63c30a432968e2f1276af91d851bfcf87c44f938e15ef1e6ecf7"
+  },
+  "drill-2026-12-14-passkey-on/J4-88341FA3C4D9.png": {
+   "row": "drill-2026-12-14-passkey-on#J4",
+   "card_sha256": "58a7f6ca56312c872b1797f4d42d3977a5f94fe509dc29934da9356be4c4fc9f"
+  },
+  "drill-2026-12-14-passkey-on/J5-8A9775832D98.png": {
+   "row": "drill-2026-12-14-passkey-on#J5",
+   "card_sha256": "77f3ed5d6f9fb278baaf08789c75706aaec1d8433288793aea5d9aa65e05cdad"
+  },
+  "drill-2026-12-14-passkey-on/J6-FBF9933D675D.png": {
+   "row": "drill-2026-12-14-passkey-on#J6",
+   "card_sha256": "79336f68b2d4d00851baa493e167a65dd74836ae7df7def5e609ed8cd4e76d59"
+  },
+  "drill-2026-12-14-passkey-on/L1-9D29ADFB94B2.png": {
+   "row": "drill-2026-12-14-passkey-on#L1",
+   "card_sha256": "63773419982f2d54d3cf87a64046af13819b2d96c467ec0244146d4496545d96"
+  },
+  "drill-2026-12-14-passkey-on/L2-E10E63E6EFC1.png": {
+   "row": "drill-2026-12-14-passkey-on#L2",
+   "card_sha256": "a2f5084535685d53e05cb1c79607cd3fb40908d2aad4a15389d4ef4faf902b13"
+  },
+  "drill-2026-12-14-passkey-on/L3-6BAD186407AD.png": {
+   "row": "drill-2026-12-14-passkey-on#L3",
+   "card_sha256": "0e569ad3d774bdc66f650a35f148cc0c9b5a8eefe8388138b8120891be6301c8"
+  },
+  "drill-2026-12-14-passkey-on/L4-A4C97591529C.png": {
+   "row": "drill-2026-12-14-passkey-on#L4",
+   "card_sha256": "860944105b3b331aba5acbb1f8727d13149f1b3b6ba8008a743d74abe93d4e4f"
+  },
+  "drill-2026-12-14-passkey-on/L5-7F097E3E88F2.png": {
+   "row": "drill-2026-12-14-passkey-on#L5",
+   "card_sha256": "3f063e2500a4e58e683f1b9687324d32a203fb53e7c4271d8722f935ec626b73"
+  },
+  "drill-2026-12-14-passkey-on/L6-CAE2537D152A.png": {
+   "row": "drill-2026-12-14-passkey-on#L6",
+   "card_sha256": "055ec891a21704eaf1569a6e6e4aad74934aff61ddf507ec5321fa6a2893ee51"
+  },
+  "drill-2026-12-14-passkey-on/M1-C0C60EF172E9.png": {
+   "row": "drill-2026-12-14-passkey-on#M1",
+   "card_sha256": "accd2ba3b3797e46fd902ef77470dd85947338ded475715b6c0498a82613e854"
+  },
+  "drill-2026-12-14-passkey-on/M2-777129D1E225.png": {
+   "row": "drill-2026-12-14-passkey-on#M2",
+   "card_sha256": "43e5bd667f479209d180dc08bd61c58da11e98d9e353e69014dcf50e89284ae2"
+  },
+  "drill-2026-12-14-passkey-on/M3-8338EC9DBA6A.png": {
+   "row": "drill-2026-12-14-passkey-on#M3",
+   "card_sha256": "6fc44fec8bf4f39015265626a0a7c694d48548f5e615d1d7425aed261d2775cc"
+  },
+  "drill-2026-12-14-passkey-on/M4-26ABDF0F65DC.png": {
+   "row": "drill-2026-12-14-passkey-on#M4",
+   "card_sha256": "8dba91158f49885cdc671234719de5f6acd31aeeb9f5d207a2e58da48bfc9208"
+  },
+  "drill-2026-12-14-passkey-on/P1-BA68B01AC52C.png": {
+   "row": "drill-2026-12-14-passkey-on#P1",
+   "card_sha256": "fe79637e3c360dcdc8983f46926a9336e2a3497851c1b68a50024ff851c9d9d5"
+  },
+  "drill-2026-12-14-passkey-on/P2-D100BE3AF3B5.png": {
+   "row": "drill-2026-12-14-passkey-on#P2",
+   "card_sha256": "981fa648a05ef1c95450ed3a2cd2a1d08dcf391d15a29216cb2a7836f2bb7c4c"
+  },
+  "drill-2026-12-14-passkey-on/X1-DAC5C05A64E2.png": {
+   "row": "drill-2026-12-14-passkey-on#X1",
+   "card_sha256": "79d8c652a43e659a96e7e523cc419891e63fc4e1d0f1983655daecbde0a4bc07"
+  },
+  "drill-2026-12-14-passkey-on/X2-3B4005BF03EF.png": {
+   "row": "drill-2026-12-14-passkey-on#X2",
+   "card_sha256": "2ff6fd7d0a7e10da2154eaf2b23e0add7d6cc2ce3573d1d5fd0df5d836c49bc0"
+  },
   "drill-2026-12-14-three-off/A1-5A08D7DEBB8C.png": {
    "row": "drill-2026-12-14-three-off#A1",
    "card_sha256": "c1db89d9c82497470ed1d0c61c8f3c2e0465052eeae93cd1a5b69db7e1656842"

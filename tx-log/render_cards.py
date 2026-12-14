@@ -114,7 +114,7 @@ TX_TYPE_NAMES = {0: "Payment", 1: "EscrowCreate", 2: "EscrowFinish", 3: "Account
                  25: "NFTokenMint", 54: "MPTokenIssuanceCreate", 55: "MPTokenIssuanceDestroy",
                  56: "MPTokenIssuanceSet", 57: "MPTokenAuthorize", 65: "VaultCreate", 68: "VaultDeposit", 71: "Batch", 74: "LoanBrokerSet",
                  80: "LoanSet", 96: "PQKeySet", 97: "SetManifest"}
-ENTRY_NAMES = {97: "AccountRoot", 67: "Check", 100: "DirectoryNode", 117: "Escrow", 77: "Manifest", 111: "Offer",
+ENTRY_NAMES = {513: "PasskeyList", 97: "AccountRoot", 67: "Check", 100: "DirectoryNode", 117: "Escrow", 77: "Manifest", 111: "Offer",
                146: "PQPublicKey", 120: "PayChannel", 114: "RippleState", 83: "SignerList", 84: "Ticket",
                126: "MPTokenIssuance", 127: "MPToken"}
 RESULT_NAMES = {0: "tesSUCCESS", 139: "tecNO_PERMISSION", 140: "tecNO_ENTRY", 141: "tecINSUFFICIENT_RESERVE",
@@ -128,8 +128,11 @@ NUMBERINGS = {
                   (17, 254): "PQKeyID",
                   # a field of AlphaNet's composed build that AUF does not have (the codec-switch drill's X rows,
                   # signed with AlphaNet's numbering and refused by AUF as an unknown field)
-                  (3, 253): "VoteLockedAmount"},
-                 {242: "PQKeySet", 253: "SetManifest"}),
+                  (3, 253): "VoteLockedAmount",
+                  # Passkey's fields at xrpld 5f17c29 (sfields.macro:453-458), in AlphaNet's build since Passkey
+                  (7, 252): "ClientDataJSON", (7, 253): "AuthenticatorData", (7, 254): "PasskeyID",
+                  (14, 253): "Passkey", (14, 254): "PasskeySignature", (15, 254): "Passkeys"},
+                 {242: "PQKeySet", 253: "SetManifest", 201: "PasskeyListSet"}),
 }
 NAMES = [FIELD_NAMES, TX_TYPE_NAMES]   # the tables in use for the row being drawn (see use_numbering)
 
@@ -573,7 +576,16 @@ def signer_rows(tx):
         spk, sig = o.get("SigningPubKey"), o.get("TxnSignature")
         if spk:
             kk, kn = key_desc(spk)
-            sk, sn = sig_desc(sig, spk) if sig else ("no signature", 0)
+            pk_sig = (o.get("PasskeySignature") or {}).get("Signature")
+            if sig:
+                sk, sn = sig_desc(sig, spk)
+            elif pk_sig:
+                # A passkey assertion: the P-256 signature sits in PasskeySignature, over authenticatorData and the
+                # SHA-256 of clientDataJSON (xrpld 5f17c29 STTx.cpp verifyPasskeySignature).
+                sk, sn = sig_desc(pk_sig, spk)
+                sk = "passkey (WebAuthn), " + sk
+            else:
+                sk, sn = "no signature", 0
             out.append((role, kk, kn, sk, sn))
         elif spk == "" and not sig:
             out.append((role, "none (empty SigningPubKey)", 0, "none", 0))

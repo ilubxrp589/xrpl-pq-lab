@@ -1,0 +1,4987 @@
+{
+ "what": "the Passkey drill: P-256 keys and passkey (WebAuthn) signatures in every place xrpld checks one (a single signature, plain or passkey; forgeries; PasskeyListSet and what a list grants; a multi-signer; a BatchSigner; a channel claim), through XRPLF's xrpld 5f17c29 (AlphaNet's build, built here) and through our engine's mempool check (pq_mempool_check), verdict by verdict; this driver is the authenticator (software P-256 keys); the expected answers are the engine doc docs/post-quantum/passkey-2026-12-14.md \u00a78, committed before the run",
+ "mode": "passkey-off",
+ "network_id": 24199,
+ "numbering": "AlphaNet",
+ "label": "private network of xrpld 5f17c29, classic validators, Passkey off (vetoed), BatchV1_1 on: xrpld vs the engine's mempool",
+ "when": "2026-12-14T16:49:53-0500",
+ "mapping": [
+  {
+   "xrpld": "applied (tesSUCCESS, tec) or queued (terQUEUED)",
+   "engine": "Valid"
+  },
+  {
+   "xrpld": "invalidTransaction at ingress: a bad signature, the local checks, an inner Batch transaction alone, an amendment gate",
+   "engine": "Invalid"
+  },
+  {
+   "xrpld": "tem (preflight) or tef",
+   "engine": "Invalid, with the same code when the engine names one"
+  },
+  {
+   "xrpld": "ter or tel (terNO_PQ_KEY, terNO_ACCOUNT, terINSUF_FEE_B, telINSUF_FEE_P, the NetworkID codes)",
+   "engine": "Held, with the same code"
+  },
+  {
+   "xrpld": "a SetManifest envelope refused for now (\"Fee is not the canonical SetManifest fee\", \"An amendment this SetManifest needs is not enabled.\": invalidTransaction, no verdict cached)",
+   "engine": "Held"
+  },
+  {
+   "xrpld": "DOCUMENTED: accepted because xrpld's open ledger holds an entry the validated ledger does not yet",
+   "engine": "Held (terNO_PQ_KEY): the engine has no open ledger; its check against the open ledger says Valid"
+  },
+  {
+   "xrpld": "DOCUMENTED: accepted with a fee above the mempool's cap (10 XRP)",
+   "engine": "Invalid (\"fee too high ... local policy\"): a deliberate local policy, XRPL_MEMPOOL_MAX_FEE_DROPS"
+  },
+  {
+   "xrpld": "submit {manifest} refused by the RPC itself (invalidParams, \"The manifest does not parse or verify, or it has no canonical Fee.\": xrpld builds no transaction)",
+   "engine": "Invalid, on the envelope the driver built"
+  },
+  {
+   "xrpld": "DOCUMENTED: a P-256 channel claim under Passkey: xrpld verifies its signature (here a wrong one: temBAD_SIGNATURE)",
+   "engine": "Held (\"the engine does not verify P-256 (Passkey) claim signatures\"): the engine has no P-256 verification, so it never relays one"
+  },
+  {
+   "xrpld": "DOCUMENTED: tefBAD_AUTH, a key with no authority over the account (here a P-256 key in no PasskeyList)",
+   "engine": "Valid: the engine checks no signing authority for any key (engine docs/post-quantum/mempool-complete-2026-12-09.md \u00a73; passkey-2026-12-14.md \u00a75)"
+  }
+ ],
+ "fees": {
+  "base_fee": 10,
+  "reserve_base": 1000000,
+  "reserve_inc": 200000
+ },
+ "server_definitions": {
+  "hash": "42FEACC3E793389C5C866D7F34DB4B4BF6486468591DFA4AC634C9F43E64AEA7",
+  "sdk_reads_it": true,
+  "sdk_hash": "42FEACC3E793389C5C866D7F34DB4B4BF6486468591DFA4AC634C9F43E64AEA7",
+  "sdk_profile": "AlphaNet",
+  "whole_hash_equal": false,
+  "post_quantum_equal": true
+ },
+ "pq_referee_sha256": "05B76EDC8C3DEDDF3F401F060E5F260B55FA99CD70BE525A14A7B37B0EFDEC91",
+ "pq_mempool_check_sha256": "E16BBD1461E779FB679B8E3875F9AA17202B349ED326306C4E678AC519D6B277",
+ "finished": "2026-12-14T16:51:02-0500",
+ "accounts": {
+  "SA": {
+   "address": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+   "key_type": "secp256k1",
+   "public_key": "031F0C72749679F1FA4005FDC342DF0C5FAC370D749CC4DF28A49BE1EA3BC17382"
+  },
+  "SB": {
+   "address": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+   "key_type": "secp256k1",
+   "public_key": "039CB81F479FD9CD324A5B35736789E8C41CB5B905E68D957072461B14D99683BE"
+  },
+  "PA": {
+   "address": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+   "key_type": "P-256 (this driver's software authenticator)",
+   "public_key": "F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC"
+  }
+ },
+ "transactions": [
+  {
+   "id": "A1",
+   "group": "A funding",
+   "intent": "fund SA (secp256k1) with 1000 XRP",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1 (genesis), our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "45B56AD2EE7D0E7BC23B16F8FF4BD518738DAC0F1A6FA2C9DE30C04D8268718A",
+   "blob": "1200002100005E8722000000002400000001201B0000001361400000003B9ACA0068400000000000001473210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074473045022100EF45B851170ACD84AAD52E30CF6D7D9C575A034590D2E29DBD6213963305F724022059C8DC6DB5357F21FAB91CA0F80C471CA8D647877F2799761A40BA7FCE7636408114B5F762798A53D543A014CAF8B297CFF8F2F937E88314FA37AA274193F63D984AF48E79B76855B296C00C",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 1
+     },
+     "hash": "45B56AD2EE7D0E7BC23B16F8FF4BD518738DAC0F1A6FA2C9DE30C04D8268718A",
+     "ledger": "validated",
+     "ledger_index": 4,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 1
+     },
+     "hash": "45B56AD2EE7D0E7BC23B16F8FF4BD518738DAC0F1A6FA2C9DE30C04D8268718A",
+     "ledger": "current",
+     "ledger_index": 5,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid"
+    }
+   },
+   "last_ledger_sequence": 19,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 6,
+   "meta": "201C00000000F8E5110061562B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8E6240000000162416345785D8A0000E1E7220000000024000000022D00000000624163457821EF35EC8114B5F762798A53D543A014CAF8B297CFF8F2F937E8E1E1E311006156720CD59A1D7A556ABC60186D674C61133AB906CAEB4F44D1C2B1B05AF3BA3A4AE8240000000662400000003B9ACA008114FA37AA274193F63D984AF48E79B76855B296C00CE1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true
+  },
+  {
+   "id": "A2",
+   "group": "A funding",
+   "intent": "fund SB (secp256k1) with 1000 XRP",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1 (genesis), our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "93FDBD8FE0EBA5C67991D21561BD6B2504BE963606065D868078A31BAF0FB42D",
+   "blob": "1200002100005E8722000000002400000002201B0000001361400000003B9ACA0068400000000000001473210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074463044022070DAADAF088BCB5C4419AA469246C8FE18E2D22B7B3B0F0242E2FE65DDBB552F022045CF1350A37242D757CFBE4F8859C7552CADCF3DEB6F826CB448A731F6423B868114B5F762798A53D543A014CAF8B297CFF8F2F937E8831458A33158171F5F016F3A9EE6007609336C7267BB",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 2
+     },
+     "hash": "93FDBD8FE0EBA5C67991D21561BD6B2504BE963606065D868078A31BAF0FB42D",
+     "ledger": "validated",
+     "ledger_index": 4,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 2
+     },
+     "hash": "93FDBD8FE0EBA5C67991D21561BD6B2504BE963606065D868078A31BAF0FB42D",
+     "ledger": "current",
+     "ledger_index": 5,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid"
+    }
+   },
+   "last_ledger_sequence": 19,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 6,
+   "meta": "201C00000001F8E511006125000000065545B56AD2EE7D0E7BC23B16F8FF4BD518738DAC0F1A6FA2C9DE30C04D8268718A562B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8E62400000002624163457821EF35ECE1E7220000000024000000032D000000006241634577E6546BD88114B5F762798A53D543A014CAF8B297CFF8F2F937E8E1E1E3110061568C31183F3BCADAAB1D87FDF462A0419C307BEF01D0BD15756F2ABC6D7EDB70ABE8240000000662400000003B9ACA00811458A33158171F5F016F3A9EE6007609336C7267BBE1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true
+  },
+  {
+   "id": "A3",
+   "group": "A funding",
+   "intent": "fund PA (P-256 (this driver's software authenticator)) with 1000 XRP",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1 (genesis), our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "5E9262672BCA01AC501CEECF641C2269E488E2CC41E209322D093BB2BBD89D5B",
+   "blob": "1200002100005E8722000000002400000003201B0000001361400000003B9ACA0068400000000000001473210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074473045022100B609737BF0C73563670D61C3DD57DE1F69A66CF0C3109786F077BF4642DB796F02204EB633E2A16252D189EAD241C5115FCC74B58CAAFF4441876794A1EED1229D9B8114B5F762798A53D543A014CAF8B297CFF8F2F937E8831427F3EA9434CFB1D8DD2AB0282A5596837248B551",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 3
+     },
+     "hash": "5E9262672BCA01AC501CEECF641C2269E488E2CC41E209322D093BB2BBD89D5B",
+     "ledger": "validated",
+     "ledger_index": 4,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 3
+     },
+     "hash": "5E9262672BCA01AC501CEECF641C2269E488E2CC41E209322D093BB2BBD89D5B",
+     "ledger": "current",
+     "ledger_index": 5,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid"
+    }
+   },
+   "last_ledger_sequence": 19,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 6,
+   "meta": "201C00000002F8E511006125000000065593FDBD8FE0EBA5C67991D21561BD6B2504BE963606065D868078A31BAF0FB42D562B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8E624000000036241634577E6546BD8E1E7220000000024000000042D000000006241634577AAB9A1C48114B5F762798A53D543A014CAF8B297CFF8F2F937E8E1E1E311006156CA696F32D23499E62C51C6C606128ADC39A7F924CBDCFF398164216B7747B2DCE8240000000662400000003B9ACA00811427F3EA9434CFB1D8DD2AB0282A5596837248B551E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true
+  },
+  {
+   "id": "P1",
+   "group": "P-256 payment",
+   "intent": "PA (a P-256 account) pays SB 5 XRP, a plain P-256 TxnSignature (DER, low S)",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator (plain TxnSignature)",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "A54622A3541127B02407907FD3C195A62ABAD3077D7946CB9A448AFBA5A2AC9E",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000004C4B406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC7446304402204D6A71BD3CE3C6AED1A333188EA050234BBE9303F41D5FFB26A9581288F7886302207236141A81E54E7558D92613A754456E2404586F89F86A86061F18F16DAEEA50811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BB",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "A54622A3541127B02407907FD3C195A62ABAD3077D7946CB9A448AFBA5A2AC9E",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "A54622A3541127B02407907FD3C195A62ABAD3077D7946CB9A448AFBA5A2AC9E",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: a P-256 signing key without Passkey",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "F1",
+   "group": "forgery",
+   "intent": "forgery of P2: the clientDataJSON's challenge taken from another transaction (P2 for 6 XRP), genuinely signed",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "9C94E0993B1CA3956FCABF7220A2F05E4A48648A985239EB637AF30A8A232527",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000004C4B406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE76473045022100A607819F4492EA280E3C9642D95FEBF9006DD65CD7B16D9BCB8732987B14736202204C97BBE22451797017AE5E37C600D9C6CCBB8B1D0A37F2B29F4241844A956B2F70FCC16D7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414146754E67476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "invalidTransaction",
+   "prelim_detail": "fails local checks: Invalid signature.",
+   "submit_answer": {
+    "error": "invalidTransaction",
+    "error_exception": "fails local checks: Invalid signature.",
+    "error_message": null
+   },
+   "expected_prelim": "invalidTransaction",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "9C94E0993B1CA3956FCABF7220A2F05E4A48648A985239EB637AF30A8A232527",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "9C94E0993B1CA3956FCABF7220A2F05E4A48648A985239EB637AF30A8A232527",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "Invalid signature.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "txnNotFound"
+  },
+  {
+   "id": "F2",
+   "group": "forgery",
+   "intent": "forgery of P2: clientDataJSON type \"webauthn.create\", genuinely signed",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "51C83CC3734EAE2A086C3AAD877853E5A9B88C0AF9DCC9E0C9D0EF9A3550F933",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000004C4B406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE76473045022100EA9BCE85531BC612F114879722AF396DD196AA356633C083CB97F6C50ACDD6B502207A04D234E55F4FBA320A3A7FDE649D8841C7767AB8131CEAE760EA5B4901EC3A70FCC1707B2274797065223A22776562617574686E2E637265617465222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414145784C51476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "invalidTransaction",
+   "prelim_detail": "fails local checks: Invalid signature.",
+   "submit_answer": {
+    "error": "invalidTransaction",
+    "error_exception": "fails local checks: Invalid signature.",
+    "error_message": null
+   },
+   "expected_prelim": "invalidTransaction",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "51C83CC3734EAE2A086C3AAD877853E5A9B88C0AF9DCC9E0C9D0EF9A3550F933",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "51C83CC3734EAE2A086C3AAD877853E5A9B88C0AF9DCC9E0C9D0EF9A3550F933",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "Invalid signature.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "txnNotFound"
+  },
+  {
+   "id": "F3",
+   "group": "forgery",
+   "intent": "forgery of P2: one byte of the PasskeySignature's Signature flipped",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator, then changed by this driver",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "B44B1BEF69EBE5E84B3A0AA8C4480924A5C8A121F0ED39D6C10C13ED34C001A5",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000004C4B406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE76473045022100E3DB5271AC3AE3DC650B27582FA42B640F89539F02A7E0BCF8511726312523A3022020BAA31E5F83A6F11535EEC468A7F56E1F8EA5753CD1060131EE1F21B93D2ED870FCC16D7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414145784C51476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "invalidTransaction",
+   "prelim_detail": "fails local checks: Invalid signature.",
+   "submit_answer": {
+    "error": "invalidTransaction",
+    "error_exception": "fails local checks: Invalid signature.",
+    "error_message": null
+   },
+   "expected_prelim": "invalidTransaction",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "B44B1BEF69EBE5E84B3A0AA8C4480924A5C8A121F0ED39D6C10C13ED34C001A5",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "B44B1BEF69EBE5E84B3A0AA8C4480924A5C8A121F0ED39D6C10C13ED34C001A5",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "Invalid signature.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "txnNotFound"
+  },
+  {
+   "id": "F4",
+   "group": "forgery",
+   "intent": "forgery of P2: one byte of the AuthenticatorData flipped",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator, then changed by this driver",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "C82D5DDB0FBFAE6E0EED7509EDB85AB2738E059ED6807BCC06C8265B4930BDAC",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000004C4B406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE764730450221009B453B0A5CDB58F7150F279CFAA9670FBA781ADDFE8A30FED370C9F46D6F07F9022043CFC18D758AA55AB5873122347721EFEDDA72EA684418FE5D6035CEDED89D7770FCC16D7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414145784C51476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F24F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "invalidTransaction",
+   "prelim_detail": "fails local checks: Invalid signature.",
+   "submit_answer": {
+    "error": "invalidTransaction",
+    "error_exception": "fails local checks: Invalid signature.",
+    "error_message": null
+   },
+   "expected_prelim": "invalidTransaction",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "C82D5DDB0FBFAE6E0EED7509EDB85AB2738E059ED6807BCC06C8265B4930BDAC",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "C82D5DDB0FBFAE6E0EED7509EDB85AB2738E059ED6807BCC06C8265B4930BDAC",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "Invalid signature.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "txnNotFound"
+  },
+  {
+   "id": "F5",
+   "group": "forgery",
+   "intent": "forgery of P2: one byte of the ClientDataJSON flipped (in the origin)",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator, then changed by this driver",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "1640269626F3A45F76298EF4EBAE5B18E419686772E512264D3561A1D49C9D95",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000004C4B406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE7646304402200D15E5E2370985BA82035FCB3F9E832896925CAF7D94DE0750D545782BA7AB8802202B5A9526AC9980BED0809DDCE16A9C6870C0D607C6F64471A3B627CC545121F470FCC16D7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414145784C51476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F76616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "invalidTransaction",
+   "prelim_detail": "fails local checks: Invalid signature.",
+   "submit_answer": {
+    "error": "invalidTransaction",
+    "error_exception": "fails local checks: Invalid signature.",
+    "error_message": null
+   },
+   "expected_prelim": "invalidTransaction",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "1640269626F3A45F76298EF4EBAE5B18E419686772E512264D3561A1D49C9D95",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "1640269626F3A45F76298EF4EBAE5B18E419686772E512264D3561A1D49C9D95",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "Invalid signature.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "txnNotFound"
+  },
+  {
+   "id": "F6",
+   "group": "forgery",
+   "intent": "forgery of P2: the assertion made by another P-256 key (Q), SigningPubKey still PA's",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "9959F368214C0A6BC90DC4F39F1B4D54B214AEF0CBEF005AEA46D109CC4CDF4D",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000004C4B406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE7646304402206A9C29877958350FB77117C9C2060DBD011E9C531131E92120355F69EFA1C95502200A8C7F0B3AC50C43204EEBBF1CD0C5267040F49EC9B4266C89C306B1E35D452370FCC16D7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414145784C51476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "invalidTransaction",
+   "prelim_detail": "fails local checks: Invalid signature.",
+   "submit_answer": {
+    "error": "invalidTransaction",
+    "error_exception": "fails local checks: Invalid signature.",
+    "error_message": null
+   },
+   "expected_prelim": "invalidTransaction",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "9959F368214C0A6BC90DC4F39F1B4D54B214AEF0CBEF005AEA46D109CC4CDF4D",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "9959F368214C0A6BC90DC4F39F1B4D54B214AEF0CBEF005AEA46D109CC4CDF4D",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "Invalid signature.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "txnNotFound"
+  },
+  {
+   "id": "F7",
+   "group": "forgery",
+   "intent": "P2 with its passkey signature's S high (n - s)",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "9F05363DA771B4F15AD842A0452B977D90609360F53D4EE5F17ABA55D537D397",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000004C4B406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE76483046022100980E5E6FC5CE5D888B26ED72ECE466ED030A723A5517F0548589CB7DAC1E7BF2022100D0ED5BA4D7C4C91BE852B88F4F272A25B7AACD3CFF8C5775E3DB3B30398AAB6070FCC16D7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414145784C51476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "invalidTransaction",
+   "prelim_detail": "fails local checks: Invalid signature.",
+   "submit_answer": {
+    "error": "invalidTransaction",
+    "error_exception": "fails local checks: Invalid signature.",
+    "error_message": null
+   },
+   "expected_prelim": "invalidTransaction",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "9F05363DA771B4F15AD842A0452B977D90609360F53D4EE5F17ABA55D537D397",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "9F05363DA771B4F15AD842A0452B977D90609360F53D4EE5F17ABA55D537D397",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "Invalid signature.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "txnNotFound"
+  },
+  {
+   "id": "X1",
+   "group": "misplaced",
+   "intent": "P2 with a TxnSignature beside its PasskeySignature (both genuine)",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator (both forms)",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "CCFD275F028BC68F6B3846E82EB41B2E4C2C9FD8C2AEB6C2CAF40CD1D52610BC",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000004C4B406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC74463044022009B23201B60BA0AE5B39BD4FF0B2FB3A7FCAE5671F8B5F592F5536660E6DF3F402207F50C4B452F5EF59FBD29AEA4ABCDD6DE91ED3CE4BF29F1CF9048073E94EC98B811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE76453043022051C8F91036CA78987BE23984844014208E22B9E9AEEC35CADEF6A2E5657A9EFA021F3C21E20E889BD3B7D590871DEFBDB7A2312AA2930EBA51ED876568E97934B470FCC16D7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414145784C51476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "CCFD275F028BC68F6B3846E82EB41B2E4C2C9FD8C2AEB6C2CAF40CD1D52610BC",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "CCFD275F028BC68F6B3846E82EB41B2E4C2C9FD8C2AEB6C2CAF40CD1D52610BC",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: a P-256 signing key without Passkey",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "P2",
+   "group": "P-256 payment",
+   "intent": "PA pays SB 5 XRP with a passkey signature (PasskeySignature, no TxnSignature)",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "4B562B390AD28B579641F16E6C8643B59345ED1C95520AE12762D81A119222DE",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000004C4B406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE76453043022051C8F91036CA78987BE23984844014208E22B9E9AEEC35CADEF6A2E5657A9EFA021F3C21E20E889BD3B7D590871DEFBDB7A2312AA2930EBA51ED876568E97934B470FCC16D7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414145784C51476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "4B562B390AD28B579641F16E6C8643B59345ED1C95520AE12762D81A119222DE",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "4B562B390AD28B579641F16E6C8643B59345ED1C95520AE12762D81A119222DE",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: a P-256 signing key without Passkey",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "J5",
+   "group": "clientDataJSON",
+   "intent": "a passkey payment whose clientDataJSON names \"type\" twice",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "7BC0D481BFDDF2B53272B2EE5B3BF7C0C3AA1164021F4F7D0377EEEFF0C8D7C9",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000000F42406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE7646304402204C1FEF5627DD12C44593585A476219A43DF5C3E31FF3CF7CC73A8886EBB4EB55022017E24D2067AFCC25DE41B7706EE40422E6F1C5438D4E4139AC3843A69F2DCE5170FCC1837B2274797065223A22776562617574686E2E676574222C2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414141394351476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "invalidTransaction",
+   "prelim_detail": "fails local checks: Invalid signature.",
+   "submit_answer": {
+    "error": "invalidTransaction",
+    "error_exception": "fails local checks: Invalid signature.",
+    "error_message": null
+   },
+   "expected_prelim": "invalidTransaction",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "7BC0D481BFDDF2B53272B2EE5B3BF7C0C3AA1164021F4F7D0377EEEFF0C8D7C9",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "7BC0D481BFDDF2B53272B2EE5B3BF7C0C3AA1164021F4F7D0377EEEFF0C8D7C9",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "Invalid signature.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "txnNotFound"
+  },
+  {
+   "id": "J6",
+   "group": "clientDataJSON",
+   "intent": "a passkey payment whose clientDataJSON ends in a trailing comma",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "83CEBF7DF31776A7E911E30C9C9B8CDFCE49A3EB00331620B3C0FC5BF83FA2A0",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000000F42406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE7646304402202618978CBEFEA79290053DCFFF9CCDBEF2D164F121641022A7D02217E2D2C8AB02202A4864A047702C19A08222A3F20D8723D3BE6198B9C962DB393F737688AB719070FCC16E7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414141394351476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73652C7D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "invalidTransaction",
+   "prelim_detail": "fails local checks: Invalid signature.",
+   "submit_answer": {
+    "error": "invalidTransaction",
+    "error_exception": "fails local checks: Invalid signature.",
+    "error_message": null
+   },
+   "expected_prelim": "invalidTransaction",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "83CEBF7DF31776A7E911E30C9C9B8CDFCE49A3EB00331620B3C0FC5BF83FA2A0",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "83CEBF7DF31776A7E911E30C9C9B8CDFCE49A3EB00331620B3C0FC5BF83FA2A0",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "Invalid signature.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "txnNotFound"
+  },
+  {
+   "id": "J1",
+   "group": "clientDataJSON",
+   "intent": "a passkey payment whose clientDataJSON has text after its object; clientDataJSON {\"type\":\"webauthn.get\",\"challenge\":\"U1RYABIAACEAAF6HIgAAAAAkAAAABiAbAAAAFWFAAAAAAA9CQGhAAA\u2026",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "9E17401FE77AF35738F6965DDCF67975FE40C095AAF6CDD8EEE8EF5B0E5DF4AF",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000000F42406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE764630440220125E8388FCFADDAAF30E49F45479F688E9850E7932A55CE5AB709D3CE37C9CF502205303A30737596DDBB78342BE481FB4700098CBDED76D7096782382959FA0C41470FCC17B7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414141394351476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D20747261696C696E67207465787470FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "9E17401FE77AF35738F6965DDCF67975FE40C095AAF6CDD8EEE8EF5B0E5DF4AF",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "9E17401FE77AF35738F6965DDCF67975FE40C095AAF6CDD8EEE8EF5B0E5DF4AF",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: a P-256 signing key without Passkey",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "J2",
+   "group": "clientDataJSON",
+   "intent": "a passkey payment whose clientDataJSON holds a /* comment */; clientDataJSON {\"type\":\"webauthn.get\",/* a comment */\"challenge\":\"U1RYABIAACEAAF6HIgAAAAAkAAAABiAbAAAAFWF\u2026",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "8994838DEDA74D8C0CDD5385D836576CF5A111631E2985580C2524B7A248977B",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000000F42406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE7646304402204554429CD7E071D0017E7BB4D8CF2297F07314AA10909AAEF838A7EE02BB69C9022062F730434CDA4FAB25400931F4C392BE3942E4251A14404956A9E495F052699B70FCC1687B2274797065223A22776562617574686E2E676574222C2F2A206120636F6D6D656E74202A2F226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414141394351476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65227D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "8994838DEDA74D8C0CDD5385D836576CF5A111631E2985580C2524B7A248977B",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "8994838DEDA74D8C0CDD5385D836576CF5A111631E2985580C2524B7A248977B",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: a P-256 signing key without Passkey",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "J3",
+   "group": "clientDataJSON",
+   "intent": "a passkey payment whose challenge is in base64's standard alphabet, padded with =; clientDataJSON {\"type\":\"webauthn.get\",\"challenge\":\"U1RYABIAACEAAF6HIgAAAAAkAAAABiAbAAAAFWFAAAAAAA9CQGhAAA\u2026",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "6B1B92518AF0720C5C7F3E91C1087978705FFD86B7B623E577A53AEFC63B6159",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000000F42406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE76473045022100DDEB6DE6DBE6873F16393A5D8439DA6DFD882FB687819410E94542889011DC1A02203F9AE4FC7F9BF777AA58BB37CE6BDC39D6C9A707A09BE287029A5A83F47CBEF570FCC16F7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414141394351476841414141414141414146484E42396D4E37745839476C31325868744E71557447692B69694D54396B67784751414E762B6170334655686F692B6736417439565238786E6747456575714C544F79466D2B57716D48514D416475702F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E75773D3D222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "6B1B92518AF0720C5C7F3E91C1087978705FFD86B7B623E577A53AEFC63B6159",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "6B1B92518AF0720C5C7F3E91C1087978705FFD86B7B623E577A53AEFC63B6159",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: a P-256 signing key without Passkey",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "J4",
+   "group": "clientDataJSON",
+   "intent": "a passkey payment whose type is \"webauthn.get\\u0000x\" (xrpld reads it as a C string); clientDataJSON {\"type\":\"webauthn.get\\u0000x\",\"challenge\":\"U1RYABIAACEAAF6HIgAAAAAkAAAABiAbAAAAFWFAAAAAAA9\u2026",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "991A8993EA1CBC55D00D1D733D084D1EE5CFC42E0372ED788AF132CC18339D14",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000000F42406840000000000000147341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE0FE76473045022100DCF8311A2B0F513663DCC69677484242EC7F206818BACEF92D8BDB4E282F89E0022022E2B9073FABD94B58691FA11B5A934B8229F6A4A2355EEE27A0BFD959A93AD370FCC1747B2274797065223A22776562617574686E2E6765745C753030303078222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414141394351476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424643667A367051307A374859335371774B4370566C6F4E79534C5652677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "991A8993EA1CBC55D00D1D733D084D1EE5CFC42E0372ED788AF132CC18339D14",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "991A8993EA1CBC55D00D1D733D084D1EE5CFC42E0372ED788AF132CC18339D14",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: a P-256 signing key without Passkey",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "X2",
+   "group": "misplaced",
+   "intent": "SB (secp256k1) pays with its own TxnSignature and a PasskeySignature beside it",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1, our SDK `sign-as`; the PasskeySignature added by this driver",
+   "algorithms": [
+    "secp256k1",
+    "P-256"
+   ],
+   "hash": "684064C2C491C2CDF54E573B0EF37D35E9A80DECEF4BD03359888CDEEA45C62C",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000000F42406840000000000000147321039CB81F479FD9CD324A5B35736789E8C41CB5B905E68D957072461B14D99683BE744630440220036AB6E53489DDB1817AC96266E0619A515A19F9BEBBCA2789489513F9D44CBA0220632FCD28444244D77E334D3C686253DC7E1F101020E901DD8184C0DF3F3399CF811458A33158171F5F016F3A9EE6007609336C7267BB8314FA37AA274193F63D984AF48E79B76855B296C00CE0FE7646304402201DC9E481802B6709AE293F00997FC3C8FBC08D7D3593D417E0E42BDE18C76F0702200E675DC2BA76D1E6C807E439F14368CECDDFAE89DCA6975B1ECAAB70C8603DB970FCC16D7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414141394351476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424646696A4D56675848313842627A71653567423243544E73636D6537677854364E366F6E515A5032505A684B3949353574326856737062414441222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "684064C2C491C2CDF54E573B0EF37D35E9A80DECEF4BD03359888CDEEA45C62C",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: a PasskeySignature without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "684064C2C491C2CDF54E573B0EF37D35E9A80DECEF4BD03359888CDEEA45C62C",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: a PasskeySignature without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: a PasskeySignature without Passkey",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "L1",
+   "group": "PasskeyList",
+   "intent": "PasskeyListSet on SA with an empty Passkeys array",
+   "tx_type": "PasskeyListSet",
+   "signed_by": "secp256k1, our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "A7146B6FEEE5EE5F3BBB4BA7DCF5B94241CF7BC0D0381C5ED0797A217F9FA7CE",
+   "blob": "1200C92100005E8722000000002400000006201B000000156840000000000000147321031F0C72749679F1FA4005FDC342DF0C5FAC370D749CC4DF28A49BE1EA3BC173827446304402205B77BEFFF46C4E102ADDB645CFB764F8D8849F1586C154934EBF520DE38EC81102204517A73C837F453BA8F0FC189264E1956AE8F48FC5CD9E6AA816D9E3AC080FA28114FA37AA274193F63D984AF48E79B76855B296C00CF0FEF1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "A7146B6FEEE5EE5F3BBB4BA7DCF5B94241CF7BC0D0381C5ED0797A217F9FA7CE",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "A7146B6FEEE5EE5F3BBB4BA7DCF5B94241CF7BC0D0381C5ED0797A217F9FA7CE",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "L2",
+   "group": "PasskeyList",
+   "intent": "PasskeyListSet on SA: the same PasskeyID twice",
+   "tx_type": "PasskeyListSet",
+   "signed_by": "secp256k1, our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "D874ED3EF23F7563B651F738D093A39BFF166B9383BA9304ABC28EDD3BA53380",
+   "blob": "1200C92100005E8722000000002400000006201B000000156840000000000000147321031F0C72749679F1FA4005FDC342DF0C5FAC370D749CC4DF28A49BE1EA3BC1738274473045022100C2F29DF8F52560837D82D398DC44024FE3132F91D0774E4B960170BB9B104E2C022070321243BF2D2A75F66D985616CFEC36CD11F241F203AFF645BDA4C779E8FD318114FA37AA274193F63D984AF48E79B76855B296C00CF0FEE0FD7141F6DD9F9CB698963DE63252F91E0F97C02558945DFEE1F88C3CFA9D9E09A521B64ED6268B5ADF540161F66A9ACEB305895F257A7EDFF6F42A2852B9BBFBDA3238F870FE109097E48189C4C89079650FE72A2D2BDAE1E0FD7141F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC70FE109097E48189C4C89079650FE72A2D2BDAE1F1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "D874ED3EF23F7563B651F738D093A39BFF166B9383BA9304ABC28EDD3BA53380",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "D874ED3EF23F7563B651F738D093A39BFF166B9383BA9304ABC28EDD3BA53380",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "L3",
+   "group": "PasskeyList",
+   "intent": "PasskeyListSet on SA: a secp256k1 key as a passkey",
+   "tx_type": "PasskeyListSet",
+   "signed_by": "secp256k1, our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "E9B76DF220C1A584423A3E42C8265B2BC25CED7F0868AC30CA4A4197165570A5",
+   "blob": "1200C92100005E8722000000002400000006201B000000156840000000000000147321031F0C72749679F1FA4005FDC342DF0C5FAC370D749CC4DF28A49BE1EA3BC1738274473045022100ED74A454DFFA7A3BDAB710737C4FF5532D9419B875D550BC0159F421D879043902206F4FBD04FC9C95A70B6803FF6D061CA35F967318082F4C2EA6ECB4E54C6D531F8114FA37AA274193F63D984AF48E79B76855B296C00CF0FEE0FD7121039CB81F479FD9CD324A5B35736789E8C41CB5B905E68D957072461B14D99683BE70FE109097E48189C4C89079650FE72A2D2BDAE1F1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "E9B76DF220C1A584423A3E42C8265B2BC25CED7F0868AC30CA4A4197165570A5",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "E9B76DF220C1A584423A3E42C8265B2BC25CED7F0868AC30CA4A4197165570A5",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "L4",
+   "group": "PasskeyList",
+   "intent": "PasskeyListSet on SA (secp256k1): Q's key",
+   "tx_type": "PasskeyListSet",
+   "signed_by": "secp256k1, our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "A8820AC7BB41FA6F5B734C4BF51B65DD99DFB714E144E382694D3EE8BDFDFEAC",
+   "blob": "1200C92100005E8722000000002400000006201B000000156840000000000000147321031F0C72749679F1FA4005FDC342DF0C5FAC370D749CC4DF28A49BE1EA3BC173827446304402203618FD48E435721F356B06228066989B77AD077A14D1FE4E28FAC8A2AD48F472022065F00365D94DE26398DB7CCBF04D7B985328BFDCA0C9CC31B0185E17292C14758114FA37AA274193F63D984AF48E79B76855B296C00CF0FEE0FD7141F6DD9F9CB698963DE63252F91E0F97C02558945DFEE1F88C3CFA9D9E09A521B64ED6268B5ADF540161F66A9ACEB305895F257A7EDFF6F42A2852B9BBFBDA3238F870FE109097E48189C4C89079650FE72A2D2BDAE1F1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "A8820AC7BB41FA6F5B734C4BF51B65DD99DFB714E144E382694D3EE8BDFDFEAC",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "A8820AC7BB41FA6F5B734C4BF51B65DD99DFB714E144E382694D3EE8BDFDFEAC",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "L5",
+   "group": "PasskeyList",
+   "intent": "SA pays SB 1 XRP signed with Q's passkey (SA's PasskeyList holds Q)",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator (Q)",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "FFC8130F51F02CEDBBC1A4049BC490BB00228E129008F5FE9D6539B56438B429",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000000F42406840000000000000147341F6DD9F9CB698963DE63252F91E0F97C02558945DFEE1F88C3CFA9D9E09A521B64ED6268B5ADF540161F66A9ACEB305895F257A7EDFF6F42A2852B9BBFBDA3238F88114FA37AA274193F63D984AF48E79B76855B296C00C831458A33158171F5F016F3A9EE6007609336C7267BBE0FE7646304402203786359B0312A8AA46783B32F939BE5CC348F0CE95FF0E2D8A2241D0DD2010490220043E96C8F169EA93F7DC2421372DEA379F9B28DDFD7D63AA64AEA4FB2C99255070FCC16D7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414141394351476841414141414141414146484E42397432666E4C61596C6A336D4D6C4C3548672D58774356596C46332D3466694D505071646E676D6C49625A4F3169614C57743955415748326170724F7377574A5879563666745F3239436F6F55726D372D396F794F50694246506F33716964426B5F59396D4572306A6E6D33614657796C73414D677852596F7A465946783966415738366E75594164676B7A62484A6E7577222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE109097E48189C4C89079650FE72A2D2BDAE1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "FFC8130F51F02CEDBBC1A4049BC490BB00228E129008F5FE9D6539B56438B429",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "FFC8130F51F02CEDBBC1A4049BC490BB00228E129008F5FE9D6539B56438B429",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: a P-256 signing key without Passkey",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "L6",
+   "group": "PasskeyList",
+   "intent": "SB pays SA 1 XRP signed with Q's passkey (SB has no PasskeyList)",
+   "tx_type": "Payment",
+   "signed_by": "P-256, this driver's software authenticator (Q)",
+   "algorithms": [
+    "P-256"
+   ],
+   "hash": "7322592429A6F4E63D74745DE1185B7CE0C0C27E15AAD7102A00F2FB920A7C8B",
+   "blob": "1200002100005E8722000000002400000006201B000000156140000000000F42406840000000000000147341F6DD9F9CB698963DE63252F91E0F97C02558945DFEE1F88C3CFA9D9E09A521B64ED6268B5ADF540161F66A9ACEB305895F257A7EDFF6F42A2852B9BBFBDA3238F8811458A33158171F5F016F3A9EE6007609336C7267BB8314FA37AA274193F63D984AF48E79B76855B296C00CE0FE76463044022100B151748A47673C21E93D47FD4EE105BEDE05A9383594AAB3907293E5C3BFE6BF021F6A7082BC7D675325BBD46AE03656471293B23A3822F7BE8501751703611F0270FCC16D7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414141394351476841414141414141414146484E42397432666E4C61596C6A336D4D6C4C3548672D58774356596C46332D3466694D505071646E676D6C49625A4F3169614C57743955415748326170724F7377574A5879563666745F3239436F6F55726D372D396F794F5069424646696A4D56675848313842627A71653567423243544E73636D6537677854364E366F6E515A5032505A684B3949353574326856737062414441222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE109097E48189C4C89079650FE72A2D2BDAE1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "7322592429A6F4E63D74745DE1185B7CE0C0C27E15AAD7102A00F2FB920A7C8B",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "7322592429A6F4E63D74745DE1185B7CE0C0C27E15AAD7102A00F2FB920A7C8B",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: a P-256 signing key without Passkey",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "M1",
+   "group": "multi-sign",
+   "intent": "SignerListSet on SA: PA (P-256) and SB (secp256k1), quorum 2",
+   "tx_type": "SignerListSet",
+   "signed_by": "secp256k1, our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "74EDBD535D0F0CEAA648A5042133E6C922DEBBD87B6AF5EC38DC3A095253B785",
+   "blob": "12000C2100005E8722000000002400000006201B000000152023000000026840000000000000147321031F0C72749679F1FA4005FDC342DF0C5FAC370D749CC4DF28A49BE1EA3BC173827447304502210080AD2F822C48AC984911C7569B6BC0FD8D9D5B18C7208EF04C9D36CEBE428F3102204C56FC53472525C59E5714CC2B1108E5BAA8B40BC0617E391D77D935722672298114FA37AA274193F63D984AF48E79B76855B296C00CF4EB130001811427F3EA9434CFB1D8DD2AB0282A5596837248B551E1EB130001811458A33158171F5F016F3A9EE6007609336C7267BBE1F1",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "74EDBD535D0F0CEAA648A5042133E6C922DEBBD87B6AF5EC38DC3A095253B785",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "720CD59A1D7A556ABC60186D674C61133AB906CAEB4F44D1C2B1B05AF3BA3A4A"
+      }
+     ],
+     "verdict": "Valid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "74EDBD535D0F0CEAA648A5042133E6C922DEBBD87B6AF5EC38DC3A095253B785",
+     "ledger": "current",
+     "ledger_index": 7,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "720CD59A1D7A556ABC60186D674C61133AB906CAEB4F44D1C2B1B05AF3BA3A4A"
+      }
+     ],
+     "verdict": "Valid"
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 7,
+   "meta": "201C00000000F8E3110064561F6BFEC5EBF37CF33A77C1450CC844F4A10D2017C92A4D4B0EB9A60647FD11EBE8581F6BFEC5EBF37CF33A77C1450CC844F4A10D2017C92A4D4B0EB9A60647FD11EB8214FA37AA274193F63D984AF48E79B76855B296C00CE1E1E511006125000000065545B56AD2EE7D0E7BC23B16F8FF4BD518738DAC0F1A6FA2C9DE30C04D8268718A56720CD59A1D7A556ABC60186D674C61133AB906CAEB4F44D1C2B1B05AF3BA3A4AE624000000062D0000000062400000003B9ACA00E1E7220000000024000000072D0000000162400000003B9AC9EC8114FA37AA274193F63D984AF48E79B76855B296C00CE1E1E3110053568EC0B2EFD7F0CE78BC7FE9CA5D9E7A8A9DCF5475E11B49EAB84E0668A4E39DD0E82200010000202300000002F4EB130001811427F3EA9434CFB1D8DD2AB0282A5596837248B551E1EB130001811458A33158171F5F016F3A9EE6007609336C7267BBE1F1E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true
+  },
+  {
+   "id": "M3",
+   "group": "multi-sign",
+   "intent": "forgery of M2: PA's Signer signature, one byte flipped",
+   "tx_type": "Payment",
+   "signed_by": "P-256 (this driver) and secp256k1 (our SDK `multisign`), then one byte flipped",
+   "algorithms": [
+    "P-256",
+    "secp256k1"
+   ],
+   "hash": "40E0C32A14CB9B79E696FF799804BB4989DBC55BFC8030F8DDEC42D52C1909B0",
+   "blob": "1200002100005E8722000000002400000007201B000000166140000000001E848068400000000000003C73008114FA37AA274193F63D984AF48E79B76855B296C00C831458A33158171F5F016F3A9EE6007609336C7267BBF3E0107341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC744730450221009108345F453F098CDA4896BBDCEF11791B5A01E0A37DA701C9819332C3B7779B0220308FED2886ABBF462256F61892936A906205F04583E86347588982CF85CABBE7811427F3EA9434CFB1D8DD2AB0282A5596837248B551E1E0107321039CB81F479FD9CD324A5B35736789E8C41CB5B905E68D957072461B14D99683BE7446304402202F66F89FBD26593C2F9A498E2747A0E3CDEA617A823869A49EC3B5BE56E755A9022021E7EF66CB38EE200C1084210AD0027C0032D90A655C938F1C1B08F13D806F91811458A33158171F5F016F3A9EE6007609336C7267BBE1F1",
+   "prelim": "invalidTransaction",
+   "prelim_detail": "fails local checks: Invalid signature on account rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m.",
+   "submit_answer": {
+    "error": "invalidTransaction",
+    "error_exception": "fails local checks: Invalid signature on account rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m.",
+    "error_message": null
+   },
+   "expected_prelim": "invalidTransaction",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 60,
+      "last_ledger_seq": 22,
+      "sequence": 7
+     },
+     "hash": "40E0C32A14CB9B79E696FF799804BB4989DBC55BFC8030F8DDEC42D52C1909B0",
+     "ledger": "validated",
+     "ledger_index": 7,
+     "reason": "Invalid signature on account rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 60,
+      "last_ledger_seq": 22,
+      "sequence": 7
+     },
+     "hash": "40E0C32A14CB9B79E696FF799804BB4989DBC55BFC8030F8DDEC42D52C1909B0",
+     "ledger": "current",
+     "ledger_index": 8,
+     "reason": "Invalid signature on account rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 22,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "Invalid signature on account rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "txnNotFound"
+  },
+  {
+   "id": "M4",
+   "group": "multi-sign",
+   "intent": "M2 with a PasskeySignature inside PA's Signer",
+   "tx_type": "Payment",
+   "signed_by": "P-256 (this driver) and secp256k1 (our SDK `multisign`)",
+   "algorithms": [
+    "P-256",
+    "secp256k1"
+   ],
+   "hash": "D28774CDE432225B2BAC89C482EA643FCA1EC0418B83A06E9227DC868ACFCB4B",
+   "blob": "1200002100005E8722000000002400000007201B000000166140000000001E848068400000000000003C73008114FA37AA274193F63D984AF48E79B76855B296C00C831458A33158171F5F016F3A9EE6007609336C7267BBF3E0107341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC744730450221009781BECBA4930A1F1DC14AF0070D24387EF319BA67E44C4A26C2DBB54FDB7DFE022062201CB5B86BED42281D205823E5206E79CB1614607F5F7A5BECCF4A2F23DB05811427F3EA9434CFB1D8DD2AB0282A5596837248B551E0FE7646304402201DC9E481802B6709AE293F00997FC3C8FBC08D7D3593D417E0E42BDE18C76F0702200E675DC2BA76D1E6C807E439F14368CECDDFAE89DCA6975B1ECAAB70C8603DB970FCC16D7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414141394351476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424646696A4D56675848313842627A71653567423243544E73636D6537677854364E366F6E515A5032505A684B3949353574326856737062414441222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1E1E0107321039CB81F479FD9CD324A5B35736789E8C41CB5B905E68D957072461B14D99683BE7446304402202F66F89FBD26593C2F9A498E2747A0E3CDEA617A823869A49EC3B5BE56E755A9022021E7EF66CB38EE200C1084210AD0027C0032D90A655C938F1C1B08F13D806F91811458A33158171F5F016F3A9EE6007609336C7267BBE1F1",
+   "prelim": "invalidTransaction",
+   "prelim_detail": "Field 'PasskeySignature' found in disallowed location.",
+   "submit_answer": {
+    "error": "invalidTransaction",
+    "error_exception": "Field 'PasskeySignature' found in disallowed location.",
+    "error_message": null
+   },
+   "expected_prelim": "invalidTransaction",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 60,
+      "last_ledger_seq": 22,
+      "sequence": 7
+     },
+     "hash": "D28774CDE432225B2BAC89C482EA643FCA1EC0418B83A06E9227DC868ACFCB4B",
+     "ledger": "validated",
+     "ledger_index": 7,
+     "reason": "invalidTransaction: Field 'PasskeySignature' found in disallowed location.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 60,
+      "last_ledger_seq": 22,
+      "sequence": 7
+     },
+     "hash": "D28774CDE432225B2BAC89C482EA643FCA1EC0418B83A06E9227DC868ACFCB4B",
+     "ledger": "current",
+     "ledger_index": 8,
+     "reason": "invalidTransaction: Field 'PasskeySignature' found in disallowed location.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 22,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "invalidTransaction: Field 'PasskeySignature' found in disallowed location.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "txnNotFound"
+  },
+  {
+   "id": "M2",
+   "group": "multi-sign",
+   "intent": "SA pays SB 2 XRP multi-signed by PA (P-256, plain) and SB (secp256k1)",
+   "tx_type": "Payment",
+   "signed_by": "P-256 (this driver) and secp256k1 (our SDK `multisign`)",
+   "algorithms": [
+    "P-256",
+    "secp256k1"
+   ],
+   "hash": "2E521D4DB532C748BA3102E1F02CF9987193103F2CE17A4265C949D24AB8FCFC",
+   "blob": "1200002100005E8722000000002400000007201B000000166140000000001E848068400000000000003C73008114FA37AA274193F63D984AF48E79B76855B296C00C831458A33158171F5F016F3A9EE6007609336C7267BBF3E0107341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC74473045022100EC6EAA00FDAA7A232349E77459B4A8AA94E6BC688EE92C7B5AD0D6760E314E6702204BBBBC04DD0448ABCC37315D4F2FB9B33151970870C7EDCD3553635008E28F1D811427F3EA9434CFB1D8DD2AB0282A5596837248B551E1E0107321039CB81F479FD9CD324A5B35736789E8C41CB5B905E68D957072461B14D99683BE7446304402202F66F89FBD26593C2F9A498E2747A0E3CDEA617A823869A49EC3B5BE56E755A9022021E7EF66CB38EE200C1084210AD0027C0032D90A655C938F1C1B08F13D806F91811458A33158171F5F016F3A9EE6007609336C7267BBE1F1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 60,
+      "last_ledger_seq": 22,
+      "sequence": 7
+     },
+     "hash": "2E521D4DB532C748BA3102E1F02CF9987193103F2CE17A4265C949D24AB8FCFC",
+     "ledger": "validated",
+     "ledger_index": 7,
+     "reason": "temDISABLED: a P-256 multi-signer without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 60,
+      "last_ledger_seq": 22,
+      "sequence": 7
+     },
+     "hash": "2E521D4DB532C748BA3102E1F02CF9987193103F2CE17A4265C949D24AB8FCFC",
+     "ledger": "current",
+     "ledger_index": 8,
+     "reason": "temDISABLED: a P-256 multi-signer without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 22,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: a P-256 multi-signer without Passkey",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "B2",
+   "group": "batch",
+   "intent": "forgery of B1: PA's BatchSigner signature, one byte flipped",
+   "tx_type": "Batch",
+   "signed_by": "secp256k1 outer (our SDK `sign-as`), P-256 BatchSigner (this driver), then one byte flipped",
+   "algorithms": [
+    "secp256k1",
+    "P-256"
+   ],
+   "hash": "FDDF2847B917EFB443E323EE48B08FD6A34B1ACABD8DDBB7CD53F3145E636BE9",
+   "blob": "1200472100005E8722000100002400000006201B000000166840000000000000647321039CB81F479FD9CD324A5B35736789E8C41CB5B905E68D957072461B14D99683BE74473045022100852A97F195B6111294D05C971EC92D6872C0469C00DB42CF048AB4D1C47C7C7702200DC825B62023C55D594A8BE4B0D4E138746DD0FB55AD4F2609272D6CC1A49590811458A33158171F5F016F3A9EE6007609336C7267BBF01EE0221200002100005E87224000000024000000076140000000000F42406840000000000000007300811458A33158171F5F016F3A9EE6007609336C7267BB831427F3EA9434CFB1D8DD2AB0282A5596837248B551E1E0221200002100005E87224000000024000000066140000000000F42406840000000000000007300811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE1F1F01FE0237341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC74463044022078268111FF4CD62825E16F434359D02CE10342EE12FB35C6EB0FE9171DB5214E02206BC4C9E1EC1507F9E719003894D22E5B6B43AFAECD01B6CBBC4984A197AD3498811427F3EA9434CFB1D8DD2AB0282A5596837248B551E1F1",
+   "prelim": "invalidTransaction",
+   "prelim_detail": "fails local checks: Invalid signature.",
+   "submit_answer": {
+    "error": "invalidTransaction",
+    "error_exception": "fails local checks: Invalid signature.",
+    "error_message": null
+   },
+   "expected_prelim": "invalidTransaction",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 100,
+      "last_ledger_seq": 22,
+      "sequence": 6
+     },
+     "hash": "FDDF2847B917EFB443E323EE48B08FD6A34B1ACABD8DDBB7CD53F3145E636BE9",
+     "ledger": "validated",
+     "ledger_index": 7,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 100,
+      "last_ledger_seq": 22,
+      "sequence": 6
+     },
+     "hash": "FDDF2847B917EFB443E323EE48B08FD6A34B1ACABD8DDBB7CD53F3145E636BE9",
+     "ledger": "current",
+     "ledger_index": 8,
+     "reason": "Invalid signature.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 22,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "Invalid signature.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "txnNotFound"
+  },
+  {
+   "id": "B3",
+   "group": "batch",
+   "intent": "B1 with a PasskeySignature inside PA's BatchSigner",
+   "tx_type": "Batch",
+   "signed_by": "secp256k1 outer (our SDK `sign-as`), P-256 BatchSigner (this driver)",
+   "algorithms": [
+    "secp256k1",
+    "P-256"
+   ],
+   "hash": "0C35B60A3B555144790D5817F007980D734A4DE570C80FA28B78F70BA7DEA9C2",
+   "blob": "1200472100005E8722000100002400000006201B000000166840000000000000647321039CB81F479FD9CD324A5B35736789E8C41CB5B905E68D957072461B14D99683BE74473045022100852A97F195B6111294D05C971EC92D6872C0469C00DB42CF048AB4D1C47C7C7702200DC825B62023C55D594A8BE4B0D4E138746DD0FB55AD4F2609272D6CC1A49590811458A33158171F5F016F3A9EE6007609336C7267BBF01EE0221200002100005E87224000000024000000076140000000000F42406840000000000000007300811458A33158171F5F016F3A9EE6007609336C7267BB831427F3EA9434CFB1D8DD2AB0282A5596837248B551E1E0221200002100005E87224000000024000000066140000000000F42406840000000000000007300811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE1F1F01FE0237341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC74473045022100B1F2B537F54EECCDACE24985873B96B2C545FC1E7A394AF486848BF2E1B4AFEA022028FA91ECA756D2E2787C31A021958AD6ED9B373CDA3A8EC15C0ADD23AC3B6217811427F3EA9434CFB1D8DD2AB0282A5596837248B551E0FE7646304402201DC9E481802B6709AE293F00997FC3C8FBC08D7D3593D417E0E42BDE18C76F0702200E675DC2BA76D1E6C807E439F14368CECDDFAE89DCA6975B1ECAAB70C8603DB970FCC16D7B2274797065223A22776562617574686E2E676574222C226368616C6C656E6765223A2255315259414249414143454141463648496741414141416B41414141426941624141414146574641414141414141394351476841414141414141414146484E42396D4E37745839476C31325868744E71557447692D69694D54396B67784751414E762D6170334655686F692D6736417439565238786E6747456575714C544F79466D2D57716D48514D416475705F573549656A37427579424646696A4D56675848313842627A71653567423243544E73636D6537677854364E366F6E515A5032505A684B3949353574326856737062414441222C226F726967696E223A2268747470733A2F2F77616C6C65742E6578616D706C65222C2263726F73734F726967696E223A66616C73657D70FD25F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC21034455050000000170FE10C82424380A27EFBF08DACE502B2FFB99E1E1F1",
+   "prelim": "invalidTransaction",
+   "prelim_detail": "Field 'PasskeySignature' found in disallowed location.",
+   "submit_answer": {
+    "error": "invalidTransaction",
+    "error_exception": "Field 'PasskeySignature' found in disallowed location.",
+    "error_message": null
+   },
+   "expected_prelim": "invalidTransaction",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 100,
+      "last_ledger_seq": 22,
+      "sequence": 6
+     },
+     "hash": "0C35B60A3B555144790D5817F007980D734A4DE570C80FA28B78F70BA7DEA9C2",
+     "ledger": "validated",
+     "ledger_index": 7,
+     "reason": "invalidTransaction: Field 'PasskeySignature' found in disallowed location.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 100,
+      "last_ledger_seq": 22,
+      "sequence": 6
+     },
+     "hash": "0C35B60A3B555144790D5817F007980D734A4DE570C80FA28B78F70BA7DEA9C2",
+     "ledger": "current",
+     "ledger_index": 8,
+     "reason": "invalidTransaction: Field 'PasskeySignature' found in disallowed location.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 22,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "invalidTransaction: Field 'PasskeySignature' found in disallowed location.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "txnNotFound"
+  },
+  {
+   "id": "B1",
+   "group": "batch",
+   "intent": "Batch by SB (all or nothing): SB pays PA 1 XRP, PA pays SB 1 XRP; PA's BatchSigner P-256 (plain)",
+   "tx_type": "Batch",
+   "signed_by": "secp256k1 outer (our SDK `sign-as`), P-256 BatchSigner (this driver)",
+   "algorithms": [
+    "secp256k1",
+    "P-256"
+   ],
+   "hash": "40E5E3C007A37BD23762C51F67A1454923183F31632AB6FEA545CF799D76F97A",
+   "blob": "1200472100005E8722000100002400000006201B000000166840000000000000647321039CB81F479FD9CD324A5B35736789E8C41CB5B905E68D957072461B14D99683BE74473045022100852A97F195B6111294D05C971EC92D6872C0469C00DB42CF048AB4D1C47C7C7702200DC825B62023C55D594A8BE4B0D4E138746DD0FB55AD4F2609272D6CC1A49590811458A33158171F5F016F3A9EE6007609336C7267BBF01EE0221200002100005E87224000000024000000076140000000000F42406840000000000000007300811458A33158171F5F016F3A9EE6007609336C7267BB831427F3EA9434CFB1D8DD2AB0282A5596837248B551E1E0221200002100005E87224000000024000000066140000000000F42406840000000000000007300811427F3EA9434CFB1D8DD2AB0282A5596837248B551831458A33158171F5F016F3A9EE6007609336C7267BBE1F1F01FE0237341F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC74473045022100F4506182328F80460F0DAE538B7AD41B3A46507640F5413922851C9AF4C2510802205E1D959D6B1F08C8A303A087DCB9D429CAA53C3D0D77D91A1F81BEA1BE663473811427F3EA9434CFB1D8DD2AB0282A5596837248B551E1F1",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 100,
+      "last_ledger_seq": 22,
+      "sequence": 6
+     },
+     "hash": "40E5E3C007A37BD23762C51F67A1454923183F31632AB6FEA545CF799D76F97A",
+     "ledger": "validated",
+     "ledger_index": 7,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 100,
+      "last_ledger_seq": 22,
+      "sequence": 6
+     },
+     "hash": "40E5E3C007A37BD23762C51F67A1454923183F31632AB6FEA545CF799D76F97A",
+     "ledger": "current",
+     "ledger_index": 8,
+     "reason": "temDISABLED: a P-256 signing key without Passkey",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 22,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: a P-256 signing key without Passkey",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "C0",
+   "group": "channel",
+   "intent": "PaymentChannelCreate SA \u2192 SB (10 XRP), channel key SA's secp256k1 key",
+   "tx_type": "PaymentChannelCreate",
+   "signed_by": "secp256k1, our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "E7F206C35F454035F9240E99249722FDD2E403AD38E79C92DAAF5AB6E5BA91E4",
+   "blob": "12000D2100005E8722000000002400000007201B00000016202700000E106140000000009896806840000000000000147121031F0C72749679F1FA4005FDC342DF0C5FAC370D749CC4DF28A49BE1EA3BC173827321031F0C72749679F1FA4005FDC342DF0C5FAC370D749CC4DF28A49BE1EA3BC173827446304402204A69B25335D8123AFB92CE9D7BE1D31DCE752A890C5AA6E6FD843C82AFFEEA7702204FEF5A91542D6E54AACBB6065A67C2E99C8AC93591DCCA6F32AF40F60D828E878114FA37AA274193F63D984AF48E79B76855B296C00C831458A33158171F5F016F3A9EE6007609336C7267BB",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 22,
+      "sequence": 7
+     },
+     "hash": "E7F206C35F454035F9240E99249722FDD2E403AD38E79C92DAAF5AB6E5BA91E4",
+     "ledger": "validated",
+     "ledger_index": 7,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "720CD59A1D7A556ABC60186D674C61133AB906CAEB4F44D1C2B1B05AF3BA3A4A"
+      }
+     ],
+     "verdict": "Valid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 22,
+      "sequence": 7
+     },
+     "hash": "E7F206C35F454035F9240E99249722FDD2E403AD38E79C92DAAF5AB6E5BA91E4",
+     "ledger": "current",
+     "ledger_index": 8,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "720CD59A1D7A556ABC60186D674C61133AB906CAEB4F44D1C2B1B05AF3BA3A4A"
+      }
+     ],
+     "verdict": "Valid"
+    }
+   },
+   "last_ledger_sequence": 22,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 9,
+   "meta": "201C00000000F8E5110064561F6BFEC5EBF37CF33A77C1450CC844F4A10D2017C92A4D4B0EB9A60647FD11EBE72200000000581F6BFEC5EBF37CF33A77C1450CC844F4A10D2017C92A4D4B0EB9A60647FD11EB8214FA37AA274193F63D984AF48E79B76855B296C00CE1E1E31100645622A97DFB751E287C510EE555A936C6091F9B40F44D9A39C4446DF665A2FEEDBEE85822A97DFB751E287C510EE555A936C6091F9B40F44D9A39C4446DF665A2FEEDBE821458A33158171F5F016F3A9EE6007609336C7267BBE1E1E511006125000000075574EDBD535D0F0CEAA648A5042133E6C922DEBBD87B6AF5EC38DC3A095253B78556720CD59A1D7A556ABC60186D674C61133AB906CAEB4F44D1C2B1B05AF3BA3A4AE624000000072D0000000162400000003B9AC9ECE1E7220000000024000000082D0000000262400000003B0233588114FA37AA274193F63D984AF48E79B76855B296C00CE1E1E511006125000000065593FDBD8FE0EBA5C67991D21561BD6B2504BE963606065D868078A31BAF0FB42D568C31183F3BCADAAB1D87FDF462A0419C307BEF01D0BD15756F2ABC6D7EDB70ABE1E311007856AC47D8DFE514B89D4315FCD22DBF32C3FE6D890C8C33C0A2FC212D83C46182CCE8202700000E106140000000009896807121031F0C72749679F1FA4005FDC342DF0C5FAC370D749CC4DF28A49BE1EA3BC173828114FA37AA274193F63D984AF48E79B76855B296C00C831458A33158171F5F016F3A9EE6007609336C7267BBE1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true
+  },
+  {
+   "id": "C1",
+   "group": "channel",
+   "intent": "PaymentChannelCreate SA \u2192 SB (10 XRP), channel key PA's P-256 key",
+   "tx_type": "PaymentChannelCreate",
+   "signed_by": "secp256k1, our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1",
+    "P-256"
+   ],
+   "hash": "CA8724AAB6245E0C67C86D78BB9D38E22B7D6B42E924D6C8ED43D2E2DB83F0D9",
+   "blob": "12000D2100005E8722000000002400000008201B00000018202700000E106140000000009896806840000000000000147141F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC7321031F0C72749679F1FA4005FDC342DF0C5FAC370D749CC4DF28A49BE1EA3BC17382744630440220407A50A792F79F314EE0CE5475C0B4EA326145C399396D186DEA96B493F9C54702207C3591E10B8E0916FEEFCE9ECFB54B99398A4D27A7979C78BB981687D5BD6A908114FA37AA274193F63D984AF48E79B76855B296C00C831458A33158171F5F016F3A9EE6007609336C7267BB",
+   "prelim": "temMALFORMED",
+   "prelim_detail": "Malformed transaction.",
+   "submit_answer": {
+    "engine_result": "temMALFORMED",
+    "engine_result_code": -299,
+    "engine_result_message": "Malformed transaction.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temMALFORMED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temMALFORMED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 24,
+      "sequence": 8
+     },
+     "hash": "CA8724AAB6245E0C67C86D78BB9D38E22B7D6B42E924D6C8ED43D2E2DB83F0D9",
+     "ledger": "validated",
+     "ledger_index": 9,
+     "reason": "temMALFORMED: the channel's PublicKey is of a key type these rules do not enable",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPFpcc9tXMQnJaHvHRi7KCWgwbgjXSf8qk",
+      "fee": 20,
+      "last_ledger_seq": 24,
+      "sequence": 8
+     },
+     "hash": "CA8724AAB6245E0C67C86D78BB9D38E22B7D6B42E924D6C8ED43D2E2DB83F0D9",
+     "ledger": "current",
+     "ledger_index": 10,
+     "reason": "temMALFORMED: the channel's PublicKey is of a key type these rules do not enable",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 24,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temMALFORMED: the channel's PublicKey is of a key type these rules do not enable",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "C3",
+   "group": "channel",
+   "intent": "claim of C2 with one byte of the P-256 claim signature flipped",
+   "tx_type": "PaymentChannelClaim",
+   "signed_by": "secp256k1 (our SDK `sign-as`); the claim signature P-256 (this driver)",
+   "algorithms": [
+    "secp256k1",
+    "P-256"
+   ],
+   "hash": "669CDB9157F1226BE705BDF5DED736029FA7B966C17B0C079712E984696FFCBB",
+   "blob": "12000F2100005E8722000000002400000006201B000000185016AC47D8DFE514B89D4315FCD22DBF32C3FE6D890C8C33C0A2FC212D83C46182CC6140000000000F42406240000000000F42406840000000000000147141F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC7321039CB81F479FD9CD324A5B35736789E8C41CB5B905E68D957072461B14D99683BE7446304402205ADCEE36AA7DC4A49268E9653310F9498A9AB6A9B0AEFDAB8524A9790B1971190220752E3DDBD8C79F3E344E43B656E41D04E7609F0D27E7A610A811E290C484F3F8764730450221009923C969C49865B78FD9BB6A5AFED49253E33C7C6B4873AA38EBD6BA10705EE30220200FA43CEB2F316BE22808C57CFAFC53075A60DC08CAB4BF1281C536B85987C2811458A33158171F5F016F3A9EE6007609336C7267BB",
+   "prelim": "temMALFORMED",
+   "prelim_detail": "Malformed transaction.",
+   "submit_answer": {
+    "engine_result": "temMALFORMED",
+    "engine_result_code": -299,
+    "engine_result_message": "Malformed transaction.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temMALFORMED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temMALFORMED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 20,
+      "last_ledger_seq": 24,
+      "sequence": 6
+     },
+     "hash": "669CDB9157F1226BE705BDF5DED736029FA7B966C17B0C079712E984696FFCBB",
+     "ledger": "validated",
+     "ledger_index": 9,
+     "reason": "temMALFORMED: Malformed transaction.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 20,
+      "last_ledger_seq": 24,
+      "sequence": 6
+     },
+     "hash": "669CDB9157F1226BE705BDF5DED736029FA7B966C17B0C079712E984696FFCBB",
+     "ledger": "current",
+     "ledger_index": 10,
+     "reason": "temMALFORMED: Malformed transaction.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 24,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temMALFORMED: Malformed transaction.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "C4",
+   "group": "channel",
+   "intent": "claim of C2 with the claim signature's S high",
+   "tx_type": "PaymentChannelClaim",
+   "signed_by": "secp256k1 (our SDK `sign-as`); the claim signature P-256 (this driver)",
+   "algorithms": [
+    "secp256k1",
+    "P-256"
+   ],
+   "hash": "226FF588A16F19FCFD8BBB4A24F1D2B1CCD07BB042C4F2523549B5716192B389",
+   "blob": "12000F2100005E8722000000002400000006201B000000185016AC47D8DFE514B89D4315FCD22DBF32C3FE6D890C8C33C0A2FC212D83C46182CC6140000000000F42406240000000000F42406840000000000000147141F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC7321039CB81F479FD9CD324A5B35736789E8C41CB5B905E68D957072461B14D99683BE7446304402205ADCEE36AA7DC4A49268E9653310F9498A9AB6A9B0AEFDAB8524A9790B1971190220752E3DDBD8C79F3E344E43B656E41D04E7609F0D27E7A610A811E290C484F3F87647304502201AE4568A0CAA8F691C0EC0F82F0451A2EF3C78631B01F4D2F2721C1DB8327173022100A3CCFF0A76A5CBA4D55404C9797B9DBEA9B80B77D36655D7C98EAF10FE0128A6811458A33158171F5F016F3A9EE6007609336C7267BB",
+   "prelim": "temMALFORMED",
+   "prelim_detail": "Malformed transaction.",
+   "submit_answer": {
+    "engine_result": "temMALFORMED",
+    "engine_result_code": -299,
+    "engine_result_message": "Malformed transaction.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temMALFORMED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temMALFORMED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 20,
+      "last_ledger_seq": 24,
+      "sequence": 6
+     },
+     "hash": "226FF588A16F19FCFD8BBB4A24F1D2B1CCD07BB042C4F2523549B5716192B389",
+     "ledger": "validated",
+     "ledger_index": 9,
+     "reason": "temMALFORMED: Malformed transaction.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 20,
+      "last_ledger_seq": 24,
+      "sequence": 6
+     },
+     "hash": "226FF588A16F19FCFD8BBB4A24F1D2B1CCD07BB042C4F2523549B5716192B389",
+     "ledger": "current",
+     "ledger_index": 10,
+     "reason": "temMALFORMED: Malformed transaction.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 24,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temMALFORMED: Malformed transaction.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "C5",
+   "group": "channel",
+   "intent": "claim of C2 signed by Q, PublicKey still PA's",
+   "tx_type": "PaymentChannelClaim",
+   "signed_by": "secp256k1 (our SDK `sign-as`); the claim signature P-256 (this driver)",
+   "algorithms": [
+    "secp256k1",
+    "P-256"
+   ],
+   "hash": "091A81EF0EB3B25136F4184679C99EF523C1D82BABE291BE9012E36EB45A0186",
+   "blob": "12000F2100005E8722000000002400000006201B000000185016AC47D8DFE514B89D4315FCD22DBF32C3FE6D890C8C33C0A2FC212D83C46182CC6140000000000F42406240000000000F42406840000000000000147141F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC7321039CB81F479FD9CD324A5B35736789E8C41CB5B905E68D957072461B14D99683BE7446304402205ADCEE36AA7DC4A49268E9653310F9498A9AB6A9B0AEFDAB8524A9790B1971190220752E3DDBD8C79F3E344E43B656E41D04E7609F0D27E7A610A811E290C484F3F876473045022100DF91BD155BB9907D7D24790D1F510CECFEFD2025A177385810806B4FD608E5FF02200A795A99498185C47C2E07525F3FC3CAE9CAFE54BE12A5482D8CB08915F2ECC5811458A33158171F5F016F3A9EE6007609336C7267BB",
+   "prelim": "temMALFORMED",
+   "prelim_detail": "Malformed transaction.",
+   "submit_answer": {
+    "engine_result": "temMALFORMED",
+    "engine_result_code": -299,
+    "engine_result_message": "Malformed transaction.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temMALFORMED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temMALFORMED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 20,
+      "last_ledger_seq": 24,
+      "sequence": 6
+     },
+     "hash": "091A81EF0EB3B25136F4184679C99EF523C1D82BABE291BE9012E36EB45A0186",
+     "ledger": "validated",
+     "ledger_index": 9,
+     "reason": "temMALFORMED: Malformed transaction.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 20,
+      "last_ledger_seq": 24,
+      "sequence": 6
+     },
+     "hash": "091A81EF0EB3B25136F4184679C99EF523C1D82BABE291BE9012E36EB45A0186",
+     "ledger": "current",
+     "ledger_index": 10,
+     "reason": "temMALFORMED: Malformed transaction.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 24,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temMALFORMED: Malformed transaction.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "C2",
+   "group": "channel",
+   "intent": "PaymentChannelClaim by SB of 1 XRP, PublicKey PA's P-256 key, its claim signature (on C1's channel; with Passkey off on C0's: the type is refused before the channel is read)",
+   "tx_type": "PaymentChannelClaim",
+   "signed_by": "secp256k1 (our SDK `sign-as`); the claim signature P-256 (this driver)",
+   "algorithms": [
+    "secp256k1",
+    "P-256"
+   ],
+   "hash": "1D51953076836B97C90612F44A6CC21BCC904772DF9C880DB0CCCC509FC20BEB",
+   "blob": "12000F2100005E8722000000002400000006201B000000185016AC47D8DFE514B89D4315FCD22DBF32C3FE6D890C8C33C0A2FC212D83C46182CC6140000000000F42406240000000000F42406840000000000000147141F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC7321039CB81F479FD9CD324A5B35736789E8C41CB5B905E68D957072461B14D99683BE7446304402205ADCEE36AA7DC4A49268E9653310F9498A9AB6A9B0AEFDAB8524A9790B1971190220752E3DDBD8C79F3E344E43B656E41D04E7609F0D27E7A610A811E290C484F3F876473045022100D1E127E01EED5EF4B83AE65FE9FE9FE2BB1FAD965E615DE9E690D0279343B1180220150963A8BFA7201A9C7701DE3901F524A9FECF82048A2621DEF4DE840DDC3A4F811458A33158171F5F016F3A9EE6007609336C7267BB",
+   "prelim": "temMALFORMED",
+   "prelim_detail": "Malformed transaction.",
+   "submit_answer": {
+    "engine_result": "temMALFORMED",
+    "engine_result_code": -299,
+    "engine_result_message": "Malformed transaction.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temMALFORMED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temMALFORMED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 20,
+      "last_ledger_seq": 24,
+      "sequence": 6
+     },
+     "hash": "1D51953076836B97C90612F44A6CC21BCC904772DF9C880DB0CCCC509FC20BEB",
+     "ledger": "validated",
+     "ledger_index": 9,
+     "reason": "temMALFORMED: Malformed transaction.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "r9nCx5J6YzwpaRAct43oyCu6XS4rfn2VKN",
+      "fee": 20,
+      "last_ledger_seq": 24,
+      "sequence": 6
+     },
+     "hash": "1D51953076836B97C90612F44A6CC21BCC904772DF9C880DB0CCCC509FC20BEB",
+     "ledger": "current",
+     "ledger_index": 10,
+     "reason": "temMALFORMED: Malformed transaction.",
+     "state_reads": [],
+     "verdict": "Invalid"
+    }
+   },
+   "last_ledger_sequence": 24,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temMALFORMED: Malformed transaction.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "tx_status": "not validated"
+  }
+ ],
+ "notes": {
+  "server_info_start": {
+   "n1": {
+    "build_version": "0.0.0-dev+5f17c29",
+    "server_state": "proposing",
+    "validated_ledger": 4
+   }
+  },
+  "features": {
+   "Passkey": false,
+   "QuantumSphincs": false,
+   "OnChainManifests": false,
+   "QuantumMLDSA65": false,
+   "Quantum": false,
+   "QuantumFalcon": false,
+   "BatchV1_1": true,
+   "QuantumUOV": false,
+   "QuantumShrincs": false
+  },
+  "passkeys": {
+   "PA": {
+    "public_key": "F6637BB57F46975D9786D36A52D1A2FA288C4FD920C4640036FF9AA771548688BE83A02DF5547CC6780611EBAA2D33B2166F96AA61D030076EA7F5B921E8FB06EC",
+    "passkey_id": "C82424380A27EFBF08DACE502B2FFB99",
+    "address": "rheEZnutDpq69H2YQcrjUrnKiqHC4xRS9m"
+   },
+   "Q": {
+    "public_key": "F6DD9F9CB698963DE63252F91E0F97C02558945DFEE1F88C3CFA9D9E09A521B64ED6268B5ADF540161F66A9ACEB305895F257A7EDFF6F42A2852B9BBFBDA3238F8",
+    "passkey_id": "9097E48189C4C89079650FE72A2D2BDA",
+    "address (its key's account, never funded)": "rDJSdQ8brvY1FaYyNUJN1iGga2XgpSURyw"
+   },
+   "authenticator": {
+    "rp_id": "wallet.example",
+    "authenticator_data": "F34F7FB99D0C0E35E4DCD9E337700BBC66BBC64EAD5E3F674968FEAC210344550500000001 (SHA-256 of the rpId, flags 05 = UP|UV, counter 1)",
+    "origin": "https://wallet.example",
+    "made_by": "this driver: python3 cryptography (OpenSSL) P-256 keys in memory, S made low"
+   }
+  },
+  "leaf_files": {},
+  "comparison_counts": {
+   "agree": 39
+  }
+ }
+}

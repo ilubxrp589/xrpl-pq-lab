@@ -14,19 +14,24 @@
 #         QuantumShrincs, Passkey) all off, all on, or mixed (Quantum, QuantumMLDSA65, QuantumShrincs on); every one
 #         not on is also vetoed, so none can come on at genesis by its default vote. Then three_drill.py run --mode
 #         kt-*: every key type as a channel key (create, claim) and as a MessageKey.
+#   pk-on, pk-off   P-256 keys and passkey signatures (2026-12-14, the engine doc passkey-2026-12-14.md §8): three
+#         classic secp256k1 validators; Passkey and BatchV1_1 at genesis (pk-on), or BatchV1_1 with Passkey vetoed
+#         (pk-off). Then three_drill.py run --mode pk-*, the driver acting as the authenticator; the engine's checker
+#         is pq_mempool_check_pk.
 # Localhost only: every port on 127.0.0.1, [peer_private] 1, [ips_fixed] = the other local nodes, network_id 24199;
 # sockets recorded before and after. Never leaves anything running (the trap stops this script's xrpld PIDs only).
 # Seeds and tokens stay in ~/pq-work/privnet/three-keys (mode 700); node configs are mode 600 and copied out only with
 # the token or seed redacted; no record holds a seed or a secret key.
 set -uo pipefail
 MODE=${1:-on}
-case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix) ;; *) echo "mode is on, off, q3a, q3b, q3c or kt-off|on|mix"; exit 2 ;; esac
-case "$MODE" in off|kt-*) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
+case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off) ;;
+  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix or pk-on|off"; exit 2 ;; esac
+case "$MODE" in off|kt-*|pk-*) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
 P=$HOME/pq-work/privnet
 XRPLD=${XRPLD:-$HOME/pq-work/bin/xrpld-alphanet-5f17c29}
 VK=${VK:-$HOME/pq-work/bin/validator-keys-shrincs-3bcfc37}
 REF=$P/bin/pq_referee_three
-CHECK=${CHECK:-$P/bin/pq_mempool_check_three}
+case "$MODE" in pk-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_pk} ;; *) CHECK=${CHECK:-$P/bin/pq_mempool_check_three} ;; esac
 LISTEN=${LISTEN:-$HOME/pq-work/alphanet-listen/bin/pq_peer_listen_shrincs}
 KEYS=$P/three-keys
 SKEYS=$P/falcon-keys/keys.json
@@ -45,10 +50,13 @@ case "$MODE" in
   kt-off) AMENDS="" ;;
   kt-on) AMENDS="Quantum QuantumUOV QuantumFalcon QuantumMLDSA65 QuantumSphincs QuantumShrincs Passkey" ;;
   kt-mix) AMENDS="Quantum QuantumMLDSA65 QuantumShrincs" ;;
+  pk-on) AMENDS="Passkey BatchV1_1" ;;
+  pk-off) AMENDS="BatchV1_1" ;;
 esac
 VETO=""
 case "$MODE" in kt-*) for a in Quantum QuantumUOV QuantumFalcon QuantumMLDSA65 QuantumSphincs QuantumShrincs Passkey; do
-  case " $AMENDS " in *" $a "*) ;; *) VETO="$VETO $a" ;; esac; done ;; esac
+  case " $AMENDS " in *" $a "*) ;; *) VETO="$VETO $a" ;; esac; done ;;
+  pk-off) VETO=" Passkey" ;; esac
 declare -A PID
 
 [ "$(id_of Quantum)" = 8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B ] || { echo "amendment IDs?"; exit 2; }
@@ -101,7 +109,7 @@ PY
 mkdir -p "$OUT"
 echo "== three-algorithm drill $STAMP (UTC), mode $MODE: amendments at genesis: ${AMENDS:-none}${VETO:+; vetoed:$VETO}"
 echo "   xrpld $("$XRPLD" --version 2>/dev/null | head -1), sha256 $(sha256sum "$XRPLD" | cut -c1-16)…"
-echo "   pq_referee_three sha256 $(sha256sum "$REF" | cut -c1-16)…; pq_mempool_check_three sha256 $(sha256sum "$CHECK" | cut -c1-16)…;" \
+echo "   pq_referee_three sha256 $(sha256sum "$REF" | cut -c1-16)…; $(basename "$CHECK") sha256 $(sha256sum "$CHECK" | cut -c1-16)…;" \
      "pq_peer_listen sha256 $(sha256sum "$LISTEN" | cut -c1-16)…"
 
 if [ $CLASSIC = 0 ]; then
@@ -259,6 +267,13 @@ case "$MODE" in
     [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
     echo "== the drill (three_drill.py run --mode $MODE --name keytypes)"
     XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/three_drill.py" run --mode "$MODE" --name keytypes --ref "$REF" \
+      --check "$CHECK" --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
+    [ "${PIPESTATUS[0]}" = 0 ] || rc=7
+    ;;
+  pk-on|pk-off)
+    [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
+    echo "== the drill (three_drill.py run --mode $MODE --name passkey)"
+    XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/three_drill.py" run --mode "$MODE" --name passkey --ref "$REF" \
       --check "$CHECK" --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
     [ "${PIPESTATUS[0]}" = 0 ] || rc=7
     ;;
