@@ -228,6 +228,9 @@ def key_kind(pk):
         return "ML-DSA-65 raw"
     if n == 49 and pk[0] == 0xF7:
         return "SHRINCS"
+    if n == 65 and pk[0] == 0xF6:
+        # xrpld 5f17c29's publicKeyType: a P-256 key (Passkey) is 65 bytes, F6 first (PublicKey.cpp:305-306).
+        return "P-256"
     return f"unknown ({n}-byte key)"
 
 
@@ -240,6 +243,10 @@ def sig_kind(sig, key=None):
         # height (below 255), 548 to 1,031 bytes over an account key's 32 leaves, 548 to 4,619 from any tree.
         return ("SHRINCS stateless" if n == 5777 and sig[0] == 0xFF
                 else "SHRINCS stateful" if 548 <= n <= 4619 and sig[0] < 0xFF else f"{n} bytes")
+    if key is not None and n == 64 and not (len(key) == 33 and key[0] == 0xED):
+        # 64 bytes is an ed25519 signature only beside an ed25519 key: the 2026-12-14 key-type drill put 64 filler bytes
+        # beside P-256 keys and UOV references, which xrpld refused by the key's type before reading the signature.
+        return f"{n} bytes"
     return ("ML-DSA-44" if n == 2420 else "UOV" if n == 135 else "Falcon-512" if n == 666 and sig[0] == 0x39
             else "ML-DSA-65" if n == 3309 else "SLH-DSA-SHA2-128s" if n == 7856
             else "SHRINCS stateless" if n == 5777 and sig[0] == 0xFF

@@ -13,6 +13,10 @@ network with `--profile alphanet --network-id 24199`).
 
 `on` (net 1): the three amendments on, with Quantum, QuantumUOV, QuantumFalcon, OnChainManifests and BatchV1_1.
 `off` (net 2): the three off, the others on.
+`kt-off`, `kt-on`, `kt-mix` (open question Q4, the engine doc's §10): every key type in the three fields xrpld holds to
+`enabledPublicKeyType` (a channel's PublicKey at create and at claim, an AccountSet MessageKey), with the key-type
+amendments all off, all on, and mixed (Quantum, QuantumMLDSA65, QuantumShrincs on; QuantumFalcon, QuantumSphincs,
+Passkey, QuantumUOV off). Classic secp256k1 validators; the expected verdicts are §10.5, committed before the run.
 Seeds stay in this process's memory; leaf files (a SHRINCS key's used-leaf counter, no seed) stay in --keys. No record
 holds a seed or a secret key.
 """
@@ -49,6 +53,57 @@ md.MAPPING.append(("submit {manifest} refused by the RPC itself (invalidParams, 
                    "verify, or it has no canonical Fee.\": xrpld builds no transaction)",
                    "Invalid, on the envelope the driver built"))
 _xrpld_class = md.xrpld_class
+
+# ---- Q4: every key type (2026-12-14) --------------------------------------------------------------------------------
+KT_GATES = ("Quantum", "QuantumUOV", "QuantumFalcon", "QuantumMLDSA65", "QuantumSphincs", "QuantumShrincs", "Passkey")
+KT_NETS = {"kt-off": (), "kt-on": KT_GATES, "kt-mix": ("Quantum", "QuantumMLDSA65", "QuantumShrincs")}
+# (number, name, how the key is made, the amendment xrpld 5f17c29's enabledPublicKeyType needs: None always, "never").
+KT_FORMS = [
+    (1, "secp256k1", "secp256k1", None),
+    (2, "Ed25519", "ed25519", None),
+    (3, "ML-DSA-44", "dilithium", "Quantum"),
+    (4, "Falcon-512", "falcon", "QuantumFalcon"),
+    (5, "UOV account reference (F1)", "uov-ref", "never"),
+    (6, "UOV validator reference (F2)", "uov-vref", "never"),
+    (7, "ML-DSA-65", "ml-dsa-65", "QuantumMLDSA65"),
+    (8, "SLH-DSA-SHA2-128s", "sphincs", "QuantumSphincs"),
+    (9, "SHRINCS", "shrincs", "QuantumShrincs"),
+    (10, "P-256", "p256", "Passkey"),
+]
+P256_HELD = "the engine does not verify P-256"
+
+
+def kt_enabled(gate, on):
+    return gate is None or (gate != "never" and gate in on)
+
+
+def kt_expected(form, field, on):
+    """(xrpld prelim, xrpld final or None, engine verdict, known) for one key form in one field under `on`: §10.5."""
+    _, _, how, gate = form
+    ok = kt_enabled(gate, on)
+    if field == "create":
+        return ("tesSUCCESS", "tesSUCCESS", "Valid", "") if ok else ("temMALFORMED", None, "Invalid:temMALFORMED", "")
+    if field == "claim":
+        if ok and how == "p256":
+            return "temBAD_SIGNATURE", None, "Held:" + P256_HELD, "p256-claim"
+        return ("tesSUCCESS", "tesSUCCESS", "Valid", "") if ok else ("temMALFORMED", None, "Invalid:temMALFORMED", "")
+    return ("tesSUCCESS", "tesSUCCESS", "Valid", "") if ok else ("telBAD_PUBLIC_KEY", None, "Held:telBAD_PUBLIC_KEY", "")
+
+
+md.MAPPING.append(("DOCUMENTED: a P-256 channel claim under Passkey: xrpld verifies its signature (here a wrong one: "
+                   "temBAD_SIGNATURE)", "Held (\"the engine does not verify P-256 (Passkey) claim signatures\"): the "
+                   "engine has no P-256 verification, so it never relays one"))
+_judge = md.judge
+
+
+def judge(rec):
+    if (rec.get("known") == "p256-claim" and rec["engine"].get("validated", {}).get("verdict") == "Held"
+            and xrpld_class(rec["prelim"], rec["final"], rec.get("prelim_detail")) == "refused"):
+        return "documented", "the engine verifies no P-256 signature: held, never relayed; xrpld verifies it"
+    return _judge(rec)
+
+
+md.judge = judge
 
 
 def xrpld_class(prelim, final, detail):
@@ -450,6 +505,95 @@ def drill_off(a):
     mldsa65_manifest(("Q7", None), q5[3], fee_base)
 
 
+def drill_keytypes(a):
+    """Q4: for each key form, a PaymentChannelCreate with it as the channel key (CA → CB), a PaymentChannelClaim by CB
+    with it and its own claim signature (on its channel when the create succeeded, else on the secp256k1 channel: the
+    type is checked before the channel), and an AccountSet MessageKey of it (CA). Expected: §10.5, kt_expected."""
+    b = md.base
+    on = KT_NETS[a.mode]
+    made = make([("CA", "secp256k1"), ("CB", "secp256k1")])
+    md.fund(made, ["CA", "CB"])
+    addr = {k: v["address"] for k, v in ACCOUNTS.items()}
+    keys, seeds = {}, {}
+    for n, name, how, _ in KT_FORMS:
+        if how in ("uov-ref", "uov-vref"):
+            u = tool("uov-keygen")
+            keys[n] = (u["reference"] if how == "uov-ref" else u["validator_reference"]).upper()
+        elif how == "p256":
+            keys[n] = "F6" + os.urandom(64).hex().upper()
+        else:
+            seeds[n] = tool("uov-keygen")["seed"]
+            keys[n] = tool("keys-as", seeds[n], how)["public_key"].upper()
+        OUT["notes"].setdefault("keys", {})[f"K{n}"] = {"form": name, "bytes": len(keys[n]) // 2,
+                                                         "first_byte": keys[n][:2], "public_key": keys[n],
+                                                         "made_by": "our SDK `uov-keygen`" if how.startswith("uov")
+                                                         else "this driver (65 bytes, F6 and 64 random bytes: the "
+                                                         "shape only)" if how == "p256" else f"our SDK `keys-as {how}`"}
+    shape = {"5": 21, "6": 33, "10": 65}
+    for n, name, how, _ in KT_FORMS:
+        if str(n) in shape:
+            need(len(keys[n]) // 2 == shape[str(n)], f"K{n}: {name} is {shape[str(n)]} bytes")
+    secp_channel = None
+    for form in KT_FORMS:
+        n, name, how, gate = form
+        rule = "always" if gate is None else ("never (enabledPublicKeyType: KeyType::UOV is nullopt)"
+                                              if gate == "never" else f"{gate} {'on' if gate in on else 'off'}")
+        # C: the create
+        p, f, e, k = kt_expected(form, "create", on)
+        s = sign("CA", b(addr["CA"], "PaymentChannelCreate", Destination=addr["CB"], Amount=str(10 * XRP),
+                         SettleDelay=3600, PublicKey=keys[n]), f"C{n}")
+        c = submit(f"C{n}", "channel create", f"PaymentChannelCreate CA → CB (10 XRP), the channel key {name} "
+                   f"({len(keys[n]) // 2} bytes); {rule}", s, by("CA"), ["secp256k1", name], p, f, e, known=k)
+        chan = channel_of(c) if c["final"] == "tesSUCCESS" else None
+        if n == 1:
+            secp_channel = chan
+            need(chan is not None, "C1: the secp256k1 channel exists (the claims of refused types name it)")
+        target = chan or secp_channel
+        # L: the claim
+        p, f, e, k = kt_expected(form, "claim", on)
+        if n in seeds:
+            cl = tool("channel-claim", seeds[n], how, target, str(XRP))
+            need(cl["public_key"].upper() == keys[n], f"L{n}: the claim signature is by the channel key")
+            rc, v = tool_raw("claim-verify", target, str(XRP), cl["signature"], keys[n])
+            need(v.get("verify") is True, f"L{n}: the SDK verifies its own {name} claim signature")
+            sig, signer = cl["signature"].upper(), f"our SDK `channel-claim {how}`"
+        else:
+            sig, signer = "AB" * 64, "64 bytes of AB: no signature (the type is refused before it is read)" \
+                if how != "p256" else "64 bytes of AB: not a P-256 signature"
+        s = sign("CB", b(addr["CB"], "PaymentChannelClaim", Channel=target, Balance=str(XRP), Amount=str(XRP),
+                         Signature=sig, PublicKey=keys[n]), f"L{n}")
+        submit(f"L{n}", "channel claim", f"PaymentChannelClaim by CB of 1 XRP on "
+               f"{'its own channel' if chan else 'the secp256k1 channel C1'}, PublicKey {name}, signature: {signer}; "
+               f"{rule}", s, by("CB"), ["secp256k1", name], p, f, e, known=k)
+        # M: the MessageKey
+        p, f, e, k = kt_expected(form, "message", on)
+        s = sign("CA", b(addr["CA"], "AccountSet", MessageKey=keys[n]), f"M{n}")
+        submit(f"M{n}", "message key", f"AccountSet by CA, MessageKey {name} ({len(keys[n]) // 2} bytes); {rule}", s,
+               by("CA"), ["secp256k1", name], p, f, e, known=k)
+
+
+def smoke_keytypes(a):
+    """Offline: every key type the drill makes, its claim signature, and the SDK's own check of it."""
+    REF[0] = a.ref
+    chan = "5DB01B7FFED6B67E6B0414DED11E051D2EE2B7619CE0EAA6286D67A3A4D5BDB3"
+    for n, name, how, _ in KT_FORMS:
+        if how in ("uov-ref", "uov-vref", "p256"):
+            if how != "p256":
+                u = tool("uov-keygen")
+                k = u["reference"] if how == "uov-ref" else u["validator_reference"]
+                print(f"K{n} {name}: {len(k) // 2} bytes, {k[:2]}")
+            continue
+        seed = tool("uov-keygen")["seed"]
+        k = tool("keys-as", seed, how)["public_key"].upper()
+        cl = tool("channel-claim", seed, how, chan, str(XRP))
+        rc, v = tool_raw("claim-verify", chan, str(XRP), cl["signature"], k)
+        rc2, v2 = tool_raw("claim-verify", chan, str(XRP + 1), cl["signature"], k)
+        print(f"K{n} {name}: {len(k) // 2} bytes, {k[:2]}; claim signature {len(cl['signature']) // 2} bytes, by the "
+              f"key {cl['public_key'].upper() == k}, verifies {v.get('verify')}, another amount {v2.get('verify')}")
+        need(cl["public_key"].upper() == k and v.get("verify") is True and v2.get("verify") is False, f"smoke K{n}")
+    print("SMOKE KEYTYPES OK")
+
+
 # ---- the run --------------------------------------------------------------------------------------------------------
 def run(a):
     REF[0] = a.ref
@@ -467,21 +611,30 @@ def run(a):
     si = rpc("server_info")["info"]
     vl_ = rpc("server_state")["state"].get("validated_ledger", {})
     allf = rpc("feature").get("features", {})
-    feats = {v.get("name"): bool(v.get("enabled")) for v in allf.values() if v.get("name") in THREE + OTHERS}
+    feats = {v.get("name"): bool(v.get("enabled")) for v in allf.values() if v.get("name") in THREE + OTHERS + KT_GATES}
     # The SDK's numbers against this server's own definitions (as the AlphaNet drills check them).
     sd = rpc("server_definitions")
     path = os.path.join(a.out, "server_definitions.json")
     json.dump(sd, open(path, "w"))
     dd = tool("uov-defs", "@" + path)
-    name = f"{a.name}" if a.mode == "on" else f"{a.name}-off"
+    name = f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else f"{a.name}-{a.mode[3:]}"
+    kt = a.mode.startswith("kt-")
     OUT.update(path=os.path.join(a.out, f"drill-transactions-{a.date}-{name}.json"), head={
-        "what": "the three-algorithm drill: ML-DSA-65, SLH-DSA-SHA2-128s and SHRINCS transactions through XRPLF's xrpld "
-                "5f17c29 (AlphaNet's build, built here) and through our engine's mempool check (pq_mempool_check), "
-                "verdict by verdict; the expected answers are the engine doc's §9.1, committed before the run",
+        "what": ("the key-type drill (open question Q4): every key type as a channel's PublicKey (create, claim) and as an "
+                 "AccountSet MessageKey, through XRPLF's xrpld 5f17c29 (AlphaNet's build, built here) and through our "
+                 "engine's mempool check (pq_mempool_check), verdict by verdict; the expected answers are the engine "
+                 "doc's §10.5, committed before the run" if kt else
+                 "the three-algorithm drill: ML-DSA-65, SLH-DSA-SHA2-128s and SHRINCS transactions through XRPLF's "
+                 "xrpld 5f17c29 (AlphaNet's build, built here) and through our engine's mempool check "
+                 "(pq_mempool_check), verdict by verdict; the expected answers are the engine doc's §9.1, committed "
+                 "before the run"),
         "mode": name, "network_id": NETWORK_ID, "numbering": "AlphaNet",
         "label": ("private network of xrpld 5f17c29, the three amendments on: xrpld vs the engine's mempool"
                   if a.mode == "on" else
-                  "private network of xrpld 5f17c29, the three amendments off: xrpld vs the engine's mempool"),
+                  "private network of xrpld 5f17c29, the three amendments off: xrpld vs the engine's mempool"
+                  if a.mode == "off" else
+                  f"private network of xrpld 5f17c29, classic validators, key-type amendments on: "
+                  f"{', '.join(KT_NETS[a.mode]) or 'none'}: xrpld vs the engine's mempool"),
         "when": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "mapping": [{"xrpld": x, "engine": y} for x, y in md.MAPPING],
         "fees": {k: vl_.get(k) for k in ("base_fee", "reserve_base", "reserve_inc")},
@@ -500,7 +653,11 @@ def run(a):
     # tree's own cmake/XrplVersion.cmake names it 0.0.0-dev+5f17c29 (AlphaNet's reports 3.5.0-alphanet.3+5f17c29).
     need(str(si.get("build_version", "")).endswith("+5f17c29"), "xrpld built from 5f17c29")
     need(dd.get("sdk_reads_it") and dd.get("post_quantum_equal"), "the SDK's post-quantum numbers are this server's")
-    if a.mode == "on":
+    if kt:
+        want = {n: n in KT_NETS[a.mode] for n in KT_GATES}
+        need({n: bool(feats.get(n)) for n in KT_GATES} == want, f"the key-type amendments as {a.mode} sets them: {want}")
+        drill_keytypes(a)
+    elif a.mode == "on":
         need(all(feats.get(n) for n in THREE + OTHERS), "the three and Quantum, QuantumUOV, QuantumFalcon, "
              "OnChainManifests, BatchV1_1 enabled")
         drill_on(a)
@@ -584,8 +741,10 @@ def main():
     sp = ap.add_subparsers(dest="cmd", required=True)
     sm = sp.add_parser("smoke")
     sm.add_argument("--ref", required=True)
+    sk = sp.add_parser("smoke-keytypes")
+    sk.add_argument("--ref", required=True)
     r = sp.add_parser("run")
-    r.add_argument("--mode", choices=("on", "off"), required=True)
+    r.add_argument("--mode", choices=("on", "off", "kt-off", "kt-on", "kt-mix"), required=True)
     r.add_argument("--ref", required=True)
     r.add_argument("--check", required=True)
     r.add_argument("--out", required=True)
@@ -595,6 +754,8 @@ def main():
     a = ap.parse_args()
     if a.cmd == "smoke":
         return smoke(a)
+    if a.cmd == "smoke-keytypes":
+        return smoke_keytypes(a)
     ok = False
     try:
         ok = run(a)
