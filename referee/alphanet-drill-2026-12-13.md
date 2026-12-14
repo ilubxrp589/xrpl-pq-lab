@@ -126,8 +126,9 @@ K2's `PQPublicKey`; they hold 991.99984 and 1,014.953317 XRP.
    or SHRINCS key type yet, and no lattice confidential transfer. From XRPLF's branch `alphanet` @`a867de5e66`:
    ML-DSA-65 is `KeyType` 8, a raw 1,952-byte key with a 3,309-byte signature over the data with an empty context;
    SLH-DSA-SHA2-128s is `KeyType` 6, the header byte `0xF5` and a 32-byte key, with a 7,856-byte signature; SHRINCS
-   is `KeyType` 7 (see [`../research/rippled-shrincs-spec.md`](../research/rippled-shrincs-spec.md)). ML-DSA-65 keys
-   are refused in manifests (`3aee469323`). These need SDK work before a drill.
+   is `KeyType` 7. ML-DSA-65 keys are refused in manifests (`3aee469323`). These need SDK work before a drill.
+   *Update, the same night:* ML-DSA-65 and SLH-DSA-SHA2-128s were added to the SDK and drilled on AlphaNet, 31 of 31
+   as expected: [`alphanet-drill-mldsa65-slhdsa-2026-12-13.md`](alphanet-drill-mldsa65-slhdsa-2026-12-13.md).
 
 ## Failures and lessons
 

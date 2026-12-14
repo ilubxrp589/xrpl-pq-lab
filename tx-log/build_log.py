@@ -222,12 +222,17 @@ def key_kind(pk):
         return "UOV key form (46,593 bytes)"
     if n == 897 and pk[0] == 0x09:
         return "Falcon-512"
+    if n == 33 and pk[0] == 0xF5:
+        return "SLH-DSA-SHA2-128s"
+    if n == 1952:
+        return "ML-DSA-65 raw"
     return f"unknown ({n}-byte key)"
 
 
 def sig_kind(sig):
     n = len(sig)
     return ("ML-DSA-44" if n == 2420 else "UOV" if n == 135 else "Falcon-512" if n == 666 and sig[0] == 0x39
+            else "ML-DSA-65" if n == 3309 else "SLH-DSA-SHA2-128s" if n == 7856
             else "ed25519" if n == 64 else "secp256k1" if 68 <= n <= 72 else f"{n} bytes")
 
 
@@ -854,7 +859,7 @@ def alphanet_drill_rows(path):
         d["transactions"] = inflate(d["transactions"], d["hex_blobs"])
     NUMBERING[0] = d.get("numbering")
     src, date = rel(path), re.search(r"(\d{4}-\d\d-\d\d)", os.path.basename(path)).group(1)
-    run = f"alphanet-drill-{date}"
+    run = os.path.basename(path)[:-len(".json")]   # alphanet-drill-<date>, or alphanet-drill-<what>-<date>
     build = str(d.get("server", "")).split("+")[-1]
     amend = ", ".join(k for k, v in (d.get("amendments") or {}).items() if v)
     base = {"network": "AlphaNet", "public": "yes", "xrpld_build": build, "amendments_on": amend, "run": run,
@@ -923,7 +928,9 @@ def alphanet_drill_rows(path):
                 "note": "explorer: " + inner["explorer"] if inner.get("explorer") else ""}))
     start = min((r["date_time_utc"] for r in rows if "T" in r["date_time_utc"]), default=date)
     return {"run": run, "start": start, "rows": rows,
-            "label": "XRPLF AlphaNet, public network: ML-DSA-44, UOV and Falcon-512 drill"}
+            "label": "XRPLF AlphaNet, public network: " + ("ML-DSA-65 and SLH-DSA-SHA2-128s drill"
+                                                           if "mldsa65-slhdsa" in run else
+                                                           "ML-DSA-44, UOV and Falcon-512 drill")}
 
 
 def falcon_sdk_drill_rows(path):
@@ -1284,8 +1291,8 @@ NOTABLE = [
     ("alphanet-drill-2026-12-08#F1",
      "The first Falcon-512 payment signed by our SDK that a public network validated (AlphaNet)"),
     ("alphanet-drill-2026-12-08#U1",
-     "The first UOV PQKeySet (242) on a public network, at exactly 46,603 drops"),
-    ("alphanet-drill-2026-12-08#U2", "The first payment signed by a UOV F1 reference on a public network"),
+     "Our first UOV PQKeySet (242) on a public network, at exactly 46,603 drops"),
+    ("alphanet-drill-2026-12-08#U2", "Our first payment signed by a UOV F1 reference on a public network"),
     ("alphanet-drill-2026-12-08#M2",
      "AlphaNet: one payment multi-signed by ML-DSA-44, Falcon-512 and UOV (F1) keys"),
     ("alphanet-drill-2026-12-08#B1", "AlphaNet: a Batch signed by a UOV F1 reference with a Falcon BatchSigner"),
@@ -1293,6 +1300,19 @@ NOTABLE = [
     ("alphanet-drill-2026-12-08#X6", "AlphaNet refuses an unpadded (compressed) Falcon signature at submit"),
     ("alphanet-drill-2026-12-08#ZUA",
      "AlphaNet: AccountDelete (signed by UOV F1) of an account that owns a PQPublicKey entry"),
+    ("alphanet-drill-mldsa65-slhdsa-2026-12-13#P1",
+     "AlphaNet: an ML-DSA-65 payment signed by our SDK (1,952-byte key, 3,309-byte signature)"),
+    ("alphanet-drill-mldsa65-slhdsa-2026-12-13#P2",
+     "AlphaNet: an SLH-DSA-SHA2-128s payment signed by our SDK (33-byte key, 7,856-byte signature)"),
+    ("alphanet-drill-mldsa65-slhdsa-2026-12-13#R2", "AlphaNet: a Falcon account pays with its SLH-DSA regular key"),
+    ("alphanet-drill-mldsa65-slhdsa-2026-12-13#M2",
+     "AlphaNet: one payment multi-signed by an ML-DSA-65 key and an SLH-DSA key"),
+    ("alphanet-drill-mldsa65-slhdsa-2026-12-13#B1",
+     "AlphaNet: a Batch signed with ML-DSA-65, with an SLH-DSA BatchSigner"),
+    ("alphanet-drill-mldsa65-slhdsa-2026-12-13#C3",
+     "AlphaNet: a payment-channel claim with a 7,856-byte SLH-DSA claim signature"),
+    ("alphanet-drill-mldsa65-slhdsa-2026-12-13#C6",
+     "AlphaNet: a payment-channel claim with a 3,309-byte ML-DSA-65 claim signature"),
     # the mempool drill: each row also judged by our engine's mempool against the network's state
     ("drill-2026-12-08-mempool#M2",
      "Mempool drill: multi-signed by Falcon, UOV F1, ML-DSA-44 and secp256k1; xrpld and the engine both accept"),
@@ -1346,6 +1366,8 @@ def render_block(runs, rows):
           or ("F1 reference" in r["key_types"] and "UOV" not in r["key_types"])]
     uov = [r for r in rows if "UOV" in r["key_types"]]
     falcon = [r for r in rows if "Falcon-512" in r["key_types"]]
+    mldsa65 = [r for r in rows if "ML-DSA-65" in r["key_types"]]
+    slhdsa = [r for r in rows if "SLH-DSA" in r["key_types"]]
     L.append("")
     L.append(f"{len(pq)} rows are signed, at least in part, by an ML-DSA-44 key (directly, by F1 reference, by "
              f"PQKeySignature or in a manifest); {sum(1 for r in pq if r['outcome'].startswith('applied'))} of them "
@@ -1353,7 +1375,11 @@ def render_block(runs, rows):
              f"PQKeySignature or in a manifest); {sum(1 for r in uov if r['outcome'].startswith('applied'))} of them "
              f"were applied. {len(falcon)} rows are signed, at least in part, by a Falcon-512 key (directly, as a "
              f"signer, in a claim or in a manifest); {sum(1 for r in falcon if r['outcome'].startswith('applied'))} "
-             f"of them were applied.")
+             f"of them were applied. {len(mldsa65)} rows are signed, at least in part, by an ML-DSA-65 key "
+             f"(directly, as a signer, as a BatchSigner or in a claim); "
+             f"{sum(1 for r in mldsa65 if r['outcome'].startswith('applied'))} of them were applied. {len(slhdsa)} "
+             f"rows are signed, at least in part, by an SLH-DSA-SHA2-128s key (the same ways); "
+             f"{sum(1 for r in slhdsa if r['outcome'].startswith('applied'))} of them were applied.")
     L += ["", "### By network", ""]
     net = Counter(r["network"] for r in rows)
     L.append(table(["Network", "Public", "Rows", "Applied", "Not applied"],

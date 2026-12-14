@@ -783,6 +783,12 @@ def card_html(row, ev):
         if any(kk == "Falcon-512" or sk == "Falcon-512" for _, kk, _, sk, _ in srows):
             foot.append("Falcon-512: the whole 897-byte key travels in the transaction; a signature is exactly 666 "
                         "bytes.")
+        if any(kk.startswith("ML-DSA-65") or sk == "ML-DSA-65" for _, kk, _, sk, _ in srows):
+            foot.append("ML-DSA-65 (FIPS 204): the whole 1,952-byte key travels in the transaction; a signature is "
+                        "exactly 3,309 bytes.")
+        if any(kk.startswith("SLH-DSA") or sk.startswith("SLH-DSA") for _, kk, _, sk, _ in srows):
+            foot.append("SLH-DSA-SHA2-128s (FIPS 205): a 33-byte key (F5 and the 32-byte key); a signature is exactly "
+                        "7,856 bytes.")
         H.append('<section><h2>Signing</h2><table><tr><th>Role</th><th>Key type</th><th class="num">Key size</th>'
                  f'<th>Signature</th><th class="num">Sig. size</th></tr>{body}</table>'
                  + (f'<p class="cap" style="margin:6px 0 0">{esc(" ".join(foot))}</p>' if foot else "") + '</section>')
