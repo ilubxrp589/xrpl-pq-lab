@@ -1,0 +1,668 @@
+{
+ "what": "Q3: the bound of a validator manifest from a peer, xrpld 5f17c29, three SHRINCS validators on one machine (127.0.0.1, network 24199)",
+ "nets": {
+  "q3a": {
+   "run_utc": "2026-12-14 18:46",
+   "formed": false,
+   "validator_keys": [
+    {
+     "name": "n1",
+     "validator_public_key": "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj",
+     "manifest_len": 6439,
+     "master_key": "F7DC9D4F7DABEE1AC66AD49CDD9932709FE0CFAD483A4D16746166751B2D3A5D959B16B1280DB1852D343FD8615AADD5E1",
+     "master_key_len": 49,
+     "signing_key": "F72EFDBC09AC664F0961CA11A444493D2BD5B7F968BFB155DCF00E6BDC814659889A53D6CA6E5DF1ACF06F1BDECBA93EBC",
+     "signing_key_len": 49,
+     "master_signature_len": 548,
+     "signing_signature_len": 5777,
+     "token": "xrpld's form: the manifest and the signing key (the token itself is not recorded)"
+    },
+    {
+     "name": "n2",
+     "validator_public_key": "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V",
+     "manifest_len": 6439,
+     "master_key": "F70AD949602DF1352698482D11E63ACCA7A0D2459AC118B61EF5DB55675D54D87660514E621167CEC164B7C0DD2CCA6039",
+     "master_key_len": 49,
+     "signing_key": "F7C3456BC75B2B733D53801017B067A5C6337ADC420917D6CEB702966A1A6230D80AAB2271EC05B25B52D15545F33D7BDD",
+     "signing_key_len": 49,
+     "master_signature_len": 548,
+     "signing_signature_len": 5777,
+     "token": "xrpld's form: the manifest and the signing key (the token itself is not recorded)"
+    },
+    {
+     "name": "n3",
+     "validator_public_key": "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo",
+     "manifest_len": 6439,
+     "master_key": "F7923275F7673B3080C6A43F6B579FE2CCB16998DECC7BBD03CC75964F17A9473CB96B2B152D6605769727A6F1F7391574",
+     "master_key_len": 49,
+     "signing_key": "F7DF25B3D83899E4AD2C96B7A70F4B7561E62BE0CF88661353AAD19D8C68DE4D787E7B6B88C0C097FE74C2151186B6AA83",
+     "signing_key_len": 49,
+     "master_signature_len": 548,
+     "signing_signature_len": 5777,
+     "token": "xrpld's form: the manifest and the signing key (the token itself is not recorded)"
+    }
+   ],
+   "n1": {
+    "server_info": {
+     "build_version": "0.0.0-dev+5f17c29",
+     "server_state": "proposing",
+     "validated_ledger": null,
+     "last_close": {
+      "converge_time_s": 15.348,
+      "proposers": 0
+     },
+     "validation_quorum": 2,
+     "peers": 2
+    },
+    "validators": {
+     "trusted_validator_keys": [
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj",
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V",
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo"
+     ],
+     "signing_keys": {
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj": "sLTUdXu3vBWsCeXwu4ycDyz1i478eDqGUaLBq3z4iCp3mt5RJCULMEDDm4kBoUfFKkeyzibdw1"
+     }
+    },
+    "log_lines_naming_a_manifest": [
+     {
+      "count": 4,
+      "line": "JobQueue:DBG addRefCountedJob : Adding job : RcvManifests : 12"
+     },
+     {
+      "count": 2,
+      "line": "Protocol:DBG [IP Address: 127.0.0.1:15912, Public Key: n9KrEoB3REWUYV2gtEjQcvKmcCb1aopGQET83mEGDUraFLTWdQYx, Id: 1] Malformed manifest #1: 24000000017131F70AD949602DF1352698482D11\u2026 (6055 bytes)..."
+     },
+     {
+      "count": 2,
+      "line": "Protocol:DBG [IP Address: 127.0.0.1:51170, Public Key: n9J5VBiodnNx1QNP71Rk9m7qRGho2b17kmYoEQqtRVzveCUwgVyv, Id: 2] Malformed manifest #1: 24000000017131F7923275F7673B3080C6A43F6B\u2026 (6055 bytes)..."
+     },
+     {
+      "count": 1,
+      "line": "Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 68348F3451254D4AB206603B962241ADCFC1B22E945B59B5474F5DFBE3A5DE7C (OnChainManifests) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj;Seq: 1;"
+     }
+    ]
+   },
+   "n2": {
+    "server_info": {
+     "build_version": "0.0.0-dev+5f17c29",
+     "server_state": "proposing",
+     "validated_ledger": null,
+     "last_close": {
+      "converge_time_s": 15.347,
+      "proposers": 0
+     },
+     "validation_quorum": 2,
+     "peers": 1
+    },
+    "validators": {
+     "trusted_validator_keys": [
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V",
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj",
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo"
+     ],
+     "signing_keys": {
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V": "sLTFDuiQwUcfW3a58n5if4GzBP6kSifh4PeDmzuxqkZwcKXRhvnSbgE68SA2nzJSFzraGCUrV1"
+     }
+    },
+    "log_lines_naming_a_manifest": [
+     {
+      "count": 2,
+      "line": "JobQueue:DBG addRefCountedJob : Adding job : RcvManifests : 12"
+     },
+     {
+      "count": 2,
+      "line": "Protocol:DBG [IP Address: 127.0.0.1:59014, Public Key: n9KrPxBHKdvBX5fE72rC4NoxAsBxS2mCBdbrio1By6gPvP6rRQKh, Id: 1] Malformed manifest #1: 24000000017131F7DC9D4F7DABEE1AC66AD49CDD\u2026 (6055 bytes)..."
+     },
+     {
+      "count": 1,
+      "line": "Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 68348F3451254D4AB206603B962241ADCFC1B22E945B59B5474F5DFBE3A5DE7C (OnChainManifests) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V;Seq: 1;"
+     }
+    ]
+   },
+   "n3": {
+    "server_info": {
+     "build_version": "0.0.0-dev+5f17c29",
+     "server_state": "proposing",
+     "validated_ledger": null,
+     "last_close": {
+      "converge_time_s": 15.347,
+      "proposers": 0
+     },
+     "validation_quorum": 2,
+     "peers": 1
+    },
+    "validators": {
+     "trusted_validator_keys": [
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo",
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj",
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V"
+     ],
+     "signing_keys": {
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo": "sLTvvrPtdTKXPfb9M1gfWdJGtBd1RWBepZMDM7JRjpSkJC9mdV8YFu8ig1AkprVKzP1DgmjcDZ"
+     }
+    },
+    "log_lines_naming_a_manifest": [
+     {
+      "count": 2,
+      "line": "JobQueue:DBG addRefCountedJob : Adding job : RcvManifests : 12"
+     },
+     {
+      "count": 2,
+      "line": "Protocol:DBG [IP Address: 127.0.0.1:15911, Public Key: n9KrPxBHKdvBX5fE72rC4NoxAsBxS2mCBdbrio1By6gPvP6rRQKh, Id: 1] Malformed manifest #1: 24000000017131F7DC9D4F7DABEE1AC66AD49CDD\u2026 (6055 bytes)..."
+     },
+     {
+      "count": 1,
+      "line": "Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 68348F3451254D4AB206603B962241ADCFC1B22E945B59B5474F5DFBE3A5DE7C (OnChainManifests) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo;Seq: 1;"
+     }
+    ]
+   },
+   "engine_listener": {
+    "switches": {
+     "quantum": false,
+     "quantum_uov": false,
+     "quantum_falcon": false,
+     "quantum_shrincs": true,
+     "profile": "AlphaNet",
+     "network_id": 24199
+    },
+    "ran_secs": 120,
+    "gossip_reports": [
+     {
+      "accepted": 0,
+      "at_ms": 57,
+      "dropped": false,
+      "received": 1,
+      "refused_unread": 1,
+      "results": [],
+      "skipped_untrusted": 0
+     }
+    ],
+    "counts": [
+     {
+      "form": "SHRINCS",
+      "key": "SHRINCS 2EFDBC09AC66\u2026",
+      "kind": "proposal",
+      "n": 12,
+      "outcome": "Valid"
+     },
+     {
+      "form": "SHRINCS",
+      "key": "SHRINCS 2EFDBC09AC66\u2026",
+      "kind": "validation",
+      "n": 7,
+      "outcome": "Valid"
+     },
+     {
+      "form": "SHRINCS",
+      "key": "SHRINCS C3456BC75B2B\u2026",
+      "kind": "validation",
+      "n": 7,
+      "outcome": "Valid"
+     },
+     {
+      "form": "SHRINCS",
+      "key": "SHRINCS DF25B3D83899\u2026",
+      "kind": "validation",
+      "n": 7,
+      "outcome": "Valid"
+     }
+    ]
+   }
+  },
+  "q3b": {
+   "run_utc": "2026-12-14 19:01",
+   "formed": true,
+   "validator_keys": [
+    {
+     "name": "n1",
+     "validator_public_key": "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj",
+     "manifest_len": 6439,
+     "master_key": "F7DC9D4F7DABEE1AC66AD49CDD9932709FE0CFAD483A4D16746166751B2D3A5D959B16B1280DB1852D343FD8615AADD5E1",
+     "master_key_len": 49,
+     "signing_key": "F72EFDBC09AC664F0961CA11A444493D2BD5B7F968BFB155DCF00E6BDC814659889A53D6CA6E5DF1ACF06F1BDECBA93EBC",
+     "signing_key_len": 49,
+     "master_signature_len": 548,
+     "signing_signature_len": 5777,
+     "token": "xrpld's form: the manifest and the signing key (the token itself is not recorded)"
+    },
+    {
+     "name": "n2",
+     "validator_public_key": "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V",
+     "manifest_len": 6439,
+     "master_key": "F70AD949602DF1352698482D11E63ACCA7A0D2459AC118B61EF5DB55675D54D87660514E621167CEC164B7C0DD2CCA6039",
+     "master_key_len": 49,
+     "signing_key": "F7C3456BC75B2B733D53801017B067A5C6337ADC420917D6CEB702966A1A6230D80AAB2271EC05B25B52D15545F33D7BDD",
+     "signing_key_len": 49,
+     "master_signature_len": 548,
+     "signing_signature_len": 5777,
+     "token": "xrpld's form: the manifest and the signing key (the token itself is not recorded)"
+    },
+    {
+     "name": "n3",
+     "validator_public_key": "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo",
+     "manifest_len": 6439,
+     "master_key": "F7923275F7673B3080C6A43F6B579FE2CCB16998DECC7BBD03CC75964F17A9473CB96B2B152D6605769727A6F1F7391574",
+     "master_key_len": 49,
+     "signing_key": "F7DF25B3D83899E4AD2C96B7A70F4B7561E62BE0CF88661353AAD19D8C68DE4D787E7B6B88C0C097FE74C2151186B6AA83",
+     "signing_key_len": 49,
+     "master_signature_len": 548,
+     "signing_signature_len": 5777,
+     "token": "xrpld's form: the manifest and the signing key (the token itself is not recorded)"
+    }
+   ],
+   "n1": {
+    "server_info": {
+     "build_version": "0.0.0-dev+5f17c29",
+     "server_state": "proposing",
+     "validated_ledger": 4,
+     "last_close": {
+      "converge_time_s": 2.18,
+      "proposers": 2
+     },
+     "validation_quorum": 2,
+     "peers": 2
+    },
+    "validators": {
+     "trusted_validator_keys": [
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj",
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V",
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo"
+     ],
+     "signing_keys": {
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo": "sLTvvrPtdTKXPfb9M1gfWdJGtBd1RWBepZMDM7JRjpSkJC9mdV8YFu8ig1AkprVKzP1DgmjcDZ",
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V": "sLTFDuiQwUcfW3a58n5if4GzBP6kSifh4PeDmzuxqkZwcKXRhvnSbgE68SA2nzJSFzraGCUrV1",
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj": "sLTUdXu3vBWsCeXwu4ycDyz1i478eDqGUaLBq3z4iCp3mt5RJCULMEDDm4kBoUfFKkeyzibdw1"
+     }
+    },
+    "log_lines_naming_a_manifest": [
+     {
+      "count": 5,
+      "line": "JobQueue:DBG addRefCountedJob : Adding job : RcvManifests : 12"
+     },
+     {
+      "count": 2,
+      "line": "ManifestCache:DBG Manifest: Stale;Pk: sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj;Seq: 1;OldSeq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 68348F3451254D4AB206603B962241ADCFC1B22E945B59B5474F5DFBE3A5DE7C (OnChainManifests) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:DBG Manifest: Stale;Pk: sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo;Seq: 1;OldSeq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:DBG Manifest: Stale;Pk: sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V;Seq: 1;OldSeq: 1;"
+     }
+    ]
+   },
+   "n2": {
+    "server_info": {
+     "build_version": "0.0.0-dev+5f17c29",
+     "server_state": "proposing",
+     "validated_ledger": 4,
+     "last_close": {
+      "converge_time_s": 2.177,
+      "proposers": 2
+     },
+     "validation_quorum": 2,
+     "peers": 1
+    },
+    "validators": {
+     "trusted_validator_keys": [
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V",
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj",
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo"
+     ],
+     "signing_keys": {
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo": "sLTvvrPtdTKXPfb9M1gfWdJGtBd1RWBepZMDM7JRjpSkJC9mdV8YFu8ig1AkprVKzP1DgmjcDZ",
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V": "sLTFDuiQwUcfW3a58n5if4GzBP6kSifh4PeDmzuxqkZwcKXRhvnSbgE68SA2nzJSFzraGCUrV1",
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj": "sLTUdXu3vBWsCeXwu4ycDyz1i478eDqGUaLBq3z4iCp3mt5RJCULMEDDm4kBoUfFKkeyzibdw1"
+     }
+    },
+    "log_lines_naming_a_manifest": [
+     {
+      "count": 3,
+      "line": "JobQueue:DBG addRefCountedJob : Adding job : RcvManifests : 12"
+     },
+     {
+      "count": 1,
+      "line": "Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 68348F3451254D4AB206603B962241ADCFC1B22E945B59B5474F5DFBE3A5DE7C (OnChainManifests) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:DBG Manifest: Stale;Pk: sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V;Seq: 1;OldSeq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo;Seq: 1;"
+     }
+    ]
+   },
+   "n3": {
+    "server_info": {
+     "build_version": "0.0.0-dev+5f17c29",
+     "server_state": "proposing",
+     "validated_ledger": 4,
+     "last_close": {
+      "converge_time_s": 2.178,
+      "proposers": 2
+     },
+     "validation_quorum": 2,
+     "peers": 1
+    },
+    "validators": {
+     "trusted_validator_keys": [
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo",
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj",
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V"
+     ],
+     "signing_keys": {
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo": "sLTvvrPtdTKXPfb9M1gfWdJGtBd1RWBepZMDM7JRjpSkJC9mdV8YFu8ig1AkprVKzP1DgmjcDZ",
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V": "sLTFDuiQwUcfW3a58n5if4GzBP6kSifh4PeDmzuxqkZwcKXRhvnSbgE68SA2nzJSFzraGCUrV1",
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj": "sLTUdXu3vBWsCeXwu4ycDyz1i478eDqGUaLBq3z4iCp3mt5RJCULMEDDm4kBoUfFKkeyzibdw1"
+     }
+    },
+    "log_lines_naming_a_manifest": [
+     {
+      "count": 2,
+      "line": "JobQueue:DBG addRefCountedJob : Adding job : RcvManifests : 12"
+     },
+     {
+      "count": 1,
+      "line": "Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 68348F3451254D4AB206603B962241ADCFC1B22E945B59B5474F5DFBE3A5DE7C (OnChainManifests) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:DBG Manifest: Stale;Pk: sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo;Seq: 1;OldSeq: 1;"
+     }
+    ]
+   }
+  },
+  "q3c": {
+   "run_utc": "2026-12-14 19:02",
+   "formed": true,
+   "validator_keys": [
+    {
+     "name": "n1",
+     "validator_public_key": "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj",
+     "manifest_len": 6439,
+     "master_key": "F7DC9D4F7DABEE1AC66AD49CDD9932709FE0CFAD483A4D16746166751B2D3A5D959B16B1280DB1852D343FD8615AADD5E1",
+     "master_key_len": 49,
+     "signing_key": "F72EFDBC09AC664F0961CA11A444493D2BD5B7F968BFB155DCF00E6BDC814659889A53D6CA6E5DF1ACF06F1BDECBA93EBC",
+     "signing_key_len": 49,
+     "master_signature_len": 548,
+     "signing_signature_len": 5777,
+     "token": "xrpld's form: the manifest and the signing key (the token itself is not recorded)"
+    },
+    {
+     "name": "n2",
+     "validator_public_key": "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V",
+     "manifest_len": 6439,
+     "master_key": "F70AD949602DF1352698482D11E63ACCA7A0D2459AC118B61EF5DB55675D54D87660514E621167CEC164B7C0DD2CCA6039",
+     "master_key_len": 49,
+     "signing_key": "F7C3456BC75B2B733D53801017B067A5C6337ADC420917D6CEB702966A1A6230D80AAB2271EC05B25B52D15545F33D7BDD",
+     "signing_key_len": 49,
+     "master_signature_len": 548,
+     "signing_signature_len": 5777,
+     "token": "xrpld's form: the manifest and the signing key (the token itself is not recorded)"
+    },
+    {
+     "name": "n3",
+     "validator_public_key": "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo",
+     "manifest_len": 6439,
+     "master_key": "F7923275F7673B3080C6A43F6B579FE2CCB16998DECC7BBD03CC75964F17A9473CB96B2B152D6605769727A6F1F7391574",
+     "master_key_len": 49,
+     "signing_key": "F7DF25B3D83899E4AD2C96B7A70F4B7561E62BE0CF88661353AAD19D8C68DE4D787E7B6B88C0C097FE74C2151186B6AA83",
+     "signing_key_len": 49,
+     "master_signature_len": 548,
+     "signing_signature_len": 5777,
+     "token": "xrpld's form: the manifest and the signing key (the token itself is not recorded)"
+    }
+   ],
+   "n1": {
+    "server_info": {
+     "build_version": "0.0.0-dev+5f17c29",
+     "server_state": "proposing",
+     "validated_ledger": 4,
+     "last_close": {
+      "converge_time_s": 2.179,
+      "proposers": 2
+     },
+     "validation_quorum": 2,
+     "peers": 2
+    },
+    "validators": {
+     "trusted_validator_keys": [
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj",
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V",
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo"
+     ],
+     "signing_keys": {
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo": "sLTvvrPtdTKXPfb9M1gfWdJGtBd1RWBepZMDM7JRjpSkJC9mdV8YFu8ig1AkprVKzP1DgmjcDZ",
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V": "sLTFDuiQwUcfW3a58n5if4GzBP6kSifh4PeDmzuxqkZwcKXRhvnSbgE68SA2nzJSFzraGCUrV1",
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj": "sLTUdXu3vBWsCeXwu4ycDyz1i478eDqGUaLBq3z4iCp3mt5RJCULMEDDm4kBoUfFKkeyzibdw1"
+     }
+    },
+    "log_lines_naming_a_manifest": [
+     {
+      "count": 5,
+      "line": "JobQueue:DBG addRefCountedJob : Adding job : RcvManifests : 12"
+     },
+     {
+      "count": 2,
+      "line": "ManifestCache:DBG Manifest: Stale;Pk: sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj;Seq: 1;OldSeq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 68348F3451254D4AB206603B962241ADCFC1B22E945B59B5474F5DFBE3A5DE7C (OnChainManifests) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:DBG Manifest: Stale;Pk: sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo;Seq: 1;OldSeq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:DBG Manifest: Stale;Pk: sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V;Seq: 1;OldSeq: 1;"
+     }
+    ]
+   },
+   "n2": {
+    "server_info": {
+     "build_version": "0.0.0-dev+5f17c29",
+     "server_state": "proposing",
+     "validated_ledger": 4,
+     "last_close": {
+      "converge_time_s": 2.177,
+      "proposers": 2
+     },
+     "validation_quorum": 2,
+     "peers": 1
+    },
+    "validators": {
+     "trusted_validator_keys": [
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V",
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj",
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo"
+     ],
+     "signing_keys": {
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo": "sLTvvrPtdTKXPfb9M1gfWdJGtBd1RWBepZMDM7JRjpSkJC9mdV8YFu8ig1AkprVKzP1DgmjcDZ",
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V": "sLTFDuiQwUcfW3a58n5if4GzBP6kSifh4PeDmzuxqkZwcKXRhvnSbgE68SA2nzJSFzraGCUrV1",
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj": "sLTUdXu3vBWsCeXwu4ycDyz1i478eDqGUaLBq3z4iCp3mt5RJCULMEDDm4kBoUfFKkeyzibdw1"
+     }
+    },
+    "log_lines_naming_a_manifest": [
+     {
+      "count": 3,
+      "line": "JobQueue:DBG addRefCountedJob : Adding job : RcvManifests : 12"
+     },
+     {
+      "count": 1,
+      "line": "Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 68348F3451254D4AB206603B962241ADCFC1B22E945B59B5474F5DFBE3A5DE7C (OnChainManifests) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:DBG Manifest: Stale;Pk: sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V;Seq: 1;OldSeq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo;Seq: 1;"
+     }
+    ]
+   },
+   "n3": {
+    "server_info": {
+     "build_version": "0.0.0-dev+5f17c29",
+     "server_state": "proposing",
+     "validated_ledger": 4,
+     "last_close": {
+      "converge_time_s": 2.181,
+      "proposers": 2
+     },
+     "validation_quorum": 2,
+     "peers": 1
+    },
+    "validators": {
+     "trusted_validator_keys": [
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo",
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj",
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V"
+     ],
+     "signing_keys": {
+      "sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo": "sLTvvrPtdTKXPfb9M1gfWdJGtBd1RWBepZMDM7JRjpSkJC9mdV8YFu8ig1AkprVKzP1DgmjcDZ",
+      "sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V": "sLTFDuiQwUcfW3a58n5if4GzBP6kSifh4PeDmzuxqkZwcKXRhvnSbgE68SA2nzJSFzraGCUrV1",
+      "sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj": "sLTUdXu3vBWsCeXwu4ycDyz1i478eDqGUaLBq3z4iCp3mt5RJCULMEDDm4kBoUfFKkeyzibdw1"
+     }
+    },
+    "log_lines_naming_a_manifest": [
+     {
+      "count": 2,
+      "line": "JobQueue:DBG addRefCountedJob : Adding job : RcvManifests : 12"
+     },
+     {
+      "count": 1,
+      "line": "Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 68348F3451254D4AB206603B962241ADCFC1B22E945B59B5474F5DFBE3A5DE7C (OnChainManifests) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTvJkDN9NXy4FFoa9aYQKLvzCiMp75tRJ78Wa6uMefP4VZN89RyXp7VKtRXntTQzNxYqyCyJj;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: sLTsxMTCeqRizfi5pXDCbcjS2B7KRwB9dfEi2UDV1AwysYMcncV2KNMnpFgXNYQCYDF9Dxeb3V;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:DBG Manifest: Stale;Pk: sLTcS6GE5o4zmR5qir48ewF8no8j4cRihVnMv71r62GAB33vxgusN7izZniU4GWZyADJiXeLAo;Seq: 1;OldSeq: 1;"
+     }
+    ]
+   }
+  }
+ }
+}

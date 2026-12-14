@@ -1,0 +1,228 @@
+{
+ "what": "SHRINCS proposals and validations received by the engine's own peer code from XRPLF's xrpld (5f17c29) on the private network",
+ "algo": "shrincs",
+ "profile": "AlphaNet",
+ "network_id": 24199,
+ "quantum": true,
+ "quantum_uov": true,
+ "quantum_falcon": true,
+ "quantum_mldsa65": true,
+ "quantum_sphincs": true,
+ "quantum_shrincs": true,
+ "secs": 600,
+ "ran_secs": 600,
+ "counts": [
+  {
+   "form": "SHRINCS",
+   "key": "SHRINCS 2EFDBC09AC66\u2026",
+   "kind": "proposal",
+   "n": 191,
+   "outcome": "Valid"
+  },
+  {
+   "form": "SHRINCS",
+   "key": "SHRINCS C3456BC75B2B\u2026",
+   "kind": "proposal",
+   "n": 189,
+   "outcome": "Valid"
+  },
+  {
+   "form": "SHRINCS",
+   "key": "SHRINCS DF25B3D83899\u2026",
+   "kind": "proposal",
+   "n": 189,
+   "outcome": "Valid"
+  },
+  {
+   "form": "SHRINCS",
+   "key": "SHRINCS 2EFDBC09AC66\u2026",
+   "kind": "validation",
+   "n": 188,
+   "outcome": "Valid"
+  },
+  {
+   "form": "SHRINCS",
+   "key": "SHRINCS C3456BC75B2B\u2026",
+   "kind": "validation",
+   "n": 188,
+   "outcome": "Valid"
+  },
+  {
+   "form": "SHRINCS",
+   "key": "SHRINCS DF25B3D83899\u2026",
+   "kind": "validation",
+   "n": 188,
+   "outcome": "Valid"
+  }
+ ],
+ "by_validator": [],
+ "by_validator_other_way": [],
+ "validator_runs": [
+  {
+   "key": "SHRINCS 2EFDBC09AC66\u2026",
+   "runs": [
+    {
+     "first": 5,
+     "form": "SHRINCS",
+     "last": 192
+    }
+   ]
+  },
+  {
+   "key": "SHRINCS C3456BC75B2B\u2026",
+   "runs": [
+    {
+     "first": 5,
+     "form": "SHRINCS",
+     "last": 192
+    }
+   ]
+  },
+  {
+   "key": "SHRINCS DF25B3D83899\u2026",
+   "runs": [
+    {
+     "first": 5,
+     "form": "SHRINCS",
+     "last": 192
+    }
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "ok": true,
+   "what": "every SHRINCS proposal and validation Valid (1133 arrived, 0 were not)"
+  },
+  {
+   "ok": true,
+   "what": "no post-quantum proposal or validation Invalid on genuine traffic (0)"
+  },
+  {
+   "ok": true,
+   "what": "proposals from 3 SHRINCS keys, Valid (want 3)"
+  },
+  {
+   "ok": true,
+   "what": "validations from 3 SHRINCS keys, Valid (want 3)"
+  },
+  {
+   "ok": true,
+   "what": "a SHRINCS proposal with one signature byte flipped: Some(Invalid)"
+  },
+  {
+   "ok": true,
+   "what": "a SHRINCS validation with one signature byte flipped: Some(Invalid)"
+  },
+  {
+   "ok": true,
+   "what": "a SHRINCS proposal with its signature one byte short: Some(Invalid)"
+  },
+  {
+   "ok": true,
+   "what": "the same SHRINCS proposal with QuantumShrincs off: Some(Unsupported)"
+  },
+  {
+   "ok": true,
+   "what": "the same SHRINCS validation with QuantumShrincs off: Some(Unsupported)"
+  },
+  {
+   "ok": true,
+   "what": "the peer's own identity is a 33-byte classic key (classic 022FB38DD7F0\u2026)"
+  }
+ ],
+ "forgeries": {
+  "falcon_proposal_compressed_form": null,
+  "falcon_proposal_only_quantum_on": null,
+  "falcon_proposal_quantum_falcon_off": null,
+  "falcon_proposal_signature_flipped": null,
+  "falcon_validation_only_quantum_on": null,
+  "falcon_validation_quantum_falcon_off": null,
+  "falcon_validation_signature_flipped": null,
+  "full_key_proposal_signature_flipped": null,
+  "full_key_validation_signature_flipped": null,
+  "reference_proposal_manifest_missing": null,
+  "reference_proposal_signature_flipped": null,
+  "reference_validation_manifest_missing": null,
+  "reference_validation_reference_byte_flipped": null,
+  "reference_validation_signature_flipped": null,
+  "shrincs_proposal_quantum_shrincs_other_way": "Unsupported",
+  "shrincs_proposal_signature_flipped": "Invalid",
+  "shrincs_proposal_signature_one_byte_short": "Invalid",
+  "shrincs_validation_quantum_shrincs_other_way": "Unsupported",
+  "shrincs_validation_signature_flipped": "Invalid",
+  "uov_proposal_manifest_missing": null,
+  "uov_proposal_quantum_profile": null,
+  "uov_proposal_quantum_uov_off": null,
+  "uov_proposal_signature_134_bytes": null,
+  "uov_proposal_signature_flipped": null,
+  "uov_validation_manifest_missing": null,
+  "uov_validation_quantum_profile": null,
+  "uov_validation_quantum_uov_off": null,
+  "uov_validation_reference_byte_flipped": null,
+  "uov_validation_signature_flipped": null
+ },
+ "other_messages": {
+  "Endpoints": 4,
+  "HaveTransactionSet": 28,
+  "StatusChange": 377,
+  "Transaction": 35
+ },
+ "manifests_received": [
+  {
+   "bytes": 6439,
+   "listed": false,
+   "master": "F7DC9D4F7DAB\u2026",
+   "master_algo": "SHRINCS",
+   "sequence": 1,
+   "signing_algo": "SHRINCS",
+   "verdict": "verified"
+  },
+  {
+   "bytes": 6439,
+   "listed": false,
+   "master": "F7923275F767\u2026",
+   "master_algo": "SHRINCS",
+   "sequence": 1,
+   "signing_algo": "SHRINCS",
+   "verdict": "verified"
+  },
+  {
+   "bytes": 6439,
+   "listed": false,
+   "master": "F70AD949602D\u2026",
+   "master_algo": "SHRINCS",
+   "sequence": 1,
+   "signing_algo": "SHRINCS",
+   "verdict": "verified"
+  }
+ ],
+ "distinct_proposals": 569,
+ "distinct_validations": 564,
+ "tally": null,
+ "peer": "127.0.0.1:15911",
+ "gossip_reports": [
+  {
+   "accepted": 0,
+   "at_ms": 59,
+   "dropped": false,
+   "received": 3,
+   "refused_unread": 0,
+   "results": [
+    [
+     "F7DC9D4F7DAB\u2026",
+     "Stale"
+    ],
+    [
+     "F7923275F767\u2026",
+     "Stale"
+    ],
+    [
+     "F70AD949602D\u2026",
+     "Stale"
+    ]
+   ],
+   "skipped_untrusted": 0
+  }
+ ]
+}

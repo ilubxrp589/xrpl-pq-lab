@@ -1,0 +1,275 @@
+#!/usr/bin/env bash
+# The three-algorithm private-network drill (2026-12-14): three validators of XRPLF xrpld 5f17c29 (AlphaNet's build,
+# 3.5.0-alphanet.3+5f17c29, built here with OnChainManifests forced supported) and our engine beside them.
+#   on    net 1: QuantumMLDSA65, QuantumSphincs, QuantumShrincs, Quantum, QuantumUOV, QuantumFalcon, OnChainManifests,
+#         BatchV1_1 voted into genesis. SHRINCS validators from XRPLF's validator-keys tool (alphanet-shrincs-validator-
+#         keys @3bcfc371), [validator_key_type] shrincs. Then three_drill.py run --mode on, with the engine's listener
+#         (pq_peer_listen --algo shrincs) on n1 for ten minutes beside it.
+#   off   net 2: the three off, the five others on; three classic secp256k1 validators ([validation_seed], the keys of
+#         the Falcon run). Then three_drill.py run --mode off.
+#   q3a   net 3a: QuantumShrincs alone, the SHRINCS validators. q3b: + Quantum. q3c: + QuantumUOV. Whether the network
+#         forms, what each node trusts, and every log line that names a manifest; in q3a the engine's listener too.
+# Localhost only: every port on 127.0.0.1, [peer_private] 1, [ips_fixed] = the other local nodes, network_id 24199;
+# sockets recorded before and after. Never leaves anything running (the trap stops this script's xrpld PIDs only).
+# Seeds and tokens stay in ~/pq-work/privnet/three-keys (mode 700); node configs are mode 600 and copied out only with
+# the token or seed redacted; no record holds a seed or a secret key.
+set -uo pipefail
+MODE=${1:-on}
+case "$MODE" in on|off|q3a|q3b|q3c) ;; *) echo "mode is on, off, q3a, q3b or q3c"; exit 2 ;; esac
+P=$HOME/pq-work/privnet
+XRPLD=${XRPLD:-$HOME/pq-work/bin/xrpld-alphanet-5f17c29}
+VK=${VK:-$HOME/pq-work/bin/validator-keys-shrincs-3bcfc37}
+REF=$P/bin/pq_referee_three
+CHECK=$P/bin/pq_mempool_check_three
+LISTEN=${LISTEN:-$HOME/pq-work/alphanet-listen/bin/pq_peer_listen_shrincs}
+KEYS=$P/three-keys
+SKEYS=$P/falcon-keys/keys.json
+RUN=$P/three-run-$MODE
+DATE=${DATE:-$(date +%Y-%m-%d)}
+STAMP=$(date -u +%Y-%m-%d-%H%M)
+OUT=$P/three-out/$STAMP-$MODE
+NETWORK_ID=24199
+id_of() { python3 -I -c 'import hashlib,sys; print(hashlib.sha512(sys.argv[1].encode()).hexdigest()[:64].upper())' "$1"; }
+case "$MODE" in
+  on)  AMENDS="Quantum QuantumUOV QuantumFalcon QuantumMLDSA65 QuantumSphincs QuantumShrincs OnChainManifests BatchV1_1" ;;
+  off) AMENDS="Quantum QuantumUOV QuantumFalcon OnChainManifests BatchV1_1" ;;
+  q3a) AMENDS="QuantumShrincs" ;;
+  q3b) AMENDS="QuantumShrincs Quantum" ;;
+  q3c) AMENDS="QuantumShrincs QuantumUOV" ;;
+esac
+declare -A PID
+
+[ "$(id_of Quantum)" = 8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B ] || { echo "amendment IDs?"; exit 2; }
+for port in 15911 15912 15913 15921 15922 15923 15931 15932 15933; do
+  ss -ltn | grep -q ":$port " && { echo "port $port already in use, refusing"; exit 2; }
+done
+for b in "$XRPLD" "$REF" "$CHECK" "$LISTEN"; do [ -x "$b" ] || { echo "missing $b"; exit 2; }; done
+pgrep -f "[s]epa backtest" > /dev/null && { echo "a SEPA backtest is running: not starting"; exit 2; }
+[ "$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)" -ge 4 ] || { echo "less than 4 GB free"; exit 2; }
+stop_all() { for p in "${PID[@]}"; do kill "$p" 2>/dev/null; done; sleep 5
+             for p in "${PID[@]}"; do kill -9 "$p" 2>/dev/null; done; }
+trap 'stop_all; echo "all xrpld of this run stopped"' EXIT
+rpc() { curl -s -m 10 -d "$2" "http://127.0.0.1:$1"; }
+info() { rpc 1592$1 '{"method":"server_info"}' | python3 -I -c '
+import json,sys
+try: i=json.load(sys.stdin)["result"]["info"]
+except Exception: print("down 0 0"); sys.exit()
+v=i.get("validated_ledger") or {}
+print(i.get("server_state"), i.get("peers",0), v.get("seq",0))'; }
+wait_up() { for i in $(seq 1 60); do rpc "$1" '{"method":"server_info"}' | grep -q '"status" *: *"success"' && return 0
+            kill -0 "$2" 2>/dev/null || return 1; sleep 1; done; return 1; }
+wait_state() { for i in $(seq 1 $4); do read -r st peers seq < <(info $1)
+               [ "$st" = "$2" ] && [ "$seq" -ge "$3" ] && { echo "   n$1: $st, $peers peers, validated $seq (${i}s)"; return 0; }
+               sleep 1; done; read -r st peers seq < <(info $1); echo "   n$1: TIMEOUT at $st, $peers peers, validated $seq"; return 1; }
+sockets() { for p in "${PID[@]}"; do ss -tunap 2>/dev/null | grep "pid=$p,"; done; }
+nonlocal() { grep -v -E '127\.0\.0\.1:[0-9]+ +(127\.0\.0\.1:[0-9]+|0\.0\.0\.0:\*|\*:\*)' "$@" | grep -q .; }
+start_node() { "$XRPLD" --conf "$RUN/n$1/xrpld.cfg" --quorum 2 --start >> "$RUN/n$1/stdout.log" 2>&1 & PID[$1]=$!; }
+node_keys() { rpc 1592$1 '{"method":"server_info"}' | python3 -I -c 'import json,sys
+i=json.load(sys.stdin)["result"]["info"]; v=i.get("pubkey_validator","")
+print("   n'$1':", i.get("server_state"), "| identity", len(i.get("pubkey_node","")), "chars | validator key", len(v), "chars", v[:6] + "…")'; }
+trusted() { rpc 1592$1 '{"method":"validators"}' | python3 -I -c 'import json,sys
+r=json.load(sys.stdin)["result"]; t=r.get("trusted_validator_keys") or []; s=r.get("signing_keys") or {}
+print(len(t), "trusted,", len(s), "signing keys known:", ", ".join(f"{k[:6]}…" for k in t))'; }
+manifest_lines() { # every debug.log line that names a manifest: counted, hex runs folded, first example kept
+  python3 -I - "$RUN/n$1/debug.log" <<'PY'
+import re, sys, collections
+c, ex = collections.Counter(), {}
+for line in open(sys.argv[1], errors="replace"):
+    if "anifest" not in line:
+        continue
+    body = re.sub(r"^\S+ \S+ \S+ ", "", line.rstrip())
+    key = re.sub(r"[0-9A-Fa-f]{16,}", "<hex>", re.sub(r"\b\d+\b", "<n>", body))
+    c[key] += 1
+    ex.setdefault(key, body[:300])
+for k, n in c.most_common(12):
+    print(f"     {n:5} x {ex[k]}")
+PY
+}
+
+mkdir -p "$OUT"
+echo "== three-algorithm drill $STAMP (UTC), mode $MODE: amendments at genesis: $AMENDS"
+echo "   xrpld $("$XRPLD" --version 2>/dev/null | head -1), sha256 $(sha256sum "$XRPLD" | cut -c1-16)…"
+echo "   pq_referee_three sha256 $(sha256sum "$REF" | cut -c1-16)…; pq_mempool_check_three sha256 $(sha256sum "$CHECK" | cut -c1-16)…;" \
+     "pq_peer_listen sha256 $(sha256sum "$LISTEN" | cut -c1-16)…"
+
+if [ "$MODE" != off ]; then
+  [ -x "$VK" ] || { echo "missing $VK"; exit 2; }
+  echo "== SHRINCS validator keys: XRPLF validator-keys @3bcfc37, sha256 $(sha256sum "$VK" | cut -c1-16)…"
+  mkdir -p "$KEYS"; chmod 700 "$KEYS"
+  for n in 1 2 3; do
+    D=$KEYS/v$n
+    if [ ! -s "$D/token.txt" ]; then
+      mkdir -p "$D/state"; chmod 700 "$D" "$D/state"
+      "$VK" create_keys --key-type shrincs --keyfile "$D/validator-keys.json" --shrincs-state "$D/state" \
+        > "$D/create_keys.log" 2>&1 || { echo "   create_keys failed:"; sed 's/^/     /' "$D/create_keys.log"; exit 4; }
+      "$VK" create_token --keyfile "$D/validator-keys.json" --shrincs-state "$D/state" \
+        > "$D/token.txt" 2> "$D/create_token.stderr" || { echo "   create_token failed:"; sed 's/^/     /' "$D/create_token.stderr"; exit 4; }
+      chmod 600 "$D"/*.json "$D/token.txt" 2>/dev/null
+    fi
+  done
+  python3 -I - "$KEYS" <<'PY' || { echo "   the tokens did not check out"; exit 4; }
+import base64, json, os, re, sys
+K = sys.argv[1]
+pub, hexes = [], []
+for n in (1, 2, 3):
+    D = os.path.join(K, f"v{n}")
+    t = open(os.path.join(D, "token.txt")).read()
+    key = re.search(r"validator public key:\s*(\S+)", t).group(1)
+    tok = "".join(t.split("[validator_token]", 1)[1].strip().split("\n\n", 1)[0].split())
+    inner = json.loads(base64.b64decode(tok))
+    m = base64.b64decode(inner["manifest"])
+    def fields(b):
+        """The manifest's fields, by (type, field): UInt16, UInt32 and VL only, as a manifest has."""
+        i, out = 0, {}
+        while i < len(b):
+            t, f = b[i] >> 4, b[i] & 15
+            i += 1
+            if t == 0:
+                t, i = b[i], i + 1
+            if f == 0:
+                f, i = b[i], i + 1
+            if t in (1, 2):
+                n = 2 if t == 1 else 4
+            elif t == 7:
+                n0, i = b[i], i + 1
+                if n0 <= 192:
+                    n = n0
+                elif n0 <= 240:
+                    n, i = 193 + ((n0 - 193) << 8) + b[i], i + 1
+                else:
+                    n, i = 12481 + ((n0 - 241) << 16) + (b[i] << 8) + b[i + 1], i + 2
+            else:
+                raise ValueError(f"field type {t}")
+            out[(t, f)] = b[i:i + n]
+            i += n
+        return out
+    fl = fields(m)
+    mk, sk = fl[(7, 1)], fl[(7, 3)]
+    sig, msig = fl.get((7, 6), b""), fl.get((7, 18), b"")
+    stderr = open(os.path.join(D, "create_token.stderr")).read().strip()
+    pub.append({"name": f"n{n}", "validator_public_key": key, "manifest_len": len(m), "master_key": mk.hex().upper(),
+                "master_key_len": len(mk), "signing_key": sk.hex().upper(), "signing_key_len": len(sk),
+                "master_signature_len": len(msig), "signing_signature_len": len(sig), "token_fields": sorted(inner),
+                "create_token_said": stderr[:300]})
+    hexes.append(m.hex().upper())
+    print(f"n{n}: {key[:10]}…, master {len(mk)} bytes ({mk[:1].hex().upper()}), signing key {len(sk)} bytes "
+          f"({sk[:1].hex().upper()}), master signature {len(msig):,} B, signing signature {len(sig):,} B, "
+          f"manifest {len(m):,} bytes; "
+          f"token fields {sorted(inner)}; the tool said: {stderr[:160]!r}")
+json.dump(pub, open(os.path.join(K, "public.json"), "w"), indent=1)
+open(os.path.join(K, "manifests.hex"), "w").write("".join(h + "\n" for h in hexes))
+PY
+  cp "$KEYS/public.json" "$OUT/validator-keys.json"
+else
+  [ -s "$SKEYS" ] || { echo "missing $SKEYS (the Falcon run's secp256k1 validator keys)"; exit 4; }
+  python3 -I -c 'import json,sys; json.dump([{k: v for k, v in x.items() if k != "seed"} for x in json.load(open(sys.argv[1])) if x["name"].endswith("s")], open(sys.argv[2], "w"), indent=1)' "$SKEYS" "$OUT/validator-keys.json"
+fi
+
+write_cfg() {
+  local D=$RUN/n$1
+  mkdir -p "$D/db"
+  {
+    printf '[server]\nport_peer\nport_rpc\nport_ws\n\n'
+    printf '[port_peer]\nport = 1591%s\nip = 127.0.0.1\nprotocol = peer\n\n' $1
+    printf '[port_rpc]\nport = 1592%s\nip = 127.0.0.1\nadmin = 127.0.0.1\nprotocol = http\n\n' $1
+    printf '[port_ws]\nport = 1593%s\nip = 127.0.0.1\nadmin = 127.0.0.1\nprotocol = ws\n\n' $1
+    printf '[network_id]\n%s\n\n[peer_private]\n1\n\n[ips_fixed]\n' $NETWORK_ID
+    for m in 1 2 3; do [ $m != $1 ] && printf '127.0.0.1 1591%s\n' $m; done
+    printf '\n[node_size]\ntiny\n\n[node_db]\ntype=NuDB\npath=%s/db/nudb\n\n[database_path]\n%s/db\n\n' "$D" "$D"
+    printf '[debug_logfile]\n%s/debug.log\n\n' "$D"
+    if [ "$MODE" != off ]; then
+      printf '[validator_token]\n'
+      # Only the token: the tool prints a note after it (with its own [validator_key_type] example), so stop at the
+      # first blank line.
+      awk '/^\[validator_token\]/ { f = 1; next } f && /^[[:space:]]*$/ { exit } f' "$KEYS/v$1/token.txt"
+      printf '\n[validator_key_type]\nshrincs\n\n[validators]\n'
+      python3 -I -c 'import json,sys; print("\n".join(v["validator_public_key"] for v in json.load(open(sys.argv[1]))))' "$KEYS/public.json"
+    else
+      printf '[validation_seed]\n'
+      python3 -I -c 'import json,sys; print(next(k["seed"] for k in json.load(open(sys.argv[1])) if k["name"]==sys.argv[2]))' "$SKEYS" "n$1s"
+      printf '\n[validators]\n'
+      python3 -I -c 'import json,sys; print("\n".join(k["public"] for k in json.load(open(sys.argv[1])) if k["name"].endswith("s")))' "$SKEYS"
+    fi
+    # [features]: the rules a node uses before it has a validated ledger (LedgerMaster::getValidatedRules,
+    # LedgerMaster.cpp:1606-1616, Rules(config().features)); without it a peer's manifest is held to 358 bytes until
+    # then, and SHRINCS validators never learn each other's signing keys. [amendments]: the votes, so genesis holds them.
+    # Both, as the Falcon run of 2026-12-09.
+    printf '\n[features]\n'
+    for a in $AMENDS; do printf '%s\n' "$a"; done
+    printf '\n[amendments]\n'
+    for a in $AMENDS; do printf '%s %s\n' "$(id_of $a)" "$a"; done
+    printf '\n[ssl_verify]\n0\n'
+  } > "$D/xrpld.cfg"
+  chmod 600 "$D/xrpld.cfg"
+}
+
+rc=0
+rm -rf "$RUN"; mkdir -p "$RUN"
+echo "== the network ($MODE)"
+for n in 1 2 3; do write_cfg $n; start_node $n; done
+for n in 1 2 3; do wait_up 1592$n ${PID[$n]} || { echo "n$n did not start"; tail -20 "$RUN/n$n/stdout.log" | cut -c1-200; exit 5; }; done
+echo "   xrpld PIDs (this run's): ${PID[*]}"
+echo "   sockets at start (expect only 127.0.0.1):"; sockets | tee "$OUT/sockets-before.txt" | sed 's/^/     /'
+OK=1; for n in 1 2 3; do wait_state $n proposing 3 ${FORM_SECS:-240} || OK=0; done
+for n in 1 2 3; do node_keys $n; echo "   n$n trusts $(trusted $n)"; done
+python3 -I -c 'import json,sys; print(json.dumps({"formed": sys.argv[1] == "1"}))' $OK > "$OUT/formed.json"
+for n in 1 2 3; do rpc 1592$n '{"method":"validators"}' > "$OUT/n$n-validators.json"; rpc 1592$n '{"method":"server_info"}' > "$OUT/n$n-server_info.json"; done
+
+case "$MODE" in
+  on)
+    [ $OK = 1 ] || { echo "   the network did NOT form"; for n in 1 2 3; do manifest_lines $n; done; exit 6; }
+    echo "== the engine's listener on n1, 600 s, beside the drill"
+    nice -n 19 "$LISTEN" --peer 127.0.0.1:15911 --network-id $NETWORK_ID --algo shrincs --profile alphanet \
+      --quantum-shrincs on --on-chain-manifests on --want-keys 3 --manifests "$KEYS/manifests.hex" --crawl private \
+      --secs 600 --stop-file "$OUT/STOP" --out "$OUT/listen-on.json" > "$OUT/listen-on.log" 2>&1 &
+    LPID=$!
+    echo "   listener PID $LPID"
+    echo "== the drill (three_drill.py run --mode on)"
+    XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/three_drill.py" run --mode on --ref "$REF" --check "$CHECK" \
+      --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
+    [ "${PIPESTATUS[0]}" = 0 ] || rc=7
+    wait $LPID; lrc=$?
+    echo "   listener exit $lrc"; tail -40 "$OUT/listen-on.log" | sed 's/^/     /'
+    [ $lrc = 0 ] || rc=8
+    ;;
+  off)
+    [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
+    echo "== the drill (three_drill.py run --mode off)"
+    XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/three_drill.py" run --mode off --ref "$REF" --check "$CHECK" \
+      --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
+    [ "${PIPESTATUS[0]}" = 0 ] || rc=7
+    ;;
+  q3a|q3b|q3c)
+    [ $OK = 1 ] && echo "   the network FORMED" || echo "   the network did NOT form within ${FORM_SECS:-240} s"
+    if [ "$MODE" = q3a ]; then
+      echo "== the engine's listener on n1, 120 s, with q3a's switches (QuantumShrincs on; QuantumUOV, Quantum off)"
+      nice -n 19 "$LISTEN" --peer 127.0.0.1:15911 --network-id $NETWORK_ID --algo shrincs --profile alphanet \
+        --quantum-shrincs on --quantum-uov off --quantum off --quantum-falcon off --quantum-sphincs off \
+        --quantum-mldsa65 off --on-chain-manifests off --crawl private --secs 120 --out "$OUT/listen-q3a.json" \
+        > "$OUT/listen-q3a.log" 2>&1
+      echo "   listener exit $? (its checks need proposals it can verify; what matters here is its gossip record)"
+      grep -E "TMManifests|refused" "$OUT/listen-q3a.log" | head -8 | sed 's/^/     /'
+    fi
+    sleep ${SETTLE_SECS:-30}
+    ;;
+esac
+
+for n in 1 2 3; do read -r st peers seq < <(info $n); echo "   n$n: $st, $peers peers, validated $seq"; echo "   n$n log lines naming a manifest:"; manifest_lines $n; done
+sockets > "$OUT/sockets-after.txt"
+if nonlocal "$OUT/sockets-before.txt" "$OUT/sockets-after.txt"; then echo "NON-LOCAL SOCKET SEEN"; rc=10; fi
+python3 -I -c '
+import re,sys
+s=open(sys.argv[1]).read()
+s=re.sub(r"(\[validator_token\]\n)(?:[A-Za-z0-9+/=]+\n)+", r"\1<redacted: the validator token>\n", s)
+s=re.sub(r"(\[validation_seed\]\n)\S+\n", r"\1<redacted: the validation seed>\n", s)
+open(sys.argv[2],"w").write(s)' "$RUN/n1/xrpld.cfg" "$OUT/n1-xrpld.cfg.redacted"
+# The check: no line of any token or seed is left (a SHRINCS validator's public key is a 74-character base58 line, so a
+# check by shape alone fails on the [validators] section).
+secrets=$(mktemp); chmod 600 "$secrets"
+for n in 1 2 3; do [ -s "$KEYS/v$n/token.txt" ] && awk '/^\[validator_token\]/ { f = 1; next } f && /^[[:space:]]*$/ { exit } f' "$KEYS/v$n/token.txt"; done > "$secrets"
+python3 -I -c 'import json,sys; [print(k["seed"]) for k in json.load(open(sys.argv[1]))]' "$SKEYS" >> "$secrets" 2>/dev/null
+if [ -s "$secrets" ] && grep -rqF -f "$secrets" "$OUT"; then echo "REDACTION FAILED"; rm -f "$OUT/n1-xrpld.cfg.redacted"; rc=11; else echo "   redaction checked: no token or seed line in $OUT"; fi
+rm -f "$secrets"
+for n in 1 2 3; do cp "$RUN/n$n/debug.log" "$OUT/n$n-debug.log" 2>/dev/null; done
+echo "== three $MODE rc $rc, out $OUT"
+exit $rc
