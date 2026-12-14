@@ -789,6 +789,9 @@ def card_html(row, ev):
         if any(kk.startswith("SLH-DSA") or sk.startswith("SLH-DSA") for _, kk, _, sk, _ in srows):
             foot.append("SLH-DSA-SHA2-128s (FIPS 205): a 33-byte key (F5 and the 32-byte key); a signature is exactly "
                         "7,856 bytes.")
+        if any(kk.startswith("SHRINCS") or sk.startswith("SHRINCS") for _, kk, _, sk, _ in srows):
+            foot.append("SHRINCS: a 49-byte key (F7, pk_seed, and two 16-byte roots); a stateless signature is exactly "
+                        "5,777 bytes (a stateful one 548 to 4,619).")
         H.append('<section><h2>Signing</h2><table><tr><th>Role</th><th>Key type</th><th class="num">Key size</th>'
                  f'<th>Signature</th><th class="num">Sig. size</th></tr>{body}</table>'
                  + (f'<p class="cap" style="margin:6px 0 0">{esc(" ".join(foot))}</p>' if foot else "") + '</section>')

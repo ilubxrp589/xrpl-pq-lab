@@ -226,6 +226,8 @@ def key_kind(pk):
         return "SLH-DSA-SHA2-128s"
     if n == 1952:
         return "ML-DSA-65 raw"
+    if n == 49 and pk[0] == 0xF7:
+        return "SHRINCS"
     return f"unknown ({n}-byte key)"
 
 
@@ -233,6 +235,7 @@ def sig_kind(sig):
     n = len(sig)
     return ("ML-DSA-44" if n == 2420 else "UOV" if n == 135 else "Falcon-512" if n == 666 and sig[0] == 0x39
             else "ML-DSA-65" if n == 3309 else "SLH-DSA-SHA2-128s" if n == 7856
+            else "SHRINCS stateless" if n == 5777 and sig[0] == 0xFF
             else "ed25519" if n == 64 else "secp256k1" if 68 <= n <= 72 else f"{n} bytes")
 
 
@@ -930,6 +933,7 @@ def alphanet_drill_rows(path):
     return {"run": run, "start": start, "rows": rows,
             "label": "XRPLF AlphaNet, public network: " + ("ML-DSA-65 and SLH-DSA-SHA2-128s drill"
                                                            if "mldsa65-slhdsa" in run else
+                                                           "SHRINCS drill" if "shrincs" in run else
                                                            "ML-DSA-44, UOV and Falcon-512 drill")}
 
 
@@ -1313,6 +1317,14 @@ NOTABLE = [
      "AlphaNet: a payment-channel claim with a 7,856-byte SLH-DSA claim signature"),
     ("alphanet-drill-mldsa65-slhdsa-2026-12-13#C6",
      "AlphaNet: a payment-channel claim with a 3,309-byte ML-DSA-65 claim signature"),
+    ("alphanet-drill-shrincs-2026-12-13#P1",
+     "AlphaNet: a SHRINCS payment signed by our SDK (49-byte key, 5,777-byte stateless signature)"),
+    ("alphanet-drill-shrincs-2026-12-13#R2", "AlphaNet: a Falcon account pays with its SHRINCS regular key"),
+    ("alphanet-drill-shrincs-2026-12-13#M2",
+     "AlphaNet: one payment multi-signed by a SHRINCS, an ML-DSA-65 and an SLH-DSA key"),
+    ("alphanet-drill-shrincs-2026-12-13#B2", "AlphaNet: a Batch signed with SLH-DSA, with a SHRINCS BatchSigner"),
+    ("alphanet-drill-shrincs-2026-12-13#C3",
+     "AlphaNet: a payment-channel claim with a 5,777-byte SHRINCS claim signature"),
     # the mempool drill: each row also judged by our engine's mempool against the network's state
     ("drill-2026-12-08-mempool#M2",
      "Mempool drill: multi-signed by Falcon, UOV F1, ML-DSA-44 and secp256k1; xrpld and the engine both accept"),
@@ -1368,6 +1380,7 @@ def render_block(runs, rows):
     falcon = [r for r in rows if "Falcon-512" in r["key_types"]]
     mldsa65 = [r for r in rows if "ML-DSA-65" in r["key_types"]]
     slhdsa = [r for r in rows if "SLH-DSA" in r["key_types"]]
+    shrincs = [r for r in rows if "SHRINCS" in r["key_types"]]
     L.append("")
     L.append(f"{len(pq)} rows are signed, at least in part, by an ML-DSA-44 key (directly, by F1 reference, by "
              f"PQKeySignature or in a manifest); {sum(1 for r in pq if r['outcome'].startswith('applied'))} of them "
@@ -1379,7 +1392,9 @@ def render_block(runs, rows):
              f"(directly, as a signer, as a BatchSigner or in a claim); "
              f"{sum(1 for r in mldsa65 if r['outcome'].startswith('applied'))} of them were applied. {len(slhdsa)} "
              f"rows are signed, at least in part, by an SLH-DSA-SHA2-128s key (the same ways); "
-             f"{sum(1 for r in slhdsa if r['outcome'].startswith('applied'))} of them were applied.")
+             f"{sum(1 for r in slhdsa if r['outcome'].startswith('applied'))} of them were applied. {len(shrincs)} "
+             f"rows are signed, at least in part, by a SHRINCS key (the same ways); "
+             f"{sum(1 for r in shrincs if r['outcome'].startswith('applied'))} of them were applied.")
     L += ["", "### By network", ""]
     net = Counter(r["network"] for r in rows)
     L.append(table(["Network", "Public", "Rows", "Applied", "Not applied"],

@@ -169,7 +169,10 @@ SLH-DSA regular key `K1`. Unlike the earlier drills, no account of this one is l
 3. **Damage to a signature or a key is refused at submit**: a flipped byte, a signature one byte short, a changed key
    header. A forged claim signature is refused as malformed.
 4. **Not covered.**
-   - SHRINCS: AlphaNet's validator keys since 11 December, not an account key type. Our SDK does not have it.
+   - SHRINCS: AlphaNet's validator keys since 11 December, and allowed as an account key too. Our SDK did not have
+     it when this drill ran. *Update, the same night:* SHRINCS was added to the SDK and drilled on AlphaNet, 21 of 21
+     as expected: [`alphanet-drill-shrincs-2026-12-13.md`](alphanet-drill-shrincs-2026-12-13.md). (An earlier version
+     of this line said SHRINCS is not an account key type. That was wrong.)
    - Validator manifests with SLH-DSA keys: xrpld allows them, but this drill is account-level only. The SDK's tests
      cover them offline. xrpld refuses ML-DSA-65 keys in manifests.
    - xrpl.js: no xrpl.js branch has ML-DSA-65. For SLH-DSA, the SDK's tests use the fixtures of xrpl.js

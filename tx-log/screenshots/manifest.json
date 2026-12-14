@@ -410,6 +410,106 @@
    "row": "alphanet-drill-mldsa65-slhdsa-2026-12-13#ZSB",
    "card_sha256": "1b52a2a3ba6e62e23ecaa19c5fef9a240a3b22854990b0c0955456af2597429e"
   },
+  "alphanet-drill-shrincs-2026-12-13/B1-65177F0034D0.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#B1",
+   "card_sha256": "31b6b8108f0a1aa965426623fca4003754684169d688f87f3a3d863b960829f9"
+  },
+  "alphanet-drill-shrincs-2026-12-13/B1.inner1-E914512ACE75.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#B1.inner1",
+   "card_sha256": "25d0ef598e8de8435294daf5f9140d80a5c78bc193cbff00e9d8ff9c4bef2b77"
+  },
+  "alphanet-drill-shrincs-2026-12-13/B1.inner2-90B60A4EDB06.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#B1.inner2",
+   "card_sha256": "34e9ef889baf37573665d2f392b64f2ed566076c3dd904285e3ee90ce7156b72"
+  },
+  "alphanet-drill-shrincs-2026-12-13/B2-FB9F0E8B5EEB.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#B2",
+   "card_sha256": "6dc013865a061f28d75ddd77ed032b042d5b669a3f26fe4220057fb7b00801e5"
+  },
+  "alphanet-drill-shrincs-2026-12-13/B2.inner1-28E86FBD8A99.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#B2.inner1",
+   "card_sha256": "ffe1079664f5a808e4c7c68e91faf0bf260fc76d62c755d3b8ae4dffb9b12c83"
+  },
+  "alphanet-drill-shrincs-2026-12-13/B2.inner2-919B93FA580F.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#B2.inner2",
+   "card_sha256": "6bb56908a0ad4973ab8a26a5a15812c3a1a27173be44cf74493f638645a3b6c3"
+  },
+  "alphanet-drill-shrincs-2026-12-13/C1-5D70913C3BDE.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#C1",
+   "card_sha256": "6070485849f5f98efa7ee97ffa5ab51c01ae54ab071a506c262f12f846a4695d"
+  },
+  "alphanet-drill-shrincs-2026-12-13/C2-AD32E5DF72FD.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#C2",
+   "card_sha256": "337a80d69b53abbb086bdcf802137e91010f80efade803f03d4d674ebf453217"
+  },
+  "alphanet-drill-shrincs-2026-12-13/C3-5E53BB32DA77.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#C3",
+   "card_sha256": "026a42c2d33287ab327bddaea762d48456f3739067dd2be69b6a8a7abb6bdff8"
+  },
+  "alphanet-drill-shrincs-2026-12-13/C4-102C9940881D.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#C4",
+   "card_sha256": "21e42e8951745da17e48fff3770dd5a0aad23fc04ed30484f138ec1a1ec7aac8"
+  },
+  "alphanet-drill-shrincs-2026-12-13/M1-E14377E75D69.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#M1",
+   "card_sha256": "db7fc912a50d088bb56055ab972a7dd16a2953af2c9d9907a349b1c059738cd5"
+  },
+  "alphanet-drill-shrincs-2026-12-13/M2-26F820CED8B1.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#M2",
+   "card_sha256": "c6272f89bbf2bc1dc6e95b6b5057dd71939440a81aa703c1fe59823d1197088d"
+  },
+  "alphanet-drill-shrincs-2026-12-13/P1-2B071FDFE3D3.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#P1",
+   "card_sha256": "5c79540e5dea8dc0867f021d37bc79d2a7feb2d4827e2cf0f108663c5ff79421"
+  },
+  "alphanet-drill-shrincs-2026-12-13/P2-A8D152C29F53.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#P2",
+   "card_sha256": "59e633d4fa9c7a5cb635c2c6836d79e6969f197f31db0f90c89a71acc26d86bc"
+  },
+  "alphanet-drill-shrincs-2026-12-13/R1-8A27C77196F6.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#R1",
+   "card_sha256": "1d65a3db7d32c8e2cf40e977c56766d81cce6249ce441aa728488be505993c71"
+  },
+  "alphanet-drill-shrincs-2026-12-13/R2-6A6687C58B14.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#R2",
+   "card_sha256": "b13b18ca8bba1825f0bf71d737efd2b67bbfc64cef9b0661a2d99b14e5e0d51f"
+  },
+  "alphanet-drill-shrincs-2026-12-13/X1-5A707BC16006.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#X1",
+   "card_sha256": "c42b7ba414c33a8bd06f569424f0c3ea8a4b21a9fa692b87852fa5a40753cfc3"
+  },
+  "alphanet-drill-shrincs-2026-12-13/X2-D55B48340615.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#X2",
+   "card_sha256": "27d0eace668187dfa418a7090080824669f5af4d012935343db05a12eac23b10"
+  },
+  "alphanet-drill-shrincs-2026-12-13/X3-E91D3D014958.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#X3",
+   "card_sha256": "7cfc3c47a117084a23f04c884367330e2398dc13a5f531db4ca2e084ea2bc911"
+  },
+  "alphanet-drill-shrincs-2026-12-13/X4-F9AF97295CAA.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#X4",
+   "card_sha256": "52ee9b06e46e90a90c5829849f54a3482fdf83fd5b8311086762175573860212"
+  },
+  "alphanet-drill-shrincs-2026-12-13/ZFA-3D64A5B60290.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#ZFA",
+   "card_sha256": "4a25e21ffafef6871c577c994628c581f6cbe936066e1aff42434226e18c4dba"
+  },
+  "alphanet-drill-shrincs-2026-12-13/ZHA-DCBF92405A60.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#ZHA",
+   "card_sha256": "23e16e3e03d132c7a7a4fc7c24155bc308d9f99276ff8cb58e08efed2e8fe0b7"
+  },
+  "alphanet-drill-shrincs-2026-12-13/ZHB-33F16E74AE64.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#ZHB",
+   "card_sha256": "15741cd66480a4c132a488e5f62cb71ce76541b793be108d5aa8c7862678259e"
+  },
+  "alphanet-drill-shrincs-2026-12-13/ZMA-16E290D681B8.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#ZMA",
+   "card_sha256": "6a1a2b1318422acd71b5cef124d15a21464f17a5a50283f7e43638fe0a2d89cf"
+  },
+  "alphanet-drill-shrincs-2026-12-13/ZSA-D66DD55206A4.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#ZSA",
+   "card_sha256": "22dd59a9ecb986beca2d1b2459f1654eb155d525a62aa46f55cfbe63c8b07cfc"
+  },
   "drill-2026-12-08-control/A1-8A5FCB778184.png": {
    "row": "drill-2026-12-08-control#A1",
    "card_sha256": "741ad62c483bf795f40823bb0501a7e38d4a717868ff650818cc2de1e772c0de"
@@ -6281,6 +6381,321 @@
    },
    "waited_ms": 4124,
    "png_sha256": "635e1b9bb1b66e920d307f2c51f67bbcdb237109d2b1b4df00f112f098b49eeb"
+  },
+  "alphanet-drill-shrincs-2026-12-13/B1-65177F0034D0-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#B1",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/65177F0034D082EA0429873E7537AA5B053DB724C39ECCBEC4F15F163B7B5FD9",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/65177F0034D082EA0429873E7537AA5B053DB724C39ECCBEC4F15F163B7B5FD9",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:47:33.595Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4133,
+   "png_sha256": "e975105fb601a2fd0972fecf8fa4a524951654cfd7c3739caf3117bfe076ff09"
+  },
+  "alphanet-drill-shrincs-2026-12-13/B1.inner1-E914512ACE75-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#B1.inner1",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/E914512ACE753EFEBC3FEB03FB9F4E8E1CF422C0C3CCEABEECD4483070C81413",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/E914512ACE753EFEBC3FEB03FB9F4E8E1CF422C0C3CCEABEECD4483070C81413",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:47:39.780Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4124,
+   "png_sha256": "9136ee509a6c45309da432c25bbb47f9704cb06eafc788b2da5870f8c97dd96a"
+  },
+  "alphanet-drill-shrincs-2026-12-13/B1.inner2-90B60A4EDB06-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#B1.inner2",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/90B60A4EDB064186A15ABF117E397D23941ECB5292AE6090235D89694D0D3656",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/90B60A4EDB064186A15ABF117E397D23941ECB5292AE6090235D89694D0D3656",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:47:45.962Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4132,
+   "png_sha256": "fb87c6ca979e00c5c28964b125c4c2b509c5ec9fe618b71d6ff3e4dbfff294d4"
+  },
+  "alphanet-drill-shrincs-2026-12-13/B2-FB9F0E8B5EEB-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#B2",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/FB9F0E8B5EEBB2E4D3E1C4332EAEBB17A3FC3C80E8D0FC356E443A60CAD622F8",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/FB9F0E8B5EEBB2E4D3E1C4332EAEBB17A3FC3C80E8D0FC356E443A60CAD622F8",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:47:52.199Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4114,
+   "png_sha256": "d1e30bd4131fe25b4cdd5e1d40be8c65df0471c1aed67f7b36f6c30ba54e9622"
+  },
+  "alphanet-drill-shrincs-2026-12-13/B2.inner1-28E86FBD8A99-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#B2.inner1",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/28E86FBD8A99707763AFAAA49F0C64BC57D9FA15B1A4D8FEB39C965BA392C2C8",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/28E86FBD8A99707763AFAAA49F0C64BC57D9FA15B1A4D8FEB39C965BA392C2C8",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:47:58.376Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4137,
+   "png_sha256": "0ffe8fbc1b794458211e910b918660d0b26d3bc20a0bd4debe0cc22ab25977f5"
+  },
+  "alphanet-drill-shrincs-2026-12-13/B2.inner2-919B93FA580F-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#B2.inner2",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/919B93FA580FF73C6FA200CFAD5851EAA0F57E01A4384402CD696E5D01E290BD",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/919B93FA580FF73C6FA200CFAD5851EAA0F57E01A4384402CD696E5D01E290BD",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:48:04.572Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4130,
+   "png_sha256": "a7cecc9092e9e205a08a0515e3b006e789cf72b8be72f03997c71e9021b7221e"
+  },
+  "alphanet-drill-shrincs-2026-12-13/C1-5D70913C3BDE-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#C1",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/5D70913C3BDE4311711131C51CFE787838A7F784D8D3656AC1FD60CF08029E70",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/5D70913C3BDE4311711131C51CFE787838A7F784D8D3656AC1FD60CF08029E70",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:48:10.889Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4147,
+   "png_sha256": "127970a9fdf7575b7b5c0b671d420298f274c2566f936b561f4420bad62e6b4c"
+  },
+  "alphanet-drill-shrincs-2026-12-13/C3-5E53BB32DA77-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#C3",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/5E53BB32DA778D4C2C5CBEC26F534D810B0613F4293762919F7B4821CBF3ABD4",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/5E53BB32DA778D4C2C5CBEC26F534D810B0613F4293762919F7B4821CBF3ABD4",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:48:17.081Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4110,
+   "png_sha256": "d08e86aff60b8f89cd8d3d243f24938c973fab8ca7dd21fe4b71a91ef2cb0b93"
+  },
+  "alphanet-drill-shrincs-2026-12-13/C4-102C9940881D-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#C4",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/102C9940881D4A9D88431E9D99E563B95D17D71261AADB9811E3552EE01FCD1F",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/102C9940881D4A9D88431E9D99E563B95D17D71261AADB9811E3552EE01FCD1F",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:48:23.273Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4168,
+   "png_sha256": "5b063e5c4186858d749fd9dee5775a671ccd1d1a03a5daaf5110e357cad45159"
+  },
+  "alphanet-drill-shrincs-2026-12-13/M1-E14377E75D69-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#M1",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/E14377E75D69C9D0A3B9E25221727EC9292A01F257297BC25DE0BDBE1C104785",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/E14377E75D69C9D0A3B9E25221727EC9292A01F257297BC25DE0BDBE1C104785",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:47:21.123Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4148,
+   "png_sha256": "7fd11b146d82644b3176f7c7a19e8c5b883e6b5fae3bc3397a3b78c0c034ced1"
+  },
+  "alphanet-drill-shrincs-2026-12-13/M2-26F820CED8B1-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#M2",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/26F820CED8B18251F465240E25299A7A8CE7D21E9047AC1DB36EC30E322922DB",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/26F820CED8B18251F465240E25299A7A8CE7D21E9047AC1DB36EC30E322922DB",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:47:27.421Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4145,
+   "png_sha256": "fb5ab5edbbc3fbf8a6f4206b002a22d7f90c2c6e642bea92ffbd8672a87eb895"
+  },
+  "alphanet-drill-shrincs-2026-12-13/P1-2B071FDFE3D3-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#P1",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/2B071FDFE3D3F9CC30239A5988CFCE7B04F42EEA78E318B038585F516AB41396",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/2B071FDFE3D3F9CC30239A5988CFCE7B04F42EEA78E318B038585F516AB41396",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:46:55.898Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4236,
+   "png_sha256": "7bd0ad1d6aea450e3e95e55d0e5121dcfb66290341c0a33fb4b0186f2135422d"
+  },
+  "alphanet-drill-shrincs-2026-12-13/P2-A8D152C29F53-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#P2",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/A8D152C29F536627C606C5F413A81C21A717516AE6C9923F398AAF56D2D66975",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/A8D152C29F536627C606C5F413A81C21A717516AE6C9923F398AAF56D2D66975",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:47:02.291Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4150,
+   "png_sha256": "75042240360b7c71692defb9c794957f147a63832771103c63a56654e54af3c3"
+  },
+  "alphanet-drill-shrincs-2026-12-13/R1-8A27C77196F6-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#R1",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/8A27C77196F68039E7A6ABB8679E449D5B6487F928ED04C530D0C5B890C006BA",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/8A27C77196F68039E7A6ABB8679E449D5B6487F928ED04C530D0C5B890C006BA",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:47:08.608Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4174,
+   "png_sha256": "55fafbc8004e8a893830147f3cc03a47207436a309df649b1d85556b165f7110"
+  },
+  "alphanet-drill-shrincs-2026-12-13/R2-6A6687C58B14-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#R2",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/6A6687C58B1475B4747E27F3ECF3FC54955A555417865362380FD32026B740CE",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/6A6687C58B1475B4747E27F3ECF3FC54955A555417865362380FD32026B740CE",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:47:14.920Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4182,
+   "png_sha256": "262acef9144261a26ee7650f7679c2b74fbf67aa9e2ab8a4312ec50c3b2144bf"
+  },
+  "alphanet-drill-shrincs-2026-12-13/X4-F9AF97295CAA-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#X4",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/F9AF97295CAA7EB68324B51642A5226E51B0410F40FC886DD0A896635665DDD6",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/F9AF97295CAA7EB68324B51642A5226E51B0410F40FC886DD0A896635665DDD6",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:48:29.422Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4141,
+   "png_sha256": "077d30a17fa06ce765c839e8c4b0a5c14149b9678401b43b3bd0482ccbf490c4"
+  },
+  "alphanet-drill-shrincs-2026-12-13/ZFA-3D64A5B60290-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#ZFA",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/3D64A5B60290D0E3666EB2BEB5EF5424D1E2B71B8EA5A05E729EEBAFC87E0DE1",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/3D64A5B60290D0E3666EB2BEB5EF5424D1E2B71B8EA5A05E729EEBAFC87E0DE1",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:49:00.492Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4129,
+   "png_sha256": "bd0ccaa9119198d958a1b05fb4b339823704dc860026bc635cbc656700a9e478"
+  },
+  "alphanet-drill-shrincs-2026-12-13/ZHA-DCBF92405A60-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#ZHA",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/DCBF92405A607DEEC5F0301506E283CB1F8A7C5B984F098E88B5C4F0F65FFF3B",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/DCBF92405A607DEEC5F0301506E283CB1F8A7C5B984F098E88B5C4F0F65FFF3B",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:48:35.628Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4127,
+   "png_sha256": "e90dc42fc5e5cfe40ce347690871d6df2398af751443a82c7cc6f05ad1604cde"
+  },
+  "alphanet-drill-shrincs-2026-12-13/ZHB-33F16E74AE64-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#ZHB",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/33F16E74AE64DAA87769B7C248B92DBEE8AF5030CB7C2AD94FD8D539228ECB4A",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/33F16E74AE64DAA87769B7C248B92DBEE8AF5030CB7C2AD94FD8D539228ECB4A",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:48:41.896Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4146,
+   "png_sha256": "613bac36424e156f4bca1c852ee96701a7a0220f4b3b51a215a6e3ad5ce41dc6"
+  },
+  "alphanet-drill-shrincs-2026-12-13/ZMA-16E290D681B8-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#ZMA",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/16E290D681B8442F0BEC07D9774CA0DA7441570CC645AF3AB19B6F2BB5700AE4",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/16E290D681B8442F0BEC07D9774CA0DA7441570CC645AF3AB19B6F2BB5700AE4",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:48:48.065Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4125,
+   "png_sha256": "7fd5a0c465579848d19d810195a8bc812bacb2c3328e8cfaddbf81d6943ebbe8"
+  },
+  "alphanet-drill-shrincs-2026-12-13/ZSA-D66DD55206A4-explorer.png": {
+   "row": "alphanet-drill-shrincs-2026-12-13#ZSA",
+   "url": "https://custom.xrpl.org/alphanet.ws.xrplf.org/transactions/D66DD55206A4E0F47B6FD4DB960587A4E6363284A085809C502EF11CD8D719C2",
+   "opened": "https://custom.xrpl.org/alphanet.ws.xrplf.org:443/transactions/D66DD55206A4E0F47B6FD4DB960587A4E6363284A085809C502EF11CD8D719C2",
+   "browser": "firefox 162.0 headless",
+   "taken_utc": "2026-12-14T04:48:54.301Z",
+   "page_showed": {
+    "transaction_id": true,
+    "success": true,
+    "result_text": null,
+    "still_loading": false
+   },
+   "waited_ms": 4130,
+   "png_sha256": "040e99bb453228748c5b2decb7bfebc5623139953b42fe736d3250e9070ae812"
   }
  }
 }
