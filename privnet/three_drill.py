@@ -36,6 +36,9 @@ prover's proofs, the engine's checker built from the L7 code; `lc-table` prints 
 ML-DSA-65, a disabled master, a random key, multi-signing, a confidential Send by a regular key); `--pq-ref` is a
 referee with the ML-DSA-65 commands; the checker runs with `--signing-authority on`; `sa-table` prints the expected
 verdicts.
+`ol-on` (L9, 2026-12-15, the engine doc open-ledger-2026-12-15.md §6): the open ledger, back to back: pairs of dependent
+transactions, the second submitted before the first is validated; the checker runs with `--signing-authority on
+--in-flight on`, a second one with `--in-flight off`; `ol-table` prints the expected verdicts.
 Seeds stay in this process's memory; leaf files (a SHRINCS key's used-leaf counter, no seed) stay in --keys. No record
 holds a seed or a secret key.
 """
@@ -2994,6 +2997,327 @@ def _drill_signing_authority(a):
     sub("D2", send("RK"), "RK")
 
 
+# ---- L9: the open ledger, back to back (2026-12-15) -------------------------------------------------------------------
+# The engine doc docs/post-quantum/open-ledger-2026-12-15.md: the engine judges against the validated ledger and keeps
+# what it judged that no validated ledger holds yet (pq_mempool_check --in-flight on, L9's option A). Each pair: the
+# first submitted, the second made and submitted at once, before the first is in a validated ledger, so xrpld judges the
+# second against its open ledger, which holds the first. Per row: the engine's verdict and note against the validated
+# ledger with the in-flight record, the same without it (a second checker, --in-flight off: what L8 said), and against
+# xrpld's open ledger (the "current" column: what option B, an engine that applies what is in flight, could at best
+# say), against xrpld's result.
+OL_NETS = {"ol-on": LT_NETS["lt-on"]}
+OL_NAME = {"ol-on": "open-ledger"}
+CHECKER_OFF = [None]       # the second checker: the in-flight record off
+
+
+def OL_HELD(code):
+    """Applied (the open ledger held what it needed); the engine holds it: `code` is not final while in flight."""
+    return ("tesSUCCESS", "tesSUCCESS", "Held:" + code, None, "open-ledger")
+
+
+OL_UNK = ("tesSUCCESS", "tesSUCCESS", "Valid", "unknown:in flight", "")
+OL_ROWS = [
+    ("S1", "SI creates the issuance: CanLock, CanTransfer, CanClawback, CanHoldConfidentialBalance", SETUP),
+    ("S2", "SA authorizes it", SETUP),
+    ("S3", "SB authorizes it", SETUP),
+    ("S4", "SD authorizes it", SETUP),
+    ("S5", "SI pays SA 1,000", SETUP),
+    ("S6", "SA sets asfDepositAuth", SETUP),
+    ("S7", "SB sets asfDepositAuth", SETUP),
+    ("S8", "SD sets asfDepositAuth", SETUP),
+    ("S9", "SB preauthorizes SA (DepositPreauth Authorize)", SETUP),
+    ("S10", "SA preauthorizes SB", SETUP),
+    ("S11", "SI issues SA a LETHER credential (CredentialCreate); not accepted yet", SETUP),
+    ("S12", "SD preauthorizes the credential (SI, LETHER) (DepositPreauth AuthorizeCredentials)", SETUP),
+    ("S13", "IssuanceSet SI: SI's key and its register proof (our prover)", OKP),
+    ("S14", "Convert SA 500 with SA's key and register proof", OKP),
+    ("S15", "Convert SB 0 with SB's key", OKP),
+    ("S16", "Convert SD 0 with SD's key", OKP),
+    ("S17", "MergeInbox SA, plain (SA's spending 500)", OKP),
+    ("K1a", "SetRegularKey: SK sets RK (a secp256k1 key with no account)", SETUP),
+    ("K1b", "Payment SK → SB 1 XRP signed by RK, made and submitted at once (K1a not yet validated)",
+     OL_HELD("tefBAD_AUTH")),
+    ("K2a", "AccountSet SK asfDisableMaster, signed by SK's master key", SETUP),
+    ("K2b", "Payment SK → SB 1 XRP signed by SK's master key, at once: the open ledger's master key is disabled",
+     ("tefMASTER_DISABLED", None, "Valid", None, "open-ledger-refusal")),
+    ("K3a", "AccountSet SK clears asfDisableMaster, signed by RK", SETUP),
+    ("K3b", "Payment SK → SB 1 XRP signed by SK's master key, at once (K3a not yet validated)",
+     OL_HELD("tefMASTER_DISABLED")),
+    ("M1a", "SignerListSet on SM: SC and SE, weight 1 each, quorum 2", SETUP),
+    ("M1b", "Payment SM → SB 1 XRP multi-signed by SC and SE, at once (M1a not yet validated)",
+     OL_HELD("tefNOT_MULTI_SIGNING")),
+    ("L1a", "Send SA → SB 10 (our prover's proof)", OKP),
+    ("L1b", "Send SA → SB 10, its proof made from the open ledger's entries (after L1a), at once", OL_UNK),
+    ("L2a", "MergeInbox SB (its inbox 20), plain", OKP),
+    ("L2b", "Send SB → SA 5, its proof made from the open ledger's entries (SB's spending is 20 only after L2a), at "
+     "once", OL_UNK),
+    ("L3a", "CredentialAccept: SA accepts SI's LETHER credential", SETUP),
+    ("L3b", "Send SA → SD 10, CredentialIDs [SA's LETHER] (SD preauthorizes (SI, LETHER)), at once (L3a not yet "
+     "validated)", OL_UNK),
+]
+OL_BY_ID = {r[0]: r for r in OL_ROWS}
+# The in-flight transaction each second row's note names (a word of the note), and the rows where the open ledger's
+# column is expected to give xrpld's answer while the validated ledger's (with the record) is not final or not it.
+OL_NOTE = {"K1b": "SetRegularKey", "K2b": "AccountSet", "K3b": "AccountSet", "M1b": "SignerListSet",
+           "L1b": "ConfidentialMPTSend", "L2b": "ConfidentialMPTMergeInbox", "L3b": "CredentialAccept"}
+OL_B_BETTER = ("K1b", "K2b", "K3b", "M1b", "L1b", "L2b", "L3b")
+
+md.MAPPING.append(("DOCUMENTED (L9): an open-ledger refusal; the engine adds none (it says Valid, and its note names the "
+                   "in-flight transaction that changes who may sign)", "Valid with an in_flight_note"))
+_judge_ol = md.judge
+
+
+def judge_ol(rec):
+    if (rec.get("known") == "open-ledger-refusal" and rec["engine"].get("validated", {}).get("verdict") == "Valid"
+            and rec["engine"].get("validated", {}).get("in_flight_note")
+            and xrpld_class(rec["prelim"], rec["final"], rec.get("prelim_detail")) == "refused"):
+        return "documented", "option A adds no refusal: the open ledger refuses; the engine's note names the cause"
+    return _judge_ol(rec)
+
+
+md.judge = judge_ol
+
+
+def ol_table():
+    """The engine doc open-ledger-2026-12-15.md §6: the expected verdicts, from OL_ROWS."""
+    print("| Row | What | xrpld | engine (validated + in flight) | predicted | note names |")
+    print("|---|---|---|---|---|---|")
+    for i, what, e in OL_ROWS:
+        print(f"| {i} | {what} | {e[0]}{' → ' + e[1] if e[1] else ''} | `{e[2]}` | {e[3] or '—'} | "
+              f"{OL_NOTE.get(i, '—')} |")
+    print(f"\nOption B (xrpld's open ledger, the `current` column) expected to answer better on {len(OL_B_BETTER)} "
+          f"rows: {', '.join(OL_B_BETTER)}.")
+
+
+def ol_engine_off(blob):
+    """The second checker's verdict against the validated ledger: the engine without the in-flight record (L8)."""
+    p = CHECKER_OFF[0]
+    p.stdin.write(json.dumps({"id": len(TXS), "blob": blob, "ledgers": ["validated"]}) + "\n")
+    p.stdin.flush()
+    line = p.stdout.readline()
+    need(bool(line), "the second checker answered")
+    c = (json.loads(line).get("checks") or [{}])[0]
+    return {k: c.get(k) for k in ("ledger_index", "verdict", "reason", "predicted", "authority_note", "in_flight")}
+
+
+def ol_right(rec, e):
+    """Whether the engine's answer `e` is xrpld's: Valid with no prediction or xrpld's code, for an applied row;
+    Invalid for a refused one; Held for a held one. A held verdict or an unknown prediction is not an answer."""
+    cls = xrpld_class(rec["prelim"], rec["final"], rec.get("prelim_detail"))
+    v, p = (e or {}).get("verdict"), (e or {}).get("predicted")
+    if cls == "accepted":
+        return v == "Valid" and (p is None or ("code" in p and p["code"].split(":")[0] == rec["final"]))
+    return v == {"refused": "Invalid", "held": "Held"}.get(cls, "?")
+
+
+def ol_submit(step, signed, signed_by, algorithms, prover=None, wait=True):
+    row = OL_BY_ID[step]
+    p, f, e, pred, k = row[2]
+    group = {"S": "setup", "K": "who may sign: single", "M": "who may sign: multi", "L": "lattice"}[step[0]]
+    off = ol_engine_off((signed["tx_blob"]).upper())
+    rec = submit(step, group, row[1], signed, signed_by, algorithms, p, f, e, known=k, wait=wait)
+    rec["engine_without_in_flight"] = off
+    if prover:
+        rec["prover"] = {k2: prover.get(k2) for k2 in ("relation", "context_is_the_transactions", "proof_len",
+                                                        "tables_ms", "prove_ms", "rounds", "fee_drops")}
+        rec["prover"]["made_by"] = "our prover: pq_referee lattice-* (halcyon-xrpl-lattice prove)"
+    rec["submitted_at"] = time.time()
+    if rec["final"] != "(pending)":
+        ol_done(rec)
+        md.save()
+    return rec
+
+
+def ol_wait(rec):
+    """A row submitted without waiting: its final result, then the comparisons."""
+    if rec["final"] == "(pending)":
+        t = md.wait_final(rec["hash"], rec["last_ledger_sequence"]) if rec["prelim"].startswith(("tes", "tec", "ter")) \
+            else None
+        if t:
+            rec.update(final=t["meta"]["TransactionResult"], validated=True, ledger_index=int(t["ledger_index"]))
+            rb = rpc("tx", transaction=rec["hash"], binary=True)
+            rec["meta"] = rb.get("meta")
+            rec["ledger_blob_equal"] = str(rb.get("tx") or rb.get("tx_blob") or "").upper() == rec["blob"]
+        else:
+            rec.update(final="not in a validated ledger", validated=False, ledger_index=None)
+        md.finish(rec)
+        ol_done(rec)
+    md.save()
+
+
+def ol_done(rec):
+    row = OL_BY_ID[rec["id"]]
+    pred = row[2][3]
+    v = rec["engine"].get("validated", {})
+    cur = rec["engine"].get("current", {})
+    got = v.get("predicted")
+    ok = lt_pred_ok(pred, got)
+    note = v.get("in_flight_note")
+    word = OL_NOTE.get(rec["id"])
+    note_ok = word is None or bool(note and word in note)
+    a_right, b_right = ol_right(rec, v), ol_right(rec, cur)
+    l8_right = ol_right(rec, rec.get("engine_without_in_flight"))
+    rec.update(expected_predicted=pred, engine_predicted=got, predicted_as_expected=ok,
+               engine_in_flight_note=note, expected_note_names=word, note_as_expected=note_ok,
+               engine_current_predicted=cur.get("predicted"), engine_in_flight_count=v.get("in_flight"),
+               answers_xrpld={"validated_with_in_flight (option A)": a_right,
+                              "validated_alone (L8, no record)": l8_right,
+                              "open_ledger (option B at best)": b_right},
+               option_b_better=bool(b_right and not a_right), option_a_better=bool(a_right and not b_right),
+               match=bool(rec["match"] and ok and note_ok))
+    print(f"        {rec['id']:5} predicted {json.dumps(got)[:80]} {'ok' if ok else 'NOT AS EXPECTED'}; current "
+          f"{cur.get('verdict')} {json.dumps(cur.get('predicted'))[:50]}; without the record "
+          f"{rec['engine_without_in_flight'].get('verdict')} {json.dumps(rec['engine_without_in_flight'].get('predicted'))[:50]}"
+          f"{'; NOTE ' + note[:110] if note else ''}{'' if note_ok else ' (NOTE NOT AS EXPECTED)'}"
+          f"{'; B better' if rec['option_b_better'] else ''}", flush=True)
+
+
+def ol_pair(first, second):
+    """`first()` submitted without waiting, then `second()` made and submitted at once; then both followed to their
+    final results. Records whether the first was still out of the validated ledger when the second was checked."""
+    a = first()
+    b = second()
+    for r in (a, b):
+        ol_wait(r)
+    seen = (b["engine"].get("validated") or {}).get("ledger_index")
+    b["pair"] = {"first": a["id"], "first_ledger": a.get("ledger_index"), "second_ledger": b.get("ledger_index"),
+                 "validated_ledger_at_second_check": seen,
+                 "first_in_flight_at_second_check": bool(seen and a.get("ledger_index") and seen < a["ledger_index"]),
+                 "seconds_between_submissions": round(b["submitted_at"] - a["submitted_at"], 3),
+                 "same_ledger": a.get("ledger_index") is not None and a.get("ledger_index") == b.get("ledger_index")}
+    print(f"        pair {a['id']}/{b['id']}: {json.dumps(b['pair'])}", flush=True)
+    md.save()
+    return a, b
+
+
+def drill_open_ledger(a):
+    try:
+        _drill_open_ledger(a)
+    finally:
+        LO_SECRET.clear()
+        for d in LO_ARGDIR:
+            shutil.rmtree(d, ignore_errors=True)
+
+
+def _drill_open_ledger(a):
+    b = md.base
+    made = make([(x, "secp256k1") for x in ("SA", "SB", "SD", "SI", "SK", "SM", "SC", "SE", "RK")])
+    md.fund(made, ["SA", "SB", "SD", "SI", "SK", "SM", "SC", "SE"])
+    addr = {k: v["address"] for k, v in ACCOUNTS.items()}
+    need(base_fee() == 10, "the base fee is 10 drops (the referee's fees are written for it)")
+    by_s = "secp256k1, our SDK `sign-as`"
+    by_l = ("secp256k1, our SDK; the lattice fields, proofs and fees by our SDK (pq_referee lattice-*, "
+            "halcyon-xrpl-lattice prove)")
+    alg = ["secp256k1"]
+    OUT["notes"]["open_ledger"] = {
+        "checker": "pq_mempool_check built from the L9 code, run with --signing-authority on --in-flight on; a second "
+                   "instance of the same build with --in-flight off answers each row against the validated ledger "
+                   "first (engine_without_in_flight: what L8 said)",
+        "current_column": "the same checker against xrpld's open ledger (the in-flight record not consulted there): "
+                          "what option B could at best say, if its own apply matched xrpld's",
+        "secrets": "every seed in this process's memory; each lattice key a 32-byte seed drawn here, given to "
+                   "pq_referee on standard input; never in an argument, a file or a record"}
+
+    def go(step, key, src, ttype, n_sig=1, wait=True, **fields):
+        s = tool("sign-as", SEED[key], "secp256k1", json.dumps(b(addr[src], ttype, n_sig=n_sig, **fields)))
+        need(s["tx_json"]["Account"] == addr[src], f"{step}: the transaction is {src}'s")
+        return ol_submit(step, s, by_s + ("" if key == src else f" ({key}'s key)"), alg, wait=wait)
+
+    def entry(ledger, **query):
+        r = rpc("ledger_entry", ledger_index=ledger, **query)
+        need("node" in r, f"ledger_entry {query} ({ledger})")
+        return r["node"]
+
+    def make_l(who, cmd, ttype, label=None, entries=(), opts=(), lead=(), **fields):
+        tx = b(addr[who], ttype, **fields)
+        tx.pop("Fee", None)
+        rc, out = lo_call(label, cmd, SEED[who], "secp256k1", json.dumps(tx), *lead,
+                          *[json.dumps(e) for e in entries], *opts)
+        need(rc == 0 and out.get("tx_blob"), f"the referee made {cmd} for {who}: {str(out.get('error', ''))[:200]}")
+        return out
+
+    def sub(step, out, wait=True):
+        return ol_submit(step, out, by_l, alg, prover=out.get("lattice"), wait=wait)
+
+    seq1 = md.seq_of(addr["SI"])
+    go("S1", "SI", "SI", "MPTokenIssuanceCreate", Flags=0xE2)
+    iss = f"{seq1:08X}" + account_id(addr["SI"]).hex().upper()
+    OUT["notes"]["issuance"] = iss
+    for st, who in (("S2", "SA"), ("S3", "SB"), ("S4", "SD")):
+        go(st, who, who, "MPTokenAuthorize", MPTokenIssuanceID=iss)
+    go("S5", "SI", "SI", "Payment", Destination=addr["SA"], Amount={"mpt_issuance_id": iss, "value": "1000"})
+    for st, who in (("S6", "SA"), ("S7", "SB"), ("S8", "SD")):
+        go(st, who, who, "AccountSet", SetFlag=9)
+    go("S9", "SB", "SB", "DepositPreauth", Authorize=addr["SA"])
+    go("S10", "SA", "SA", "DepositPreauth", Authorize=addr["SB"])
+    go("S11", "SI", "SI", "CredentialCreate", Subject=addr["SA"], CredentialType=LP_CRED)
+    go("S12", "SD", "SD", "DepositPreauth", AuthorizeCredentials=[{"Credential": {"Issuer": addr["SI"],
+                                                                               "CredentialType": LP_CRED}}])
+    for who in ("SI", "SA", "SB", "SD"):
+        lo_key(who)
+    sub("S13", make_l("SI", "lattice-issuer-key", "MPTokenIssuanceSet", label="SI", MPTokenIssuanceID=iss))
+    for st, who, amount in (("S14", "SA", 500), ("S15", "SB", 0), ("S16", "SD", 0)):
+        sub(st, make_l(who, "lattice-convert", "ConfidentialMPTConvert", label=who, opts=("--with-key",),
+                       MPTokenIssuanceID=iss, MPTAmount=str(amount)))
+    sub("S17", make_l("SA", "lattice-merge", "ConfidentialMPTMergeInbox", MPTokenIssuanceID=iss))
+    for r in TXS:
+        if r["id"].startswith("S"):
+            need(r["final"] == "tesSUCCESS", f"setup {r['id']} applied")
+
+    # Who may sign, back to back.
+    pay = {"Destination": addr["SB"], "Amount": str(XRP)}
+    ol_pair(lambda: go("K1a", "SK", "SK", "SetRegularKey", wait=False, RegularKey=addr["RK"]),
+            lambda: go("K1b", "RK", "SK", "Payment", wait=False, **pay))
+    ol_pair(lambda: go("K2a", "SK", "SK", "AccountSet", wait=False, SetFlag=4),
+            lambda: go("K2b", "SK", "SK", "Payment", wait=False, **pay))
+    ol_pair(lambda: go("K3a", "RK", "SK", "AccountSet", wait=False, ClearFlag=4),
+            lambda: go("K3b", "SK", "SK", "Payment", wait=False, **pay))
+
+    def multi(step):
+        t = b(addr["SM"], "Payment", n_sig=3, Destination=addr["SB"], Amount=str(XRP))
+        s = tool("multisign", json.dumps(t), *[f"{SEED[x]}:secp256k1:key" for x in ("SC", "SE")])
+        need(sorted(e["Signer"]["Account"] for e in s["tx_json"]["Signers"]) == sorted([addr["SC"], addr["SE"]]),
+             f"{step}: Signers SC, SE")
+        return ol_submit(step, s, "secp256k1, our SDK `multisign`", alg, wait=False)
+
+    ol_pair(lambda: go("M1a", "SM", "SM", "SignerListSet", wait=False, SignerQuorum=2, SignerEntries=[
+                {"SignerEntry": {"Account": addr[x], "SignerWeight": 1}} for x in ("SC", "SE")]),
+            lambda: multi("M1b"))
+
+    # Lattice, back to back: the second's proof made from xrpld's open ledger (the entries after the first).
+    def send(who, to, amount, ledger, ids=None):
+        more = {"CredentialIDs": ids} if ids is not None else {}
+        m = lambda x: entry(ledger, mptoken={"mpt_issuance_id": iss, "account": addr[x]})  # noqa: E731
+        return make_l(who, "lattice-send", "ConfidentialMPTSend", label=who, lead=(str(amount),),
+                      entries=(m(who), m(to), entry(ledger, mpt_issuance=iss)), MPTokenIssuanceID=iss,
+                      Destination=addr[to], **more)
+
+    ol_pair(lambda: sub("L1a", send("SA", "SB", 10, "validated"), wait=False),
+            lambda: sub("L1b", send("SA", "SB", 10, "current"), wait=False))
+    ol_pair(lambda: sub("L2a", make_l("SB", "lattice-merge", "ConfidentialMPTMergeInbox", MPTokenIssuanceID=iss),
+                        wait=False),
+            lambda: sub("L2b", send("SB", "SA", 5, "current"), wait=False))
+    a_lether = entry("validated", credential={"subject": addr["SA"], "issuer": addr["SI"],
+                                              "credential_type": LP_CRED})["index"]
+    OUT["notes"]["credentials"] = {"SA LETHER": a_lether}
+    ol_pair(lambda: go("L3a", "SA", "SA", "CredentialAccept", wait=False, Issuer=addr["SI"], CredentialType=LP_CRED),
+            lambda: sub("L3b", send("SA", "SD", 10, "current", [a_lether]), wait=False))
+    pairs = [t for t in TXS if t.get("pair")]
+    OUT["notes"]["open_ledger_counts"] = {
+        "second_rows": len(pairs),
+        "first_in_flight_at_second_check": sum(1 for t in pairs if t["pair"]["first_in_flight_at_second_check"]),
+        "same_ledger": sum(1 for t in pairs if t["pair"]["same_ledger"]),
+        "option_b_better": [t["id"] for t in TXS if t.get("option_b_better")],
+        "option_a_better": [t["id"] for t in TXS if t.get("option_a_better")],
+        "expected_option_b_better": list(OL_B_BETTER),
+        "validated_alone_wrong": [t["id"] for t in TXS if t.get("answers_xrpld") and not t["answers_xrpld"][
+            "validated_alone (L8, no record)"]],
+        "with_record_wrong_or_not_final": [t["id"] for t in TXS if t.get("answers_xrpld") and not t["answers_xrpld"][
+            "validated_with_in_flight (option A)"]],
+    }
+    print(f"== open ledger: {json.dumps(OUT['notes']['open_ledger_counts'])}", flush=True)
+
+
 # ---- the run --------------------------------------------------------------------------------------------------------
 def run(a):
     REF[0] = a.ref
@@ -3007,8 +3331,16 @@ def run(a):
             env.pop(v)
     errlog = open(os.path.join(a.out, "engine-checker.stderr.log"), "w")
     CHECKER[0] = subprocess.Popen([a.check, "--rpc", md.RPC, "--network-id", str(NETWORK_ID), "--profile", "alphanet",
-                                   *(["--signing-authority", "on"] if a.mode in SA_NETS else [])],
+                                   *(["--signing-authority", "on"] if a.mode in SA_NETS or a.mode in OL_NETS else []),
+                                   *(["--in-flight", "on"] if a.mode in OL_NETS else [])],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errlog, text=True, env=env)
+    if a.mode in OL_NETS:
+        # L9: the same build without the in-flight record, for each row's "without the record" column.
+        errlog2 = open(os.path.join(a.out, "engine-checker-off.stderr.log"), "w")
+        CHECKER_OFF[0] = subprocess.Popen([a.check, "--rpc", md.RPC, "--network-id", str(NETWORK_ID), "--profile",
+                                           "alphanet", "--signing-authority", "on", "--in-flight", "off"],
+                                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errlog2, text=True,
+                                          env=env)
     si = rpc("server_info")["info"]
     vl_ = rpc("server_state")["state"].get("validated_ledger", {})
     allf = rpc("feature").get("features", {})
@@ -3024,13 +3356,24 @@ def run(a):
     lo = a.mode in LO_NETS
     lc = a.mode in LC_NETS
     sa = a.mode in SA_NETS
-    nets = SA_NETS[a.mode] if sa else LC_NETS[a.mode] if lc else LO_NETS[a.mode] if lo else LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
-    name = SA_NAME[a.mode] if sa else LC_NAME[a.mode] if lc else LO_NAME[a.mode] if lo else LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
+    ol = a.mode in OL_NETS
+    nets = OL_NETS[a.mode] if ol else SA_NETS[a.mode] if sa else LC_NETS[a.mode] if lc else LO_NETS[a.mode] if lo else LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
+    name = OL_NAME[a.mode] if ol else SA_NAME[a.mode] if sa else LC_NAME[a.mode] if lc else LO_NAME[a.mode] if lo else LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
         f"{a.name}-{a.mode[3:]}"
     kt = a.mode.startswith("kt-")
     pk = a.mode.startswith("pk-")
     OUT.update(path=os.path.join(a.out, f"drill-transactions-{a.date}-{name}.json"), head={
-        "what": ("the L8 drill: who may sign (xrpld 5f17c29's checkSingleSign and checkMultiSign): a secp256k1 and an "
+        "what": ("the L9 drill: the open ledger, back to back. Pairs of dependent transactions (SetRegularKey then "
+                 "one signed by the new key; the master key disabled, then master-signed; enabled again, then "
+                 "master-signed; SignerListSet then multi-signed; two confidential Sends in a row; MergeInbox then a "
+                 "Send; CredentialAccept then a Send with it), the second made and submitted before the first is in a "
+                 "validated ledger, through XRPLF's xrpld 5f17c29 (AlphaNet's build, built here) and our engine's "
+                 "mempool check (pq_mempool_check built from the L9 code, --signing-authority on --in-flight on: the "
+                 "validated ledger plus what the engine judged that no validated ledger holds yet), with the same "
+                 "check without the in-flight record and against xrpld's open ledger beside it; proofs by OUR SDK's "
+                 "prover (pq_referee lattice-*); every seed in the drill's memory; the expected answers are the engine "
+                 "doc docs/post-quantum/open-ledger-2026-12-15.md §6, written before the run" if ol else
+                 "the L8 drill: who may sign (xrpld 5f17c29's checkSingleSign and checkMultiSign): a secp256k1 and an "
                  "ML-DSA-65 regular key, a disabled master key, a random key, multi-signing at, below and outside the "
                  "SignerList's quorum, and confidential MPT transactions (ConfidentialTransferLattice) signed by a "
                  "regular key, proofs by OUR SDK's prover (pq_referee lattice-*), through XRPLF's xrpld 5f17c29 "
@@ -3086,7 +3429,7 @@ def run(a):
         "label": (f"private network of xrpld 5f17c29, classic validators, "
                   f"{', '.join(k + (' on' if v else ' off') for k, v in nets.items())} "
                   f"(off: vetoed, or ConfidentialMPTKeyRotation Supported::No): xrpld vs the engine's mempool"
-                  if lt or lp or lo or lc or sa else
+                  if lt or lp or lo or lc or sa or ol else
                   "private network of xrpld 5f17c29, the three amendments on: xrpld vs the engine's mempool"
                   if a.mode == "on" else
                   "private network of xrpld 5f17c29, the three amendments off: xrpld vs the engine's mempool"
@@ -3114,7 +3457,10 @@ def run(a):
     # tree's own cmake/XrplVersion.cmake names it 0.0.0-dev+5f17c29 (AlphaNet's reports 3.5.0-alphanet.3+5f17c29).
     need(str(si.get("build_version", "")).endswith("+5f17c29"), "xrpld built from 5f17c29")
     need(dd.get("sdk_reads_it") and dd.get("post_quantum_equal"), "the SDK's post-quantum numbers are this server's")
-    if sa:
+    if ol:
+        need({n: bool(feats.get(n)) for n in nets} == nets, f"the amendments as {a.mode} sets them: {nets}")
+        drill_open_ledger(a)
+    elif sa:
         need({n: bool(feats.get(n)) for n in nets} == nets, f"the amendments as {a.mode} sets them: {nets}")
         need(a.pq_ref and os.path.exists(a.pq_ref), "the ML-DSA-65 referee (--pq-ref)")
         PQ_REF[0] = a.pq_ref
@@ -3152,6 +3498,9 @@ def run(a):
     md.settle()
     CHECKER[0].stdin.close()
     CHECKER[0].wait(timeout=30)
+    if CHECKER_OFF[0]:
+        CHECKER_OFF[0].stdin.close()
+        CHECKER_OFF[0].wait(timeout=30)
     md.ledgers(a, a.date, name)
     OUT["notes"]["leaf_files"] = {k: tool("shrincs-leaves-show", v).get("next") for k, v in LEAVES.items()}
     md.summary()
@@ -3243,10 +3592,11 @@ def main():
     sp.add_parser("lo-table")
     sp.add_parser("lc-table")
     sp.add_parser("sa-table")
+    sp.add_parser("ol-table")
     r = sp.add_parser("run")
     r.add_argument("--mode", choices=("on", "off", "kt-off", "kt-on", "kt-mix", "pk-on", "pk-off", "lt-on", "lt-off",
                                       "ct-off", "lp-on", "lp-off", "lp-ctoff", "lo-on", "lo-off", "lo-ctoff", "lc-on",
-                                      "sa-on"),
+                                      "sa-on", "ol-on"),
                    required=True)
     r.add_argument("--driver", default=None)
     r.add_argument("--pq-ref", default=None)
@@ -3281,12 +3631,16 @@ def main():
         return lc_table()
     if a.cmd == "sa-table":
         return sa_table()
+    if a.cmd == "ol-table":
+        return ol_table()
     ok = False
     try:
         ok = run(a)
     finally:
         if CHECKER[0] and CHECKER[0].poll() is None:
             CHECKER[0].kill()
+        if CHECKER_OFF[0] and CHECKER_OFF[0].poll() is None:
+            CHECKER_OFF[0].kill()
         md.save()
     sys.exit(0 if ok else 1)
 

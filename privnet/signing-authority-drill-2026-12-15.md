@@ -39,7 +39,7 @@ post-quantum feature (three new tests) and 2,429 without it (unchanged), 0 faile
 
 **A known limit, being worked on now:** the engine reads the last validated ledger. If a regular key or signer list
 is changed in xrpld's open ledger but not yet validated, the engine could refuse a transaction xrpld applies; that is
-why the check stays behind its switch, and the next step (the open ledger) turns such refusals into "held".
+why the check stays behind its switch. The next step, [the open ledger](open-ledger-drill-2026-12-15.md) (done the same day), turns such refusals into "held".
 
 ## The data
 

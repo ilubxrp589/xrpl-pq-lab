@@ -36,15 +36,18 @@
 #   sa-on   L8 (2026-12-15, the engine doc signing-authority-2026-12-15.md §4): who may sign. The lc-on amendments and
 #         QuantumMLDSA65; our prover (LREF) and the three-algorithm referee (REF, for ML-DSA-65); the engine's checker
 #         built from the L8 code (pq_mempool_check_l8), run with --signing-authority on.
+#   ol-on   L9 (2026-12-15, the engine doc open-ledger-2026-12-15.md §6): the open ledger, back to back. The lc-on
+#         amendments; our prover (LREF); the engine's checker built from the L9 code (pq_mempool_check_l9), run with
+#         --signing-authority on --in-flight on, and a second instance with --in-flight off.
 # Localhost only: every port on 127.0.0.1, [peer_private] 1, [ips_fixed] = the other local nodes, network_id 24199;
 # sockets recorded before and after. Never leaves anything running (the trap stops this script's xrpld PIDs only).
 # Seeds and tokens stay in ~/pq-work/privnet/three-keys (mode 700); node configs are mode 600 and copied out only with
 # the token or seed redacted; no record holds a seed or a secret key.
 set -uo pipefail
 MODE=${1:-on}
-case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|lt-on|lt-off|ct-off|lp-on|lp-off|lp-ctoff|lo-on|lo-off|lo-ctoff|lc-on|sa-on) ;;
-  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off, lt-on|lt-off|ct-off, lp-on|lp-off|lp-ctoff, lo-on|lo-off|lo-ctoff, lc-on or sa-on"; exit 2 ;; esac
-case "$MODE" in off|kt-*|pk-*|lt-*|ct-off|lp-*|lo-*|lc-*|sa-*) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
+case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|lt-on|lt-off|ct-off|lp-on|lp-off|lp-ctoff|lo-on|lo-off|lo-ctoff|lc-on|sa-on|ol-on) ;;
+  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off, lt-on|lt-off|ct-off, lp-on|lp-off|lp-ctoff, lo-on|lo-off|lo-ctoff, lc-on, sa-on or ol-on"; exit 2 ;; esac
+case "$MODE" in off|kt-*|pk-*|lt-*|ct-off|lp-*|lo-*|lc-*|sa-*|ol-*) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
 P=$HOME/pq-work/privnet
 XRPLD=${XRPLD:-$HOME/pq-work/bin/xrpld-alphanet-5f17c29}
 VK=${VK:-$HOME/pq-work/bin/validator-keys-shrincs-3bcfc37}
@@ -53,6 +56,7 @@ case "$MODE" in pk-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_pk} ;; lt-*|ct-off)
   lp-*|lo-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_lattice_l4} ;;
   lc-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_lattice_l7} ;;
   sa-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l8} ;;
+  ol-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l9} ;;
   *) CHECK=${CHECK:-$P/bin/pq_mempool_check_three} ;; esac
 LISTEN=${LISTEN:-$HOME/pq-work/alphanet-listen/bin/pq_peer_listen_shrincs}
 KEYS=$P/three-keys
@@ -85,6 +89,7 @@ case "$MODE" in
   lo-ctoff) AMENDS="MPTokensV1 Credentials" ;;
   lc-on) AMENDS="MPTokensV1 Credentials ConfidentialTransfer ConfidentialTransferLattice" ;;
   sa-on) AMENDS="MPTokensV1 Credentials ConfidentialTransfer ConfidentialTransferLattice QuantumMLDSA65" ;;
+  ol-on) AMENDS="MPTokensV1 Credentials ConfidentialTransfer ConfidentialTransferLattice" ;;
 esac
 VETO=""
 case "$MODE" in kt-*) for a in Quantum QuantumUOV QuantumFalcon QuantumMLDSA65 QuantumSphincs QuantumShrincs Passkey; do
@@ -331,7 +336,7 @@ case "$MODE" in
       --check "$CHECK" --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
     [ "${PIPESTATUS[0]}" = 0 ] || rc=7
     ;;
-  lo-on|lo-off|lo-ctoff|lc-on)
+  lo-on|lo-off|lo-ctoff|lc-on|ol-on)
     [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
     LREF=${LREF:-$P/bin/pq_referee_lattice}
     [ -x "$LREF" ] || { echo "missing $LREF"; exit 2; }
