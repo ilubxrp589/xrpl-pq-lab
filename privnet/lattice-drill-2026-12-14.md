@@ -1,5 +1,7 @@
 # Lether drill, 2026-12-14: confidential MPT rules without proofs, xrpld 5f17c29 and our engine
 
+**Update, 15 December:** our Rust proof verifier exists and the engine now checks the proofs; drilled with genuine proofs in [`lattice-proofs-drill-2026-12-15.md`](lattice-proofs-drill-2026-12-15.md).
+
 **Result: 0 mismatches.** Three private networks, 59 rows each: 59 of 59 as expected on every one.
 
 | | Lattice on | Lattice off (EC rules) | ConfidentialTransfer off |
@@ -15,7 +17,7 @@
 into xrpld as the amendment `ConfidentialTransferLattice`. It is enabled on AlphaNet. It reuses XLS-96's
 `ConfidentialMPT*` transactions with different field shapes, sizes (an 8,800-byte key, a 10,208-byte ciphertext,
 proofs up to 49,152 bytes) and fees (35× the base fee for a transaction with a proof). Our engine (the validator's
-mempool judge; test branch `pq/lattice`, not yet public) knew none of its rules: it judged each confidential transaction by its type
+mempool judge; test branch [`pq/lattice`](https://github.com/ilubxrp589/xrpl-validator/tree/pq/lattice)) knew none of its rules: it judged each confidential transaction by its type
 and signature alone, and its field list lacked `ConfidentialAdds`, the one field the lattice adds to ledger entries.
 This is step 2 of our Rust port: the engine now applies xrpld's rules for these
 transactions, lattice on and off, everything **except checking the proofs** (that comes with our Rust proof
@@ -58,7 +60,7 @@ issuer key, or refuses the proof:
   confidential-supply limit, `tecDUPLICATE` and the decode checks of stored keys and balances. The engine's unit tests
   and the replay of XRPLF's AlphaNet drill cover them; the drill reaches them once our Rust prover exists.
 
-**Step 1, the same day: our SDK** (test branch `pq/lattice`, not yet public). It now reads and writes these
+**Step 1, the same day: our SDK** (test branch [`pq/lattice`](https://github.com/ilubxrp589/xrpl-sdk/tree/pq/lattice)). It now reads and writes these
 transactions: AlphaNet's current field list (`server_definitions` 42FEACC3, with `ConfidentialAdds`), typed models
 for the six lattice transaction shapes with xrpld's preflight checks, the 10× and 35× fees in autofill, and the first
 part of our Rust port of the lattice maths: the wire forms, the five context hashes, keys, encryption and decryption.

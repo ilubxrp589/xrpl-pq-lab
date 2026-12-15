@@ -1,0 +1,1776 @@
+{
+ "what": "the Lether L4 drill: confidential MPT transactions (ConfidentialTransferLattice) with GENUINE lattice proofs made by XRPLF's C prover (XRPLF/lether e873392) through a test-only driver, and forgeries of them (flipped bytes, wrong contexts, stale versions, swapped parts, another account's proof), with the rows L2 could not reach (DepositAuth with and without preauthorization or credentials, the ConfidentialAdds counter to 23 and past it, the confidential supply limit, tecDUPLICATE, insufficient funds), through XRPLF's xrpld 5f17c29 (AlphaNet's build, built here) and through our engine's mempool check (pq_mempool_check, which now verifies the proofs, with its predicted result and verify time), verdict by verdict; no secret leaves the driver; the expected answers are the engine doc docs/post-quantum/lether-l4-2026-12-15.md \u00a75, committed before the run",
+ "mode": "lattice-proofs-ct-off",
+ "network_id": 24199,
+ "numbering": "AlphaNet",
+ "label": "private network of xrpld 5f17c29, classic validators, MPTokensV1 on, Credentials on, ConfidentialTransfer off, ConfidentialTransferLattice off, ConfidentialMPTKeyRotation off (off: vetoed, or ConfidentialMPTKeyRotation Supported::No): xrpld vs the engine's mempool",
+ "when": "2026-12-14T22:22:53-0500",
+ "mapping": [
+  {
+   "xrpld": "applied (tesSUCCESS, tec) or queued (terQUEUED)",
+   "engine": "Valid"
+  },
+  {
+   "xrpld": "invalidTransaction at ingress: a bad signature, the local checks, an inner Batch transaction alone, an amendment gate",
+   "engine": "Invalid"
+  },
+  {
+   "xrpld": "tem (preflight) or tef",
+   "engine": "Invalid, with the same code when the engine names one"
+  },
+  {
+   "xrpld": "ter or tel (terNO_PQ_KEY, terNO_ACCOUNT, terINSUF_FEE_B, telINSUF_FEE_P, the NetworkID codes)",
+   "engine": "Held, with the same code"
+  },
+  {
+   "xrpld": "a SetManifest envelope refused for now (\"Fee is not the canonical SetManifest fee\", \"An amendment this SetManifest needs is not enabled.\": invalidTransaction, no verdict cached)",
+   "engine": "Held"
+  },
+  {
+   "xrpld": "DOCUMENTED: accepted because xrpld's open ledger holds an entry the validated ledger does not yet",
+   "engine": "Held (terNO_PQ_KEY): the engine has no open ledger; its check against the open ledger says Valid"
+  },
+  {
+   "xrpld": "DOCUMENTED: accepted with a fee above the mempool's cap (10 XRP)",
+   "engine": "Invalid (\"fee too high ... local policy\"): a deliberate local policy, XRPL_MEMPOOL_MAX_FEE_DROPS"
+  },
+  {
+   "xrpld": "submit {manifest} refused by the RPC itself (invalidParams, \"The manifest does not parse or verify, or it has no canonical Fee.\": xrpld builds no transaction)",
+   "engine": "Invalid, on the envelope the driver built"
+  },
+  {
+   "xrpld": "DOCUMENTED: a P-256 channel claim under Passkey: xrpld verifies its signature (here a wrong one: temBAD_SIGNATURE)",
+   "engine": "Held (\"the engine does not verify P-256 (Passkey) claim signatures\"): the engine has no P-256 verification, so it never relays one"
+  },
+  {
+   "xrpld": "DOCUMENTED: tefBAD_AUTH, a key with no authority over the account (here a P-256 key in no PasskeyList)",
+   "engine": "Valid: the engine checks no signing authority for any key (engine docs/post-quantum/mempool-complete-2026-12-09.md \u00a73; passkey-2026-12-14.md \u00a75)"
+  },
+  {
+   "xrpld": "DOCUMENTED: tecBAD_PROOF, a lattice proof xrpld verifies and refuses (applied, the fee taken)",
+   "engine": "Valid, predicted unknown (\"proof not verified\"): the engine has no lattice verifier before phase L4 (engine docs/post-quantum/lether-l2-2026-12-14.md, known difference 3)"
+  },
+  {
+   "xrpld": "the result xrpld applied (tes, tec)",
+   "engine": "the engine's prediction (pq_mempool_check `predicted`): the same code when it names one; why not when it cannot"
+  },
+  {
+   "xrpld": "tecBAD_PROOF (L4: genuine proofs and forgeries)",
+   "engine": "Valid, predicted tecBAD_PROOF: the engine verifies the proof (engine docs/post-quantum/lether-l4-2026-12-15.md)"
+  }
+ ],
+ "fees": {
+  "base_fee": 10,
+  "reserve_base": 1000000,
+  "reserve_inc": 200000
+ },
+ "server_definitions": {
+  "hash": "42FEACC3E793389C5C866D7F34DB4B4BF6486468591DFA4AC634C9F43E64AEA7",
+  "sdk_reads_it": true,
+  "sdk_hash": "42FEACC3E793389C5C866D7F34DB4B4BF6486468591DFA4AC634C9F43E64AEA7",
+  "sdk_profile": "AlphaNet",
+  "whole_hash_equal": false,
+  "post_quantum_equal": true
+ },
+ "pq_referee_sha256": "05B76EDC8C3DEDDF3F401F060E5F260B55FA99CD70BE525A14A7B37B0EFDEC91",
+ "pq_mempool_check_sha256": "52B00D824A028DCEC253CD329863A4BCA3FFD001D9A49BD7C238F2655C19AD0E",
+ "finished": "2026-12-14T22:24:02-0500",
+ "accounts": {
+  "SI": {
+   "address": "rKvvWWh5wSwwXvscREPQ3aKasGtu6dzUmz",
+   "key_type": "secp256k1",
+   "public_key": "0220CAEDAD3333A7BE72D9AD5ADE6546A93C6B3E8D2B3F4CF7EFD9FC5216B92E38"
+  },
+  "SA": {
+   "address": "rPgJieHFYdNxg7ivf75RrQeB9nv6pbHfu6",
+   "key_type": "secp256k1",
+   "public_key": "03AD37F4896C2776D631E846F6B12F3BF99620F85DE65CD1AF1BA21DE9DD5BDAF3"
+  },
+  "SB": {
+   "address": "rnqkHsrrniSdvUYNz4rAz8HstMxq1YgdaE",
+   "key_type": "secp256k1",
+   "public_key": "03227D2A329AF66A3A60392C502554CCDDAF2066538078BE7613B37221422E7218"
+  },
+  "SC": {
+   "address": "rEG4J5s3taxbKBuHsN8ZPR6ELjXUpfRvi",
+   "key_type": "secp256k1",
+   "public_key": "025D7D09E0ECACF1C74803F1C4F04A2D92DAD2F8C0B97F8DC51793CF45308ADE7D"
+  },
+  "SD": {
+   "address": "rnsGXdRzc3zSGhL6w6qWKvx9YgMiyVdixY",
+   "key_type": "secp256k1",
+   "public_key": "024C7D49DFA1252F1BC29B7E67C76129CFD52FA7BF12364BD40F9026E9D78C4A0F"
+  }
+ },
+ "transactions": [
+  {
+   "id": "A1",
+   "group": "A funding",
+   "intent": "fund SI (secp256k1) with 1000 XRP",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1 (genesis), our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "F9D9B1465EA16AA725F13506D3F62B1DFCDFBEBE4577EB9F1623B316ACB5044B",
+   "blob": "1200002100005E8722000000002400000001201B0000001361400000003B9ACA0068400000000000001473210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074463044022018E50C1DBAC51674A443E6FB36E4B191A6D923BAA3A5E8D3FE8E186459A4B71502200240B5FCBA290543C60292CCC49283F3F2271470D52D6E6DD79BD6919E1F579D8114B5F762798A53D543A014CAF8B297CFF8F2F937E88314CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73A",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 1
+     },
+     "hash": "F9D9B1465EA16AA725F13506D3F62B1DFCDFBEBE4577EB9F1623B316ACB5044B",
+     "ledger": "validated",
+     "ledger_index": 4,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 1
+     },
+     "hash": "F9D9B1465EA16AA725F13506D3F62B1DFCDFBEBE4577EB9F1623B316ACB5044B",
+     "ledger": "current",
+     "ledger_index": 5,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 19,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 6,
+   "meta": "201C00000000F8E5110061562B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8E6240000000162416345785D8A0000E1E7220000000024000000022D00000000624163457821EF35EC8114B5F762798A53D543A014CAF8B297CFF8F2F937E8E1E1E311006156CA3DE08A11EC4F0D8B44D6BD63C4E407A82D5B5A017E090F8E2082EF3D98EE60E8240000000662400000003B9ACA008114CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73AE1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true
+  },
+  {
+   "id": "A2",
+   "group": "A funding",
+   "intent": "fund SA (secp256k1) with 1000 XRP",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1 (genesis), our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "DCB7D3B19A8BBD12F816AB17688DE2BA384CF33233CC2E4E12AFADF8D0A726DF",
+   "blob": "1200002100005E8722000000002400000002201B0000001361400000003B9ACA0068400000000000001473210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074473045022100CA1A60ADD7DC7CE786095AE6B5E7EABDD9AA6859D32007770DAEED31043D1583022077F82A0EC921AA4D1C0310AFE35CFA9FCE9B788B9E14475CE144553A75110A058114B5F762798A53D543A014CAF8B297CFF8F2F937E88314F8C1E52675B9AE826DDCC643B864FB3701842C37",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 2
+     },
+     "hash": "DCB7D3B19A8BBD12F816AB17688DE2BA384CF33233CC2E4E12AFADF8D0A726DF",
+     "ledger": "validated",
+     "ledger_index": 4,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 2
+     },
+     "hash": "DCB7D3B19A8BBD12F816AB17688DE2BA384CF33233CC2E4E12AFADF8D0A726DF",
+     "ledger": "current",
+     "ledger_index": 5,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 19,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 6,
+   "meta": "201C00000001F8E5110061250000000655F9D9B1465EA16AA725F13506D3F62B1DFCDFBEBE4577EB9F1623B316ACB5044B562B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8E62400000002624163457821EF35ECE1E7220000000024000000032D000000006241634577E6546BD88114B5F762798A53D543A014CAF8B297CFF8F2F937E8E1E1E311006156361D33B5F97DE6D8FAF94B40551DE1D1E13338C46673AA4763A34EC49E5B1BFDE8240000000662400000003B9ACA008114F8C1E52675B9AE826DDCC643B864FB3701842C37E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true
+  },
+  {
+   "id": "A3",
+   "group": "A funding",
+   "intent": "fund SB (secp256k1) with 1000 XRP",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1 (genesis), our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "FA81B41E76F71F58053D7DB75151E7B0C144CA0C41E015378564F87519C3A1C1",
+   "blob": "1200002100005E8722000000002400000003201B0000001361400000003B9ACA0068400000000000001473210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074473045022100E0A4EEFF9E5B98EB9B02379175722F150EDEFEABD7AE3187AD6FE71867A21E7E022051B11ADC61A99D1C8FD15FE918184DE3FF620F24CB8DDFD198930C48191E9EE08114B5F762798A53D543A014CAF8B297CFF8F2F937E883143518983C249E3C3284B9D7DFC2961AF2F5D9FFD2",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 3
+     },
+     "hash": "FA81B41E76F71F58053D7DB75151E7B0C144CA0C41E015378564F87519C3A1C1",
+     "ledger": "validated",
+     "ledger_index": 4,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 3
+     },
+     "hash": "FA81B41E76F71F58053D7DB75151E7B0C144CA0C41E015378564F87519C3A1C1",
+     "ledger": "current",
+     "ledger_index": 5,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 19,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 6,
+   "meta": "201C00000002F8E5110061250000000655DCB7D3B19A8BBD12F816AB17688DE2BA384CF33233CC2E4E12AFADF8D0A726DF562B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8E624000000036241634577E6546BD8E1E7220000000024000000042D000000006241634577AAB9A1C48114B5F762798A53D543A014CAF8B297CFF8F2F937E8E1E1E311006156AFD134B310AE18C0C140FE975B032A0C78E18C2B42C7C89B584E8FC2E7E65A44E8240000000662400000003B9ACA0081143518983C249E3C3284B9D7DFC2961AF2F5D9FFD2E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true
+  },
+  {
+   "id": "A4",
+   "group": "A funding",
+   "intent": "fund SC (secp256k1) with 1000 XRP",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1 (genesis), our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "3850B9219E07A7DC1764133245A21455CF9895262B75979D5BA08D840D7760D2",
+   "blob": "1200002100005E8722000000002400000004201B0000001361400000003B9ACA0068400000000000001473210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074463044022073345E128E2F9397EF7F679FF768B1408A26C26D7A2C764E7EE8880CBF81B87402200BB3F7817AA069A8522DDB05C94CA4BAABFC671132BF61394DEB31EF85D268698114B5F762798A53D543A014CAF8B297CFF8F2F937E8831402B2A6C6A2FF1058FE8AAC4AEFC6328E79A54ABF",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 4
+     },
+     "hash": "3850B9219E07A7DC1764133245A21455CF9895262B75979D5BA08D840D7760D2",
+     "ledger": "validated",
+     "ledger_index": 4,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 4
+     },
+     "hash": "3850B9219E07A7DC1764133245A21455CF9895262B75979D5BA08D840D7760D2",
+     "ledger": "current",
+     "ledger_index": 5,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 19,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 6,
+   "meta": "201C00000003F8E5110061250000000655FA81B41E76F71F58053D7DB75151E7B0C144CA0C41E015378564F87519C3A1C1562B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8E624000000046241634577AAB9A1C4E1E7220000000024000000052D0000000062416345776F1ED7B08114B5F762798A53D543A014CAF8B297CFF8F2F937E8E1E1E3110061567E4AE22ACC49284692E35EAFA34BF18B9F7D078B032A919363659ACDDF44CA5BE8240000000662400000003B9ACA00811402B2A6C6A2FF1058FE8AAC4AEFC6328E79A54ABFE1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true
+  },
+  {
+   "id": "A5",
+   "group": "A funding",
+   "intent": "fund SD (secp256k1) with 1000 XRP",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1 (genesis), our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "8987A01AC5364EFFACA887F12352F6565C9DA72FAC083075F6F31CC3EF17673E",
+   "blob": "1200002100005E8722000000002400000005201B0000001361400000003B9ACA0068400000000000001473210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074463044022041DC1BA3ACA28A7893AA6C41686895E7FA6EA5E3FFBE63761D7F8ECBE79CE001022023A67652FA5CDAD9F600F83DE7E34D4065F5C3538BC0CD0EDECF7783679D995E8114B5F762798A53D543A014CAF8B297CFF8F2F937E883142C4E4C17E517CE09DA4E0250AC32C3BD5AD5627C",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 5
+     },
+     "hash": "8987A01AC5364EFFACA887F12352F6565C9DA72FAC083075F6F31CC3EF17673E",
+     "ledger": "validated",
+     "ledger_index": 4,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 5
+     },
+     "hash": "8987A01AC5364EFFACA887F12352F6565C9DA72FAC083075F6F31CC3EF17673E",
+     "ledger": "current",
+     "ledger_index": 5,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 19,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 6,
+   "meta": "201C00000004F8E51100612500000006553850B9219E07A7DC1764133245A21455CF9895262B75979D5BA08D840D7760D2562B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8E6240000000562416345776F1ED7B0E1E7220000000024000000062D00000000624163457733840D9C8114B5F762798A53D543A014CAF8B297CFF8F2F937E8E1E1E311006156E718948F4D8443322E9A09877E8233017F253D9F48C32EF69971A0590A51C76CE8240000000662400000003B9ACA0081142C4E4C17E517CE09DA4E0250AC32C3BD5AD5627CE1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true
+  },
+  {
+   "id": "S1",
+   "group": "setup",
+   "intent": "SI creates issuance #1: CanLock, CanTransfer, CanClawback and (not on lp-ctoff) CanHoldConfidentialBalance",
+   "tx_type": "MPTokenIssuanceCreate",
+   "signed_by": "secp256k1, our SDK `sign-as`; lattice fields and proofs by XRPLF's C prover through the test-only driver",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "FBB6E2673A6BB360658739C25981F82CE5E52BDF6687B5D52466D623170A5F60",
+   "blob": "1200362100005E8722000000622400000006201B0000001568400000000000001473210220CAEDAD3333A7BE72D9AD5ADE6546A93C6B3E8D2B3F4CF7EFD9FC5216B92E387446304402202B8538A4D972979B85A4660EC6CB11E11A938E508F6FC9D166E9BEA437F98DFD022020676C0B3572050EF16C6882F35C16CBC8902C6531EE4DF89B781504D26F3BD88114CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73A",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rKvvWWh5wSwwXvscREPQ3aKasGtu6dzUmz",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "FBB6E2673A6BB360658739C25981F82CE5E52BDF6687B5D52466D623170A5F60",
+     "ledger": "validated",
+     "ledger_index": 6,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "CA3DE08A11EC4F0D8B44D6BD63C4E407A82D5B5A017E090F8E2082EF3D98EE60"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rKvvWWh5wSwwXvscREPQ3aKasGtu6dzUmz",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "FBB6E2673A6BB360658739C25981F82CE5E52BDF6687B5D52466D623170A5F60",
+     "ledger": "current",
+     "ledger_index": 7,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "CA3DE08A11EC4F0D8B44D6BD63C4E407A82D5B5A017E090F8E2082EF3D98EE60"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 7,
+   "meta": "201C00000000F8E5110061250000000655F9D9B1465EA16AA725F13506D3F62B1DFCDFBEBE4577EB9F1623B316ACB5044B56CA3DE08A11EC4F0D8B44D6BD63C4E407A82D5B5A017E090F8E2082EF3D98EE60E624000000062D0000000062400000003B9ACA00E1E7220000000024000000072D0000000162400000003B9AC9EC8114CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73AE1E1E311007E56CFEAAE1582096A9BEF08A0B269CACCDEAC0E128B9D55BCAF47FD0CD22D2F4C85E8220000006224000000068414CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73AE1E1E311006456D83CD6E20231904A4E8ACEE3B8596E67AAB2CD5C6E1019542FD1DA823382491AE858D83CD6E20231904A4E8ACEE3B8596E67AAB2CD5C6E1019542FD1DA823382491A8214CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73AE1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "predicted_vs_xrpld": null,
+   "engine_verify_us": null
+  },
+  {
+   "id": "S2",
+   "group": "setup",
+   "intent": "SA authorizes #1",
+   "tx_type": "MPTokenAuthorize",
+   "signed_by": "secp256k1, our SDK `sign-as`; lattice fields and proofs by XRPLF's C prover through the test-only driver",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "21870863981D85637CD026759E1765F9447AC225FD49DF7D560E5110EBFA18F7",
+   "blob": "1200392100005E8722000000002400000006201B00000016684000000000000014732103AD37F4896C2776D631E846F6B12F3BF99620F85DE65CD1AF1BA21DE9DD5BDAF3744730450221008321970252EACA4AEB3B7267B3E8EB8A4A075D1CB564EE8A1B73A4FA20138E0002202FA50C55FB3E88BC4D2A3D0BFED8460AEC2B922669FC4880986F4829A31EC6F08114F8C1E52675B9AE826DDCC643B864FB3701842C37011500000006CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73A",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPgJieHFYdNxg7ivf75RrQeB9nv6pbHfu6",
+      "fee": 20,
+      "last_ledger_seq": 22,
+      "sequence": 6
+     },
+     "hash": "21870863981D85637CD026759E1765F9447AC225FD49DF7D560E5110EBFA18F7",
+     "ledger": "validated",
+     "ledger_index": 7,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "361D33B5F97DE6D8FAF94B40551DE1D1E13338C46673AA4763A34EC49E5B1BFD"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPgJieHFYdNxg7ivf75RrQeB9nv6pbHfu6",
+      "fee": 20,
+      "last_ledger_seq": 22,
+      "sequence": 6
+     },
+     "hash": "21870863981D85637CD026759E1765F9447AC225FD49DF7D560E5110EBFA18F7",
+     "ledger": "current",
+     "ledger_index": 8,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "361D33B5F97DE6D8FAF94B40551DE1D1E13338C46673AA4763A34EC49E5B1BFD"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 22,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 8,
+   "meta": "201C00000000F8E5110061250000000655DCB7D3B19A8BBD12F816AB17688DE2BA384CF33233CC2E4E12AFADF8D0A726DF56361D33B5F97DE6D8FAF94B40551DE1D1E13338C46673AA4763A34EC49E5B1BFDE624000000062D0000000062400000003B9ACA00E1E7220000000024000000072D0000000162400000003B9AC9EC8114F8C1E52675B9AE826DDCC643B864FB3701842C37E1E1E311007F56A0DFE8293ABD980A1429B86D1A127B46BA85C0ED0E09221F81B8D97E89FE07C7E88114F8C1E52675B9AE826DDCC643B864FB3701842C37011500000006CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73AE1E1E311006456E9C9435DC2B2E8E81793FFC013CC90F6947213A438D91D3E58BB1ED557D999AAE858E9C9435DC2B2E8E81793FFC013CC90F6947213A438D91D3E58BB1ED557D999AA8214F8C1E52675B9AE826DDCC643B864FB3701842C37E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "predicted_vs_xrpld": null,
+   "engine_verify_us": null
+  },
+  {
+   "id": "S6",
+   "group": "setup",
+   "intent": "SI pays SA 5,000,000,000 of #1 (over 2^32: the supply-limit rows)",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1, our SDK `sign-as`; lattice fields and proofs by XRPLF's C prover through the test-only driver",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "DE1FADD5B46039D00E002F69D0EE759BF2A737F1F7F53A8EC69573A79157BBF3",
+   "blob": "1200002100005E8722000000002400000007201B000000176160000000012A05F20000000006CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73A68400000000000001473210220CAEDAD3333A7BE72D9AD5ADE6546A93C6B3E8D2B3F4CF7EFD9FC5216B92E3874473045022100DD1BC098BF77A8B0C1A905388F33EB01C79C78DE6D0A6C8E15DBDD085B0D6A3C02203AADE8106393172D9EA37CD6269CBBC23447BE4AA7DC42811F54D1C3D17912738114CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73A8314F8C1E52675B9AE826DDCC643B864FB3701842C37",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rKvvWWh5wSwwXvscREPQ3aKasGtu6dzUmz",
+      "fee": 20,
+      "last_ledger_seq": 23,
+      "sequence": 7
+     },
+     "hash": "DE1FADD5B46039D00E002F69D0EE759BF2A737F1F7F53A8EC69573A79157BBF3",
+     "ledger": "validated",
+     "ledger_index": 8,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "CA3DE08A11EC4F0D8B44D6BD63C4E407A82D5B5A017E090F8E2082EF3D98EE60"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rKvvWWh5wSwwXvscREPQ3aKasGtu6dzUmz",
+      "fee": 20,
+      "last_ledger_seq": 23,
+      "sequence": 7
+     },
+     "hash": "DE1FADD5B46039D00E002F69D0EE759BF2A737F1F7F53A8EC69573A79157BBF3",
+     "ledger": "current",
+     "ledger_index": 9,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 38,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "CA3DE08A11EC4F0D8B44D6BD63C4E407A82D5B5A017E090F8E2082EF3D98EE60"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 23,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 9,
+   "meta": "201C00000000F8E511007F25000000085521870863981D85637CD026759E1765F9447AC225FD49DF7D560E5110EBFA18F756A0DFE8293ABD980A1429B86D1A127B46BA85C0ED0E09221F81B8D97E89FE07C7E6E1E72200000000340000000000000000301A000000012A05F2008114F8C1E52675B9AE826DDCC643B864FB3701842C37011500000006CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73AE1E1E5110061250000000755FBB6E2673A6BB360658739C25981F82CE5E52BDF6687B5D52466D623170A5F6056CA3DE08A11EC4F0D8B44D6BD63C4E407A82D5B5A017E090F8E2082EF3D98EE60E6240000000762400000003B9AC9ECE1E7220000000024000000082D0000000162400000003B9AC9D88114CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73AE1E1E511007E250000000755FBB6E2673A6BB360658739C25981F82CE5E52BDF6687B5D52466D623170A5F6056CFEAAE1582096A9BEF08A0B269CACCDEAC0E128B9D55BCAF47FD0CD22D2F4C85E630190000000000000000E1E7220000006224000000063400000000000000003019000000012A05F2008414CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73AE1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "predicted_vs_xrpld": null,
+   "engine_verify_us": null
+  },
+  {
+   "id": "R5",
+   "group": "issuer key",
+   "intent": "IssuanceSet SI #1: the genuine key and proof",
+   "tx_type": "MPTokenIssuanceSet",
+   "signed_by": "secp256k1, our SDK `sign-as`; lattice fields and proofs by XRPLF's C prover through the test-only driver",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "3F6E6D238B820EB92A5C764CC25B134867BF06E1C60BD366DE1F23A1E3788C89",
+   "blob": "1200382100005E8722000000002400000008201B0000001868400000000000006473210220CAEDAD3333A7BE72D9AD5ADE6546A93C6B3E8D2B3F4CF7EFD9FC5216B92E3874473045022100D44A5B6D087101501A084298834BACB838C7EF395E14EE4585EFC3CC66A02109022047A1E44F8C18E5A883FBBB7ED75FD2B7579AC276765AA02F83A69425210723F27023E29F66517867BA1678F6F10001C33BEF004DC511E224ED32BB210A354691147DCE0B633A44002A8C3699B2042D6203D2080C6CA020D4AF4A6F756ACD4374B24D44D70F4071ABF0A776C35AC39F8B4FB2F766B92EF50EE04CF304BFCEF58E64467D2858D436E5C63C2A04224C98F1C977046A3A861A5449E3BBB53447FF2DC5D7C654CA8C7830BDB4B0A26025C2C536B21E71CBB2E66CA7E538FB826BC6A61258ED6776AF5E8F57270BC4AF9155333494B2740935FFE19B17B9D010351C0E010D8A7DC6AE37DA6B510C56B3F22020E23994431AFFD5C1BF0197ECF29B0416F52CD4A647A3CA7E3C2B5CDA32CE86C564168CA3A47F6E242D7D16F28E003AB1125F63061980054652AEE10FB2E034CFA00759E105F5082425A3E951C24669A2F83F78C7C6CEFA4524A53A621C453D0B80D614B31FA49B168C0980B697F66C53FFCF694F4BEA36F2922EA24F2A46EE8E409873B15264574855278BD3F8BF516FE6F8D54947D15254935571850EF343317B117066852B77233F616874ED9C97C377D0B614461DC028A01C14CF86976E65D772335938844E86C02332C43D70BB636311D9A0723F0A0E39373E342A798B7151110B50CD9E65625A54C3122378306C76E444F8F04D5CB04A66B1636149F5C26C71470DFEA69BC38A80DEAC7F84970353C620C756D4840A854A40420104BA48FBD5782F54CC31F197E1EAE5B3622F43C8774D164A80191563EF74A815733216C8B59A747FE7A759D3230EAC8A0201D2A810774622AF9CD5E9797A89096B28A0EAC36A252A6FA2FB70C8159ADFDEF415B1997A66AFC7D2293D1F5CF64945AE01178F645C8072E426FC0633C4940EE72579A7B3CD99E0141D8069EE7C621814105530250F3EEA55419398C96101D3A599992E5097AEBCF6870D8B3EC650AF86932E9745C86D26286530E60C898101D3984A0D06705806748A01E327ACEF44D49E5BAB7983CCF6FD99697A264433EE4567AC634818C1639E9E1BA24BC0BBC86454CDEBE09F31FAFBFBB0586DBB73C010B4E08A21934EE6A97649FB71E080B7174C93A6DE029C20B31C73643DE94AF6957B907E6DDD413FB151F44E2544D1844B7A7D44174B5C86265A0ACB38330B39B4F2FCC1EBFCBC315D4E653003E753761C5B742A2644836B5827B6D0DE124448B917C98B83AE32523C36F3EBDAA655C7011A531C778173F0B29017CFB421E42399BC663C540158E039F234049CFAD1C214C58E3B3D711C599737067664E61B5E3C31C4C9EB40F0D7A4B267499C529BD1F6C204C4A0A424307E6E9E20E2453ADB5C1E759244FB7891A5E33CD61F0D38F00AE0F37B80AA986E93D811BB4A342A915A3D69B1F50B059DD49FCC099949AC29B693CBD0C88B9C0B2BDC50BFD7E5F263A1CC6C0B46230D9997D2C4EE418A2C6FC94692B861DFF818B9434C5A0DBD5390ABDD84AA3B4EBA1AD88676CAB74429152B9597EDEDC3D66122B353D378B3DF37744F6FDC5C10109EB3081EB514DCC8C521D613F4AE8D322354F83222F76759BFA7008095C5EC2AC701C9F3E891DC26E6D874D478ECE84D64214DD07F30EA12874B73C57B04D2805DD92B46D7358697AC159E4094722C15BB015DC137F23881AB9BF6EA540320AABD78AB5581E62B9676E4698708B712AC9EB02474BE8851001120DB10B471B55ADF1959D0039762767083E4C8D907F2FA52EA6AE3491C1ECE6919B70700ED63BF452DE731AE5431A60EC29A712E0A73125F689883B75605A50A33411998C635F214437C3F6E078A96EEF40385CB615703BF9007D067F7F66E205A34BD1E510473C5DB3AB0003676C674ED9A94599ECA34625D94F1328A048710F43F2B88CACE93F44253CA41C634AD32D22EAA36CDB7F4205519EC912F5C6206ED79CC40A5C1F77667E615C2CB7E048EA6B4DE5794669B8F93282B1CD654D9108E8BBE4C28B3ABF90CE9A18E47E6032BCD19EF990C05C2BC0FDE66099E84B493D35414B12F0C67B6D182A5945ABCF0945DFAA85496A0F67A8247EB50F34EBFD60D3240B2AF1C423091450EE9A11566F73F44A011E10F6141212D99C0323789AA4F5C66723B2AEF62D7A7DB42B821E5BE58EB7B54EDD0DE5EB3A41394FE07CACDC72D7EC2FBEF80E01D9F52337DE222107528DF7CD8695C356D43958263DB268265A32261957CCFB85A438F233BC5166091B5AF2F3FC8680436FD064302C7BD69F609E9DEE5E726B0E1DC79211AF9B45A06D58FCAB949FF35CBFA361463C9C22F5E132FDC1E5BF5E12DE1264213789185C975AF9B1CE55D63035DBB61E0F6C483DE5EB3F40EAE58375B8F02FD657C1027406941EB1F261175B5C3309F0987ED3CE38E2C8486AD6F0E04FFE3B00A24DD20197EC622121BA84E04F440987FC4B6C4180FA65BCB45CC3AECA22AB82E8C74520D53508757FA94F98A2F5B602744CAA41DE73F6370B03139F5BC66D754F0505B357867F1C7A6173C0FFC1531C6903F38C7A474C59E04568669B25BD4F4C9E76E138DBE7FF45E863AFB1E2D1843969EE81AA17C4EE913470D8593C486C7D73A48EC3E5B66848C9A174F68D38C705B5EAD0B9044C3A6367E64A6BE7A606B82AAF5FB0C3706BC3DD154D1528F6BA326786E6F3493B79374150074F9368AE8E8027197D942013FF6947447838BFBB58C4752CB53FFD0A757260FC71C3212E484ED159F2C279F2B36C8CBB516E38B4BD07442FC5AB70AE961C34156B445A12C1F365DA5927AC33815093112FA7E82D1764678424F5B03F720574A15FB2B7B7E3EB58F93D2E239A4175D08C525BCD75010F9703807A24A919060E5EE5C473B66C5D45251B5C53CE745AF333366011A1000353984E24DB0F9295A5517F0DEA1BC0AACA667DDC4D0A4C817F06C6A1635DDEB3678C54C440A112A63A12897355687A91EFF2D8BAF028299ABE6A45741A85984263795694A141357C10F5B1177E16A48870BB2C8FDD304276C8C2C1277D7796A3EF4E295F1AEFD14AFC0C983B4F39FB5325874ACD4788D1C36BA02118F22B76F180C41471B7C12930D6923F37930C2F833F2D91954C55E493883DF96D5B14CAA761940CA423390234500A21031A603D0C3984EDA3298C2E57973070E9FADDC002DFC39F3240736782B1D6C2E6014D95172A610B17E199DFDA513CAE0A080605F0E00919C544551EDC32D491E9AE2DE92CA42BE9C8DD5487C0405801D90B1E8D08C7437858A8E5487F4AB6D38285BD4158AF8431F33598A3E9EAC05BC43A3FF9113721FE37881A28297CB602C4632CFCFAF1C8951E9613A4068C63F80AF811790409FFE3272080F483CA5FE82C5AD572DE1F659B0B60B2AAA17247287CEE5F741956DFD924E307A9C9BABE0F85A87EA409E378350D5F7CEC0AFB65A2D1951229B94E6405B6057395DC2AE5B517D94E2E272D8643E9366F711D7F4631777D1E22487370B7FA4B7334524611856E38FD5E640705D35552C3AD749CBF7B51F52650A7D2910BEACBC6E2F1F7E9549CB51175B96FA7BC8EC65EF71105A6CF1C8333232492791B0FF6D019B59C50518DA64464B6661B46F1021A0FB6982F8A14D8572CB8152873E4684A0B2BC553D4C939474361DF22C9937C9A8BEB51E15CC8FE09B390B36063781C0FB356E3E0791B6A62763959DCA2A7C16747978E2AD04EECF4823129DCCECDAF2546CA499E414850E0296D54584D496A70956F723939EF137D14516235396B29CF124463170653E6CFEC0BBD8944A0B73725D7CA84BC4DFF750F8DBE267C548299EC31054111EC2010DDD5F676A952D38C3A52EB89408C466606A3AC65D00FB13CDF7931273BDEB8F726711F5B257C32DD3BED50B9D88C2890FD65C5018D9169ED052F0E6237631A1BD5551FA5DBA662274C105116DC0768BEE51B0AB373B20218E9D906A592780DC6CF600F294EB2AA0B62DB5B4C8515B495B3FE577C79CE1417FC092060BA3F289FDD54B0F83DDC038B466F42D326403FDDCF0605946806D196826F8AF9A40F6A5EB0A25B5267965827041B1162196AF49C707C199524026A24F6420DF914B6932E1599F9A156564BAA7420686AACF787E44DBD2CFD9A804AF7A62CA33397C04FEF0443F30AD743F0F1FA3CE6B7484C468860D791639B6244126C4E2CB56E98F4D4D02D044932A9313A54329A3B6D45779B0805FFEBF76259FD2ECD82EA075BF623BC512D0BED03FAD71F9D5A5AA3EB0DA900C9A7A9D3A7980ADA47F8AF6367374B55CFD028429E91D5A506160AF7142F2FB54E1344A345465C00F47E42A66761D7255053864A3885DE59252584F09772C10F469735E1290351DD58B619976F1C144A577A487DF34945FE3B53A0490AA119C55BD76341D53D81C982AEF938A35E62B02F5D2D1F79A46679539D6007C1C1D55A0D6645D086B591A68BC10F5370879584E6FF49A585270F6F3F7227C112EFAEF77D8740E7B995344A53548D5CA379D568F0B29233E0995197212DD1DEA2262B228A9BF10FAC719627302044D8EFD94DDA9F54F1F07F63D79F4A5358DFA7710606E6FA8F0A7A170DE3E14C4AB6A38B6508B3F019903E1EEEB46B670F584946A407B39115B89F60FD07FC146613ECE9925A494561D07239D7834FE8816551E8FFC1962622B85FE76ADBD51293F6FB93B491A90F8890D78065F66EF62D1A25946F378789E818CB28E16B368437519148E55DFDEF7A8924444556AE642921157200AD9DC5500E68D23DC21618C14130A058FFC8A94F3C5B969D1117136545724C2F1B696543DA8E3AA9B67628D0E372E02096F433BAE750032482E4E2CC414896046C375FFC015579C8A9526B257BFF1AC4E5F0BC283CE24B4203D095F47DD8F5021C5ED2707C41FABF33E67D6C5A52D08FC64D4061388F287419AE08222062C6EE2B5C661A0A77549868D0BCDFDF281379A5C4BAF76C7C915905FD8807C24F40694BFC707A6A1364641EAB6AF9110D2FA30767B5C32E5C6ED86E1CDC7C24673B056EC9FC0C10ED3D6353E9B734DAFD8442BD264095125FFE2D61CD662B5C575062C69FA7EE477B366CB69760B159BA95592FDDF2C3F18B22766B8A790BE71151B151DDA6E71247687E3434332489672348C6353C63D001479F9ADDB45312892C06E35D2EC82D94E076EAD22625BBF604467DC007D5CC27E3A351B9A0589646FAE29072ED8EF059E99A49331EC3F08AF4BE00524D4F742DDA9513F9DAB70D8C6462C14C91EBA28BE9537D67E0B60FA5E1EB2DF220A44A39B44F532332D9C8DC0569E8321CE40A077E75F3545F6D0DD770C29C842AE2F14A5AE368F4CE719C48438B733648B33394F5836F567F0C58FBFF2737D277DE9ABB3B4DA97104D97597F183EA5549DEBD01A25A9A688D58278788D0E36172974D0E8E38B0C96F23CBC33D44B5A70F27F64A17056F6B0F5C7340F1D335877E515C503E2330A2D254548E189B02D87A7ED77FAB2337C534AEEEAB1255405410B612554DEFE47591CCB532E74F084005FC5215978D65E8C28912D07B02AE978B63F353979E099979CD2F8FC6DC9786B0655C4D3CEE33F33FC4C3AA1B0E4EC116F882EE8459EDA43D723FAE2C94C05401A2D60D4806B4D85688DD3B76EB7A3EBDB3CFC1A672541AE2BC78C500A766CAFC6066B7D3491C7098418086002237207F8AF0FE179C7B0FB2B6BA60AA2A8924D457D766E7F46327D16BB4CBD77C9559DF0ED8D7D6520817701371AE6338084AD677ADC08F82EE44FD5C5671E28D733C76283FF8CEF443AB3E53CC86654CF4F86956C6194EF5304D45020CC0A3F3C6DB6AFBED54D9B23011C2EC5A2D6AC708F704E610B7844210DB3E5BDAF9B9D28838996E98712DB36E0316C43ED6563ABB5ADC877721081A533B7E4436403A956739781425147F4CBF08C226534AD908CB7263CD8033D52018A19D7F82586E638885FA67034CC83B6C0BE5E221D963E35E02E67553395A41D77DD24B228B0ED212FCB36FD205A2B9D87E0BCAAC978C2D4D9E0AD35CFC8C1525F8FF7F10B26E24944ED7F372C66B210D315A844CD863CE4ED3C96B34177CC46EF67C6FA6EC51A869AAE8C036ABBC71C3516A3F5B1EE4A430EF6844AF32379BE90A1288AEAFB21C976D5D17E4E4EDEEEF4D143A51E662A2849A924557275C3C2FC442A09D6C7AE7E4F84E5938ED6172AAABC90B6A1F4D5A3704A5ED549AC36F367CC74283D148959692643A7E05D12127D83E172F6D17C63013F58FAB26C841176FD165C220163D87153BB602AA8B1DA78F9B3500EE6B7A627E4371689C5035B0C158570BA5228266822268AE0A420DB2618C00EB38AF846622F9E544B179C705953E1A24F432028E16E9E06A293D3E4C63A0ACCB8D66D2730A54327223190EB612F81D0B68855103B60A3C15705A7449B9870331EE34C0D4313DB3766087FB6AE6DEEF7138A9D0EA06D580340F3CE8481E941D6673927B8B2D0751EC4D3AF5570F238059E64BC3319971AD2E8EF504C411B697FA111972F999CD4D340050E6C3844662F02AA229CC2C5276BF9B2C5CABCB2C91696F574CD950E79D5701A374161340405006D13749280861850BA2DF4BEFBB7600AD42C50F482D46E45879A9A30E27487E16787A5B542E13DFA4FB5C0D0C32113E9FC808047D963ECD281455188DC52118B756C0BA315E492AE062478FEAD62CBE4C521F16204545915CDC960ECA7F1324568D7C6F698D32AB35254526138FEB1552096E8DCEB7CFD0D94C89BC3096CFDB163AABF69BBE964EF57AB777F544125C20A75A4312C4B073B7097B4FE607B5CCD0644A4C72C5F10C22BDDE6CA545EDA37F3E19639284CC629834A92F60692616F32CE2D126DEBFA45633199C5917F3F235C341B72B7737FBB52A2179CB04D21EB6300A91C609E3D85AE66FC8302657FC776AC55FE65AF517D9D60BF09F3C52C441797B6FE73F83B09D71933B3DECECE44104D70274DB5164FABB7019492A71C00C5CCB707E3247C0D834A2D775F9BA51519E2EBBAF81DB10C43792D3E00C990350C036F4E379377D99C47E39AB4588110BB69186F7A95C8D7DA2228F402AC8EEC0DE6C721DAC54F0F9F8EA4A454721A3213B43830BD8CA35B97D1BAB48951B3303DFC2334BDF284861993B0C8CDC4934D254E7271922F45EC01A4E692D1C14DD5E3BB91B407FE5434AB676AFD9718D0735EDFA5453514A3FF473F474481F12459C601CD037BF72E6334BC4A1E302472A1B0C1E48267150A701A1D16D5324B4F4E48A6443C11BD0322B6F904348DB870945365326C09B43A177FEA27C6E5CBAAAF823E234B009E8163BFCA99A633641C1ACB1883013DFB9E32B64DE9DA4764D06102376C1EF4122F7F56245CFC5B5FBBDE17C97956C23CABFC4EAD213D4A3D734C061DB53BE1B0585E02C363D456F74E691A94FE69658EF499DA08C4BF60D9DF413F0575F06974717E8641559EB843064BD2943556E4C2F7E8580E056B0D2B21321422F62AC172F3946C0DAF26B888F5491EB4AAFC30ACA7154B777A324BED2B503172CE7569231F0FA30EA2A7F3221CFFFB56B77C48D82B90355F3F427F33FAA0C423018EB5C38C2A39ABB5F0C22602A5BF581B7E537F8727D1D071A43065185D618D3FF6B6B454B603EB4976DB47652CCC4BC37186D3FED07AF3D9CF4E921BB418E19A9FF00461EA513CEA20B188B653B67FE9E6709A30D33ECE8378CD28871015F67EB44AD0009536F82BB7B4F6DDF252B34E288D735CFC2437E0B6D72712C97461769EA6D817016B53ED131C4EACA3C792453B66AF45EF0E8A3AB0F42969646E25E50D44A98C24E4A629FC20E0C60E8D02916259B81F1BAC372D1C48D42FEEF8C02DDE75CB8188410EAA000355925581C1A4E3B78310FD387876F483CE25F09FD4B45B33CCA87E0A426B18DF727F59C5BF1FE8C02C8062212B2194C9D9861317A420683776A6E667F016B340A7265C56C8AF642627D31B511F11B5769BADA125E356830A306116100FD7D5DBA752FC12C35BB79FB974AB4C46B010D91856E3C25790A179337461F447586DA3133497537C0EAB32A35106673C2F5F76F9315311F501BBFDDC054872DC3AE96F903871ADCF7CC992EB62CE716FD506F52D6BAD63191CA0AED0B6974D8E33A9703745BB5C5BC80F64DDCDCA4D83CDEC6E8C1E6B24406562C1CCF59475307B892D7273E6F7C3262167925D75EB1D322765F8C408019E027F535419FEFBD76728F81F5F3C55F5676D720722C2FB3CD7525137E4821080A8840FB3445710615F4D9BB188F5A1A1B243621057636F22B676D6C58EADB32A281BA8D779A47C2FB996306FF9D9DCC3E55EDB89DC11948C216ABF664BAA20210436BC75F9EE15BD7CA1ED4AA40BF9FB5465396D322F6FBF428F3496E4269AB0FB6484C24D1A4BD44736E1014EC8F9B2112F660AC15DB9647B7A211077B7AE024EE03DB9F78E3689143EAFACE0610910C8AD25B77FDB157014493DE9DEE7478FB520FD2A3359C3FCE9F39B25BAB36E7C592EDFFF129108AF7F33EAF087DE171076FBE7DA1FAE4CBA1A64D498B68FD7781882E81BE9B04921D02007626BDD6A6955D9E9D2CF5DCFE4522E60050098B1DC43CE717496C765389FB15B395203B7F8A9C75C0A8748507247904B641709AEDD585371311DAAFF20256DB6FB7A491C20D91F23E37CE7391959C5277E8A364C336E3C0C61DDD217EC7190FFCC5769FFEBD7977CF336C4898A28986A06B36A81FEBAB46D4FC143017409F2BE9D325478C0DE07B44EA1A66F83607E9B30534D2F401B40082720F3FE4097A9752200AB1D584667915070B49A92074F608646E8FEEBF44F2C954D747532F06E8865939EEA853550231BE157C190CDF33F65ADF71A31D1F7DC62FB667BF7289541A3D5816C4F9709C6C816B754F2E4C02B19121AFBB8D0FD7276359CDE73BCB04CD31B12E8D3121864CA5C12180A526B8721E21A994E73C1116157BA506251C2461771D4D2E27F92EE2D2A69D96EE906C292CBBB01754AB2DEE592BE6A857C3F2F8B0D61EDC5ABB220485F42B2F7272B46148906580F62A77EFFABD0663D8C752E9C3505B92B02E356FB9F52B1C1714E5455439E386858051DFB9CE5E43B78720F579684F721FAD18DAC129E7844670C4D3992B4B3080C3830288FF9E976E7207CA252A673FA7757B3A7C7A02E0662E07470FB42D14CDE5F2E31A31A81047246590D582EF3184DD043A4B8DDE4DA1FD0E1F2A0D64495918437760CBCF4AFF6D321FE31A661A469AD5A4AB0894CF6025F10873F2CDF339F5974816269ABE1599D82F25B90736CDA91B1BA48B0657646A6437D7FB2F94603AD069AC320FCE4B0EFDA632CB633D3763F30D099F671FA3CEBE54D7A26D45D81C09C167429015D5C47F4C6A26E8517AE694A0D0ABA63A609FC4C3D08E2D62E481EC31B78D89A45E6B70663B75176AB2DCA2AFA119EAF5D027E4D730524443B26819CF0D62DDE620B86053BB1C8B63CF0782B2E9501F010C2A48BC3C13C3D2A37E9F70FD3DC8E61F87477DE29C199A32F31E7772EFC28E2328A806B5B1FF40A67A27A9D827201D6C8275D7629D999FDE4FDC65B037AE5CD66176C03FF5AFDD9284D511CF551923FE9C4D060BB03F63A4063C8464272053F237EA21850D0BBA05107AA7B4F5B6990DFBAF45A7FA82A1DBC2E553684C28C2438B18F5F33B2AFF610094263D62BDC883523FA2C6918CBE8FF26FE84407551CA291202D003847505823C531D45A24830A4323459F0C023B3006CAD3752B984B32A28184E0B1E65E4BA4BF0BC068A5655E199B254E0919B65AE80364D8BA0C59580843C15F18B201DB3C07955CB35B68105CFDB56AB317A9E3D3A63C3D45BD2B7E8CAA05CD6830951AAD5DD7B2798457557901A5F46EE4CC44F6966345BF97FC0B35FA16C531D0D19475415BA9993205D7BD7F7E61FF1479CB68F42722F6FB187D35845A9283A290C3AFBF561E7F2EB381289CFB554EF82B96CC64F344C4DFF16A6E74F5E6CF5065A6E07632CE6870CB3C2088EAB9A126E94D299329265737E32E9A0173649922351D04F1DB520A43C2E54176EF6729336A1057CCBC1A833105BFE4CFD549A67AC696234C26888B463F15CE9C0544B409F9334C667B3818A48EC558E82E6E3B12B320351B79543BF135405DA965115CAF3154EE324BFBD1C156D157D17276C561A54408510784CBCF2F577C085181E224E4D9C469CF67CD712172B3FA63AB1B334F0AC7F293DC1E8914B1580DBD5A390570DCA51A3F804F57DB0A267F010A947DE155747F1932EEEA86FA0F2A06BB44B021F876A9C1D38B4DAE92B4A68DC62318C2200839E81E25F5114C76BDB1506C0757748CF36212FD85155BE10507C9543FACF18202F5FE05A283C0D83F1A09407EB0A6743B82BEAE3BB0117F408787D8B257486EA05D4C649E727A9E77621BAF6508B64DF1FA8BB509180924782AA157CF9CE812655727E57758B5F8E38D7EADDE0FF0026FF22C82BD32763E478AF07BB0B07DE44A6A630FE31989F00F406B21364C4D5BE45D26F4A7FF79590D34C17934021BBD14A7EDDF0AD137B6D14DFE9C5C06420D93A8320277151BA2DDCA0707A7836358331AA7C38D27FECF0B772B0CA8E1C6A55DF5A7C351D3C6055028C6000DFBE630617818C8036B5A21C9167031277A294E46426BB0ED31DB9E3638DF5811AD1C321586BF8F9938914B54BF939583FF38D90C567FB39343961F2F2D093D51339CC6ABD62B5DEDAA99E5297C504EC17A8883852A286E3D61BD751AC13FD026CB5E3F8E4D4283F5DB13698F3B8C56E461F328DA017E455EA6E0BD425263742C350D70BC265F578ADBDF6CC4FB4167C9E5B6739F5C749B1359A5C720C6B3108B4649A367E2499A4298CD25C227292F67F23C51BF89172E1CFA37A896B7206E186408AF997D3DF1F4C67E331AAB31FA7F955FC8A7FC73C141E252323679D2E476D7D819EA6E713DAD72A1CECF1397D8670D22CC2DC6A9D2849CE77D6E92D0BDA0748F906E35F60E8F4DA770554CBAF710C4551793E24378B63BE31B3363577F0D47F1382FAAEC315AD956964003E401053C377CE6353CF104B1738B987E6F3D161CE53D40140C7D1C4E2AD52A30C62F0A6B679218D2CFAD979F2663EDC30F48D7666AF154566B447D1747B5AD7166FCDFC7FF28CC1D6E8891142BEC4124039C0511D2B0E5DF32CBC2246F043EC8DAA4DDE4B9B77146040F610D24E68D9B6AA59B500F42879015DBDBF858D330817C0EF71CE22B4F823E6451321331DC8AC7440D6011BE187C62CEDE007588E05BF24FB815C234D34A8FD21961A98867EB2BAF1E9608011C425A55E6E92587C4F6375E76EB473B496427D8657B74EB9B01DF3408F77B202B148D6676904FECAD0E7704E7DD1013D6D193040E683E04A2CFD5C166610470D069AB3B36A72DF1842F2ED172DE8718E328871816BBD106D7B83EC75E718EAA47D66646DB67A31B9A1E391FA66462B7C733F4B33FBDFAE23C83DCF64430FBCF4C4D1B6C6520252535971AEC5B770351D5D930C735C71DBC877EFF6FF502ADB6577362A92800B95AA79DC0F3A8B73B48EE17E274530DF0B3BF5361DDE49726248338AAF97A4F78221947CDE04D6EF5AD675F1BC63575F07EFF1ABD416080B5F79627261BA80840373D42931F9C2F9A73F73E1E3974F6E7DF67B3D1856951D52F247DC326CBBB564D30C4C616C400F08E331D0675875DF5FFD3E0A60A1A0537872431A6D15DD6A5FA1CD4B45F116730F12EFDBE547B4C8003E10EFCBE7BAB44DEC2D001859A8034E40A74E175B6766FDBA6DDD61351FCD7C2B1FF3BF44A07691AD007A0D097B42BCF8E6615E1207E55F7E7AF8E228F6EFF89B417E44DAF52BF7C4673EB8C84EAECAD578B9A180A593035DFD8083E0C5F72313072D46603177EA39A3F9CD982F2C96447093CEE4C525B82F16D00319E9DAC6823F46B044D30847B2965565DC51325E07B15AAA89A0A2F9B1FE115617777A77B36AAD5C7C4460ACD3C02D35A107880D5F8A2797777AD17840DE2C51DC1FACDC8597DD3E67394A82FE0F4360C0AEB4DD5713BDBE44704856734381D039B1018089BD07F4082AFF5B74251F7CF473C476544F6F5E4760B0F4D7390087567606DC9749C560CF2FAEF4224B06613FE6678FD39883058D7767731BF3971C129B3F4DC413B73085E998355A5D5829C6B888259275127B6967DB48C356F6EB3B8CEB730E5FFB7B8DA73DB30E8C1CF51C52FFBDA39F8C07DA4E5B6CBEC1DBC519BE137E10D7130ED1E020674152ED2986F7D3C2CB95984D17233C8FD927497983FCB2FCAE26A77DD2D1C9E04BAC34ED54EF5143AB0CA1D57346EF6742044474D702F96612B10EFB12CB47D3F58D3E61CC4C5894A21419A13C14659756565886F7661017403F0829CC79B50EC914ACFFC4CD7A6DE4E9732AB396F188410738A80D3D5B311FA1B57B6CE4FA16DFF8D41200669F3E0C1A1782E560867F289E064C6F88465593F0D32D203DD14F0B09B7C249533927687025F1325CBE28766D4745FFD968122E575FB26D78850ACBA8450143BE67ED59C795FB06EF47FB1E838662F509AA2A1266935D3FBD1CB48A1F645C75EEF74CB22BD5755F2BA21DBFE9CBE558D12638716B0597E619E4CFC239BC26CB7B91E7FCB678A6371E5D5C2CB481EAC0E8824E3910371F572229F253E047A67C081CEA09851CF1E0C97362E52C7519D39ED817858DED071EE575FCF12D77238694912DA46B12D2DF613FD312A424319D3346B2E4D19F4F9841D144602CA5B39E1E4872479568F063DF273C7E53116E69796FC2CDA0229853FC4704B128384A301A41E7A6013D71836928A57A7E94676FD669DD58E682FE22FEA832AE973E04F726D996D2BC514AD567DAEFD14AD5A98E2EA05FCFB53E118309A00C33DED18B5B15E313F795AE135A5FA47088E385A6A6F752739B66078B313F43A879286377734BFD84CD1B4B8F0F336F3EF99D00BF565CFF7A4607CA9101C2689DD20444EAF8D601B9A452014F8710AB0ACC85A340B12CFAA2007852C0F7EA142F2D1BF4333A68E16964E44E04383C23A40964E70B84F195A7457FF0098B906E47E2911989038F2C4A390F969C63F2B95B8969A15FB2D28B3EAD814F5313A3AFF1568C9D18D15A41F32F7BCB655651281532AAC3EE814B41E2792AD401A640508852E55E9130BD545A0386987B929C21A9FD3333A8CF51AFB63571C82252BE7B565742F42DF3BA137377D55D0273872A63B62677677445F659A00C9B599F11EED6873B51B50D2C65A747F03D1F0AC3360E39355F11D92B66F8A3675BA401B5387DA566B48293E6460C803A9522192AF225E8111D9F5A1D38287FC5D16F24B2734786ED69A018869DABA0327ABF055EAC2B02F978EB131CB93E91E161D4CDE790DD01295DF07506602F79D31F53A926ED769305CAB7409F06607C1AA6A8C599297ABE1F287D5B6E09C544459DA17C30AD15A520B7673BF59848FCE138A5BFC62A4989EB46E257A1058092A04670CD7DDD61524AB99768FE1DE9066BE6DA7F65753E82474A52ED6BC0E9E337A6ACAC3A2FE18115C40450E28AE8510D3F4904382FB4FB067772101F0B98447E77412EF08240E038DE58FB32CD72FD8279456BEFFEA0166FA5B35776FD826AF3BA305D6E37846D262944F2C346F872810D6D06EA015510B4B64C4D8615FA60D9FC54457E21CAF225D526D34E1017D8C12D3D17B6CA0311F394CEAFFF7115EA0D2E09E0B4937B92826938B8D0378D131BBAE3D109FE54D76478A3EE91FB873A43347D55B0B14716BB5C6B8B5CCF33B6A2EA19974E49928F24417C71235494F0027FABC828AFE48A9184CF382891F02FC17673D8919F4060917817BFC37267865C2664B468F7C034579E4FD73C293F1FD6F24069C340B00AF378DD308634D293A629081BBAD434F84757E88F970072E25082D79155E4973700027D8C0B04F528BFAD8134B40166EC5631D8ADE2D7007AA203D743E718B498501A6AFDC5B6C696F897C71E053F131F5C33D45342DDF566FBDA459E2B54D372A2691C142078A8B0A1C0C29E93469F2F6429FCC2D97616DF233CB18ABCB8F22F8E3DB64BBF166CFA7E749480814F4B89E15C115FE4B70777C228EFC655A98E559A3DCCD27B5F9480A08DD6A00A648E4B8A9ACC4C18E0EC928A107D98B782B66FF65162751A74DDB869BB61B156CBDA08201A0FFCF488F6FC4FC01717080AC9244693C31562BA5470FC5A800414ABF13FCD26A98AA711B846B8BBE9157820753F32EBC30D52634B0D3CA8E7204F233B6D9D6C70BC8D0B7FDEC568DFE5483A2C33770238F2F6BA8C2D0A0C2D6184BA55BF26826F6A20B7B5E97BB23ADB5D29079084DFAA7D7101C6913C19F4E17CCD1BE43F265FB3495F46AEA95581C196B8C3699E61E72A8F67317106B06D60DAEBAFEAE635DDE26135D264690C95F799BACB60719E011CF9C9A6842612CC3D0D3424BE1330258792706312EC0EF1EE05BA7210F138E9F478A82D84CB9E71A903962DFA2F62947B6DC0AF70C0830E387AA4ED02BCE4532D1AF57CA7273E2CEA4A0654261745C8A4A7491C6064D94701453CC29002B2A23F158893F56141BDFFBC1B3515A08796608014FF1E14306A0E6F88F510976FD1032098E1C989C9628DF8E6B17D69DE050A14E4DB1C01CA2A85D71CB673234600949B69505C00A825D240C9EE6A53AC091A1736755851EE913E0D495F513A77BE8BA8B2389ED19595D552E0B2195A340578191D5983F63C2BF94FA04A74FD3F532EE1D5EC5615A0098C79E0E3E6F1D2391C1EDFE0A51485B600A840965F976BED91C62C3ED24D05041A8F32B3A64A82143BBD73036BDD72D3EDDC517DFB005DAADEC26B148CD6632D4764D5C520A8B95D714E1730ABD0D4F501E16D2928A4CAFA393AD3552FF0FB58360372FD6AA6C13B7016112DDDA054BE215330E975659E469F80AA67DBAAC06B1E7E5505AE46107B66806D33C109201C39B4E78B3801200FB282333A607A77F87B17803607B16F67884CB69A1A9997D7384CC0C11581CB2AD3F05D24C3745C88900A3FAC772EDD98A425272D4956350904F824A5ADD5C47040A29AB2D64725ED3A0236480AF2BD71CE0615DA7D21359E4BBD4F55777C73E62656B0F67C2C72220AFC0E245DDCCC0A6B72774BBFAB5F56B024C443D6F768ECDEFB6FE4018561B66283F4A6A77A8520B1BECFD10BF532A23FF403A0016EB3BA61306235B2B5C843E7D59F8271952F51853060C261B819C4482EFCC7BB0BBEE22817E0061D440670031B2791A2E4885D6D01F05759342899EC6722A6648F2722A07FD2DD6B76CEB007595005FE0C0E2E1061533CA5C983A453B8DA3927C63AFC4B0788201CA01FD10DC8887636BEB660CD4F411E8C2E0F90842CA0EA4A9BC63D79F6E7A9D0D87A0BA55F69E4EBD76D7ED2D368E5C16E187621A92A24B9178F341F5932D50CB5A4CE720CCC724C046787149D4C02FD35C07C6F7643546A1C02D856131310C4E23AD01A6B4B534078A0300D4F176F22DEF9BCF39D77D194C2CC57D95A3D1346E748BDB6DA0C93A282F513723CB89F7C7E0B1E51B97B52DFB5369B3BAAF9D7180DC6631C3B633E6FC59BE2A3765515740565AA0EC06FF2974285546C3FD3C238DEFE82993122B166CFAD91AD95673275B8313FCFEA125A55604038A6FE657ED3C5710F004284796A33094DAD02FFB66BFC21AC6EC4912B973716BF90C2E82F81C82DFA2740827FBF2E1AAFBEDD3D46762F9918D76DC9EB3271AA115032721A11E0EDF6EF7AE5E112E12738B3E33ED04127589018C617FF0C5A5FB4344B70E6BF77CB1E682795B3A4D42F5B6EED29BBDD4A64E8175BC90B9410822525D0DAB07EB66CEE2253594DA2EA8105291E997CA76BE09001589FA71BC8377D5634424A719DDE087EB12C0E0ED22D381EC934BC3A7C200B75418B9FCC5A44B69B4EBB4231ABB51F5CD50ACBA2CF559BAB04C83EC22E38B2E732AEA594860DCB5654A55CD20C14F50B2BB55060329452CF82333E6E4EBEA46EF7D07B92B9396923ED8FBAADF15AB30F552AF9E79E2AB471457A0E53066B601598FC04D4CB6DF86F8E45BA333D6507F80115231E8E0DF7C1C06982C8CD675130560096708864810D62BDFD28EBE09498D471175DDE5E6ECD94F3E8DCB6D750F12295D42707DC1584B97D48173C9BA422C2671CBE41073155BA90139CF76B690CAC4CE647C4F0712FD5AD6BCB9B249535D420F8AF484AC98149DB16000BBECABD0F32B082F64C628B527014594744E6047251F5993C132C7A25F837B6455BB2FE791F8934680AF00315AA043E1964CC1162DC74C639CAC65149D35A057BD65C1FE56B437D5F7E08D9B20CBF831160DCBED9EEDD85D0D4230E5738A6AE1F05E353E551D47D1158CB4C37A0355FF84B361FD072926B51B00DBA0A4EE190D472C6563E7852282424E4FF5A54E216EEC9C20905528DF5D05137C4B5F171361E018D2A7457444B452C6F4FE81616A3160E20471B0000000000809A5CBC765FE0174F7A9E96D19BE5B907967BD9E9E956B4AC25B950F0697F5FD3B47232B3053C7C0E3CF0DFC7406D1243750BC172EAA65667FA578910808914607A56CFCD7622152672D4DE5F06716BFB5A657AA7CC0F2840074D95330D04F183DDE190C663B53250430538D38E874CB510402BE8236152B4E7835B079741AB2FAED9FC7493E4366A2B7BF400BA5E7493C3F5865D2421F17679B0EB6413E864A675B27514B0FD46EDAA0B0000000000C07140697B7A48A5A9C483551662A504127825631065C49747D4E26F63FA6A1C3D3363AEE3A83B042737BFC8D4C5E3BE4735088A4012EC4189F1C3BE1DD588501299668CD6B1716E853893CCDF60F75B1E31404DB43B448DA3CEB437304DE11D828AE3E771F8E2245D72A3225A9ED309E4033912971028169C772993CFED56220CCC6712D5A7E31E2E7AA2F3CB5AE1102374A6E2540CEFD645A204F2FBE97442B245CF358BF11E402F464D0000000000102C051A0B496A3F2F6D11D7A08F59072C41FE77F4E2371D0025FB6BA43EF76B321286472061157DADB27257A595768DB60151C46A89867254BFC3F82339B822EF381447F70C81459225577DC2727FE3C86B76254527D822035EA7729A232B6C22810382B9822CAD5145501C77D9B070F21AAD75AC7C96519B908ADB968C3A92BBBCD78D7558D092C62B8D71846020B4AD14828F3FF15910557B90C3AEF7CF2AF1347D61B081320D193E3F0000000000D0845AD0031E8C3B1931D5C3B93384A671D09FD7E27244633F08BA330787E156D806D3D7294012CAD3E27226B7BF9DBD3229279CC5B39D15931AE35B274432BD0DDDD3D386794A22D9012F156D858CC6A6184BEE98433E7C6788C7CB5B06ADB2641B35A0E928DB91627898AEDA9E9063F3676F5921EA8F796083DDD7E3903E9A2DCE50E5E6939583BF03BDC42113C9F5FF50F0B8017DE5F64CEBA7922F6D9E16801DF7E96310E8D9D64F47BEAEC31583C1540A50AB0DEE195D3012911B7DA8B859BCA4F5819382063D33042D862A62B2A08364FC9BA7027375D3425C5E817DA245256631BA20A04E45C443E9A94FD2DB8DECDF21E1ACA73993E4335DB31CAF33A080F3013C532C2991CCE91849144D8E9837994175D017C2FA2CB6032BA316FC2A65A36AEE4559614F4005C800858D51921147A3E80B653C45C4206E699ED553CB8270CC3B2BBBF0160BCA8499C1A475F3671A888E37AC4DA2B35F33D0057BD6CFD28CC427169EACB7850ADC1BF028254B46E616A6698D02A25DE2CF2045DB78DCD9E373DB60A0AEA122B21FE2C5F3A45E609D5528AA152ABE2C5B311B92D3A2079A6AD7D0DA339D9EAFC046F62EAF81DC9E220928F673B4DEA2F00A99BD201C7B079AB0A021F2E3471A5C7C274183FF5F61456AD359DB1466095D5A1538C03266FB435B315981F287E2190265C5FD771341AE3983357CB75027E9FB3235CC65B7A7D4A4AA5875CDF04BE26CB7145D27EE6F1B89C2BAAA6D4237E2A29F103D3DD67A8BB18BA6D1451C2C8CDD7C9F70537EB6EA463D313C02B89300AD6473C730563BE563C006AA38CD2B876DC480BE072F021116934873ABEFE262DF3380D1143B1C725C41A4F2CD278476FC94FD31E259E603A8A1414C85B4FA0E0FE7391F9B21FAC6813AA6AC46C9669761E6DAAF2923A45E0078A9D8C4567C596ECACA9DDB324912DA89D583CAB69782543C5E7BD60A8228A9047D4058D8383647D7B627D4431C6F9F08CADC01E6E3616F9D73C92A49F8FD3B1852E6E7215BE7B70453EB57C85A681B03D2698D82281A0FFB5235124C289DA36866087EA4A28AB58EBC8E0566B7D9485D5BFC853353E49B6409278D638C1F9E801D54657848B68EDF755072B418C72ECC9DE79C9D93DA84513810006079FC5EAB32F588AFB16532251FADA0E7A6410847452CA0791A4FFF693CE5DE63488F6A3A9093F9875F4E291DFD433F65CF66B8A4CEFCB96397271A6D140B2AB24DA54DFDDAD53B31710104C0890FAE70C459E48E87419282B506343BED48DCF16D4C57F2F1840AC81B07919A1541AEA8DBB59A79A36170B76F50FF277078FE2163F037A3B9968A930873A2CBAAB56E0A009544CA1A30885B9560E38B16D82745CDB585130ADC20C8DD47DC21C94F0615E84D0E22EA09E9A8D0EC3AA0F402119028BBB553E7135509B78D468EAA0431E6A5939298E108CD37AA375A22950536241DAB585B8F927968EDA2D0ADF2451EAF6D72131F73CCAF6C433A26040E0945C60411F6208C64F0C00447937811B5DE89C8F46A8C3D9D5E6DA02A4332339E4D02778EA7C0CAC507E199CC3DF11B9ED0A95E6D95D41802116C9FD166963285B56AD9764141DDEF2ED16B269730696A7A366461E1AEEA17D8F46660A4C1C7BB2421335CCB40D6663CD8D5009DE20198643C35D9CFC5A6642E7F1FCCDFB4A273D4E1970AD4D78FB2D436205621F9B34051461967A72344F68B2EA841703370677581ED4384276C49A0723A4DE79080AD42D008890AFEE89C17B7A67EA9BDC018413DDDD36795565FF5BB405D39DF826844AA7E3E4498544DA98A7A14A458E30F17CE2D0C619EDF67FA443192F0A620D8CAC2F196741A76E65F6EBE7D9AA693D38613053DE605C7C06E4C0BDA1413E8349BDD9CD8615C51C091035DACFFCF9EDB28E544577605DFBC5433EB85A1807A09ECFEF58C4E491CC4228D153A0A06D9C342C2E35E414197AB4B731CBFE4114381F45039784F59C639CC1729C99E448440C5C5230172938C29D7AAD79D4B7CED286D1824A87C398E0B8079964ABC3D8F0CCF5CE14DF388EA8D5229DD8D8D4EF640174A6F5DFB1DF09E654DBC724C6D649CC1F2BA26971B15EFC435137129C4B64C397504202C912A824E90BD022CD23A7B501B35F1228540EED8A2B683AAA3A7722C9B5D357903FF5DE9E01F0C291F1826588B8AABEDD65669D366C968B3D2194F08170E2C6649C11470CB66AE1E2F07C0E8EB7A27B14510304C8598FE804C5930E4332D5041CA163AC60A54B72625292A104832C7DEC5C26752EA3C4D2A284705ACE35A7D09F0D6DF8F3F064C44ACA2DD4B0623E09950ED14B4C81E38E9709006FFDDE3890236354CDD149DC48ED2C09A1BCB46BC440449C4D6942A5588EFBBCCB0C1973D033048563E85136776AC31C3ADC3D8A98E81889FD70DE2B1162E9645161D9F6F21E3854BB4222F2BA0291D6EF6A42EFF973E40D9755E67DBA165085D0230958E63702956316DC69E09B6D9C481A61EA388567612571403A4B79C94440979DCAAE9ED58756A4A6B01B1775949E5BE7C2A243A1AA809A41A120F2F42AA4A5A6B49168DE4A3A4B5F33DCC4C6C2D7F0AFC59701C5676D2B0C8C50390487C6762200CF571204AEA595D183ED953CE50A2FEBD37C25F4938E4EF821D7063D263B22E4A46797536C3F29A3348A60CC06637292294577B06212ECD0BED8C15CE38FD497014DC33EBCF47E01CD268DC907F740A1415C09A39CD4F9AF6C861A6EBC338D5CD77B523E2E436DC24B989081EAD1EB9F2850499E174534EACD88F46058CE4C7609E21FC44E30C7818648A623170EB30103299133317723EDB0CFFB6DCB7DD32E8AB87B3E85DCA58BCF44F052F2D10D9BE2FFA520AA00AB1432A6D35147A372611C42AACACFD4C94B21B7C775950F79835F817CC7A3EA28908FB9E32516F23D83B6A68A03825577EC9D2748518671ACB3BD9DA9E4F20C05B8535E1B9A802C9AD1BF0AC1029997A44042EB049781B49E091437369E8EED82E8EA4D7DBE1022FED74CC862C18DE00093AF16670B5F55EFF41FC45FF6BBA4E227406E810FA9CBAD335EAE5545E327E0A3904FF19FC634A9684A9750E367644625DD69849BBA490C5F242D3502A6352CD99FFA13BC7EB9EE232B726C08482861802A349C3952CF90F047B72488652C69EA08A8A19C38618296D07C960DF310C0384F009FEAA15EE572470D23A05FD97D723CD99BAD2B35A176328D4838263148B5BDCCABFE88F5EF2A0E4B94A9BFBB33C49C34640AC19B601ACDFF016F3E695C169E1BE40C20CB4BE1B4B24B238328EA1DD224AA9A329A618BCCFB72F1AE9A3AA2D3FFDC3B7CC721CE53E909EEC225B87CF91BF949C6B2C95E6A5A94D7621C9F343E1CF992F7C958237599C171E782EF3DAD9D82A85CC8CD973211516E3B9A9902DC355AAC0E484108AFED81102F886965039E0CB3D4AA70658261B615DA9D1DC76DEFA80547E13ED830AB9CAF6BEDE7955F860CC80E4B4ECCACD4B0F7C579CC33291E68E2C609C33DF9CB25F36C21FBA5EAF8519A035C4352513963F5CD5E0C8793C96B11F115EBC072D5E3B1E61FA286DFCFEF055094C9B204D15CCC1821AC97C1345717943051CE203668117386FCFBBC3F2166D98DB9B5E69EC15555D2900B9D56A4C755D33CE07ECDDF9D3CBC7A0E33E51B0179E696C349BE862785B780CAB27A8B381800C6C94833C403D2D45026C4207E90BC95C9A6198A45864D09A72229DE770A4900AF209B909292E6215F0C217A0A33A23F1A5540183FC9C6D422578A0DB15AEE81A5FA0AE8A0E698D8B82149C00DBF7E7A5F84E76C6EA5CF44788D0EA3CE23112854714F140F90F2351931295B8C61856A1D0D5CD3E47267C7E1194B31BB90359DB74F428DA0B6A20670B12CA69AAC2D50C05E778E23167EDF2209B216BA792655BFDE9576548512F06D6128541B5F0CF13E13674042335C05C25E05F604F0C46ACC50560D0E7028E7A392E56D4292FED6980370717F88CE70CD010C2CBF0EB45A08940F232AF491C20D1EA085C0049BB0A33FC056426601BD7CDFE95EDE8220FF2775FC0C03EA33348C90BD83CC61A88E04D1BE781733A8107B4D4C59EC780B03207530B060E99341A3CD1AF35ABF445196C24EE1A9C9B18BBC4027005C5CD420773830D50A2EE312AF06D524D509A3A134A9930B6F03EC69155FBAC8576256141E648311A77D527C891247EF8AD981A00640C867CB8818BE1B8B8690F75F1B6B113C4C870E261452386679A8C0764EB3123969CE85B4D1D266E4C30904AF4062CC861DBDE92C8F9AF2794CFD71E9598F50325FB7E4EFA462E4E8ACA99361B35678BF3B5641CF220374E1FF96889145B11923330DEEB715B284DC3C092C6047B3BE08726E8106EE03C3F3E77D2D3F102FE106C5B8F33590D867A2C931E685172FC8B8E84E96E7E3E13E5651E3BCAB7B8D1728140F9F961A78E6093C11F79E2F936EA9C45D6C108D3A549B06F4F081A0384C539FA8E6AE5C2794059DAC8A06715EEFC82C8C1447FD857C34E6F14914D9DCE9017EBE7B18E48A42711BD42F0D9594964F0CF04B5DD3AF82DA2AF068D938C60106360B220D7D55EA88B595B57BFC000FA83763BBD3D53AF9612C563E30E36697F2296C1F4A56743F9F9E6579DA106A42C203EB426A5FF312B7C0F4253B0A8B401DEFA2D529671BCFAC22F3DDC6B086FF2A4E4681947C6AE874CC9065F062C6834DBD5563DCA589275F85181A84F1F90E3690AEEF361911C8DB81AE2E809419D408E00EC401E61BF65053CD2BC11AE476A60CB5AA01CF824A08652384862DCC13922B45D9ECBF2C9B7FD2D6FC8FE9A4B64BEEB1733E1F1188B9BE8DE65D82D623589306E9353617A1DD93F67B2B7AE2E3A1FA21514130B83BA25DF895372F26504C0DC00DFB0190C4859029891C872FC4AA40A71FC591756B4C324D7A82A02E476A652174AB25089ADF190C39C6D6FEF87A49F4267C5ACDC11E4023EBD7318ECD3326D69DC6C19F84A9245EE15895F571B7174574B71BF1D4DA50955473520F40067D5DFF80894BD0E3C2E13D71D3B0345EA10996F9BE96CF24A0CF53AD09D89A3E4E85090C28E04B20313D8C27DA0CF36C04CCB8B2106FE47018767582FE8205A2D6978D1D18E2F97697EB0D12F961C6FD66002562009F58CE5C2F883611D4157C91B74A37060BA5A1EF607151667C21CB1A57FCCFF87A872471DCD83381BDE05107DC232D5B7530A723B25268B2C4999F4F30E65255506BDCFAE70FC9C38409202A16819C20CB0737FBD409604156DFA36AF783FCFB5FB86693B12E526E54A7976C0A437426C7A7C1EAFB4968E0EAF4CCCA4E64C0681CF565BA2366E8D35F980B2C94D55CF312C014AF238D4C03A4E81832A83338AD08B2B265DB4E83FF7D544B8E008EDB092AE279CEC536B45D88F4FB1E9E0DD0942CB9DD8EF59CEEFBD627AE27FC12860B0CBFB479F86C6EB4D35748B7344EED5B26F21BBC0B000C98263A63FA2B3BA34C524291451800E8D7C0F8597EBA044D222EBB83137A423EAE5EF6610E2A223531E340A05DF282A895A7205F15EDDC216FE25A09A77433A1B3127BEF6718405B984C0493D54020A3C12222ABB8EF14F42D47001F20E6231406D7FC4760A6C69E756D6CFA0ADCCA97076888225C1679597C9B2582306384C01786F3127DFEA830BB5F54E83EFDDE2904BA166B2DE7134942B6CCAD2E9814B35C5A13A43A39F904E8D8246153D6E617389FF02B13ADC156C1B1458B1332B62564B0587FED0443EC1192CB15DFC2516D9BB7B67DFE79D32DB30C869BC2C0E326C8273C53E591573504E80C3C0552764FEFB31731C4D3F68A03C3EBE7F74913331D71FD9192E60E3E9AFD32746087F615AFEE29FCCD65FA4BCC62D51976583A3B71DDE0EA16A0D8CF66EF2B70035438933964409158C540A115005609853092F319B45267E424DEB4C5DD0EE9A3511B093E02D80671DBC51905703649EBEC050F48170A214A241CA457746EC0D6AFB969E79FE7E62349ADC79126F5C2899FD8955218456496B44649220B5A3E0A4AC436C5E3DF040A3E95169A6FE2241895E889366B1CF0CA6D420CCF04888578474C0BA5CE940EC0E725FB78224C2D0621248166A25EB30229657DC0043017A5DE46C5B961E2E803327FF8C85A071161668B2DD022709B6E0CD59DC2B45B3D5254992E5A8FAD05632714E08EB751DD91CF143E817D782D5A4E0138142766C196834BA12A15F66C9FE750E15184E15CB68F30D7EB749B39CA61882295325000248BF78DB594978096906B7C413456BDCDB67A5C221F70A4A4AFA5EBB605C7B2B3E0CE7614D583A94067C8621C7353220879845247338A170CAF68950C5D975D23461300056AB7CB08CAEEBDB0FB23BAA3CB93C471490E80350B022357D4C2DBC6BEA77B117C9904AE7DB4A3C57EFE0D8BF2571DD5B8B61135B88CC0114B17ABF0770170C223C65162C4BF014668A2110F482B2E12D33BAADE0F1BBF48A6079C0596BD5D99DB72C6C1A75481489C9EF1E945406959BDA066A2127298EE83B054FA23B129AD8728F5A9BED13A1057FA6A2000B22984B61FB8D86A344B63D8B66933F813C08372C939C422E4F46EF0B64FB69379A17E36631CD7F48D42F3C08C2F321AE7B1BB901C82C8282427733D45C6D8BCB533E31ED5E415D48A5F42C8DD85803B6E3C6947B952D01F65D8CC00452AA23E1095DD0D4100FCECE13165A071C88C9A0C1C89D72098E06C56B97DDAC5EA179B120990F6D87DCE2EF0126DFBB1DF6AB201A4543B3445D7EA0B36E9A59000F70636490F2B244C90F47992E0E1AC7C50D151BD94ACFCBEF82227BBC00D27CDACE1DB9F7DBDED89671E2CC5E8C3B249F5B9751534D4E4C5756EF38116989EF97FC361C2A3CDDAC0945418D2298CF38CA6FFF8086059981831B736ACA652EA1A89E208FAAB92238C04CE602B153F55EA09019EA146B3DC762F3209209B22AC0CF7ECE6A49AE048F66901C843BE94DEF418D09EA599BA341F1B130051C9EAD867F44E4C7C91B84A0418B87D23D07AED9388DBD75D602E697025A33EA5F0988CDFA5AC8B57C6ABB70BC73455C0B6C0D5F8520B27735A3C1ED510630901912414AB608B826FFC2CC2819BA6D1EDF58A889E8BEECC0194928637011A16951461E18CD9A6113DFD93F3356829B99153E498E710A67BB0A79FBFD6F4E90F0D0460643CE5C09F4FAA0F47E6E973E2A82E85602F9579767A321659B094C5103F1F8BA1E2C8711D8001479EAC69DBA95666C345A2485FF07FB0EA7F688F367E7BC992F6A89CD2EA76F80ADD8958F8C29C6D1C455265EDD5854C9FF3D427EB6C6908A591870EF9558A18A8B9F6222253B1DA78390F6A9EB3BA78CB0618B935869B14A477C2C282915264B0ED4B0ACBA280DF1F0715D1B7E9858A05D4F94B253D54F3BCE5EA9F0BC419C18B4AF0E0929F464808360935DE4D020C40F1544567D477BA08C082668321AA9B368ABF2E0BBA610EFA7097CDA825D0961CB860D891546027220EDC6D006D256BC86995CDE211B426D82844971796D3F27BC90645E72A1B18E4C34F056A0B11906C81EBEB4B5FBD8D92815E528566BE73A7C905FD83E841A36EB431B4D4B6AE037F91CE0419B4252D6290F0C98DD74781A1675600C6882ACC0C51DB01CA2E12F9E0A524DD8B3F9CFEA4C5D5EE42F32BF5B70AAB60B9D9EC707D3B8F83D61C2985417C3DA9F5A57F7BFE12D6A517CB1A4120F5BF39AB644CD14F89014426731AEC2235ACBC31BFD8715C50BF12E6C1F7408B5D89BCBC82F17E2293A06FB879982405BD790EE948EB07A94A87C8ED64B14962F8B2F30F58A55009BA86F347D136142DB323796E16171A0A93AC0C33E1643F603AE5917979E4F83032D760F41DF065139157FAAF98019F87EB8FD4E34D9159C94390E00BD9DEB0CB6621656DF6B480B0FBABB6D44FF08D81AF3694D0C021B6A6A116104530609E28882A909910023A01580DE23289C36DA4BEB94B75E338724129A7B000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000110000000000000000000000000000000000000000000000000000000000000000000000010000000002000000000000000000000004000000000000000000000000000000000000020000000000000010000000000000000000000000000000000000000000000000000000000000000002000000000200000000000000100000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000020000000008000000000001001000000000000000000000000001000000000200080000000000002000000000000000000000000000000000001002000000000000040000000000002B5914904B8FD244E8AF87338723035E275A984B210F9A43BE0AB9D0751E4CAB930348C80E60019A2B269B658F1E0C3BCF388939414404CC1948EEF82D379587BD9A808990E6B0AE50875DAE297C7285ED38EC42746BD75D6CEBA1BB36E0D5F136D5359AB59D5F2B3769B5E5357739507C75DF0AF2E5940A4F8231935BAE1BA4D65D14099A4F6A7659F2FC75472398912514902D192BC0A9AA53568B92602460F4E6995B33017566B0D5B15928DA56E560A7644BF78150963D03D99078EE30664F6DB5CD4958F733EFA3D019750EF73C844CCBF4656A6D57A1B1845482B12D97382DAEF55E09AE973E103BC01C912BC6BC1269F322F70FE381F40829725C31CC42DA3DE66C21870DBC805B004880FBED3E2E5D7C45E620A5135FC36099CB1983D9871C18C8BC5138045F1A59B236C38E3D038B15AA07F62BB5E2ACDB68A43B13B9682DBED7C4EA07BB9010CD549A384171090D407A627586C02EB7CDEC9E26401BAC1A0ACC71C7D9C29756FF2DA8829EA9FDAFD61A3453B83D793578C095FF2CEDCF1F414A9E21A39A51F991A49A440EB15C39B173D30E19693E99434C9C11886578377306A22F948DEFCC0A77B352C8E194DF1DDFE07862C75F68FCC6D65C7CA10EB9D98C7406D2100C3170785CFDA567BDD8DD6595B0A5F028C164ED6A3A1B4094A4B0859F1B6171AC4AFB6FF5FFA423D851DBAA398A0861BB444541F8FD0D4F8888F43CA7D7F45A3D3F77811A137FC4BB5E37039308BE887DC857AA53A4600C787B86A264D2F375B9FF07DCD3701FD8CD191E412E2901DB82E18A90AFE667B579C2916711447F9CD5D4AD7D7C39F50E7019680BDB5CB610734409C89B2D6F9ACA45A77C8AAE22A77065309E65115BA91E416CF14C0814619840C5127E986B46E6F72BC9F4F22DE222552D518558D82CCC539EEB89291652FA0834E7E013B0E3417FA3AF29D7C5825C1EB96C03052DB3AFAB2D1CCD0B2E2BEA5E3E828910055C8279F03502C96FFB1BB162F595E79CC8D66EE6A35BD7D6DF29E7F6789882C086A4001A828D06D71E341B4E8EB9A901D233C4EDF7F8847C5D07E0794EACA5FFFDA80B4703E894D71CE5D46A6683627E66C3C4133A4FD34EA291126D1A5C2E412BA0A08EF153D4F74A62B499E2930EE4C17C0C4EBC093D2A02D715C3668341A641727CEA85C499D838D6626C87050F4A70FA374ECE88AE6E0FF61CE4852D724C08E33872D3398B04B74DF61433257BD9D4163356362DC7AEBF959983BE41DF0A378F2A972FD798D1665C87FF1456E7482161582CF009FA1B04DF4BEA03472C6AC4F773578C7323A329504434EC878068928383205E83BA8A8D46B472264A6E26F3DDCAD356A0758F79D4C4F56F51B1F61E325EDDE803946955C7F66063642921C7E49A066B845100BEA7CC64571F3FC624D67E207B3B5727CDC518F126866E99956BE520EBC880B6D59258F8EA88F48471DCABDE7DFB283C4F995F07748A04E86F6FD483D938F950F9D1D554D09584575A7479C7449761028B9C820E980A6FA6F5C5E132CB3A035503CEC170071C0ABDED2ED160980461767BF1DA913C90C8D6E9790B713BA451F3BC9F378E54470E5FAF94BB26CF1A57F1E26E3F42589F85175C62D8005F7B967BB32AF52BFFC3C6148630CF124AB099BEAE43CBFC477E504FCE8079A73979EE98385519D50FA6E7DA829281617B14507C6F58257D6F64696BDF2391E5E8028DCE72AB9C933243BD4D0504B5076055225AA977DCA457488732475982C638B133ED49D48660C1E43E14B6142F66C00EC557C8708F7C88F2B609616E1F4386E6AC43A7360C487CD27C97180A931F6526A0FFF0315FE31A3C9BD569670BF77890E774949844ECC293B5BC1F417972B36A5B3270538F7DF98DD0C1E8EEC14D6C3B8740603540BA7065B3A452644254136730DAFDB5836FA8F5E0EA14FCA5A6C3118E8ADE1E3F1FB7C4E81C05F49147097EC0691079B71CB4CA9836EFEE348F925932B37D5AD115AF87B0D71B0F39BB02B3305B80CCBA2EE0BDB400147597A7CC41A28F98F5D5FD811E979A67007C3C55B2B02EBEBB33DCECA4E5321B33CC8C47A3A549AD29F662E06F1F171DD39E19BA294FEA094B35EBEA3998F34F2CE1977CDAB00F8BA77F269A013F3F210200F939E363FF1010A0AD001340B89D9E41D7CF8310A72826A2E333D2D5C865F1928DF6486CC912A38A63887BB2D345B3D6C91D052DE7DCBBAEB1105F82BB027B58BE16DB43344E809DCE74001AF412D34DE6D5A88010D9515870532B1B61E5D09E713A0DD59EA807D361F879F6E68C4F300B2CABD9D02A9AAEA2FA48631E8B7B522A4F350C3382E13CCEB74F6FC7D6DB4CC1B621301C57FB696903A1710C684ADB3E3C7B4A0B2D897B748A5E624128AF44A9D04EB439F44877FAFED056C08E34A5BBB5CD49C9FAF80680BC82437BF08AE9292A6E8741C2E0CBBCB567E01898444F1885A3D1B166DC2CFF1CBB11BDB64EE91C78E143D88733FA9BCD18695668BAB1EC9BEA2ECAEFC092869D700AF9AC857C85BAC2F0604AA803F94E950981EB77322ECA485A88AD6678DB6BF56914A44872731FD28C2C50C7691607E14D8AB190B7A816A7F96A23A45829CA5E1B3A8AD82316845A020AD762C326B86C0CBC8264E3FA1ABC9C495A9E95E29063BA716B871D4219FC086622CF1ABB57F6EFF94384193246C0732B58251149C873EEB9D92258B08EBFDEDC62B0FB1B837146B493C5C16EE080D2F7123A5EB507DCDE271453E9C8134D93AFC4CA97ED9C466897E270B5B7EC1D68DC278AF9023026ED79B8AE93C2BCD28DB8E1151EAD52B08DA110B0740F12C9DD9F5330552DDD09235464863C2671EA27DD3F9623542FEA89BE6E16ABC6671EB9783E89494E711B81F989DD97E63D6A19C05C0EDFFB0E5FC0C4C254970EC30A2D161CB39C936B5855BB4A0F356A65DA1211621BA1DD37E840DC23D74C908B577548B606381CF01A85A1A7FDBDF1DE0CE6C1A9B67BA2CA4B81AF5A0965ED8C382DABD272BDF7DD9A6BCEC3E003C3B2E1B4C82A8A8E76CBF7F1B9A17B429CC5E4A247E0B43F6D0D92FC27A5536B7FB62D7A54B16A4E27EB04B55AD1DFB5452995A6ACAA053A789AE487B460F4E6284575E967A096DEBA3D02E116FD115EF8D9D1E885A0B127D8FC9157D34F333E394CA6174C56A0975DF6741C46C545359F18C500BA0ED8D0A86ADEBF0AA9C6E32973C659363E814476D9B2F81734EE0D38F5CE0E6EF3588305BE98B45248FB6B63A80EB03F057F0C95CD8271204449CB1A26FBB3B861126DF23E3FE2D9A5F814BDBA055A490494EE1FFF037022E1727CB8E6A2C17C4334941935B4EBB0015C03C5CC69DC38D1C16030301818B73EFD1A990E4D2C4BBA3FEBE345653085CC2875FC48B05B07A45FD6051F8B83974D2BEB22830FE0CF2198E71ABCEE7A913922FDB234BED3BB7508A955422847CA06F3A74DF4C5CADD536402EF3E73B459EB5C4FA3476A92EF5A87402BFCBDE1FB77898C1DFE6459AC1EE420A56C770B0B0EAFE3F78FCA0604162427F3758CF95EC2559C9DE11D8141F38A39319EC284CE425817A6D5CB5A100C8A6714B69B55B9DC51CF8C6944A50842CDF6C3FD8F5E471DBCE0EC59C42763DFA9DDED7D98E01C09FCACA1DA3DBFB796E48019D9B95F4A9100412033D46C8CE1B9A8A53CEABC4F21BBC6AE988E534ECE0AE21C71E90A83CB6B0A57C3A10A14218DDCA8352C253BF4528B5D79E28294E1901A3BD099A5550C2D95F6B98DF4E277F5A6A0F29D0F7253D9DAD8942CA46B1E77809626D987B60F61D359974383DFC6A4445F655995D65BC6D46414953FC785C93DAAA770E1A47605069299B44425CB9F46B24CD4AC90167EA08C6714B70F9E52FDCEC394D3EDAA9BC31169746230D72687B7C92F454559B290F66D11109AF6095A0100028101D031F335AA5295D4FC85870463723680CD3C82AFC4C7DA212FB3BAB6A4AAB4C4F2F884AAB572F42E940B9FDDF2581163FDBA45FA57E4AFAE1E8745F5E41A2B5E049432364AC282366F3AE94E5BAF8D7B00EEC670C41897DBA6A3F24998D1E6FE90FBFC7A48110F2D211F24C9BA1BC36B3AE2908F146C1B4118D83124212A84AD3CD1AD1B57CBC6C6CA310C72EF3DB8E8C75229D707431DA3831FEF9903F3F76083B171AB1F5ECED3EDE367CB6E1B6FB5FDB49A7B09E58CE7F2799D3C8759EA4CBB369B6254A98F1777243BC3AD7CB1D0545EB42F136D9A414D485EBDA37405EF2D83080927FD837557F32A5BBB91D290D13DDE115D4624D44286749645B53CCBCDC40932F7E6206F9BABE6B6BFD06199A285E9AA041532C2B3EBB85E651B490EE89DCD9BC7D46193BB8F63EE165ADB6A3011A46744FD33AFB93C70B2573350E0FE7B1845F5F73AD43D8BCCABE32B0FC97B0480474DBEA38D6FD2B535AC86F070D9C16F7F3E7BB02A1907332A6E2D6EF1D2B1AB5D31CD62BB4F7D2A90D2518ECC7677DB5A0CDD1942C11AD598A548DEDF3C56FCD1615B7702715B8FEC29C4BAA33E58D9389F38BE038BB6E3006608E0AC59FAAC971BC27BE19A9D88F80CDC9343AD6D502CD263E5FCB19D43667EDFE30759A26D1978BDB4334D5DD108A8821690E4B6320546E36CC10C3897E411CAE91190CAD0949153254FD6E356DE411691FCCBE262CC8B454672FD4B5553B15F4682B259480854C2F72522635DD02E14F20BCE062315B7E6B7CF7C353D6D1A871F38EECE511391444FED1E8E9C684B88B2C5BEB96A3099F4E32D6E09A518F25CB7ABFE2583507F280E083644B53E609EB68A53B5D9C736B343DBCF25FE3D32E314AC51DFE4FA682727028A6F10B0A4A11D54596CB0F91522D6191595192839E788542F805EDF9D099A5105B7DDD60080971D7E24E16296344336DDF04A5B6635B2534B5EEED0E0B80FC25D4728E9D9565D4F0EF72A181EBC019AA5E8367C3D8127BC6ABB1733698A8250BA79AD0F4037FC02D65FA41350A00C675CF1AB533D0819357906CA3A28591ED3731789E06A6D27D27355E4F9D67016712E23952126B66CDD329714C814DABDA67B0E48D2D0FA3E6213EDC1D71A87E1755035E6BF62EE085D2AC56A625AB86AFA8B0C92FFA273DDBB0A882F877255BB6A7D9F54AF88EFD946C0E3CBEEA841E015D7368BA55F7A705ACAF0692EE6B3822A172D316BD4D8C633C324C9D10AF7B6935BF7AFE172C22BD3CD177D36B16BFA585F38E8353EFDC2D2BC865024C09F0827E957EA7AD5AC2ABFE1AD69F5346CE8A10E344F8309D570AEB7D63972F2450E70832CAD733CFB35A03D860AC31E83B05A2BBEF8B72FF3D6BEEC5D2A9FC4CB81E1C575ED56C1F32801444803030479CEECBE855A29E2EE5517F1D096646762252FF47EF8846C61CBA7B1C1B1B4684B5C2EA6C4B369F89C1CD3B7D3C0EEBC979720592E17909F6205180FF7A6C2BA85115E285F3172120C9171BB9E6EFCCBAFC16CCEE2712037A2A0B39686E0FBC3062D977491165AB835AF58EEF0F4627B8AD4545A267B0001A7E5C105FB4F4FC919FE80B1E9D4DD9C9D30D4D8B2457DEC90BBEB4D496FB1042A5C8D66A3186A9918ED7B64A349909C2953A4575566F57CE591B44CFADA626661BBCBC7BAE90F124837F65E57351F935BA1BBF7607848FA8A9822E65E850B382E61273DD839E293E2454D84261375249484EF3A91B82F15A01318286A40FB77C78C9D1DC3E4E69A53F1A7C29F0EDDAB3D75A6F7FA55661E4CBB488D4C8EDB4323C119944616617C04ACD877DA327BD1D73D753E5B3090E1DECAFC9A33810C48176E1F55C4F36B09040837E38B82BA780153CF609B458C4F8EA931352DD91D1A3C267AD7CE97D2139EA3D1C3F52C88567ED2A3407490AF889EDFCC5F79A854C2241C0111A1B15049056825C44E3756A1A0ED362F80BDCA821720CD072AB0B644DE039FC2168C78ED70C13AE62A5EEAA3A85D81BA443FB2E7B8E96B7C75ECBEEF4797F21738DD70B08BB67CCC875801E2432D67CF810AB1961D5BE374F0E13AD13361E50EADD5D761C17EAB7C1E9B24DC1664CA9C7DB3B49C4D833FBE19AAE3AEB1CAC172E6984C8859D50C1C4BC61945805BCA69C193DC0EC2247F08F1FA67D4B127145BE546ADA27320285C7788750FAFA5BB6F44B82EA5A3206607B10AC28E2B1719B8BBC3F01FC105345557C5F3AAA393AC1D8280C8BADB0918DFB2B7D56D2A330EB5009B7DB6BFBDE216C8BAE4AC742B740515AA1AC37B615B92413719EA86756D16D83B3D651EF9EECF5D8B281CED15B0BB61FF5626B31451256EACB199A626582CE6F293ED646D9C27D116889DBF4D406A7E73A43C16D76340667338800A4FBB5662A0C760E159ED41CE84D689883649EA186EC29114CDD845D3BD0EC92DE86E61499FC939AF1B615997CC9059E72FB819B8FC71BCC9BAE34E7F4638BE4CFCCF1DF1C7F1198B7908560862A67C2F1EDFDCFB9AB0F8C3F9D2F22E3330B8B1604554CE4A4674654EBC2D880115B88DB6F3067D7961B3D4172F111F3BC72DCED9C6F2452F8246A6205AF0E15E50AF5DD8BC2FC10AB593BE938550672F59DCA6E5313AF7F05BC8D047C70B6775E656FACFB4439B30937AA9DB9BD214D5C24539C3869EE672BE7D4392A5B587A8999224F1CCF68A4C09B7F83FE6501F5FA59099E02271942D6F6CA0DA6161EDF2F294AF0357B20AD08434ABF78ED56A23208E6D7026B6F5C3C208F95061F745DBE120AA1828993CA7AF22CE368F8449DDAA96E7339E5BBA6C6CEE79A740D2E0F039AACB4A878D35D0BB23FF15DCD94AD04A1815938C898EE8BC1C0395FF9C14495C287D0F48F07016946311AA62D28B9E42370FF0F2CF3481A946F868D4CE364C39664A585467DA639E9C80CE1745078E13444161984355635B56A0F9CF501863CE26FED794553B718DA952424C8F7809ECA3036F06C0358B9F66CB5BAE38F1CFD6EEAD8DA3B0BBB7B5DA3714B98BF55917BB459C4B5CF0834DB46D6B1B148C3C1ADF4ECA58EBDA15AF1E15B3E92E021FA59EC94C7B3AF0C9F60A3BD05BD33C38C90BBC0FBDDCD45F4998CBDA08A448F0459710E99D4BF7AC94FC6505BFDF69B922CB23C7928B35E9A05DFBD50FC93A7E3CE7824E6B0C9DD8871249144F17BD2DC3C759584269BA3444793C5D828DD491D6BF948E7C682BD59303763B279E4CB333D0230D11E91BB38EF4D161083EF00CD1FCC79A8A3233DF4F0C9EB5E2A09E103872762F939416BF7C7EE26C255B151A254A22302E4258D0C79D3EF26BB195E70F37FA9B33FCB3A7EB0B8FE177B9D5FDDABA3E3BA25FCC22A79602DF79DE58ADB9D60E2AF6AF416A9E10FADC23131B9358FF6F8843A5F0681832B07513562A429757A453D8C59917071F15E9877ACAB3BC97E2A01024A308783F89AD07F50AD5AD58EC87DE275A9ACA4ABB0F55BFC48A48671BDE42FB0F1609F5746EE3C3E732AA2573F030B950FB50B83D671B598D8969E184F1C3DD63BBEE82FADCA4E46709532FF94BD32717B4B386607E8755093643F47DE898C0BDE3C29F7FB6FBB02632B33E974A344054DC1864A3688D27810C1FCC03C4327986FAF1C262D7903137DAC53D0E19F26CAE2F4E1A9B79497377C33A02A670EBA9E654921CF8AC4C478602D6C0DE8FBFB963B75D8837E4F4514CE883A28B846A42BABEE7EE53BBC850F490E21D39B5E89BB8C92EEFA7CE79D1EF7E42AC9E351C6F5861870D6A9A539347967F15D6C765E89278951BABF211D51B2BFD5E5DF275D2870E6DBA7679CC2049C7DB3DFAFD098E62B6FE54647A3CF23E9B183DCC10C78CAD0E51D26841F4477AF12B76ABDE79AC1E1BB8DC44E4D10A5ED7F73ABACAEB033B590C560515995FD172487AFB64F5D5B90D4804A62A940F16B45632E5DCC60E6DFDA6740EB65B366BFE9F0991D2BA11327031D0E040F59AB448A9F483802CB8C3DDB48E17F432AA3BD285AC25A9DB9CBA517691B59255F2D9E129CD30CB491C9A346A856DAED6C99293C20349206ED321D9B2BEE18C2DBD14B2416274F58BB831C513CDF701B12F42086D55E714C789A40CC2348B99C85EB3747365FF996A36A84B9433ADB60630C94F1B62C3420B7A97B179A20874C7A66D8745B4747E289399C0B78EC7C70998688808EAD9DE8C6D553BE4881E6A2DF01AE30825058635D46072DD026F6141D63A35ADC573AE86F699A11DC4F50B2DFC2351B6A6DE04D9C6EA6586EC79FB39CE9D45143678D6E0CC5943904BA77E8EF313E34B2290B9EB5DA6AD93CF87C6D1A27A3A499A3D99B914977A514CDE21BE6B0966A792CD6DD99DBBA437A29AC22C3C5A3CB30A99620C111F9C3EDC0C0384E8D0F2A1F4D0E57A1246FDD99EE5F376160B50B945993487B8C80155F14B261EBE27F740C5AD5116733D78BDD5F7C83089049D1E575CEB9233A2034D1F26C3F309CF721CAA32EB450F90FC2941B4FDD056269619B8626E109BBBBB4D2DD333752FBEBC431501ACAC245B5BCE013665414CD9E928AE015D5D683D292C6EE9A8C9760456D0863D365CBB6B770EB92E73ACC1C220139ABE2BCC85B10202903898C766FAD43596C2D566954693CE562E67DD19E6C175FDDCAEDD75D351F3C502721003E26B07B7DD9870CB05739CBED357BFC3870CE4FB6FE36DD2B8503E438A5673D0E5ED2AAD9FA88CA069193DD07103D503DB2410065ECC106DB7A8D2B50093C6164846A162D2EECEE2A9726E6EE3E5B57FB6FA5B915AEB716700C647005F8A6B1AC85F4486B3DE6A0A873ADC625F8B39D3984EE00C8A2A914FF7F8A04D2C813AC99D3007F4BD4CF281AC0A8F62BBF0981EDC5ED982E371C821276FCCA29BEC4F479AB4799375286C6BCFE6F998EFA21B8623E286A01ACD721CB11AA395CC237C572DBCC70AF5E16908C48651FD0FE8FC7E35C980EEF718E47AF4CF7D9391BD556BFA3A54DAB21BC7DEA60206B5995FFEF1488468B09FD37B34313790382A8268FFF90B04DBCE4785071FC03ED9AA6558097CE37CB2A585E666AC49B158464582FC5383467F1C739F42F6709ABF86810D89DB008ED0A4EAAEE635B0B2577D1578C68DAD3D76369852DC60A22774391960A062560C56742BAF003D061820C77B064FA6CF52D67CC2CC431B6E7AEDE07B87B74CB3A3E0F6AC335BF0307876C93DD29F5EC314242835B5C991344D48A6BD2E351048BB73375080D90345665AD26A54F19961D032F873C4503B53781E493ADE0F55891331582874BC3E0016A1B726258EECDAE6920CAC19C4478EBF583F3BB2A16E2C7A0CA6DA34A1F88DDB3509FCC5F0F179E7ADA58C401867F6FDFB8E9DB7FF9383FCE35870F73C61B0E59A4E60AEEDBDA9F2ECEFA93480F90D6D393B26CB6C74E1A68DD88A98380AD8A43A4AF4620D5A56504FCF743468A96CB3878AF96520335DA409B7E78B6D427CD368FC6725E3C30125772BBFF6B40E550D68271A3363F7A88BE03B3154745BD1AEC91C09B33A8676503B59028FA2D78A8C2AA7A3112C2D59E95D567CCB608B87666EF5874968B03A3B0AD272E03E97940FDECF797211E898B17EA744C82B6B6B2694D6093B3C6672E314D800D43693C4270879B92BEEF61870873732D21A8B319CBFDFE8F8899620CE17284DF9C57571D7FF227041957869A7A6D582C67CFF5B3D85C61B28AB6BB550F5AA841EF4BCCA265C87F81A53E97C3D3EF0C92CFD4485D98B6DD3242B2C7A5A27960C362F439FFB3FD763FC048841B0301E19770329622A1023F4906E1F719C75640ABCAD8D9A0A1EA0EBF71390949CE254F059B58F6E45857E4904000E047D6622F636A1B369ABCD09415DF467B239E4C58C9753DC17E746C1FAC13299AE94318977293F4111DA88A9663D9582118B1711D1E1ECD077AB7AA239623E304ED202A0EBFAAF7D869C2B262831C5E3C719E89B69FB8F0EF74472A9CF7B25DF496472801DDF12EEAF0B2909E7C22763DC53DFD657C67AB52DDB999CEFD6B287CA1298BED0F35147317761F36911E402730886F12C5BC4438F77062B9C80D46E52DEB9283FCAE09F052301A684C6AFB56149C01CCC985EF8418FB1611F7D147ADC7184A8C66D9D55A5BB62A0F7F508FE78AC63A154C71E2014CAC90024658C598AC35C06D215A40E964A935E6AB1B03FB8DF7D0C539BD685EDE9F91011519F7CA24F19F5122D680158D120F33767C4493EDFA9F08644A07685A36A77F99BF4A511E015A5F04C0D8342D9693C504EB61A946213BE5711DC6DB41561121479076934556B88876C8640CF9C247146C2A40640DF7C078929EC392F9A15C84C009C83C42AF1587A57E652049D95DB33853C4475F1281750C8777EADB5AB5008D8A8E018B8CB263C33B95AC8D70B5D4E531648B74C6811B392691D79DDB8CA6C2BF9A64A1FA7E59E446CF5EEF3FA8F5AB627547E9728622DFAC27F57A38875EA7760F066F00DEC576DE18C2DC4004455C8A117F2B3E3610BCAC144E0A8981A8B9FF9F8452B88961C7B6CD4D636A55AB68153DCCC35AD560B3623DE91C8A3C0EA051C6FBF1212AB09F379CCA45B09902AD0805CBA7DF28620C5667D12A34C7281299C8AB0A104119A95C4E857A7011375ED52C7A57FCF7FBA88579F949A19E3C516A099E562DCACDA8D6CF49D819C65878B8485E7094B9C9078F52760EE1313E45A4A5FA4131A8618DE1A5A37E83296162CF206F915AEB97284706C23F6068C791EDC1A29967E09E7583A10A0082DC8214AE02D87DF851885C86CE4D524682B529C3C4AC6CA8E7366DC2B0CE317AC867F791856C08A71C3CD0C0A4A5F4A153D23D39BF709B15D6AE64DA822E5E312EE23E9B2A8AC585AF32C31043E94A7899A6C688D4C66FA415A9BFA18BFD2288D57CB55BCBF604E9353583079529ECE01AC5B19E1EE9B62D037019CDFE736A6E9057CA882A308B08E8EB9C62F5B3FEEC6A78D5F57BA09AC4C8860A3F171003722B994224A3564D03854E6D38432BF2C75C20E65D7C3B1CDDB82C7AB8F0BB72E034B0D94D563B561D0226FC8627A45C2079EB30F848A6F873E0F5BD62BB29BC2C94A814667786A149CADFFE11E6B36924F1B3D04DEF0E4095E56AD40194DC7951AB73C0CF2AC466AEDC1B48321B57005518CFD386BEC538EF3744721EF7271900EC3568533554F85147D0CFBA7F9E48FDAD0AB8FF7643A796A4D7962443231D89D1A15B9A864AE0EFDBDEA0C5F96CB7E0695BF1C0F84822BBF10DDB0379E0D8F8F550B036F52D35AC9E9F636995A63D3400EE4E0821E54942606DBBC2E28DDC19F0626A685D26D1DD6F6C63AF0206D4F2409D1438C1C902AB06361F8F60C8E5B06A9C40C05537AC7746CAD8A2CCB45DC31CC0F00924F115B8E0D1A2414FD5209138758B35BC858A0AB6A11AF0800B94B1AC524123544A9EA98C67E8C69AC574CD03289B2A612A335ACC83DDB66F8C43F7442E91AFBDC9EF93720D94EFBE42452EBEF2A0E01E5BD62730AC99261C6B5C0AECECE7AA3141945378DE6E8D65DDA1AA763A51F9322C6CE66BBB8FD999A34296C70475D7CD83F18A6AA54B95884DC7CBB79A132AABDB4919824065BA99C50EBDBAEFF0CC1BBEA7769735E19039FF57082C258E22A9C9C0C84F9B9BD9BFF0EC0044CB21A6EF64D779A4D9CFA5BCEC516E88D61B31CE1D5FB58CE26CBED3CA489E99122CBB38D7115B8DEB0FE5D223236935174CD0340C0F18E0D41224BCE565E06A91583C8B07E16C2E0CF3ACCABD7584E106AD925ABAB920986D92D38EE825E392BC058CC43A9B4E59E8029E79A012508D9C57413703943D8A68CDEBA824281E3A9BB8801894D67DBAEC77B2E58556089F3B8E3E4D873021025DF2972C2A909A07B200FEE162792D12FF17F18AFC09A6999551260A1F691D2AEBFCEC683D3E74BDF908E8A2BEDB9186230772904B258FFDEBF3AD8622A59D14C39E28636894F017912DC382C4265C29A4C322CE45FE7A393B80D268FBC7931E1DBF615E777031A5827BC451030CCF39FC78F70FEE16FDA3C5F660A02F087733B22A02FD9E7080AD9221F190638DDB77E86581FFEF28ECB9134B42A45A0571822C6A298033B079104A5E51057B882E516C581C6AF8D588948A64BBBB44420F6E2C29D9745F2F11155E592B9F9901052301BB032C90F3B0599B383B4B30572A031280F01F98A1F5DABC6DE63EAC23C7947F68C03DAC485CA5DE8CB632048D46D4DC4E443264C1376948FA3ED6BC7E1B65E022A9FC29A956C8A03FAE54C6995199FE6509E5F214F43B3FBDA42F45F8AAE4A7049AC5B74F9C93F8107F022D65CC3DABFEE17ABE515D2AA45CB786931C760568E0D2A0DA24F66CB78CD92015233ACABE9423852397C2B56524689515DBCE6615698BF75D38D4C7100B45ABA7397CA8AAEABA03BEFD96784B7923ADBFFA8747F93BA45256DDFF2EC49E12DADB500A88ED17E4ACA5C368FA9B94856DAEDF72F4481619577A26920EEF70325F13BC3CB093DF6DF70AF9B4ADFB6FCFA78F0CEABFBA0D4A82308392D382A3E48F51C0B49BD75972E5C2BE5B33ADCCD1361EEE20D1EEA4C623D9C9171F94DEA537F88A6DC88407431B4081B67BD19AC8BAE97CBAB37FA532CB930680F19B473879A3DC0E0C4F70325BBF9FB7F7ACECCCC2BDDA84CC3AB742D15D4087444300ABCA078DDC19F91FE80D4BCCA59210F554A39B77C2AE0717FD4767AA126740C6B7217790230E7C089DC12DB8E9A6E76EC7AEA1DBC7087FE053B5EE3F8538CC9D7333593A3A6BE8BD8EE6F90A4B408F40AAE88A485954A88ABFBF9690575093B1AEA9E83B3663FC183DE332CD9B81C6BD4FD021EFB2C06D0D88615BDDFA95A5517FC042757DD9A98D125DE3EF9FCD66CF63123CBC4F95D4D848787DAEEF66F245FA3F3A328345B98DCB74407337AC003BF9B56A27B6E13F3A0C5505657C6C4755B8B559E8FC2719BC8D03D9A4961286451396E68F6A6FE89450F26C6F3A31D6E603647776D89D4559309D7DA38E7BABE1F98EA08C0FD6B46AC849A5FA932F7CB69AB6ED96B4F5EEC01BC99194D767217C9E9D1B8DF17365E89CBBFAD880D197711F290F6812694AB6BA4DE6D21CCB21E1A7C995CC7400B9F42DF5713CF6C134274F8991D618D57BD6C489D14F4FCB64F50403FBBE3CEB451E74B307EEC59865F5F65A271007DFD8506C8569E7959D54E012DC4E51D99F824300B39D7132620C399ABA06EE7F7BFC05AE4836F71CCBBECB84CE9D29A1E4E6B921D1867F8C9134B407083360DF1CE2366BCCFC312DE62FA7268690D0502A75C6EA3466DEBE5AF34CCF3A1902AE94898C303E40480BA302EB8CF65DD8383BD1728B191F4C8291B58770C9371AE26C385AC4E44FF44647DBD5051A0CD9BAD747F2D545CF79D861FEBC5A76D74B0729F04F51746D0785DD6BE12A988199B9DBC38463FF014E7287BA165B300AD479B896EEE02CAAABD12EF5BCD7296703A86E91524C7AAB02B45D4461AA3930D1D778392D53CB0E5C318D1BF94C11FA74547E789DDE65CE36683B243B16400F81B40D6E8CABA69049FFBA4CFDFDD1233835FB6B37D932FF8334901EFCC574664ECC49D092382E35F6DAFD93E387B89951E1ADF6D5435171EDCF29EF22EABC16F2375601A2657FDF2887A39C7B9851E802C3BBD6125B98CE27145F185DF91BC046BA5D61CC0093ABC4F8344CF0E85AE6E40FF12A700BAE99D64C88B66D8FE59B4609BCAC61841629AEA27DB82DF6C18873FA52C069A236394981B200C0CA38CD62D9FCA4F0BA6985D80FDCA43BD443E1CE88E7C7EFADEBF5B0A81F1A6F356786674AECFD11416738D87C1B1400A726F000318DC2E462DB80B4B5AFFEFD709E9E751C00274A52B04D29171E5EA6F5ABDD585D7755B409D79A2B2F78E14DE3392BE22E4E38C7B3B09FDCA5E767DA4D756BF113D91AC7D4AF2675FBC6E2F5DCA9A9C5D8B93229C6E0438075D981519386A246A3705C67EF24770E380930EE3213431AB79A2460E00A3ED97A8ABDA5D68E4A2355C1852D8F86C6C280BE09B64BA0396DAD3B8FC0DE511DC93E51FC625A2EBF63D4F7360150077A38D6944DC36D450F3210E6AEEC9B02A1F1918703E6D966C3EEBAF53B96DBFDB204661F16C02DD8E240F9BDA9B0CDE6C5106F3677AA7782E5AFA4EA0F313867E8E7443C273B51EFD14D2B6E1E51041B0665DAF8B86B6EC7FBCB385B7F89E8D7F94F2EC187B4C8127EABDD9E996B8FAB192817EE15731C525B051F6A066871BCF2A16E2C6A0450601DED22C1B574ABBE9142095486DC95C1CF94FBFE421DF464F1144644EA21D597B1272EED500904994C778BC353B2515EE966D715365BF7EE5458485D391918FF6B737A320F204A05A01EE2F5694C9C1B640BB3AD91BD74AFFD2A99736BB24B8B83E53F3FC0C2E88C709CF47D6B61AC7B27653112FEF806F9E6950C1771D8C44AB65839EC17B9476654A70546DE68CD12634B4DA9FED5D32159A879267266F8EF16AD12A6ED9ED02099DBC248325B50D35276A72FD0AE08B5D4A963E8E6DB9054F8D98AAE5A587F9B43D85DA6747F33961AD33CBD6A2E930AC79FEA83399AC7D2F9C70892A5B671BFF86494C09FAF54A3A87EA209F55ED563D8448B3CB7B89BA5D901B1B11ACBE002B6D5639E94411B44FF45B198B2C9A88A63CBC6843594C4809B98E5DB90CB5ECF09EF0FEDD54AD15A04171152D4ED17041463ABEE33D60DED5F03ABC80018CE8920A0E43168B842BC1E44670413B83A9C9DBACDEAE1BE8B74BD0CCC805C0E60AC79DCC6C03E9F70F6BCE4FFBEE317D4379D35DFCD1E3D25DC76C4BDEEE434545F4D78525A98315CC6C97064A59B805A3B1F1C4096333D5AF2F53E336F2171A795D0791FA8E4A70092CC96C00C03D7F2340F61989CC8EA77A429D3BB9BBE64A6C0446C34D8419A5C834EEB8B7C807873D513657B8A1457A9A956D2E9CFD64375514D344695B55B599BC2A8A8CE32BA07FD3027EFBC3BEB88C7415D8E2DF04AA48EAA3C5A6C5377894E8B51D49D510387CBE9184EB0FC3A54423F8DA0D4FB5F6440C2651F78DF4B7364B10CDA206667417DFCAF6B1A3A40BDCDE19641C3282CE01BFB2653FEAF544DA5C195A36E48278EEB1A2731866257ABF0E0324F057571A17CB67EB2A0D7BD724D444CF90B3CB98A89DB53D0C4C3F1826F186D536E428340E82CB8EC521E0C0A06979D30576D326561B902796B45154DB8744063077CAB863218EA9E2DE23B6216A8881BD2E3ABE48820E18EF1E038C617757C517B259736F8D5F5A6FDBC7599BDC873CDA99465CC7D38A43B692527C13D4135D1E2433BB97650106F2B8F4DCB076B622C316DD4DB3C10D91364C0EAEE144EA532C6512123AD8CEDD510321BD08F88B43EA1BCF758963B4A01F2AAF3E86E1E4435733F4EBD9BDF712E5F457A68F2519B46C746CFDD98B1EEAC6DE42DD3408D80AEE9152B1CF6D62F76263EECA49D783D091159DC2510518715D4C8EF0D4028376FF50BCE55C048114E7F3381BE2C87107B42400C4174E5A97AB99AF9F85477D9D61D311A999AE17BA6F9F060F9CB620836BC34A5C0AB4F8DD7C336A544EEF9B224A3E0610C70F742F3E18118B6C2EC1BDB52549ED129BD32B7CAD26BF9918DA87A74A056253C6512163B7F5869C22819DD6094C58C54B78CB6E4F049723F0177AB33904B948B16BD7FA073478101D86E4E8AD1CA264EE58B6561ED0245626E9A11D151D4B9EAD652B473C78AAF92F488538188DC77453D2EFB1984FC129B67859C6544FA42F2059F6E71313BDD1D0E575C9465E7535EAAEAA87ED8DDEEBC46191A3BC0B782DBB8DFB3CDBEADE82D610686EF5C92F1A14E69A0905D07C0E69CDC562778763F7301AC143626119CEECFD110C7FE2805CC2B5714D46B522FB047BBA50E2EB6D353EB67768218ACA90BAAA34D617806CE54C958B170D65618B2B84DAD6A46D87513E4C7CDF456B29D550ABA477C69771B332D8ACD9BF3380345FF650160A450EE6CFF1E323BDD26A6A34D9D0EAE7F715563070933D12563452BA0F270E5B130603B92DADD87CB6043D9FC8A8AC6B70BDD265AF413B11D710F1B5B90928B96CB7F9CB5300EB242FD36BE1A539478CABA58CF1E05354DC4893C2999C25A95A21AEECF966F6DBD6755247C4512EE704D45688139303525423FEFD9690CB3A3830D90115E3022A0E1B34B914190472EAB45156D91FF29D9469444B6F08B26D5B2DE3B9999E790C3EDF423EBA5E685A0C5764E6D6BA1616EEF84B222426B767A5672CA544E5451C0320E98B020FE000490719A9B9D63DEE8BDFC6476C0058E964A5F13B8455A5DED459C8B36619945218B348C9D0C9A5D8652CEF27FFD46B18F96F03558194A979FB94AA4DBBB6F520577798BFC856C27D2B6475E349601C779FB3ED35A856344B93200C6BC89549859309E60C005FF82B0019EB6BB2AABA5B598A2E331A19A1A58CA21C8138C82FD3186BAE770E5F84BBF148C568A13D7B8E667BCD7DCD1BEFF8D8134B5F920D084039F7E22A53508170FC66574A2BEB91A4EFAE36794B7C24C1C55AB9D84C760CAC780C853298319FACC63FF6384EB5D3494EEBBEB430B9D6AFF2D2BE4B871BB06FD23183343C27E3CA913A49F12DEBB4D37E9A5C07B727744A14E88DE65DFA24F0E31E7709096E396501A46B6D3D03B5790D26D579C4E664D441BCDE38B96DA3A064EE78264DAB084C414DDEF004AC4229CD40D9EB3E53C112CF3C424695991D870B362C75D04F1C936EB8FCB0BDC6E5D3FEADC4178DCE2FC31A2320065A74D9F2046DAA33CE70476125AA07E87508CD114C9A394ACA475B9256A2763511173C5C1157722BCB919565812D393E5F44D975191A21763A353D220B6E6ED1247FBC6E6E4C77A7D85C1D1249E2923BF6BA1EF3F1E004BA78DAAE624F5EEE4C226702CD5D7D66094F78AB652F4059262338FB50C16B3EC9DDD0C4DBC65DEB1A275CBA186D656B32155C8403D073F9E7DD9A98C9020C3E9ED264CD05ACCDEDD56782B4F974A70A30A2B45F315AF6649790121B120FCC59BED4C2A057C6BD8CBFB2382B8C10A1811285CC79459204A7E3A4F2580E9A2BD1CDA660D41B4A13B5A151F36503640E9F69483B51ADEE832D228E3E16E1CD69ACF06AF75AFF34A4612D7C65B7489B1614FA8EDCCA563C2862E1B95CF264C596EE5FB6DBAC6AEFA716F6C896C97CDBD51F2B59AF9214F5514C5796CA2603978917E862A327A03C0140753CD6D6F3BB85832D6B052D858CA20F488F48E756039B6E6C1B49148BCD9AFE78D38100C7D4F695589B4501D5411E9C469AE9272418C5710D4C1CE7ADCBAA1FCC3AF76ADD55FE53D31401262BFB43B6DE6994A789364D54706508053D41C1D777181284AB643308BE7A6B73A03F924300321C4B0F526ECCE221EED91AE14B375380FAD7D680EF3A5DC0DF98E2A31B6B20DE35BB601BFA2E1C179730E199242DFB184629CDBD039876244C77CF186666396CCD20F56936295848829E18D01E7849AECE024CE430894FD28C7CB16D646B9A562A7491712C4B65CE6075A842173290F8E0D47465F1ABA125216C81B007A33AA8346CB18B8350A02813B5C4FF4A72E3088F372D17786CB2EDAF7D0BF05F2E28587029B35F5B0420603117D956C01B47B94BEBDEBE17192FEF6EDDD2CEB2F6F8538F6EAA26EB68440C91B1535B69A5B2386E4C660307B1DBEB907ED0927ABBEBBBF434A682FC0171C288361238EF5E343F86D25AB6EBE89EC0DCB69E388E05F392FAA31C65043463E5D86CD923913A75A3F8DC10DC4CB04A9B981690838664FC5E91ACB0E015C1785F2A08C026CD36C558872196A0E30BDD6709B4DB15B30588A4903CFE2E79C0AC12B6D515757E670376372F0194E98B8027543F0A8358A343FDC2AAAF12AB53BB12F50EB51D227ADC75BC26D4BD4A245DB660C7FA165F4D78DFC9E60617E1C98AE708DB26615B34B29A93BDBCC92B4348B3970030EEB38393B6782C0DE196FC31F4D9D2E10F766754C65E652F2CA9B5A659B64DA047544A21E8AD9F5D9FF59AA45802DA9A3EB11B2B19A4612B57DE00957538C8753A4011341B443F636720D9DEC050260B763CC45492348DAA43969464963899764FF6EABD2BC17C7F81367BB3B5A52368D019F1C9686669C707FF9AFAF04F3AAF19A258BBE1B2150154056960F9894FB55275C93D88989815DC86C48FDE338EF82E408A34014028AA871620809C64CAF607EBB494BE73B720A46385899CCAC38B16539C7EF4658D0E56C68376BD4D0DD26570C3E43383330E2EAE7A7F26CBE011FC86A1B2D133BA64F5BADCF4FB3C845362D3C69FD2497DC3A1791C845B6E73274536C5F6EBBCEB664B2A1334C41879D43E4754FB457D017A4E4AD22D76ACAF01F6393891117DEADFBAA6FAD53B6A0D67A4F8402E52BDC9B79ADFDAA9E7FBB46D3F4DDAA302A4275D4C41A2057404D986CEC8EBF9117669A079A20E2F5F2A9EE9433EC4086D93472843625A74588214FA5CDC5BEF6E3A3E67E41310D4E05E349C8E0A242CF579F505DBDD1B02EAF1907E3B4C214983A3D2A1342B522FDC30ABE0E7A9E34ECFF4395D873417027687E53D9B6FD7442494DFD7EEDD9B724DDF759DAA877EBA02445AD6931AF617022CC899BE9C73402A859FD53819421C18A699A3E6FF5C06B35B96204E1F299A272389C6F6845A3D6933CDB7A00435B3A5B57D24ACBAFADFD75B20D3F6F3E9926EA175BC866DA36F31159F10AC060ADB93C65F031D2A69F053FC98631778DE2268B22B50CCEFDB230C910ABFA9641FA108275AF43A7D1C166E8108C2F9AFE901E2D07D4E72DF857551FC3BF9C7A8FD30D3E37DA795BA44EB4E788B519488B0C2D85B1B8B7B22C174158E7A2216FF3B23717758D99CC91BBC0D81061FC185690A4567ED480944CC65EC8E9D27E8265F411D4502C3BA68B56650B96755F8E1DE5066024210D9AC4D7822CFEA2021D56D7F2A2E6673908BB84C7F36A089553441F514EEE043FC911C0375C893713E517E528ED51205A101C0008143194BDCA22E55327834CA3D78322436120F9E14E69FE8486DD8BF4E5CAC1AE5AE6073D23AF7A1DCFAE6CC2EC0BABC9451331DE16A547F6A6E0C6B8DACDC326D533C0EE22FA7028C177AC46E8A0186DF0556B13480E51CFCA33350401689036E543B938B54DC9FC6CA1C9F059C53FC8FB2319D9606CC98DD9E30380782D62BB8EC8EFFC65B5755A79216506CEE62F07847C5F6E0F2705CB948CBDE9A800F567457A110684DB8615EA6485227E5EDD0CC4094CF2ECC4F8C1E2DC24C5EBC2C7020D510CF19F7BC9DFB058FC0E880CC00BF907DB798951E47DA0159AB9BB75B04C97E78271AF268E9BCFA1E0024B0CA6C0D3BCC7EE929D03B896B3E974B5329EE58DD9A529CB9E645E19D382AAB903BECD9D70B53A8BB954E76E02CFC45DE8DCE6DBC3F27B18BBC37896204CBC7BAE40A6920C2CD6A98828B3FFDC9C6ABEDB892DE430040419544FFA370FB53F6738499A39AE0DBF316A4BC82B7E433A701AC9A9231BDB0DE6906EDA289FA444296C237D3447A716448094FF1A746CAA46C74E882E562D4B2C5A2886D9C73B0CDF7FE5315C36AA46149D1241AC6E84E3FBC05076B901AED0E01C10911453393A5F363C0FAB81CDA06660E58E8218332EC3BEBB4E97A3D9D42B05491B6D50DB6603BCBA1DFD819435663F2D975CD7E3376EEB60D8DB9C170D929EF91FA686D9F740D4AC572FBBDA0C9A52EB578956D4D656CF84D982649E943152D3F3A4866C4562AB9C4830B4C09A5B99D61B70400CD650330E70C6157759DA7E5397515F04E9B4EA276D9276C248A554FA84B53532E3863DC2224FC4A1C216DD8DB3DFBF7B33EC7554763A07764914EDF8790BFFC9205ED6CF20A78F01672B93DB2D732DAE97B5206EAC6AAF30C5E0A35AE185604EE39D2E62586F9AA97A8C281652D1FA1DBC02DA6AC9BCF91BA23E6AD4E463A572876A72CEBA6837F2B9FDF13141B52814CFA6144A168F45C9D2EE716D17530D8712CAA60619D1AF972221408B96DB9C05AFACAE5DF2DB7753DFC6BB11F27D95F4AD95BBB5C85B8942EC4BAD6BD612D0579664466FF2431D23499E0106D1299B5372C9D94103F18EFD29C601EF398BF33DC99EF89390BB5C3E9CF2FBDCFE88D44B070BB63548A59836D177BD3BFC8C3744BB25B413BDB2B4AE93983DD637E54F4A8B5CABB13D483694982CEB4FCDCB828DD6B59D22AC2AC41CB9F705AC0779E7E9A08E06B20C562CB3BF06C204298A59A454543730F60CE84C8F386E89FCC14FC0F63917C528AAC91FB18C3952763C953553A21FA5AAEE82473AD6D47DFB843C9420BD6CA0649A74A22752B6D3B7E9B08F2DA84B6D2454404D9903058E36511ED511AC2684C3D3EC97F548CB2956A1606C09893A923F788E107C811E1F1D46CA9AA9A2F9CEA6B07CFABA35BC83611AA642C701149535E69887971D0DEF97D5F7A1561E0C93A475A8CA65091F43DB3371751CDE0130F3A5A2761C6D1256E864098F70B6202C12D59A11CC627E93C217825CF692D27AD85EDFE113D69A5E91B304EFC3D119F1DA6BF5F38DBB751DAB732F0FA0581D41768A88657B52DD00E743F53C8D30829EB04E3609874B258C6CFCF10EFE870C7041D2E014F843C67FED2B68BF1CBCBFE89AE5782E814BF267696313E5E0481AA09FDD6C5234F63C7FEAD6036D73D4AC048744B76F8C78296B9385AF46CC1844BC3AA42848B2540ECD0F313E8180DE78C962703179D44DF79D3A5682991F618B88645C9F8F5271DA3E03BEE241A4A9544529661017E68489FA34D173F8AD243C8BB7115B89C7129C18229D96A300675A8968312B364A1995CE33D383E804713AE9441E64D5E01D116DA3F08E22ABACAC925C071BB0CF66440B7777B7CB46DB3415C17DEE7BE2D9E56F53224531A4C8A08CF5BBDD5071F093975F75D3F66BA0EA1EAAC2B186B5AF4BAD0B6CC26C03299C938C4636C5316B6BB9E383D62F2023D06DD04FCEE37191768A4B9BBE86CA64401600E5B870BB6F034FFACC0F690F43C2A56ABAC61F87DA3DF135EB6BAF3AA750DC11A27A1574AAE9D9D5B28A90F16ED4250E38C27B6B6F3404E152003E7A7EDF7E0220B756FD3863F1A55C745021332516FBABABEF147D713FD03FA9D62ECA764380FB1CACFC7D0709DF0057300308CF536D39E7D6D1A2C1BE89BD699CE30AEE69549631A618D2E0D618806A5F0DB44280EE9656EA4D114121D9BBF4117BC4C884A6C8B093B387E89A4EAAC455C5516A34A5F09DF6A689B4D20F510D0BD8D327E600A26C741ED186F40D76F8914816C3015AF17CFC33A75DB7DBB5C70ACEC3A3AB09F0E7C14F99758DA6C430DF805B6E71781C81EE44B9D78429EF02D3B1AAC03195FB3959502DC1A79ED8AA0FAF4EB0C45667B1903415A2247C843B3ED652252DEB20B1B91BBE4E0D4B1517C97FED141B6CF5E15B39D0191BD4CD847B381AC33DBA6F33E97C2D5B51D7445B1C2A9B47F76F6047A59DF34EEA5D425128AA655A0110E7901EF7023884BBB03377E681774970B10C3C992E23085A109ACF2F0FE3DB1BF08D9EFC8A9195372E0F883603CDF8411282FF2D1F4D5AA5E3C70DB3F04362B3A22A3FC25ECC1D30DF9611818103C079782A7DB3E5BB76BD51631800CF40DC6EF3D4649234DFB53261387F16095182C1A3A8C01573A43A9DC87E9864E4990560D0BDEBCC6BBA4C227EDABB0D7EC54FD70B40F388294B47C6FDD090100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000088114CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73A011500000006CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73A",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rKvvWWh5wSwwXvscREPQ3aKasGtu6dzUmz",
+      "fee": 100,
+      "last_ledger_seq": 24,
+      "sequence": 8
+     },
+     "hash": "3F6E6D238B820EB92A5C764CC25B134867BF06E1C60BD366DE1F23A1E3788C89",
+     "ledger": "validated",
+     "ledger_index": 9,
+     "predicted": null,
+     "reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+     "state_reads": [],
+     "verdict": "Invalid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rKvvWWh5wSwwXvscREPQ3aKasGtu6dzUmz",
+      "fee": 100,
+      "last_ledger_seq": 24,
+      "sequence": 8
+     },
+     "hash": "3F6E6D238B820EB92A5C764CC25B134867BF06E1C60BD366DE1F23A1E3788C89",
+     "ledger": "current",
+     "ledger_index": 10,
+     "predicted": null,
+     "reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+     "state_reads": [],
+     "verdict": "Invalid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 24,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "predicted_vs_xrpld": null,
+   "engine_verify_us": null,
+   "tx_status": "not validated"
+  },
+  {
+   "id": "V1",
+   "group": "Convert",
+   "intent": "Convert SA 100: SA's genuine key and proof (fee 100)",
+   "tx_type": "ConfidentialMPTConvert",
+   "signed_by": "secp256k1, our SDK `sign-as`; lattice fields and proofs by XRPLF's C prover through the test-only driver",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "5FBAFD3BFEC225038E71E1A63BA786E6E8FAE31528097DFF2393372F84EA91BD",
+   "blob": "1200552100005E8722000000002400000007201B00000018301A0000000000000064684000000000000064732103AD37F4896C2776D631E846F6B12F3BF99620F85DE65CD1AF1BA21DE9DD5BDAF374463044022015AD0B165751D20E53E5D2AF801BAD6E50A9B27140D539E2352600EEC9F7BF52022057DEADEFDED7289D2E5DAB28230FB65C27F52214E0154A1DAF59A13847EBD3BC7024E29F33D2B88A339324F8E92E4E594AC7819A12E0F0A7F95689C3886C75D6C146C9CF717AD373DD3A93993BB549566B1AC0A66985FD77561E66FBBEC6BE44701089129457C82FCA6DD92507E0E5B63A8552AA5EBF05FC5F32423DD0F64D119B012E2CD2D365F71487735FC0D99032A811BA15C89280D7A82850BB44FEDC09A09D63530EF1E01DA06C7B1A35475BB670E6532E13A8523CE58C2E847F28901C942F6C57BFECA8C039BFE90A70B380D99890F60E16B36FD467C2C8D180BF1085ABB2C9FB11D7C8C26C282953A109CE63AB7C87AC6CF799F4319BB5759F8161003469912598F67BDB6EC34AC919234C6644A75D32544D28172608CC528097EBCE3195C3BF4705A42C56FDAF6C884B91DAD3471F3D59740EA12ED203B7476632CFC777A5ED8F5AAE54621C076F2E02AA32C551701448C890252F099180A7051DCA1708516B1D70AE690304D352AF5D3A0868453016F4AAFEFA38E9BE43D9510010200B011DDB5C824E0E70EFF343717F13669C97F0A3D822D6C82EC725CFE173842B5D13EA2A686B14E2D7F44513AB9712ED993E093561F503476B02E323821E9675FB7800543ADB6CE433F4828EF877EE2BE72BABFF8D60504A88AD78EBB0F2156631DF638F68351E9BC7DC04B7D7D9C6F543F6813D6C0BE50FBFCF1B4D165C5C81E371792D3AC51E46A640098B406FDD142433A7EE92F12235CADF180966D5C11F5853D455F84FDC055F637288CF874B5F9F3E70B44DB38AF660C40C2D17689C1117A910832D9803346CAB17A69C84A313FAD5AD2ED3F51AA0DA9103A9E61A39CB09CAD90217C48BFB6967991D72B24610B56C889C395E09D1494590B8A4448B5B75C1D008CEA4EF5A64032E661EF5581821A49A3BD5310DA44F9E9C9308FE5E5F12B070D8B1E615CEAC336153EEB4F3DECF90957819AF306DFCC26F9C464EE2D1B66422ECF18E545294FACED642C776E9591C90DA7A22EE55F0C476779C432EF923497B505F0D848B758018AFAD4B9DCD5A155914EA8AC49524E6933E1F5D1266B03102614407E39C9E761591E6925FCC25520AE3403D8633DD3581185F6B7A7750EAC3305E3D129EF8CFC65658D2EA674CAFC74364612B94A60007B5E022623B345391B50762C4648BD6B7E6AEFC743D6D9BBA1AE76F549291992648264841DB7637C08986947C1B8F63B511E1E3A707DA59B4A9FEBEB1469B08A5A62C64D1E1068E37F7B7253B68F264D3A07687894F6BEF75F130AB75D8F731488BA81280BD3CC1F643DD20FBC2233F7196AB52948B30B11B55F4328D74F333F9C007FD5CE0E04A75FEA04DA89F7B49116DFC002E826E18F7121D26AD273EE586A495CD66389F3BFB1D530064B72EFB6E20E7360295324C6EDBB61E856890CB02E3C72EA0997909E98ED021272A9BEA7E4229840762B1248F70B96B340DD881C515E0E000EC68273E209F7EDDA435318E496500A821FB61C24BEE21A85C2CCED63CAFA1A73EC272250DF7879C4734946F296B221244616F2A874B2B364D54E3DB517CAC54625C110934B85FA0E3B5D5CF7321883A7D2C001280C6D1BBB1955C6F1BAACF2E567347ECC47ACC979DF994D0179097FF0894E6F0372D351CC17AB56BEA748B08CAE62A003E0452618D11CF5EB1BC98206B490FE430C4A6F6573D333E20AC9E8C7FD8A6C43E158842C7A53E935AC704E44B9B642D423BA0C00259AB25BC1CDB5309D20F573FFF28A162BE3CC35621F30DDC525F0370DD791F78A5647A56A0548AB0079575347E360D8A0C70D331DCE814AF7D880D30571908EB4F005EDE5A9847569B4AF7AF374979FC6D41F8CD56D6FA600425ED2D63E8F9C8C78E46E3A8135822CCB86A407933588D817E3D4BFACEACAC268AFAEDF3550F1A166E15D5EC3A20DE3711A2E909E395F70A5EF061C5DFA117A1674DD30167613CEE5EC846F2E4733B534B24115697EA856D2409A76A37CAF87137D7B175A75B00592AF37720941FDB190E17CACC70DEC9C4A3316CF8253357675BCE56F0D361644C417FB08A75B48838AA8C6E621E9A2C2A704CED501801A3127467A1D42C2CB9960FEBEFA67E97E3FDA634FE490F3FAD8FB5336EC81EA82843E5E6E5E622C0A564216A5AA1CB0AD5C0DA889A733288B6637B32F38768AC6F666D3357585895C2EE25E675E3EAB506B012A7597E9055A3CD130F80854D74851429F76C06E5A7C26C359EB96508B374E0C3F49EC92348458AA6AC8789F28319D1294568161F55F4B17A6ECAF56DAF758C70A4D337035DAB7037C671AAFF95D3B7101455658D44AC6B843A5800AB720A5BBFEF7A07F0A7BB2A6607BA5DFEFE378140B7941042164DE1DCB1C345664720EC2086F8F444BE4F97EA382AEF2E4B6F854B0066D961EFB4A4AACA42096D042230E904A34C8D1125C7B81A097D08B52E57415C21BEBE793711F8CCB623A3E0FA7068352228D5CD261A0AF686267BA2ECCBA7131CB2F4731D909F101CF9E4B08503CA5B82261EC753813ED8C90F19266EFD410D14C0AF2C6F4085BECA4B1141AE6CC19D686382B1079F90CC60CACE5CDC010DD87262E696A950406BBD96A9F78790004BD522A252406E44E06991B5B51BB2A093DA695365531E09582A11A8284D729662DB0B12DE2000054306E05FB65A7EC5AC9566C151C93E7FE017F05F22468581F50690873131DD7E44B6C76AF484354531B25D1FEC66E219BE3978A462BBEE01F381BF2796679CF5DD202720DB00D2EF3D2E9237E9ADA2F53354EE4F8F8F0C477333840FE0013C8DB8D629CF363D6396F1380890F6142A27967FB38B50E7E2A650FC214400B16C3B086CFA95F3F2B189B33A1B804A461A1DD3855F856E71B72C23AC0951940E726B036B926D30D280BE183813727EF084C9431122BD4BA34E0AFA1B0420D022F28F852FA8FF43DF50A10B313920020589AE60F576E708E94248B7C1A5020E2128F81FF153AA94AC199F870ABA601E3784C911216147645856CC605F0BCB487BB20DE967AA6635B5DED91E93F88031C62103157D093BB1B9F3ABC756CD45B3FCDF70ADA643FD55543F655657807B33C5C408E2C384C4AF334AB053912452D89D80E3B2004E6BC65622F14578C7B65F28371E2CA9E85DA727E767F2F6FC7D7FB9D33ED83066EFEA4E3B51ED798949A0879D63C656A6E5E1A6AD966BFAEDDC715DB1FA44A3C78D6BB76D720413EC2C8E866B995C852E4D04B4CE59A790A05F4E14D8DFF7F9BEC2399D3F294BEA421E412ED47E0944B03F9282894130C1DE44A10D2E30D6609F0DA6CCDA554563B608D6075621A8BC5D9F6028F9A82485B72E1845815E40933DE78F622101D1E74952D3A44C67A47E8842E17C4B8FDEC1CA4732663DA85274641A32917009D199211E9B333539EE220266B4F3008D93C339A5B5B0301E201857E00976D6D0A62586A6354C121964CEA3894F63B839211D5047EBE045AB5862210C417F640F81463D0AD56F38F1B9FD4E46126EB9864020AC8708A9B1D56A8B9766DCE8B25DF480B97EE9185D60D4D4D38116C302CC46017CB303571AC327716A096EFE1AB07718F3635B278F4FD016F208606016D823842B02A43BE29EA6F9588BF428BE6065EE1DD0D5B59FEC6572A556FC0CF6C1998E4256775BC57F38F62140FC2828D34B34F0C856C9C116A8111995F2C75543A4AE19F03AB22B8AA1C1366F8CB39C2F967227110632C52EBD1C1EDC4838E025441414C080060398AFE316528CC493373C3F99813DB552E3AAE1C809EE77FD20CC86892803865EC023D8774BD67ECA73421D54D4AD2B7EE3F735D35C783A6787F8C405ABCC10A04105DFD22001F6DFAFF075514124A7882B92097B89662175459A0983547B272BFF2CACF077C84B45930DD8623E2C79437C78E576E337F34DDBC619E6BA7129CF87BD29718E9CAF6316BEFE29F1174CCB423FF862410B4F8F1579FED4F3C1A5BF952D8F657168CB41404396D3BDAB446D24368F00B760D496082C37C96BC2A8244BA5113B0E1F26EF9DE4E47E4D924853B6E62EDF17200BDD0CBC383F0FEEB7C741DDCE91E7624EC7D4912102DB99B17233CB4F15F564A1D379A6E82F9BB5572C324364FFB02A4A89B89445C0175BD6FF0D4277D34370D3B5ED8C762A633DB5B3B5E28792AF604F564BB19C287D701FA9F61778CBF0D0734430C9C6FC503ABE15A2AB50F04402D6F01FE38832A98247802D49AF40D884C02A99234A7D0B1E59A697903A7CD4327BD3644698F7E418BEA4C04430605207BE8F30D9256924EB9B24CEE03951C0873D52AF1767BCC8076E18E270F3B56A68E2D934FE93E6C43B1F4D36B60E7C0F05C1AF6AD1A07F22418A589B942954A4703D06D968F67634D2A218D05C5B4D13C8CAE65C02F8DF6C56C6C184F7A00E6D89664E17982B6425156D17E72435657EFDC824455DBCA723142BB41B66FEC2AC2295D30DCB82A4EBE064600E249843C73B62ADC7F4513795053BC6A3C0E6A5567DC0FA4675DC877EB1CB065033400F32099B76EF8A917D59F3360B8544245B62562A0823E3673B63FCE03B3063DBB4A34487FB3525AC30C1C1108C55D9CF40A0AF74878B414336BC0FC0B56B85CE62D34501A6298E6AB9B6DD86D7CC421B2E615965600E92336977A9A14FFA59837222E0481615BB3280DC647BFDFC911FF3278CDD9324114796641C6CD0ABF57FB564198F242A415C6088D9C758349B89770F7A6D73FC80F5C0E17C176E4EA2F7EAF7B2F4667831975AA90B85B2301371810098F99B44DE063E311B7B20677D95441D8097DD759A3B7CFD60560683EE68C13D44C5CE2D8C014534D3A13B009B2D05B7C4C07FA60BDA48261D617EBBE5D0430EE60E0849E4C60F61BE6FEAD94F06733E15E7C042AF19685F5F3EC3CCF8E156E9E21B5F22B92ADC5BD3119D453E543024D412F412FD7C9C1E3FEF7AC1E6B55195723452469053D9B11235315229E3785AE5553F63E1126BB00A0E573A26084013C1A05C827D6D3377A369620F097D775DF603418F875076C9D0482FD43988B54DA2EE7C88260DF0B985F67665BE1E09D9129E6B19C8E8E572DF6ACD62080904AC13857B644C0C3E0CC02AC07172579FD7A70119B51F7380E383B74AE70473BE5F7130731B658CC6100CAF04B264F43E00364155830C13328256B763FD934E093E8C80252205049D7B169E2B73B69D045FF233AE1552631C7057D34D3E9D0544160BA2171305314AB414393318F0C13297AFDF1107562E2EE5560D934A70C2D12CB1ED8EC3C413036B08626309CA28C6DAE292AA5D6B1875C7B03F4B854FB300E21DA161144B9CC5B719DC806C95DB9BF5453708934BD608847341DD58565C03F38324E1DF3CC105A0E359392A2345AA3EBDE985EB9263462742264C9A23C1E0AC49890F1FFAB7D955438CF1256A2E13262A43EA32735319B07CA63A6483326398958705227855065E72C6D0850A0B2B47E131FF26E73C5AA8BC1AA9F9F3B3FB977675703F79505A6515E5D36DE9AD93036A7DFA9721F65837A6BF1CA6AA77B1053219F6D2C7608EE7AC7B2FB6F12117755130552442700253BDE189082FE5DAC432F28746B4730AB8DC92EB3DA65699CAFB3F11F9F43D2DA3BCCB7CCF27334E31211BA1D35ED61F58B15F82ECA667C4FB47AA746D7094B196E7183A794F5459C8739E92C30EEC19D3701138EB884B22426F062873AC4088CBD8934F4C03DE71FE6CA57D87D1A1EA66F83F358A8F589F25340E7D5512D6618E5234B5DC93C299616FB20A8D2DB243F97ECF7A494ADB3903611F4EE5F53BF227DB74C9F3F719B78F1CD515158FAFC692DF03A00D9D500BDE81D12F966B824DAD546F7BB8A687DC24D76FAAF2F397E5526C2D88066DFAB94363A613E173AD0C047A5E3AB0D135C3CB2A072ECB577E6CC966FEF6C86663956ECD2319A36B9269CF640C5390413E43451BBD7C060E093F332690FF2EFE8D1BEF8548712FC603E223582E1A5D37F7B8C04BC3887B29BDC85248DD01D555591F22748DE8A980F67C9049A7498612ABFCF4223C6A582579C3EC45E6A0E367BDA7DF4D42B15217F5C5E3CBFF106F6764419D7F76612676E13E2CB8DDAAC6F416DFDCA623D29D020E0ED7BB46B54F32FAF7F14DE2925B8A91DF438AB748336A900AD1330B4BC4DCD866BE4647B09F634E5B8C5E0706A38FEBB6744B0227FA014206EBD172A6062083CF61A7C2E9B5C568079B56B8FDBEB5716315AA0615303919CE3210A6859325D7A78A07E211095E94FB35B650DDBDF096AF152E236CD4B72E000980674C80D2106C21F73816F23B1B84891FCD0F7D196EA0B2CB5F7B2FFA9CC6C8D7F1EA84E02D3DE57261B6A947AE025C822099D7738099B6E1D1FFD45647F6CFCB8DD65C631EC1502C654062F863F7D88303000564C1E6D7424933077F227A7481C8D7607CA332981631971C6F4BD5558A882064D365DDB57D204D8E23BE5E451954AFD744773B62C91903D3792C7E8205DCDD3D54BF0EABDF598436EE10995113A628FA675310E1DD3E18BF41E38956A51162FA612F32EB287D1056083F069221AABB159569F74887A1342738EEC06242452F1186045C2ACE981FE7D673F414A14B542102870EB70843A0891A8AF0B32FFE74D8092BDD2909A4B2456192441C5C60156FD6530919C571E72DDC4F11BC975F2492B7BC83A5388226FC7B1104B4E1C2A82010ECCED90C43069864F4562E02EC34F2672A9481EC56B4AAA74BB2D13A73639E02B24C1AA54A90B750777A4FDE38CE6A1DF0FFDEE1AB692ADEC4BCA654DCED3196240C8DE8E446A4F70C700A55F74508981494B4BAFA3125A9A1578CF712B278CC351BAC34724F8045E32A575B3D1F92741186927F58ECEF31D70C0B17A342288465BC0A166C91215F80724C7F672315ACDF88453301EA50921DA3B72AB5DE925CB5058A2F223F108EFD9639DF969277E3F9F9EE70479C48C2E31EE49A0CBCB57748903FB535268EBE8605D2F998FA0C2A407A7219C533C9CB4ECC0B2B5E785B6C808B0D7C4B2D802D647955174C368D660C85AE9688001381CA395C32F032A02F16469723714361DCF66E563826ED30A9064CAA4E6F4C48D2853DA0F1769DB1CDE466B7B0F6EA184604B8C5C1AAC1129D7EB41B4A020B7515C09E372ECA51FE031F685603F58A5F5709D60B3C19EC25D6BFB60C44904F4EFF85B63EAA18EA5DE01CC00875C6EE8B71460C065E00931E66BB97B9D2540336FBAE66B60EED6D0E33CE0C8EBC1A8406B06F491A59CE295730506F876E4E55797E944D0511CF5B1A0661070BCD496CC0187EE26F3E8D767BA66B4667B34D3C16259737B54E30060C8F7747BB399FF091A7D403CA0D525CB145BB85C4BF85EDA20573F66012B3251D1A2FC62C90E04A5824E03233E6101AA4CB22A09EA7118906B331C26465EA1E4356AD311F1EF41FB1AEDC12B39353F816F6DDE824BDA331882B5667DC2AF8978CF6F8EEE4D3654E83ED874166B0495DF74543E290C00444BE1B7C34130ABB1BB80BF4D4CCD0C7359B4C94A57E903198F8EC77B09D97E00D174A1A5F1B75D5BEFE4ACB763A2731E838199B7375C3C42FBF8D4B5B8CE4EE98B311B3FB7D0E0AF9B260E9C243113019576CF0131F80BDE5DBF5AB002EC5DF4180080296E4BC3F3A0469F4ED0610C6D99A827ED798EE150A3754CAE1A37BC9A126C2E15790DE2E97797AE067B6C336DEF7D0BF011B9D180174F71F17CDB6799DDB131528E61D6BA3172D83915467B654EA5C54FB36B514B3C730B259E3E79510D7F57E3E0FA71CECF22071DA3DE5FD8725C26C0BDF55F51225CFBF31D8521C1223011ABC1773646A31595C283A2140231706B0DEEEF92DA1DAD3EFE4F2100BA3D54216E485343F415C7E908B65F9C650A67B707AD7FB045E655EE77D15F201913CD628BB5A194CF177419E35155BBC2BD54EE4D4A7C3AD7E5703078AF81BA379560EFD6B5F321ED1FD6385417FFF611CEDCBC63C85AEF2B43715F9FE2788DDB7439D374F3FEBD49C8D4CC7C05CCF9351465FE03099C5438477455EE466F92AF040ADB56B6527F8CBE4AE60B491828A146546C029BD5B56F1EC8BD8494E029DB0F33289DCA00A41886DBE8A4907888737E2445B5543479483B370CD903006D32193BCD0DBB7DAD84DE84033AA42B5DA2FFE2E03EB89D7A2B0A08D41138C1F4EAF5C0CB947B4F08DD712BBA884337CA6FDDDAC3438460D66AEDDB0CC8DC468764FD1EC01F417DA6E103502A203F834A5873F835D237B873DD355462781D0C85A183209FCA495F330D9C76C12DB5656B49D23A87656A06A54DB55E25A20D1171F1206BD809434FBA1FCDB0CDB3F081E696D95C1407E0E972C418104AA963719F148851D41A2F0584762B80E8D45274949788B710086F2C756648DC1971FDBB22D326245040346F31375A0B3B511FF6ADA4AA0ADAFA3B875EE1A42D1286FF6354695F88EDC3FA56F850E3476745F4EC0603EBDC1353AB07C636806742267FB883495DA6A0A3D60D7F6F810EC2565CCE4877CE9E91C3E4E327C1315CC10BE6152D97C433459D95C4741C9C87010F2D6E796EF24C12D1EB80C3033CC0E1A083BBF98DDF34794C40BED5A08E36EF9C670C02223A5084B0D5A391397C2F6F9264877E1CCE0C75072A26A7635A561BA508763E3A810A844AFE8A9EB6B14A3E4B82D2C311F8AB4DC76EE13B61F37C7B43BCF2A74D25F0E6479B03400486174B6BCD52908CB53C1A48A26182D0B527AB4E484C90900F7EE06D529EB904E8E2FA4AFD9EBB171014C5F25C646BBF30FAE33670497A10A56E013525F016E481D287FE5B9BD1EE628210762E8D2C5B46CEBED4E4F3AF95C0FE277EEE2F21B5D26F0E76AC3255303D21526BCCD3BCC4212D761C10B162A71487F747782BA105B4ADB3A75F2C495302C49753997D840B88128040DD546279A72CBE760663F91E03D656A1405C0663358F17353F38C30672830957F940C027786606B8225DED43DBD3E3726521BEB80C391A5CE74E81C661068E2F5BCEF1316E72DFC5EA2B5ABB32F5009132CBAB66EE14B0CD7E343E214F94C41C075B6FD3B5B50E6D9E9CA95BC8BDB7F2A7B9B63BFAA66DAB5A4C86F8BD536CA85A56BD1372472A31F2AD111E0DEDBEFFD30BC9543BAD522F55AED8725726BC16BA675BFE0C74979A1B3E523CD31A16FE0B04EC2CBB832EF82772EBFA26DAFF262A7D3C24C9631F325C8445A54C734A7615D53232E06E1DBF8F5E8B4B1DA74ED85D0C2C3C7E0F3BE7666873DED368AC2CDE245AD5B51CC773495E0FBD4447341BF606A49CEF4BE5EFF8E69B33393677661DFB83B0A273259A18C2BE1825C5F8C50FE818C698113EA45757924E312561FD325E7B43090450CABCE6E3CF54739DA053E986DFBD7EC75658BF5093D1B7EF0240906284897BD7D78FD18EE2F8690AB8005364C899E6A0C9236F3BE521ED2A849AAFFB128B068F75EA53E4FD215755FFE34C1281542F241AB67BA27FE3748ACA0F4C63C850141787C1AC15C3C3F2FE1CC05EDE53697B28AFA58340C75DE6429DA29C1093083A7E0338A65033B5346EE647F004C99124F9CC594FFD2FFBFCB7847B2D7F0496035019735CF4AA0C11613D2739A4F129A6134839739BB844E5D133D0565F1EE27FB85714D57A730386A8B0AC42296F98F7373F27D0C6A6F51D44123A94152B0930E51C1F883DC3D6049BDF927571046A8F5D840E22825D26634FD98912240A58C8E778F85971E78B47B56D02576184722C4F71343CCFC2BE10B64487BE217778166FFB40EA3BF8FE2AB23E38B9F6AEEB6ED986ED4150D9023BEB631D2BA491123DFE31BD3A42783B9C9A858858B07876F710BC13F8440D26DFB2976F756A936160F64FC8CB29486518F7DA178A0936A3D4A01AE5535465AA872023333206A2E81D43541EF6239B727489D7E571A3132FC157B533AF0F44579ED8A573D4EC3EBF7AFA53BDED8D128DE4411DF17D973352B13A529308C5AE3837D0885470DFE8665B96BFC4C04208D9CCC63F71DB72E224B01DA25457081F43346436E49F0F33437A8E39C5F12B104476DC0E1760E99676DA0A719FD65835CCE1D3321C8706CCB8EE41E0EBF1179FE7B7CFC4323792F63ED5C7BD8E56E702510FB3AC15AFEF6060605261BD3C22D256D3454B6E5C0C48D881F5896B0051217F0902A320A25BD2EB749E287C99B3D530164605B2005143E3D4F646962E23681F522CDBE1AD30ACE95EA53F7548DD2D94363328BA89436275DCA54074182403586D39452714584695A13C9E82710FF7CBF39758E6FDD042492BA22C61322A744350BF7458FA2BCEB5FA9216F13CED75E852FC540EED531820803A9574DE15A37968BC44ED3A4874FE77FE3281A2C3753A17D47860A9C16551262D5894234E05CFCE5375F4D77E9B3BC2B7A27EE803A65B79808FD5524CE047BD26F2662E7747F3B84D8AB4AD2446B44CCFD69B7D8BD0C82170FB45941050CA5B4C8608434D31FB534F28C2F01B4860B199D787D494B868023C5F89B2EDB72A740F5A74A82383D37D9076A611C7E2725FC3883A92D074E08AE39E3B10EC244767E97F7E98E010082316C4D06C28BCFCC927FE8351022302BEC3AF552AAD2B3F61004E343575A66C0FBFF9B5FD34FD560B8E5221EB92E78D88A5446704391FDF6F90404E997D579046A74D0653F6AB3B68A320630AEC8490226999231206217657F6D58913992BF2476EC749E9F6DC31214BD8D17A248AEF559828E9E594104F6A7CE536095B127FADAA51621AFAD7DE83169C3F80751D4B6E108655D09648462CE96283A4F377CC1C89677900FBA2C649042F9E4A6D6352131C85F5F4F441DD7B473B5BFCE2D09127EB6B384D622E4A013A1738EB62C245FAD889653E4EE00F66F72F9DE8F7A1053716C9CD3C1298EDD92531A5629BEDD47E084DD36494DD002545710EED57AD954E968298219570146641C0E14A5029824068150BD4A4985D11B3EBB411E39823C6703EA427B3EA15A31096719D10294EE7AF2A7DCAB5A2F708B17C530928F00368529161F0D00AB66D15FC86604251E627EFBB54E7E92B5010978772F32F0E2615F772FBADE792A3FA51AC7C63108A86F7410567352537CDD03949454C6639183BFF1DE7267D5D80C1E556B335EA7645258EC7C526567B3A656175F6BE76334576FB0F3254C8AF66B736015AC773C1E56DDB0B03146E36BC4480E40BA85F8D63230E88E86705E2DD08A706FF2D8FD343A1263A1D5F6E84285AC74A90A3256D7100975050B106752B8FDE26EC89243B3A6BF2E0ABE40041B925ED6EB604F74772B9DFB214E46C68F6745BF2D09EB26E2FA97512CC5F992FAD48476072A9C38A3B9BDE9DFB4AED23AE44BF4984D0F25A08A7149987F38A866401976C147AA7163F33894CEE3368225E6B91F849A73E51CF45B8904473B65EB3840417771FCD29F26E8ADBC3A40916E3AFEC17E02C2F27D9D867788A5B376AB91669620017791B89C1C01A246B50166469BDBDA5BDA8FE7DAD0D13FAB0E46536A6750B95A664A21215F17CB2B02EA5617FDFF69F36376E1B46AB5907229FCD03AB70202922D93BDBF7FB841BE338850E6705B4D4B247FC0F98B272AC3F85AE1687EDA1A9254BA55B32A53DB06F3D02033CE67C31F30B847A0CB7DA263425294646B65F258F0FD7E70994250D161E0379C678901813636925A9B211E6A241321EE63D92DA2586C5E51C36FAF9B6851CB1DC44058430288C1110F7F24769F8A042792A43D6A4B277F167876BA5452F0392397E77B2D845F117AA638490015A1B017EB56D081215595548F1E44C69541F44267273D75ADF5953D6C133F5E67A15315450685C86F636D037E1792F423F720D23F152C8DC6B64268A2E201725D483AE9DCA004D7212D7486258B573381F19DFEC1488F40ACC54436B339EE19507A6634962AB70A49BEA40979D50ABE6967EA29FBA31AD717E02B8C509E605C0547A2AC5B9B4AE570A0EBBC6A4B6C1D8A4E27EF9BC15969909E3743D6B65D883AE90421AEF0DE89D1D6A446627624590CF4A456394A79477FB3DE263E51473CA2152208837A64BB3A10B1AA41284BBBB4BA9CF284749280903E2F570386705208F921E962D18472CB9BE44DDE24E201E3A16976A4F6756F1B8230B983BF7E11B7B0C800D13BB96EF58648F0A76911AF713C4EA393FB965C06E8FF53C750E77FC6F75B29DD7724ED26153B6E40DE1173693F1F0F17B12F56B9F524B6430F57E87F4903D798B4F70ACF9D74669E32EAD7B2986D3423B0888382322678E7127D16E10A3AA78A14FB0E7D5520A1FCF3A4BF3C9D3E0DE02C22AAA7A0DE4883BE3D48F61C4FE8A6FC281AEE765C443369C03578DBCAD85D857DEC1CFA52ABA4BF352C4A64BF333FD400D1EC1F38A7F12881C4362DD75BE7673978610BA0A092F3DDD93EC6CBF31332B3373CF7C34E1C65ABEB21E102B436A40F1CAC1A9281F5B66F8B59491B28F3164195D3A6025A137025F13266BEAA6236C6557FCBA70B6EA0CE97B58EF1096F95872A19FC45F1E5F2D78B8DE81D26AC5D2BCCD5629EC80974BF5838437812C623A1B904C79E98250A92A7B6F04C4FD0A45AEE60879497605D12A9A470534501CE176D884B69A5DD576C67B50789256A9428730DF91350F4A71D510201D9582CF15D80E9D264C5B1BE846642FC638BDD11C8E22BBC91242C7DBEDE4F2C12A28C8851D0EFA86F13FE50A6C37733CFF58DCF7391B57A65ADC2C8175FF4205228D08335872973801C77BA1931F182C3F152D77F4A1EE7D048AF52C1D3FB97020DDA66FE13C6FD0EE0360F3044CA645222DCA1437D598C160E240F7489D72B7A27F29C759EEE7674B4CBDC3EE8CDDE437F154AA705535D257F29D899E2E1EC6004171995D733D817CC4B81FC1F84CBB76BAA909B9D2A882903C30B1A886568F78A6E5E2C0D4B7652314598AA5C3499AC33D14247317E9F0D2659FCC8EA8B5008A953A404D9685EFE7997E828AA6315710EC0DA7903918EB21911CC7572AEF9D487EEC0AF733F96DC7FF856617FAF271353E1AA7ED401750740E30B95D26A4D42167F78B4393C9AF01F26ED058305A4A6791EED86AA9A97C46EB9411CD74ADA618A33A05BF1736B8CCA065E3FD5712901E4220B6970918912CCEAA4232E8A57FA0B3203C8E2C7F9462787600E4C57DBE3C14E25D8A9AFB9A8D5B7B69C1D4965FF458562922CDDB8C76525C6CE8B4D02C231689F6EB0E2A2090BE5F701FD3D0C5CC56B50C7B542F0AC5935A9DAF661E4F1CFC02C606224CE8FF8A4049510C9466B26A22D8DCFD37950CB991E8882BE1BF976431CCDC5287B0DB841E6A1FB8D9FA03129BB7D279A30039EB44B47F40CA38C82303CAC455D29E13FB85F627616BC631026F97BB8EE7095C3130133201F58FC48D514A54766A966853662968866B843CC4C3635A10BCDE732A44FB4642438E06E6F4835A0EB20985C93CACFC16A57831539E24B579C4AA4DF767515D1691CC09567077AB79135B53332F030F452F026793D954E4AD3931E6B07A25B432962333025BF69368093D79B6B61246D14FAF352B63228832DBC40A7BC6AC36CD13E1F59FE86959927C4314A7668720AF2FED70D226DB78A4358B4F3ED37702325DDA0BE205A2A1A770DB6E7F409CE38EEE705DCFD671CE68403331B5B950F7095497D77CB41EBEDBF93C1201BE43E670EEA76D95CE3776979B4F74295A7C74C61419D43589E4D4F464C30AD409EFD29293048D8644CA2B5C5BD1AF21C20F204CD8700AC24BFF650E5B755A0C134C07E7CA5479F9A8FF1EB67A20EE14E2FE2C5A4295B127B89E89B11E020140E95D54ABF30716BA0BF79EC97C19C04A1D83A5CDA0F32E070558535104261CBDAE05883B9CE6AC570C6855F994C66B679BE5B38BCE3B2F1060111E995173618F532798093B0B90EF1094E4E0B6CA4200A8E7CCA49F35F2A4BABE4CF7AFCA006ED4C6EF01647508AA5735BDD1F11D583A6007E60313DB7ABC7C24F072DD7B79E042BF452A959D12F4CDA8B4E59989D6FCFD59D37CDC938E2581FFB4601C729FB7805F3CF79CCBB43C79CF8EC08992BE4B74975C486BF24409DBA49DCF993E9ACBF3B01FD0F6C857231B180FBDE75EFC0DD8E0217C3CC6EF943920A4E0CF6647C0FEE5A40049914D87B631A479D0143B0374E68045485C3F96341E512C9634E631275869C4110393407880614BFD9BB74649EB6A17FE742016681102310696750A72A56415F764DADF6CBFD421C87775334E7D1351FCB92018B7BC418C347FA8C55120D639A9C5E824BE09A60E568B02C150754A426880C242DC72B6E23BA474BF87FA2394C4C8B6F63D75A56F9A20A6C343322493978A6E023DFFDEA3252A2ED3DC2E3A364358DDA3017C4777BC4E35E32F7F30724F862988405BF5A24E36F455CCD66EF76795F63D666C80F65432A353CC1820B1317760EC706B564AA454A7FF4B775BA5596063D86226AF73C09253991B388E134338F9E29B33ED44576A6B954E2A8A309BE71D9F779522F480235E571002BC9478D406DDF34C7B2B0D3F570221B49EF70CF8864B91A2538059E63F43145216F9D509A57891CC73F9A77F489B39E1B9C31431E3D410CF32BA95B9C3D1F7761921FACE3407E91896AF41C149C71EEDD0504C53AEB7AE3988534F5203C893D7EE366585ACE4E3AE79D14CB6AB5AC69D7C36EE3B9A8015BC6E2229DE2677672A93C401452AB54786450DCFED4F6877A22BC4A37F2F65AB6CAD2A0984F350892E212391FC0503ECA3153E025E702752024E8CC33022F2D3B9A7B62E06FAAA64DEB32962C8BF39B762DC11D1DF0694BA6F6CDCE85673CF73A571F1C66CA06BE5071AE247FB896572136EE1C5265E7083C99D60FA9F96877452B4E223172117769F1349C1A88085D23B11CDE0B41DC55F4EB0E7522D0E8E44A3F4769DDDA55C4F0FAEB2C14A9C64B1963AEAC5DCA3677A879C44190B5FF89C277FE5406C751E50AC1D25D479311780FA5C0578CE42752B41C1FBB487111272C90519EC1183A5E25A2D4ADB15CEB0FDC0CCE14BB3572ED3C6C26D77952567D1F074552106C0F5A46D58B603058600166F3CA8A37CFD536E44C5FC8977734F6587380F928E8477FCADE568EA5DFA757EA5CEF881437CD34B18B23ACE610F5CB31C4E22DDC7C9259B79983D5F6727AAA4E3E35EB973007D08AA81A4B25B21A516641473E60A27A2622A1C67380815251B3199B6EDA2E6EE64C3447735A16A99A7DFD35543CBB0846924C66FBDC63E05829223C78C475A4CE162C0C279E3432A285C89C27F85F1C9F602690CA1064B2226A0FFE30C4817308FC96F9DF39991BCABA18AD6BF061BC8CC6359E037C4FA3C6B3E558541D9E39021B3C9184DA8AC8450E929E8FD594125B333956F7D6CED69486BCDDCB625801DC5B671CD148A6348405F375FF756C434BA64D0877A064CCCFC3C71CE1AE9B066B6470B5B8E2F285EE42790D4D0F137F351691E91736632FAB75F675AC99F4C3718F042B296B645179DFD709020A055769C700E33E286E74F373AD74166456AE0264D698CCE0C65528D912AA0C1E193C80B8371480AB4D55D41852D7D111A9F21F8F07E6F2A9C8AE4427A17B540A254669759C703DD2714C0F6F8FADB92F009B8910C904266CF30986F640ADE9EF69747E37E47D6191CDEC33251C24D6FBC0C57CDCA1196949928870F7940A3EACB41636A1D4CFA7F70A4168DB0D3B77D2E5023715E6C0BD248FB326EA2C9342F639803F594D562FF916B7158F3534C4BAB4928ED07D2F297371501D3B4314C063EDAE107882DBB37A72F3B80B425D692171ACA2F6A449D85AE738AFED5C6D84905555B44228DE8315DEA4316B2A2DED290BD7EB04EE655ECA9D0F617D7F8D2E7E20D71C966547945BB390C3653F269D3447A2D181BBA7A73EBA65FE4E67195C5584A1B8CDB0290258E3D34FDEB2F7C170D31F3C24BD68EDF170884D7454F442CE904880F827A3435FEAF111D612E0F3FC6984361E1618957A101D26EB7241940753A1EAC4745B0BF43E30439B5D6CE660EECA626BD3EF754EBA902DC715982B658D3F2730C04DECB8BB5677071AC07E836F31973A7EADB2A3E64F82E390CCA51F60FD210EB233403C47BC2811DD54B581A6A553E6C770F3E23B508240E2D0910E01150C267F55765B7209E93A51844940493117236A4D04B6FAAE17A512818D7A3D2EA5AD6322D075111E27AA1516FD0D6132D62566AD8F6C0F77AB7D58319D85050411BB9943CC7226AECAC5F4464F9DF4EA2320464FFC372BE54BFC8317E4892D057273876F475157151BCDBEBF19C9447F772B21456F5A054FAF060DADB09600497E877299EB6F1690615A8DCFF1169E5CED26F0C7CE0474DE73D40027A98821400D681F04EEBD77148F96DC218B5C0CC825C041ED63ECA5BA516350D6FB8F9F93771C8F8D09A7E5C3E38B96810934AE365EC60FC1DB65A27A8289048D46C148D9578D1AD21D690000000000B0AB46D98F228FD1BF7923626979C6CE0A4B4C448814F27CB618C2384CBCD5FD4EB4190FFBEA1508F4B2949CD2D897A2FE6039B9021F42E1BE765F7772D2907E9B1B122E4DD7766B19FDD31C85B4EBA930300D93A931B1E4C78B1CE4323430C4548769C72520EA4B16E83BB889890764E179D026271DC8384DA3900654F54DACB5BF6C1EE0782C684971B0CF543468C2565DDE0B4540DAD10263A134B2E910451F1A789559945EBD4CCE700000000000707FB1AADE2CF96B8666E032CF4C41761825AE9FC132461095529B2C8523C1FEBDB123D3D85E2CBB3E267941741A185094141946FEBA1EF7B587BFB42E410F99C39A15984EB20B6A4CA8A38A66A7569E246B45AF0F1FB0F2E56F74AAC2160C6AAE94E98023DA34F64BDBA82A89D0A61E0D20B82A095AFBF3103648FA299C6957D62BC0ED331026488521B43653B4C1436A634F5575F0951A6A6D05A32AD51F054BBA91FC6ED2B6B143A8190000000000F0BE0C263B399FFD88448A57CE7EDA3B27DCC3FB4967C1BB3BB1516BA10AB0D4AE730990D7D234F8685F5B9AF49DD19E210FC617E16AE4B1B75F8829757DF1DF8F22C0B127DF8601B03FC79EEB107222189E1AA89F7390D0467ADA079F07E25A0A20DF335EB5EA8A7CCAC54C561AB069EACA5C5B60E23D2AF253B21F13F7076537102BBDA61233C9F12B45474C040051A69920803D6E668A804540FC7EB679592058A56E46262924D01B730000000000100EFB5E5D4E0A8B431E2AF5E7B36A7F128D4A41B6C8437AA8AC600BE356F32BBBB4B01F5BED67A931492AEB567B7CB3A00BC142719CB1149A26E2477619CA36737B9074E0B973188BB0EFD563919E6B93457B62893FCF0F24E3CF6CE378B52316413DC5E1BF96A325F2E1FBBB8AA585DEB018187428004328C59AAE52D9215E91D17F8BD51625E7712CA66A35EDF9A5C2160C396E2AAFD1ECEA20F4C9226D5F84D3C5023C51F70FF0F449796D2EBDA18395D07E18BEE300297CD2BD9A8913B47414C563A0A894A4552F201806BC947EF3DC77C55467575B3935505D02216EB47C49F2D7A898A1A070118047918451D582650F0785C9D0EED6471CAFD07D096F98AE8F3144D1B76DB019F789790CB505A283FEC4CE86CD64792FC0C1521F03F8D499013E21881EBE71CF81B22D231C26D8172C9644FD01A5244FABFCBCF6CC795360BEC8303B3C9E25AC99408A8EB0AF16CA511724D6BED74FE9D3FF40D91CAA97BCCCA1159B97629E311DE996B533DFCFC00DF6F6BB4FE501780C57D07D2733F863397F953D47851F631851D8730BA605296571E53354920821D0658434D45221277AA423BD1192126097A0962568757F94060DE65C82C49DF588C079AB28705F33CEC654B9765D14D91C7DEAA2B070727162958FDB74EBF5E10032939628572534CFF723749C775D4F630E0E55C372728FFE5B9AEC5E15E1C75618781E2E0FCB89482300012B150166976557DF3F96D788F783EDDDEB4C9D605952BFC821C135C5A214F5E79AA32BE1C603EB781189D687313802A7D9847E5EB860C943BE427A37D33C448B37860E0B4306FD767492B7AAB6B572B43548B4E4C0F761E8F94036C1EBF6CE620575409B7DF0F4349A90932A210F012A5BC408A0C445C66D791E291F171B7AACDE81C76C3F60E8A7D2B889CAC51D67F230481ACD19ED302FAF3828E39ACD134A4CD22B6D91A51690F1FF8F1149C2D91DD6D4FA0F3EBCA8832186C910E8AFA823F754DE10AF1E12911AE722757AD4C5AA312073A7AB22A72106330C303F1E8FEBF2661458A14BC92A89AF30AD78EB5A6F311CFD8F4A8C9FB2DD55A58B59E35A9DCD46D5FA0DB2BA3F3AC9FA34C116723A32903D0C905F8C73DF35C7C7890DF23484A13E1BE0426EA32114049DF4CFE90AC8E6410E0CE9EB9691A45A841E3A84D7351D5BD968F348A91B9DBEC889B34BBCFE60B39522D144F4832F64122F1D82BE6F8B7115FD470004A4F42E06CA625ACC18803B4FB985BD4B446F44F083207D9CD0A3AC713EB8ABC5F4B4598B5DA33674280FF17541450D9AEF343D9C820C0AF16AB29EF9A9FFB05D4AE16C1B31227887CAC9695B40C841805D92726228F2F6E2896EF7C5B5E58018352632F726E9A46648054D44B6A62BE2E9E0E137AD92E0B755009979D2496C30195CA941408C8C73820DAA749D0A84CA7667C87B7AAA17D01A118F9F2774495D56B3263B9B7D334B09E6B0A00196FF173644871253A44D4CF955BC5AA0BF3F32AC00460A9CA252492B46178B75C4BFA5F4B60453678460D93681D2BE9B521BD651EC8B3F9F6783DC56CD673E1D6EC76B9F00F8AB30A4356CA620B4D3CE526E78CB8A5FCC31D11A53A20E0C3F4A93C986D7E99B0BEA8D9A65B46EA673650D69701613E2A3D100A525033711F5D230E4F28216A8C340DEC35438C8002982CE821A4A8F34C0433DDA0867AB4F65F92F18A91804D51868ACDCAC4A67633C1CE83D95117ED9A37881851970BB75BACD509B4F84DE854FA35E6C14E05CDD495897CE53BD977A4CA86B9FD99A924D50C4E2E8FAE704D4588844505F14001B2725EB412D80C847C703FFBFEC65D3DBF201891921C414138D8211066708080293C6644D54AB73922EF6AF25A0C22EE932DD04B0D89C9336AAE14A4D19CBFA3584AE0D4C79E872A4860961555C316113687AF52839A7E1E2B82B3D7053823D1E28F382EEB7D52C46C9CC446BCCFC2AE74E48F16850FAF4D4D9699C026632CD732012203A576DEA35CB11B8DA8ABA8302D9817CC826FE1427535656C73DD5CADC1B48FCC5E7DEF9E5B555EF7770985C02300E2526C8E6CE2BCD04B60B1A0A24468A9771EB2333B6631E5241E8E23C8CB4DA50DB966AF927213B8A28B596F706601C682FBE6AD5B581257F88E184D5391FA73846396D1ADA594C363AFBB089AF6AE144DBD2FB76D62053E965311A5DCF5A7388BC2C1413570412261DFC1F2B095ACD1BCABD718980F93AD52E42209DFBA1169AF83FA86FF71F4CB54F527F73E0CA3B31B1808B82B1230C4D43F93CB602167CD8017DB039BD913B7F802CA3310DD7BCAF01DFA1D431A73610E520EA3F6042DC7BF24C6A91E5808A18645E33CB3C64A3434B7A8BC27D9511CCF8B274766F535A0E79F7833B9161DB84A25DCDE03286C6BD260B297C4756F5C364D30ECDA5651D97082AA851F8CAAF788442E5C5C64644E95D1AC4B792D808D7AC924B24752895061A1BFFADCFC2EA45CECCB601A03F7E83DB0B8F44DD930B5ECE303E7FEA6785BC80FAC990623DCF60A4C30912A03529E8A6FD461D706653865D62671BAC4FADEA54C05505650DA3A36BB6920CEEAA8B8A2AB1F93E93583EF8E5363471749E2D3A2C854AD87BEB4D435D734763695109C96654B996DA9AF56661C1AD0D254EC433C55A090A8C05DC87130FF9DE899E46792CC708F6C0720D0E602EA910405D2C08D938222D3C49571466D1C9B93A0B8E89661B8AD2AAF4683C61E703B4EC12477A31010FA995BE8378E72062F603CB5D248A3F7A3F8170CC64DB0F78C34D8CA965E9E9B45C78235960A808DE903A0CAF78C77042E0497F0F3B9A4EEC490A2036632EC05081E0B7EEC6B901A5F0ED805FCB5866052AB8C4E426817C3F98444977C435C2165026B3F603F13F20FCEE45DEEC82A60777B0872BF09974C9EE34E3E803DCCB64718752B9C447180DAF51720209C07965DBC317C218E98335830BA60A17246403B63199FEFD8FF058DC81506C5C2947AB2F90AEFE351344BA38233A5D4F252F90E360C206DC5904DD8D5651AB3F1660419A23EA2592AA34D3E3FE2B6EC1C0EDB859EFF82B1947E38F681E9554AE2501BFEB47500F41275AA6CE2628C5373A118A5EDE00590C840B90C06B625E107E82F663B785F1C435C96C7F2313946C2BA3C7CD65C47633A5EAE88E44569A3C2F42A7F7D3F07076881A635255B1DC25708E666E4062C69AB2099A5DC974983612F6B95A288C632CF393FE95A223278235C4406860A05BFA11577B1A233AA884C9F513719B076C4528D89089F66098E6DFDA25AFA0A74E26A9665A0173BE76CDB1508F8D1C490BA99E53AE8DB78375123239DABF44185C9C0386FF03AC734A0E5FA0E529CE7A39FA209BC6F4FA58B1DE28D082C0807F4829BC24152F426CC7DED994E96095A7F0D3ABDF167B54D0BE885383CA3E13501052884A834875B5D22E6868C2DC12D441BD70C8A008E073C48EDA206642E9483D2BC727F57516876E4A2EE43270AF0460C06829AF0C61A1C02217ACD65C058B1B55802EC8E05938F0608BFEA0FBF540D90848E0C4F7B95E0551A697B469C772C60841984D5EF65B4D24843BA487F62B03A36236C5A9AAF6E3C87BFD2B4CFF7084667C2A991592C4AF73657417653738F2EAE8BC64000F0D76823A4F883CEDB8667D25C29E2687465E150516A5644CA850975F09262441D60D8D3750CB1A90E5B9D994283CAE8EC8DC5EF037DA22D00393F9F8E1BFAA9AE3920020736616B8FC9694446485C37D8695F2310CAD0BE0B922F14A2DE5541A807F65B17CB57605BC1761E797C7513511D683AF79497B6D0DED0C6E798AB3685599C5BE0783881F9852B31086EF94CD06828EE6129A3113BD6EB1F76495E4596B95EB3559F3389EEDD9AAEB384EE101EAB6AE91C4DD51C955F71BD805E827ABB8BF39BB1FA009A56F05202BCA7A052A323588ED7C75DC3A65EF4C04AE642660BB0C5528BCD7762776AAA65EC7B0D9A303BB259CB0983E7C1540CA5407F1E6C41A4B4BFB5C0E3C39ACA393186045B00E63B3D088BD10304F923821055AF4FAB2198943947D78D36D9551D2908814EBDAAF836D0937FE8964F3E70475F15E9A88A830D0CCA2E547BC9257468826D402FAA464057DDD4ACCC9D979C84CE1A7563F058822ECEA03408DBD11F4A92510D047986088D6707A264B505A9090BCA04B428F62931249750949A50CB44ADB3DCBE9E9A12A976E77163831F29987494B9046BF78062FCD7698233A6C6F7072E1CE5CF2745FA88CDF2F787E8409939040977FF3EAA1134BE9F0099B9EF90013ED2DAB1413023FB035DB2D039D55BF4214FC5B690DF2E5BCC30292C1CAF43074913D046F64592412E7247A944A48031B77ABC7C29C2C26F62E083741166ACB5C7F804E6A28EC73743C1D336F23490A84E194A5167C6910E0E6F5231C9E0301FA58197AEB701731D52012443EC14070624CE96A15CA622472E5B0E3C93A1844BE7BC805060F9AA4DC98D464E5C8341C00E654EAF5C47238ED18DC2DB70509901B8642152536D94CA1A9ABB89ADCFD4786A7548C035599A0720894A1C42A597AE023474A650BA093CA8500D40CD0CB0FF1A4AE110D080BC8B202E2885ACC5910AA9B193C34842FC779E788573111657AD2DB05687BD1E9D9E4E664D3F3F2AADD477684C1A13EF6BEF495396E9181C5791C63A2D995B98B5D4F6584CDC842D9095379B759001B931A821E53E88C8BAC5703AD2E376B9295765D78E8C4CE3B491157F26700A520AA94F3B8956109971B17ECA0DEA9BFEDD715BE86B1AA977B17CA2C9385A1F30859EB68C885234A57564EDAC7882475F9995476041C29195848D29633C6C33CC9C43160EDB3C27982145521A89B93DAE09F3BF628F83A5966F85210738BA2D31939304003B6D621EE3332191381D1C9ADD9EE7E11C9414FF6A0264AD2649C4646F50C4FC777A43226782A0572D31C279C82CA9F9A5E6867693FA3D92BD5C8A9A6CC8AD4E585F394D8F21531566CAC53D8AEA66A55465797102CC7020CC535A98AAE1B68F5D07198D380620D084EFF908EF3816AC6F9348EC8B989118920CA09EC7BAF1446B963BA6A2C883D21ACD1C4469B0FA0D37F25BBDADB91067BEFEA64C10041603563D2F1850134B6921C224A8E46FEE6A5AFD43FED57B72EF3881D446640210E2C580C37B9EC1690FE100E3144021B4B21DE4E21DC02A86DEAE59AFBA2E6E3BEB0EFF8CF2145F325629F9D09CC1E3D13CE4D23577F838C85DD3A6B12968DE38310E6A4F5471ACEE0B9F2589F7836007F15008279FA4F6845778EF7405C22B8CDA19350A87C1124A8571E08D65106A31845D8262711A56F939F15534B0383B50156D876DDB5DA9D820E71C9C98E56029ACE880A3AE7B0A937135CFEADB8311AC60932927CB6D75F310ABA7691E600364DB883A78837E5829222054F3A61D86F058C8E9DDEEBA6631A5074AF83A09444AC2EFB28DBA09B26FF9783F07AC858A5CA46AB162B8932A91ADA8FA581764ED75BE18C655139809DE6D7216C797B65CAAF408EAA4C6CAF93638FB13733DF75635D84B060E6C437CBD6F8A3A717E8037374FC92375DA9554D0C3810080F4D83A20EAB2886F3B98DD8B1F1C26134E44718B85B3D6ABDDE1E1A3224C5D0714A77029D6D66032B29CAE98A6CD278DEFE49002D923270FD56BA42FB3CD2204691E87ECC1EC29D8DF2FB75B81C04DA5EDB50623E45CDEA7038E93C01420237310257F6774219DF011102BCF7A85AEA0114CBD1741169D4AF7A9DCE5141E65EE94323D65684D22E28868EABB01681B2265E4065582E2F3909EECB8037E8C54CF3C98C87DF8607D24E3A8F0066D28C84A17219480D878362AC57C33529684DE61650A0A01830C8E23BE25C4A783A5A339A54BC7AFC9DB169801D00D43D427A7CBA601828569B5E93BB14999154FA170F44EDC2B63B03359C43B6518DE0FB772827873BC139DF517B186CF20FE69F5969E753FA8905E76DC9C20195C2526E795200CAC94AE7F81FA594914A129B91714FABEC338A3D345FC6F2412B6F4FAD4621812A21F2D0BC25F3A7A0C29AF52FF37993AA01A8091751D9822CB5A22AE342E45EF2292A12D1FB61FD725DAE41D07475BBD5C45D04E8DAD24911B837C60A8ED1B8BA6A9CF54EAA24E66B0F7157B76B1C737E3315011CA18027D62A662475ECD8E79B4CB95D91B8A224D41511FA62A8410E91549DD4FF67A7E5D121573872C206E855B162B342244BFB75FA330A999F46D7D25ACE8DCE5E602727B909252945B8E950E9C29E5871FA17340FB81B2EAD86CF0BACC00FEE13D9C3A12FC63965806B0DD97D657AECD134BFFE0629957718888287DC8CDD54B7678D5BA7C27EBA72D498DE073401824EADE771B31ED364C337B61324CCD56792AAB3FE5340E8D9AD3AF561628C941202E77CB25A70C3556D032F8B9F87FDB4D869DC104B23F3F4D77FF1ACE5123C7D6A0F3EED4EDD4D9DD6F42F7EE462C4C1ACAA9070462EB5331DE9E268FE3CE3EAFB1C4424CAD412974189496407E44D34D5DA63E625B15F38F046C4B30E84C3A0AD2A568742BCA7746C48872947E11A2BD2D929654D88288C664EB755007A7B9E3B97AE1A71AFA422730AD23587D3AEF2EE75FFE49F14940E0E8E486E18DEABFED33A17A1BC73A8FED860A53642C76BECF8DFE1FCDE003C7B5A7E1A7974971FD94899110CDF0755F714F2C0D2FE82F7F5CF69244DE72A883051AACF468A85B9BB8962DD136A60003235BDFD078A8C96E6185FE32B8E50625182D7400E9A6064879471FFEB272CB237A780A68165B837207E9B93D43C42244BFB0A0688912BC12AC3C32F93D4EE965F3E107B297C97EC37B055E88C8D6A4207389521C8F9D4428545620E281760A8C502D85449984D68013002CD6A0CDDC8ECA9B3A5971CC006424414BA2FA1EBCCA949053BB96C0CCC1782E59D219D4D8CA5A7CB20861714B5A2A1FE5B32F8A9ADCBA707DE70F94089D638F92E12D179810A10965515D6DFC9FA4AFEF6F2E310E09DD366342072CC28DCCA50E9E50B2EF9A371DB573805043C50C5838DC441C075D638754CC2956E24E30AB7644A26CCD5A052BABAC6276B05E5609BA2E00A4996217CC270066AE2C10844D7910B3AFD2E8040EB65C6D990DEF04C78382128D0363482481878C99827DF67A4B0B5C2EF1010083221AFBF43E09C4BDFDA5F0565D489E0EA5899C976BB31A628E1AAF8C5833D194B433AA222185D6623E5D3C8FCA99D65308F666556B0E13F7E60C41E90C2A7441EA048606408801A11B3DAC494F3F6DA18344A8459A13F785CA31236FCF2E4920047049ECA10721BB4F46CE43FDD729FC7359BB1338FE737D0C0B31296A4BEF29FE1E2499F71A54021140E1DC20A8B2D08EA58BAB5ED0546C25AF5D40272923B20A4C6F1C8096B5F14D729B858D98A7625302C36BB21705D0B27666784AF1383A828A39861042234703488F021C908E68ACDA35C8F6581342AFB2A7CA5E89046B7AB38B133CB4C4CAC3EA2DB966E3E713A30C0F80A068A7689000559E3C540B7551190D85648AA2FC250541B33976A49B68CAB485B093CAC2347DE7CD1FA05C0BB8D5B2FF801E21DFE8B4970C436DF9D0E16F6575367A34BF2E496D130E3345B00C61A8C92D23F8051C4500E8DC18EF99D6615DAEDDEA9311A8ED11A9FFD11CA9DA3055BC6763CECC700A5F7C93BABEBCC1BC048C30615120096ACA2D3F34727DA04BBD17CE8AA6E46405DB810D2B4FAC489E3C1426AB32B611FE2CCD3AD2464C8CAD8B4B4270350096DFC97FF8C7C5851218BC9D51C5E1055A9F1C2A61942194C3CDAD46877512B2EDFAC8348DFDDAD0621403C9EE5141C989C7844A1DA744ABCADD68DA265AA9A5892D696DB8652D80ECC6BC3B10012EE21523D591CC5924BA5A20E7D08BE74FE9D4724CD1433692F4A38C07332C4151051A8EC0619B72C305AFD4167A60D344A4B692D2040686E85F5066BA93DF19C4020BD219E208814270C348340F080310811E69223000000000000000000000040000000000000000000000000000000000000000000200080000000000000000000000000000000000000001400800000000000000000000000000000000000000000010000000000000000040000000000400200000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000004000000000000000000000000000000000000001000000000000000000000000000000000000008000000000000008000040000000000000000000000000000000040000000000108000000000000000000000000000000020000002000000000000000000000000000000000000800000001000000000000000000040000000000000000000000000000000000000000000000000000000004010000000000000000000000000000000000000000000000000020000000000000000000000000000002000000000000000000000000000008BBFDD93016A47FEA7A706FE4FCC7F017AD9148BF3D169658502BC73ED77A4758846160C30A5B5EEF7E1C241387144576363279F03BD35BB19932938FDC866B5B715D156438EBE4AA4DD3758B150BFD27C690F9EECA2F3667A3435BB50C1B5ABA01B5E47A527F4B0E34C2E1C0BBB3F4C82613478BBD1528DE065C5F8674ED5C455F90261046E8FE1C9864BBF47174CC44F02135A0D9D3466F69BE1D6F9A6823C2FD1C57E51FBA0C68600C11C0808DE6CDB4800126446C4DC586390E809191DF998E1BAAB956D49BE638F12C67EAF04CB31A4AB4268FAF6688DD82FBE587A0881ED34DEC734A9EE16BB5D3028C0B5885D96C603653CAD015FA27B11B442DC18123CFF4EACF3C59A0A780FDD49C85C3D6A144A6E8E320831851C756067278D1DF3BBB254029586EDDAD44421B42CCFCE2A1829E316D8F0D9DBD40B1E6DAFE1606CB92DB7BD7AA9CC0C3F10F9DDD161DC277ECB8B960B6CEAC89BAAD409E09418A2B68928ACC829F0CEFC12E91E5F96441F46E4ADAB114D7121CD6027E4FE514CC6DC1FA5E64564BC404A6CB24621CE422EB197FD9F268564FCE60A35804EA08B8CAC1373DB7AF46D525BA5DB2F0258136BECA431E92BA77B195DFE73C5BA3E9D86A193E507B88D458F135464DFA2CF56A6C884239A55223FD503C19687F91C004677D50476434DD4FDEDEA46DDF6F1B861E8D3DC2BFB5263DCEC71EE94C045C0EC302F9961FC181DB01C7647D0C6F227F26C34B7E4CC5DFAFF3C7547EC121047FB9CD00C86AB2406988843673B2AA04EA2A4F82B9779DAEE610C77D0DE37F19ECDFE3099F5C8101F2402D2A30F3E7194C6E1713A0CB83835F832194CCD98AF2AE5AA55E922DA8C9206711F4C8CE01FC69CC5083FD836846DB30AB5FA0906EF33F69BCCF0E7DE5FF34C6B38D4A816767545177C5ED5839C49CA66EA91D1B776C98E25D16B8CE98E759842D73E909FB686E2C11C2A4AA576D635CE4A14A3FB1A68FCA828B3F25C0EC9E19B18F0C48A4A4EEF65AF3268880AF7DC7DD2EE0884C6D7951CAEC05647827D7B20BBB6F9AD3E2256EA9E8373936F2EEA310AD4A8705F5A4E48183278641E4076D5EF8287B148A51D3FC709089CADBE08568823FAEA62328AE85EE946A36E1E669F734FDD32A2DE959EC16A4ECAB1B9E2CFA9985F51929EB3F0F083CB7673440B6F5C1A31ECA7EE6431D6CE03010BEACA70F5AF4CE135745FE869D65DF461CEFE96230E53780333CB69E472FCC088489B13080C0EC94D4A01A1B50BCA864B3120417D60D634EED2357B9C76D0AE050DF5F2D36B9B40408F7E63D6D82342EAA164A6040A1C431161B3633AAA546C2D25846C018A01813FB6BCF2853242159FBA397B71A9DB6C3C0586CCFEE1EC7487C2A70CAB170B34D9D4FE460D3892A8D018761C2202F42B0083E51080723C81BF3B35A309AD49386AC00698C81F0946435BEF76D9A41E86CBC3FA359E7C42721300454C68DBAF2F40E14791AECE84D088FDD03AFA747D500A5C28BB0BCB2D06E1BABC0ADAE6F46BF4494F702827593C1D9FBDF217D4B9ED390F62080695C681C48B154EE2078BDB66A372939D547466E0AD601449D262C138C376B3BBDBC5A77ADC120BB2488ACB46E2BE87A9C1621E5D2582E676378AC140ECADB18A6DD84B0CC46AD2C77F01704E53F10B3EAD63E7A076ACF57BE471235ECD438BA54014119E8606AF6A42597952FFEECCA171304D6FCC028C5156B6D48EA0E4CD105458E633A1F40DB9516E595B53EBD4AB030E562A43554FFF7D6BF0C1B22F561D57D816EEF8024A76FA40426D4DC02B44CB1C5A8C60174F555668E4801EE2CDD11A938256983DBA9DF876DB32DBFAC5A7D52A3BB0E6F6DD25E46CC5077C648F4BC3F7B24D80FCD19003D342BCFD7084E10EC26633B9EDAA63AEA43444EDA90F464AAB3B5C7553A505554366FA2028B01B4B0F2039E9E767F91F9C5A6EE2F13FA3D5F93D29DEA9EE571CB3C58B24C9BE974AD8530C883DD7251D4AE0DF521271ABCCC7C4AC60DC096107A26064792CF82AE623C109508D88E705EB5341DBD247EC4C300B664BBE6BD33284902AFEC4348B763F2A7B6D58BD0D3E2336DAD3CB72A0BC8F069EADE07B68BA2DBEB0543AB13264D78BA9C862643432DFFAC74E10FF940A10BEDFC72998D7EBD88E59CC2BCED53A259CB4524AF6B5A7DD77CC695FF8F40E0998B022C492A2D2A4C305F2C4767B68D80F59D931D142988C67AD3E9736C1AE154B8EE364D4C309938DF070E240C5C01DE41CA817512F89CD991F710AD76E79FED41E06D0991588974C04CB900D8BFF87B1C522F1185C74A7EC5F4C56B54AF57237E3C72C5FEF35EB8574F47770AFAE119C6342880D043C9687927C676D1C5C97AB5A6AA04858ABBBD134347B752AE5529D9ECE5EEA891D4B5D217B87FF7EF59682E8FDB8BA2403926AC9E63C906D0A7C7645FD14459D48F2037FB38D5BE851040DAAD876FE012D89440FE3F8BB27AAAD731BB9C16AC01C9B3F7A7982055A566D7A06025689E9A22E6231010FB71CFCC90AB3C8E81BE620A93FCD87BE3579D0A3124FD0B5B99B99908C3416E40EAFD5BFC9E870E48180EA1798EDCD95D3E7BE9994F1356358519E6962E9F802E671427D178DAF15A30CEC9928F25EAE231186DE7D0A8CB2D9F9899E1FDBCE93390B74CF7082DB1D608985BA81FD63F591CD1EFF8CA6368104405708C840A02155904FCB0A7D1426256F983CD58520AA568DAEEA7ECF2CE22C1F5E1179454D875416DEF4D729EBC87230563DA6803A85FE9FD85F5FAE207CA35DFB4972C665A33B12DD3218AB5090CA11819DDA666B22C87BAA468F0600EC621CE3239226AB00BF15F983CD29E9D8B93A0C4D342EC7A7A7470F1587C5DEC17160C8B0E7FC0F114B8905DC784310AA16AF5A9969CB0AD449C67358BBDE852E13AA77CC2F53D3102627944585382EB978258F3607A2B81DF174DE55B7AED23CFA4C9E52B2EFB5C0C29D9AA1CE0C3AEC430AAB29CA94F276785B854FAF3CD631D22C2E40F27E904B25D69107D330F9E1883F1AD3D11AF85D30455A296FEB63C52FE1312B2799003507F9E83C596F6FF4100873713AEC0C4863C2113F8DF37AB8CB24E16EFBA94D09F42BE36FD83EB9FC2D26E92451C89E7D058AB3CE5F65AF84EAC9BCF86045DE34C687F0DBDFF42972A525B6622A91F5EF8C5E894E0CFE9D61C4675D5CC5B124D2FD326FC69A5D454CEB60332BD769FE004B1A5559F862735A7AD6E2826D38015A6F1D5EC15B006CA183A73E1A61E24D81FCDA2DC00B8FC433A940A460A0EA487739CED0BB1309C285DE3465FA1A52D375D975F426DA6BBF32906534C4151C6DDEC1C80B1EC61F0CCF45249DA26BAD38626CBB3A3D8C80611BB9B892E65FB2B6AC30C66BBE255DF970C44620CEE90AEF1D9B4AFA93E8575F501C294269D3E88B5487AB3BC105E79F6A05D35A3FFDBCFEAE53FB2246F614BB0FEB1362D8E7FDAF3DE100137F94023AB72C60007ADEAC55C9EDE89F7C517B01A77706DA49A7A364CF46C8C9F2AD4D1DF4ABCE437CE1388BB5D31B69CA25314FF604C57E77CDADC683E288B0390FDAC448BED85F848B469D90D85EAAFFB05C8795DA59AD550D62A77B06BC43D1AC599A0FC08A15D4352091284E78DCD93B2302DA47F3401EC821358608EB4C2E1EE5CA71878ABA0EAF23B6B45535598EB721702F6703A5C66CE188495DD063A753CFC45981BCA9283506E9817BAE07C74D05453A2900939CE6313955C30DA4876F11B8DB83AF63834CCCDD0B328CA6303406B3D9426361B467AB425F0629164C89E5BACA99F2CC073AFBE6DAB7B0EEAC4E5119A7199E66E89CAF2369639FAFDAA49A13A3F14A257DE6311FED84B8BC6F44B48D2B276BA108C52790A1A4F0F2187CCDB1CF170DE2410EE6D30303D927B427082E2D0B1C8EDD1F14FDF50AC3FF9EE89FF649AB1473B08F20D8A75765965A36727248E22E768D19A69EB44B5864E64ECC69D21A11203A74C624979268A783F0AACC0E276CFE10F7949A371924D9E72E514A64BFDFEE5543517F4BDA7AC218743B5BDCA066BE5870CA0A9D57A3319D2E324CD04BEED6D479EF1FBAF08B4A5A17F36CBEBF3A867E7327F026DAC0E1ED44BF23C0992C2BE41DF50AA96D26A0E8A78A7D97EDD6E4791E680B4E0BD06F65FBE60259A71A94A15BFBC07C64AC6AFB9F8EA4384CCF0370B1F286544E44ED57F3F7320A6C0393879ED3A4673E9D2662A6B7ACA3B1DB94B330A52B4F1DC0B433447EAB8B7FE63B2451408B2CDE1D2FF8A30632645DF9CA44159B32E98038D8012C5CD2756CDB803CECBC9B07C951C0A14FBB8D74DFF9C5EC34187C81AEB2D6863E2FBE80E517DA0565AC82D02D551F96429A3729935D1ACF8592E656C1466DCFB8999485DE41987C457BE7356FDE07AF751D31D08F3EC079F94919D4A115DBAE6A020FA0326BF7E50B0986D3F3675E335DCC4664756BD3EDFB5ADF1EC5973F7FBE15E0F1ACEED5352FE279F5C7220FC4373FC3C5644D92ABFF7A1C571FF6D588C2C8838B37DC33AE9E02A129BE66D34E9A2971D6B1D505A258AD3F4FB22E6C3FE78E52545435EC96D88D9F7CB4C748A9147A23947546013F2589EAD73B645F1FF684A3673A420FB6521717147DB0AEDCC91BCEB006B53D9E5DBCE48090B5628C1611C7095C812DD9C621AE60F43C24F669A16E80B583E8578FDE80B44D7A0FACBA238EECC6BB3BA5E1EDE1873441C7CB59A521E8B82DEEB46DBD6C0BAE660681B4C9BEA063934160C10962EE76C32ADFE78AABCE636A1C69DE192A2A81B52B208B42D954422A40B73A34DCF367D0E6CC01D924667F3FF8B04544D5BA21C92C9A0481C6381D07CD28CC84766C0DA4D212B8F4448659615C43586BE6B36A107674EB5230BA02AAF57802465AA7A0240869F73A6B8A34544A91CB10D755B89C6EA283D6F5C6AD297E3DC1035108A8714A240E01C4F3DF38F186E1E6CA2D34A0504707918CD5F7B46148BDCC64066547F45E9B21F7616604CC22F7E6AE4425DFCECD5028B8BF156C42958ED62084D6A38CD0FC2EFB4FB13B6DC0E60D45E7590C33CA0DB45004A03B772EA999FA36C1CB6F77634795B9434AA9DABC179B98DFAD0B265E91FBCF14538748B28D69B5D63E7868DCD8B7FC921C50140410ABAE53C6CC64E8686557379CFD2FAFC0EF64FB4BF7889F2413E91DAD1A6D65EF6C5D3DDF9189BB0CE3DD47609F8F05DFD67A11D74068CF8015BD14255C1F5E98CCE4827C25903CACF0183FECD036E84E51FE5C7AA9ED727E99740F7D08331625E11CE51B8E83FB9D365E39874EAD7DF7CDC20EDC319F7757F886F14F170C0CA6251D33872B2B5D742AC4305752DAF46F189CB9D942D4041FE107CBC06F679D3738DFC893E43704C000C060A4A98D10C41FE4DCB2A27D96851BD51525638A83AD0F0CF21A2DA587C09F13DFC498A642D645C66061BF6B51ED8807F18287738F6936B5FFFCB9D2C1C3CF9AE4328235D740A10FF3AC30B8BC19831257532E4CBF8F8659FA781429E3D62988F1120F4E4B26CEA05F6CAF7A82D71C947C14652AC4A87AAC0C3D15151D872970954FE3B85280161AFDF98447713663235B5E32370D055B41E48918871FD1AC94BD2DC26C09B5F62B5DB8AF89773FB9CBB6B930422F4C4D86CF3CFC66F7053CF1A6B685320B4E99393418123D739332FCB2149F5D190517EC771B1227CA6ABA2D2F84AC4966B5BC2F4C0BA5C9CDBDAC0B51088FD4EB39688A097B4FAAAD38AE41950A0DCD76DECAF419790B1E80B43EEB466668E3F36560B34001D9867B7AA1B2F61A99B2BF72CE647174C9E1F8EEF654B66046CAC4BF905C3A2F8A3D6D82696F471E7774332126EE605B21753820DADC9D1CAEC721AA92E6D78C4708FDE834665649CAFBC79BE4FF8CA11D3424A602E0531BDCC9661FC6AD2ADE8EE5047E5D7BFA9E84A60BB4926EC55A407F4D013C7F4CBB4E53D2F5BBA650F95634FCB64C22DB168147F2527803C55C22A0433292C51B0C3ABB5BCB6A333AC03C504BA61C67705DA84138D81591317A732550898F396B606B56974F49B0EE41E471DE3EC262DFE2FDB99DEF3FF958A33F30828C75C008CD0DC516D0BD8BB748EE32C87CB4C9B3695768C0DBE8CEEF6DDB0B8BB62802B6A27CD68C9D7EF1BD9E066F0D4538CA690395D1D7188DA446A931BE93FD6F332E082B5DD709C811CD2E8D27FB1C63FB685F4563D644BBAEDF560E0172C94B582E9BEE7D085CC0246DBD45A8B04AB855FA85E32A87B0459FDAD5ED8E6E84D57C701526A504A893FAB6E7BD2B1A89F346ADB46D817E9D63FDA98621D4FDD8807A14E4845A80156CDE9B42EE93676ABA4F0D0028B52F9D015D33DDEAA60DF3C9F1E3278655C3203FBFB23FFED12E22CDE3F509D09A21AA82BDD77C8E5E15F43A35C61A9E0D6E3DC23DA108B752B3DF4C718A11AF3160D89131D8FDE3DA58B4F7A94D67C3EDDF14314B547F45FE9089F0CD6276278EF243C91296B47074509C30D5BDD761A37AE5A6534F9E9A9B6A54C3BBF354A5A60C68667E2AE4DF1E5A18B64CDE798A8233C05DA48C807FF4471090DE8981BD5D12405C4EC47E7C118EB214FABB1903E67E9802F6149B892C263E5C0F337A0D5AB42665AD3C66E0B745B3ECC780493E8A82BE2545D252463788129510C2E35A80E21A6BB024A549F3CDCB84A3D6003E2458EAD84F6C6461A797234E2564D171845645B0DA4C86BAAF852010CC9F781BC171E1719BFEDE113CCDAC3A9EB7EDB2093E9C86327278C88571FDC0444A883040F1C6E59AEB5FD2BABF4FF2DCBD54D35BA7313991BB0947B70D31B7D35B5E7876491F5BA90D9777333655CBA264EE3C692396BA2C1CA8352836BA5BFD09BCF478F17A4CFF7613932CD1BF7FBCFFB3333020E5BC90C281469EE67210F2A98271FA1D2927773FE6DCEE85118E474C788839B52A5707E07D1E10DE049F652D5A7DE9EBB983E8CCBEC2ED799487D9251F6CCC8DB9CEF90E533627CC53CC15BA9CAFEAD998780F21CFA0B85D8AC677B8DFDAF2247D6ED18783354136D6692AD91F6EB4A2BB7DEDE197266904209DA8235F3E8F05EF3B74A4AA9D8535F4BCC57299038DC4190536CF9E0D334B18AC86CDA44EDB8194E0BA05660854D699AC84A0F26607544B521BB03D58B6D4586E99585C30D9D6BE1E2DE488A72BC4841282779C4B65AEF0692D89EF3E420EBE1138615D8C33892233C260A3A2BE26000E44661870D6AE5C9E6E1EF9524808082384D8CE760A28A3F9134FF4733D90CBB001AA9FB1FBA6A2B33F767F9801D8E3CC21C56127381B0EB9DB583456045F5CD9AE60F9CCADBDF2D568FEC18780E0734BACE7D34ED5C37397724429CCF5B9237F0239CD2D732BCE083075E0709CA02864D3E6E7EC885917037DAEDAC865A2EA822A45983281FDA8E0FBD14269E6C7705B4C8A948CF24619DB277501FEF276148027A01BB29FAD015A2F19C9B39B1B3100CFED28BB4BFAF7F48B587C4DD23247114C12BB0F81138444EEC078861809ECDDC0FEED845AD0507EC8487BC0AAADD7E061D38D8A93C8DE3418700768981D0A39B7438BC070BFD11DC96AA2E432520F10B442F7676546CEAABACB41243944A812688C5EE4CB33FACF801D5BB636E9BA5904A1884E88162B398B1C89733E35F80D367A3B580944EB159E153E4286177A92F0F7299514170CE1822A83F206F81D2BF412ED77C8ECD09C0019791E901025FB69630ED0F708B391D25CB9EFEAB87D2469F196EDB02DF418E1B5515AE9D3E2CE8C882446F93DA8992F5CCE14992D837A6840C5EA0DFD57FF744CDF75CB83F79CA45DB75C84B506717E6C3EE42CC606C29812642AE2ABF8F1FBD312500F392AAB2EEFC1E2A3AFCC4D3B593796F0FB645E4009B055D1F82D45B4E43D0BF55D2025BA3F872D46B73C87257CB82EECD97108D64BBCABD5308A65183F855B7EA14AD1491B4266DE15021EA7E5798CD763226F81EEE9A881509E40AFD9F5FAD20136CEA2095D8600808A4C0DB6AD254D361128D244AD9526F3265B88310417DCDD3FE6A04EF42598750F9C7CD4D0FE0F9E96AB3B2E683CD8BB135C6A0C31F3D2BADAF1543947DE81EEE79D58ADF5918F6D7FB86407131B72A5A2E93A5C7F4B585C9285D3D9941BD67CAF0F204AC107275BDA5D810FCD4A129AA1C981BAC16799FE81FF2A265C21CFD4DCC1A64646AD5E5CF6A04E41C942808D739612850C26AF286CBEE222F18ADFD734BC03B30E834684A89D7E1F4D9D1D8D56024F10939CAB7BB734E0F9E3D6EACF4CBCC14B61564D68D9BACD0FEF5A59E0E113E489833C0535E4B6C892BB096AEFAE5DEFEC57C795CB421BE77FFEC3C14E6FDF9FBB778AD8DCB767D65D96C25A5FE326A75ACBCEC85EF74A96C38C848BC69F9A21CCAFECA659E8D4F15952D30869B1B60EC23A8D1FDEC016CABDB910CBA91A83B986E7BA121EB8722A550F420F5646EAF086E9429230CA0585935386F3BE29BE1629BBADE28CC2C6D9AFDB011C1127FC074E4188E81E1232B42C32F1DF68B3182CD0338A4ECA6E99ED35563D176D797453AF1AF9351C9F2385563F954AA8ACB85C0E0E94E505AC5848BB8701FD89E9D462A78969CBB2B2A48B74CE56C66F95B45C0AAC3A7E53E828AAAAE1455A87A2BAA89F382A8B9EA3B2C25E7242B2813AE1EB1450C438385DCA98D801AAC9098E5D12E38F9F2498649B6C558F895936B57CEFAE9622FCC1A9607200415E6054E8221D85F99E0717B5238CD85F1BCBC3B35F908149EB873D0886CB7BEEA09E39DA80C7A40AC5369A1C5B70C0C4119F31696F37D9623E209C88F35251270276B6C4309F52C7B168F78CCDDB87AE1DD2634A8D31955D178E595B2D68476284463CA05D0AA4A60D689B925A244601935DD6C6520677EB5DB671BF63A52A151515377FEA0FAFE4B6066B261CC7FC59A5BC2AA134FF673F0F33D6106E796A2E919AD52674D1A02030010210E1B2A0840A8E8358A4254736F2C79926A640AB75558073074D2A86C956AA92F457EEA32D123656FD4168D64680EA02CB39E86F373E4CE7004B1997190CD34643A9A9A9C9C5102BB742BD99DCA2B816367EDBB5CEBB1399F3DB44788BAA168A05F9D98EC38CB5EAB66DA8523AEB68CCCA30B9E1CDC6306DFB77F053F816ED2715E18D97219D6D94390F740F3AEC0663EF1B37936F74E9372E9556CCB2A0C04AC05468257411DCBE8BD6B31E968BDD4F73CA84B84E854B7D347150DB07C5B87F8C2FBB06699DC8483850BA9258342AB9B8E547569562F08FE61D85924CE14B8E4220332E48A11E33CDB29C30ECABEC10687BF624F96D876C7208F68CDBCB1475A9C4928942E940B00520AC34BAB2CC6C6EE7828110EF419D5304C25D0D469DA3CF7913E63199F3E0D9F2C1D04D4D153C1FD32F102CAB3BB7E81A165E5013E58A0C96922F3DA986A5F6D3ECB7ECCBF2278D8BC07E6AE6E1E5C0A7AEC62E3A93F0E8343F647CA20113027F630043D521D02416C76FF036A4CCD30549ACAD153BBC8629CA3A4455F1E8BD58FEE0E1EA38039D706A340D0593AC21E62F0C162BDACD5AB6DEAD0555393E0011FE8A107E832C6446595BC10D9A199299CB45D37A3CA4325AE1C8571C12DAF578728D4A60726CF56649BD236F40B8BA4B25A5221F96B4696F0AB6F27C291859E4E8EFBC5410811027F2590C54718F22A2B3E2BAFBD38EF317E8DC9B952F7F9701826B8D84B3EDBDC6D5A30551425A9DF63E309E506A027E5875E9F1E8EC91C04C259E69ACAC370B507DD6F31142D5E69B706255419C68C9F388680FAD5B34E85174350C105F13D53EC9706A543A71E7EE5429AC5C77D280B353D2098CBDBB5FEF73F1447FCBE692FC50180C9741271D039AE0E6629583F19B9B68E65A9E10DAEF529C0E5E5355416CD42B21480C65FAFBEE9A9D84B9FB0445EC50B0730BC0EC2926A4DA700848D896C768201BAEDD8CC53C3C96B9FED99D811B16833051AB7318F1E87F334865291F4985144F3735C965A0C61BF03F972F709CA7B18DA80778CF7960FFED36B0478DB5978E4C87B681DAC589CE183D93BA269A6D13B185E6AA8AD033917A29C837716BCF12D25C55E64347B9B61970E4282CF2B688F816EFAF86BBD88E5471C010701DE3EB44E5357D9891B60AA39A37A35880988936102C2B2D4F82A90A88CA160EB4A8BBEB4A8E3E920A2CE32E67A230E68FE8181575740E93252A6037194D1C11A933254D7982BC63782B11767AC550B4B4CC75A463111809095C3F5CCCDC2CFE19A682DDF0653C920FA67D4DA58DA421CD46BEE87915F7C49CF3D02A91565DDEA72FFA52C98D3665012B63B85DFC8C9147CA11CB6C862325D3E0C6C8C5D1655635C2E1A3466364D94D30B9B27CE04D93CED9883E32CAEC17AE6681E6B988EAC515BCE95038D346898FD24F6A2F5C904F5733780A21525E69DA8BDED4CF7E6C79FD2D01DC270A2EB909D3C05D29A0FFA5C3049BD865F48CC56E1E853B0740AD50D533A0F3EFEE32B503B2F6A01C0158C66F2CFB5A321B1DBAA53DD636ED74BA22CD77DD6654B97C3FB21E6C2DCAB9E6644445803C02C04FF09CE8C3545AC066759A5F34BB07E8AFDA0A335A0CDA7060EC8DDB516D45839739010766D30881191F9A11DEE3082A0E5EA827851CA2B72DA56F290192D77B85A74B53184F442CE60FAB82F2D01097CD522C0B9D81DBAF4E76F630C721C8BCD3D17CF9B8045A52F0AEAF494EC7FF786F299DBF481685C962747B9BA875E5825B0485F459D704DC98A049E87A81D1F489DF510A989796852C7506B2994E791FB10075F113DC058B2E83BADCC84660F55CDF107167F42A1366A2A24445D39610E95D16B46FDF9B9027DC3EC6941FCDE6EB3F9777F2801A25EB067EF5C08D612097DE85DA605B68F8811F8924C965AB085A29CBE93C0BCABAA276B7603B32C764A9BD5DE411B20FFB2ACF2E05C7D5C5E157FA396024677359170B38F62BB4E186B91132BB62FB432FE282F557CE373E3FECF55B5E27B329A8631BBA6826162BA608A77973438F759FF316398E6244769A6FE61F19144D16CC6619CE3E25501DACA7C55697EA2BD49E4E5254C4F432AFD21071BA224407915ECB27AFC16FD0825FEA2D03963FF21D5FD56F59BD187DE8A002FC0588B83740D2DCE56BA0F9F9AFB56FA689378E6BE02BC98AB19735701A22B48DE807228E1C8543846DFAC681A00BB35C6F45FF318889AB79035C38AF1537428D406E9F98291A8B0A2624FE42280D93CE168C4FE6F89214DC2B28B0C5F3B544D1E536A0E1B1A95C5975775298F234274AC30C46C2B14D86EB5C1AFEE2942E55CA01E5128A8AACBE6439AE9D53C160F896FA4D04397AC617EEC212B2A400510810D1998FF2EBD470B74435C5780B2D03DA6964FCC75D3AA5BBCB68693E06261CDB9311C571E48AA70302E0546807B75CF3F1B0D00E98BC03CB021A8169175B179A362111A809882F7D9069DF7531CE113C91581DBEF72EE59E2D8DF9E6F8AA486085DA35BAAB88391C580F6134F2A273F908024F6590D18B8E45FF3C4CC911D450A87D6FB39E3BC39CB8F0067E31A902F613D2956C8A6DB336AC24915308A2D3C40A3740C3373895BE43B19CF66F001EC4A7C4E131E8BDEC8BDEBA894888549E1BA1EFA8706DAFD449D88A2E9C0AA20563BE06553677C05E3C5360C2251D299EE476AA5DEABA104A2F2EE41C80FC7F3F6C60AB40AD9274D9C461A95DA417836349C3BEB66BAF5FB23932E917D179E322D47A600556D424BF9E5FD35AA8D61CC340D304859115FA684F1C8D60147F02C9CE23697271D762F5A6396CE5231E9EC71A1CC5EB389722FFF763013EEA872BCEA5BF69F20AB2F66A1336EF1065310141B530DEED6CD1AA6A67F93F7BB33FC3ADDBECC65E3CB1E2E2A0A5CE464D6681C87A70ECAB77EE64B75B9F10501FDD21D1A0B16C1E8BB22A9E95522F8376159E4B13AD75C5574CAB9E2748B444CE903E28986D1C4C058FB8FE746D95D62C22E1F57E191BB1B1C81122262D3D143364D56E6B946DB20E984543662A7BC95723BA2E0C34D641154D0B7F60F2C42626440CD6E1AE08ADA9E96639474BBF353FA3DA5317D46B4F13799FA25CC9F73BFB932F909F6F69E8A107B168094175621EB56CB1EE1F4791C31C692947D7E0A5418AA91AE447EBAA2180ADEAA5348F10761599AA4E8001BF1E5A8F2214BCE04312EF4BDA6C0FDADB4C0650B134AD23D30D777B3E86A73600EFBAE3ACE40EF367BB4FDE2DEDD1C8B8227FD9D4C40141B278E15CEFD7AD3B18C7F716D23F4B8854F1C5D1421FE59BE38FAEA699EDACCEC05815143118129AB01A4C7274885E96561C9AB50B568A5C2E37C955D96BD62FCAB0704E33C8C321ABDA7A898C7C3667BFC19BB25B58776161F70BABD77EF33B5C3BBDD3FA3D003EF44EFC2D4CB80D30A0D3C6204072C031BD371DC6EDC69B692C7FBB8D8D0DD1E59E4DF78D5AF2694D17F2B040AC13EEB83DA43E14202E2A43518B4382DFB4F8ED4C3F823A839D9B4A69F0ADD93347E73AA1B19A49894B3DA94FA8F0B5991B1D4FC5A6E929E0F879D31E9E695B0A4ACD13EFA5ABB13C083E59996C43514E5B16B5265AE6ADE4458A2C5D9DF81D664E1A6365F1CA697654C55AE4C3E0F06E36BF339A84CCE488DEC4B509847A7E4E8FE1A9E2A2972490713C259FE9E08EDC01DBD7B57C5B6A31984095291DE6992C6B250243B0AC2E230915AA13C010C363A030F0F66465BD27B6AFCF7E912C5E0BFF0640889CA3426002F94A448920292B7DCDF78358140BF03DCD846B213D5EDD3841D674231669C0E4375DC6133F012B477371882C5ACE87A55B5121FC5F1A279C5706C3A60A125F101D9D217F966D10D6AC17B2394346749C59CA25F6CADF182EC1AF3C6CA15992407C825E6E2E8241CCFB060ACD62B219D1A743D8EE81CD3D22DDDF2A232005FEAA95785AA55961172D8BBA5A368365DC13C1245553CA3C844BC30CDB91F2E7BFEAD70AA813033F60B2FA4673CF7E4ADF3C6C63447418CFC7E10890C6CC2B69A8C9D8C9579181FF18BFFC11A713A5F98F21E4B9346F1FE4AC0C788B0EDD2929EA50996A6F170187FD5E88337D05BDF08DB0E6829C0DEEAD239AAE8DAF8D692B6E2E5716FB75249F65853B00AA43A4466586767FF3D41A1B5CBB6371FC6B25C7DAEFE430AD71412056883045F505ABBB0714FE31B2F6931B8BBF95620B5E28CFDA573C8455904C88B383554C59861FD83AE7EE17FE94D0AF7279689B15498958B9C9F48B77D656494306E68DCFB5DC451760775B250689AAE8A3B66C748C82C9D5B55DEC365A9D7691491860C763EFBD6C57914D2A358ACD0824744F2D87887DD5B851EA02953D91D1F82B114689027E597C65BDABFE9FC43755EAA48B8A4ED033576889A2D57005298F8BA938A1AA1195F32959E7568C596FA27B5652E7DDADFF0C012C233457BFA12EEF7369BF4364CD3CE8861FC4CA6046865D35DE0D6B1D66047538E82832042901024EC7FDBC3056ACE0E8EE3C3BC8B4024E8DD67C91BC33B6F084EA9196A2B1552BF07D0DA32C5B116FE5A7104735329F58AF5D9030B8A9463C61B7E68CE180B5C2EE8C41C81E3C3686D0C03406C57E694E7C222C60E1EF7CD75CAA18012A5B0C75F2A553B857E310F0A032B9DC81E593FA24A82DF0400C0047BFAB7B362425C21A2C7C3C3B508BADCED1C70A3EA987E093B42CC845926D0B89E0C92B5CB3245F497CD9E3ED32C3771F06E032DF5C8991AC527BE2BE427AF9CC9BE7EC05E23BC3C405F905B2CB04430776AA5B9766A559AF86C11A97B57A23251F4082A4364221B21C94F77922E7E279A3F9B65470B2EA97D82169E3506720E29FE1EF38E044DDE1EC5D87397551DFFB1748259C83457693824E88EF30E14A21C937A528700865DA6DCEC7C76A72556EAA8A4BD98BB44613BFBC1303EAE52284A1CEA04A150C1CD7E302F06B145C18E0769C46F65A9484DBDB2C45EFD0D10B5B626253970EF19926412FCEA1FEC40A1F7291EAC2192BAA936A3649DA32C9D740F868D593295F7CAF879599B7AA1B6874EFD5185A977A6D03EC6592F3EAD101B07602F9B456AC5BDE18AE603BFB505015245FEFE3D01F706C7C9453319FF0EC0C0AE5AB7A8FF13631E3F460016DD2EC3DD4D9D684EB414CAEE8EB3B17EF527252108D7613F24B2AA02135CB24009EB6E7DA75A225BA1880A64E5E7C26226C617BDC48FABF299106E9809D8C4A744EEE50DAD9287E6791390A7444238D3FE9743E3DF6F95447B0E7FA27C8469D203CD4E1A07994DE85498DE322252F7C69BCD94AB473D94F7A132E212C75E9A06795052A79FFF68B1D9A657763359D7A446CD07B1A3B8DE63A0265B2C769D09717E21B34668C4087FE516F3D25EA3279E06A230073B5E23A00BA85193DCA133DD897640973EA985C052AE34DEFEF72E7569E945EF9C676E29DF83A451E949BE1719DBEDE673DFE61BD99C210E396A621382C98E6AD287BA7C2C2D131B591FD93668E72E542C399C7BD9A224358DF37878CA7F74D34CBE55DF323E22522D0D0D4DC8D30F4379B5D19C3E4A048065F7DC3172DF0048A801D9373C4CBCDA16D546BACD0E0B17D215DA471A89FFB36AAA4DAF8DED9AAA879FE34EF7F052F3FFCCBC338E8DB42E071524A857A31B55ADB0564B2815A23FE89A5A311E0A3EA21D81F5A1A0A59A64E6A5FDE0C2356787040EF115AE0B6BDD6883023A95DC023E7939292021AA369B9676F7245CC47BE05C1A14723A6B9A90F693F6211A8C9F219C4BC2496E7ED08234471B67F3E42E9026065574B3DC299EC94E4CBC448D9357087C60B206686B105852F0BD58EFF1C58705D3B0995B20177C0ACBD49679FAC28823911D6222D4B4E9D39C2FA0BA0EB4CB3799CD52A24DEB632655ED034740AD0D39EDDEC07F5793046CE23124776064296D5BEA859891D1841BE098BD9E2AD240D71A0792EA1617819028D60F37BBF63539C95E5B226901D94B6C88D42C9301AB6DDB1C09957AF6C67A41BCC6AE62E9E78208487F1FA9A7D5C6DDAC1AD45F04D6E375F865F58E17C8C542752C7E4E1772A185DCBA60C0825C33A915F13A4C799EBDE2C11BFF54CBF16011054277C929693F912BF719EC8DE576814DB2B13771298405E93DD693177DAE9ECCF98FE509B270DF80742700C1D12A853E16515CC7221A3EF4AE33B2E23330B436B2EE8F1325A60DA076C3A0EA118B2F2FD8A921820AF4F30A680FB783DCBD52D99660CAE6F30ADAE1678918F7EDBDC997686BE7EFEB01FBA7BD712A88263206455C5EEE2FD0B3B8118D89F5DDADD0A28488ECB14930D18B50DEE376FCBE38814CBD2A8A253D9D0C0C2C88A88F6A124B0097BF42FF86636361C5857B966A84C47005E5A14214AFF6E2B3D34EA96F9F4D16B8A60B448A9086DD65086B76295A448995BB28B358E18D5E4246B89569314FC2C8AFD3254D5EF6E8B72489ABCC04CBD842D68B22CA6CCB80141E24DE94DECA9B6C1064E32432B7325BAEDAD88EDDB74CF83C1A50AE14BF1ADE5DAE029EC38B29CB8E43420017C4FF3DB13616FB6388F3D50E24A434708AA940B6DA86F14CD286569A05C6687407DBE60920A0B828967F54179054D8DE2919D418E26993A87265E8A59C57D134BBE4428F0B02ABD2FC9DA615374051E08C6088DA4C8AA55B09EE3CA41703984F5F083971F6194C8A8D885A5B674A13CE2ADE72E4DF33BE9D5F3DE4EB66699A2A52458D8511A4B763848E96AB7744AC1D2C9D4127EB00BC7A7585FEB0B50DBBE029C738E1C4C3D3592076CF886B903FB7568A4828BBCF7F9629671E895AFB4639FB46A7C3B5967B76F7CA0B86E4F44239BFD8B5B6B5FB985F868ACD7F5DDBBF5C0C10594A28BAE9B015AF843D467A95079CCC53FCBE791F3DF89EAC13463A74C5835962B439004CC4E67CF161D5D4F587B08FBF71F568EE7E8ADF9A87A16018E11957295063E212D57C84AE890A9BE0D21C9C4D58CA955FAF1CCC0E9C42494DA40DF011AE0D84D23CA8D8E1545363D3E3B682F170B6139D1ADAF1D0A1AB91122B8242E03F57ECC80CC136986BFC2D1086D2856223A4DF876DB7571056272BEDBC42BF3F6CE14DE389F082EB6455D8874BD11EA87C31814287A19E75EA5289BFAB49C11279773396C555BB25828DCB2890EE681CD306C2B94CD0F11DAFA319CB742249785105AC7A3CF63370FF7C947C40D372B3D91A3B05BBE5E12C9912EB3C392532D6089CBA3DFA17EB1CE3BE5767C30EA8161C461F260B34A1E184919172177997E9ADE9B56B93B986C41F4616B8C8B87D883C7CB18000B08B4D54774C44E3107E360BE4E8C0483AAFAC3B35B40AC1FC30D51EDC4043D6632B3E300546E543C155B485F78B8D2AC8512F3711217CA481230F2B4B8CCF897D6F7AE083D5432B744D57F157326CF56862D1C2B88A5AEB1A5F750DF6AAA087665609761983A2BC6DD5C045434B3D9532619B9AEF93481261302B1D352829CF97C46A2B14A1A171D8EE0E4F57D449FE7D487FA134AACEEBC736DAD86D9EA89535611FA85300956142EDEF345F378269273EEA5B5E6E96E51B710D26BD8E2DFB68B035F392EC343317B40C5C6DDB3AD86B18796698584C73FA1CD44CAD936B1B58067E762CC28954261F5E0A46F4FE9457F3725C7C85A4DDFE46B43C6CB739BDA2217B3C08A1D59F2C8869B22DD6FCC89BDDE0333419AFB26EB777110FE666F9F3DD9CC76C2F8ED2AE86C4BF310826F047726879F53F44158C3FEF53991C5962A3BAF98D582BBCBDD0EF2DB3ED5ED50727059E12F68E88A837A2322C3260B1D8899BBCB44453D75D5F16BE3CCD855DDA41057B8634D313FDD77DBB482C091EF958A17A3EF88F4BBB7562BE1321BC59F121C286B74D9602FCD89CC0B0533A6BCAB23B044F69A86514024C07FC3D53C62F7319E8105A8879300232CD2C71A010A9C3DCF8E2849CC392507FEE4FC354E27DBDCC9E53ACCB27BD589A65BC44629643251965E045BC88C6936B7BDB02B0EEE1548786FFA5B583744E70A2AA1434089361BD000DFF49088315EB17B16B5370F07093FE2CFFCFA26383F2337149DD33B0623340255540E258FAD8FCC95058B4F34050680A6F104EA1929E59DBB1C935A1B8419C57C23746D66C76B1C2D966DFBD75D5ADD2817443D7BB73C345536AF37B4379722C82F54D44224D10CE2BECC6C59567109EEA0B6104F8FF27F7BF93371A0080EF0B41D5ADDBA2F0AA75E294E05D04D2FC2A798C18B5E2D51042948A4EA41215C05C113761221BC8EC38A772715C55B7D61E8072CFCB8BAC5E85DD3054A98F31DA1CE4659ED969246D3ED2731A9FDDDF716B81B1EAFEC37997D52B81883AA93FC64DDAB4C8824B6B72313737FA4E01520706837807E40C6424BC6B178A0DBCCD68EAD6F27089D3569001406693A6E54A14FD356DBF46448E8B829307B5EDB68EFCB8BE5D281F781A49DF804F5ACFEF5F14209D2BD012F59B1CB2B4F2B3A3C2FCDC989EFBB20B7FC0CD23A79B939A6DDCAC144CC5621631925AD9D3F0C972454E2245202AE3078B73335B81FB46E19F61EF9229C8C52698110E251AE77B62AF78E7CCDD17FC1C94E691AA5FC9D92DDF1450DC2B24C0E3F488C82B7FDEA2E9AE4510DBF3A6E40C2579BD76A8C447D44C534079C4E228A7157AC56740D8187AC08364FD983CAA77A480521E1A18BD0C305EEF81EEADC897C1E6E6F383B3B68E7A2463A84D241AAEABE9FAC69AB49AB4BEC391630E85758315E8C8402CB333C6178E8100E180C9866F0E0B4D1E272438579AD4FCACB0EDA421262B65BE5DCF704C53A3E3921C357E929B39084E2B45A5A11C15D315C7609C9B62348A6AC89F2BA8816AE423E6A8370958DADC0A98867AB4BDEA2A5C35F110074119EE2EE288144BEE139F66627C7B4B28C5EC916D8647170711614475E1EA2455BC64E428E03706E2D428C625AEDA96EBC5F2788ECF101C24B6AF1401C27411735ACBC975B048B517E8A302238C43DBABEC1201E9A090AA45116125CB9471D26A9EAFCBB8D5086C8FDA45F4E14514644E12155738B5166D84B139F603B588578042204077E7BE27F288E2468262FA0ED6F03A832B4F45E5AD4C98AAEBA3C0E0B21A006EA08233009C6C6F50D975D86F23DFA73AF7D6B8F60BDC107E3E96CEF1798A7B3E7CDC47BFC5E4F2517562A9C01CCBED6BCFA01D780ED8EC582F66A9E7A36F9B5783040B70500F31317633CAE23B4E6058DE4A9DFA6647D7FC8E499B534B36248656A25644125388B2FD0EF5347675CF8A5D00DB4D2EC7A74E367C088CD5D281A92DBEEF32B9E4F714282B50148E2ABDCC4AB7417B0809729788B99A42AE05C7E6568CEAB08322496AC2363B5092B7BBA62D9DBD953F5B6069BC8F05DD24090602438DD59A439A442E7F67F5532E8392D556C7D626A367B3D82F9E0BE47FB8828BA02C1E7A39519DF6A22AFB8D0BE1D4F9281ECF9DA6F024FCA72B9447910C4331169CEEAB2BBF9F9B88D92EC9DEDDF20B0AC209AA4D92BEA9CB409ADE8733F804D63CB8AF63387D4FAA15AD2608C995C046D1FBCA9D76C80EB6A75932B9B138D5B742B4133EE5502D891365C3917D1079CEFA53BBC704EE87927C851000B4845F51692E7F3E3EA262159BBD585D60E502DE7F04CD2681BE9B0DA0EBC20D67C2C0CA11D50B80DA24FE423F6EE4AC349F51AA686C882AD68D965D969271E22F3FA46E5DC60696C36696826E83947E94DC268507C737C14EA70637B8C67315B66797DAC68CE8ACA4455FB7D118CEC2AEFC90F091EA529273D2DB1347633B380DB2F65666F8F365317DDC82E49F0D996C79F9DF06539447AB36D975A3ADCC2B7055AC1FCC53AD020A9D0E75542BE61C7C50F0BD80AAC247694A10E10522918D20269F792CBF7C2D628D3189FD2E93135BB37E1B6E1E228440A3DA610DA44C474CB1EB100BCC994D2E5645C70DD5BB614EC05452A6AB19B34A24E7D23BF68518516E916001158D5877DBD60ECA1AFC883C465542E0B5046802A88DB58FB2EF61EAC545F947D3777BC95E6AA60ECD0F821E14DA97F2828916C4E0CA4B9D6E9F02EF3661F3CC48BEA340E9816C3FC91DB0FA4972DB7869C810A74F07B67FF39AE355A57B2C5874C2A6BB8B384D55B33DD1211605ADA0A40AFD566C506FFECA842BD41D3EC7CA06FAE7A2B7D477C247E891CFAAB79D227F31C2B9432599FF271A5C8B7B4C045618BDB75A36F96B585CA7F8FC107D0DB02180ABD637F8DCFED84859463089ECE56AAE6302340E44F3520F642C7E94D5E66CA94778AC30FBA945647DE2A368F709488860E56544469BF1B9A07CC4AB73C2584B20B90F551945BA28D169BD821D7627BC04F219D47006F3ADFE34193795057BCBC74BA2E55BE4D041F649BB09B0143A603914B9708C3CA48F076FC2E1F2B05CD64C36CD90CEB08518D236732DF114B579BB39869F001A430C050D038A2C6ED5497574BD3E34CCCDF36CC7D6FD89780ADCCE5F633DF4A5F23A4E038FE45905C059DA0F10DE4B7D8338652E0E645898C81A65D283BD8079E7CA9201BA4C3AA03E0E0958AC2D3C33520F668B4AC0E64CF7CBF2EE3C4743BBAC294B5255AFB1E4E5373D8F03E49F4A0DD399B36BC773D980EDF224B26C667884748D2FE58F1B3DAF3B6C352CDC85EC125F2E5FFC969F3C1D96B588B43D160D631E82826535A7A95C643048D9791DD544350BCA5DA5ED1110129C745F77CC1E518A6B1BBEC36498517D596372996FB3C630F62201919CF16F695065B1CEF8E96313881A6D562ABAE0ADEF9CA154B33EE076C2917A2370E3A6962E5768D6ADB0A59ED6DA68C7D5BD6B258C78880F7B10465B1E1B0B225BD8ED830AFDDE534404622EF1C3E8A9F0204C36EB0CE78EFAC4A02B272DA4AFF913473CE79B261578C776485590A7574AC22B114D5E26DC11FCEB00586CFC6D1D29E0BA3FA611E00D6C2D987C97C0CB6A24CCCCCCE44A3A61517EA95182B51A37C98A7A65D8A2EC4B2B746393AE07D2EE642A2EBEF34CAA836339A99E552BB86431C54049EF3F1802961CC335F50D11D3FCAA202B24B1F628C89492E4F10E7A8B5656B228F1E6C357019F02D99C4FF562F5C2C56D76ED16F16F42DAD8543856FDF2DCC0C30A09AD0C4841C9F2AA460F155D15423234D10391B1B68ACD4C0CF98D34E3B36D8E08651AC6D5F2801B32F2C96696DA6640862D77B551F394A3605D0408601FF9E71738C419F5622C27DC742E226075FCB92C8730DC97C467C3AE627534F616CAAE10285097075CA3CBFE8B4F52A5886D025B4617B7A4EE331A77B216DC36C7C3FF25BF8C297964ABBD4092C9851784CE02CDCE1B1B8FB82238CE392ACF86BACA801673C23573F49B04145C2B741CFBF2AFD343AC63B15825B25DC8DC356A52414609FA6535AD1E868A14122BF151FE756BAB1933C02DEEA2E6B67C20860C9E0E9AD1E784AA30EDC24E8A1DB986CD0B61133BAA7AF61EFA9ADC12193E964A188511DE2DB4CF65E1BBD1097BEE459E57079561B79F5A806DF0FC4BC1DE3D2260833EC9D1902D85672B2E4E19410C132475377B0ECE04128F770A73CD70F87C68CD2596FEB3AACACBA0C15F9ABBB749ED96B5E4D66718ACADA31D30F139CBB1B0907202891337E34123EA7940F351FD5050A2BC2108A1986EA638FEF199B44AD35167B3F4F9237E8DDF04C5E45EEFA2A6F16842A6785C0134677CD8AF95FD6C931941E5F2CA01EE4519F9F0C9EE2372DA8595B6FEA71B7687066107C8AA9B0115575DF1907DE0BE7D88272EB47EA515A0DC77D5A6CF07A1CB886E2241F429DBB7C50994C2D326FC4C9E0AB40A962447CE3A65CB937375B740C11213E0670C7B3A1BF0DB5C496432CB427E64B8F13430EFC924E0EC7D8525D60227600BA053BC7A27119C77C70747861C3A6C6FE48CC3150A9E095B735994E882B9D111FD39A9FDF0326DE16E2A63B5683C66ACF2BE613C994BAE4CA7DAB67B7AE6DC8C602EE24B7B63AE56000FB2BBC61F872CAAE3E39DBEBD6D4F80E122608829D9F626E60EF79F55C50B78811FB381B53EA6D2329CC2FDEC30900C69C488FE146A94D857708B292AFFE670E96CF718E3652CB72296449A34639EF40179E64EF3ACF20CDDCFB484AD118B42134566B2BC2139126A849111C1838BF9BC21C1FC62ECF74032F83E2383A484CB7118EF0AB6E392719CCB550977E08820A3BF6811743A24B3A8BED0B3D4D0E4EA0C0823081FF83298DD0CD915B8B698CA522211C7F13BC267E16C3DAF6A0A4C08EBF63BD81CC72BBD8BD633596B4C42125440C74F0F1FB2CFC12164875AE766223D0BAC2527D64657D0147721808BBC8B398A32AB39377CBBC8EAAEC0EB1182E9072C83929231329CA3629820A2154862D388CBC62EA4C4CFB091922697D29768250F2F1BF6C970860E7284885769A60A348A4F03350A109AB5B9F10D2202605B44B86D241EC2D938769263E87441823B51B9150C518F369B1B593483B81BAF10A14421752C8C65EE9D8FC5CD99AFA584C91BD50B6C3FF85951CA72EBFFDCAF1243E9CAEC0BD2EB205D58008C272023B313D4B615ADD4D136A711E5027631E3591BC19B0090ECEEC4AD44CB671275AE5F43DD39D80A7885D000574A56A7F0F0E8A860C3AA190230ED23B454ECDA1365373CAE66B3A6EAA0181C3B0032E10A2CC984CF1C872DB159809DEA45137B00100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000028114F8C1E52675B9AE826DDCC643B864FB3701842C37011500000006CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73A",
+   "prelim": "temDISABLED",
+   "prelim_detail": "The transaction requires logic that is currently disabled.",
+   "submit_answer": {
+    "engine_result": "temDISABLED",
+    "engine_result_code": -273,
+    "engine_result_message": "The transaction requires logic that is currently disabled.",
+    "applied": false,
+    "broadcast": false,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "temDISABLED",
+   "expected_final": "not in a validated ledger",
+   "expected_engine": "Invalid:temDISABLED",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPgJieHFYdNxg7ivf75RrQeB9nv6pbHfu6",
+      "fee": 100,
+      "last_ledger_seq": 24,
+      "sequence": 7
+     },
+     "hash": "5FBAFD3BFEC225038E71E1A63BA786E6E8FAE31528097DFF2393372F84EA91BD",
+     "ledger": "validated",
+     "ledger_index": 9,
+     "predicted": null,
+     "reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+     "state_reads": [],
+     "verdict": "Invalid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": false,
+      "ConfidentialMPTKeyRotation": false,
+      "ConfidentialTransfer": false,
+      "ConfidentialTransferLattice": false,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": false,
+      "Passkey": false,
+      "Quantum": false,
+      "QuantumFalcon": false,
+      "QuantumMLDSA65": false,
+      "QuantumShrincs": false,
+      "QuantumSphincs": false,
+      "QuantumUOV": false,
+      "Sponsor": false,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": false
+     },
+     "engine_flags": {
+      "on_chain_manifests": false,
+      "quantum": false,
+      "quantum_falcon": false,
+      "quantum_mldsa65": false,
+      "quantum_shrincs": false,
+      "quantum_sphincs": false,
+      "quantum_uov": false
+     },
+     "fields": {
+      "account": "rPgJieHFYdNxg7ivf75RrQeB9nv6pbHfu6",
+      "fee": 100,
+      "last_ledger_seq": 24,
+      "sequence": 7
+     },
+     "hash": "5FBAFD3BFEC225038E71E1A63BA786E6E8FAE31528097DFF2393372F84EA91BD",
+     "ledger": "current",
+     "ledger_index": 10,
+     "predicted": null,
+     "reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+     "state_reads": [],
+     "verdict": "Invalid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 24,
+   "final": "not in a validated ledger",
+   "validated": false,
+   "ledger_index": null,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Invalid",
+   "engine_reason": "temDISABLED: The transaction requires logic that is currently disabled.",
+   "engine_current": "Invalid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "predicted_vs_xrpld": null,
+   "engine_verify_us": null,
+   "tx_status": "not validated"
+  }
+ ],
+ "notes": {
+  "server_info_start": {
+   "n1": {
+    "build_version": "0.0.0-dev+5f17c29",
+    "server_state": "proposing",
+    "validated_ledger": 4
+   }
+  },
+  "features": {
+   "Credentials": true,
+   "ConfidentialTransfer": false,
+   "ConfidentialMPTKeyRotation": false,
+   "Passkey": false,
+   "QuantumSphincs": false,
+   "OnChainManifests": false,
+   "ConfidentialTransferLattice": false,
+   "QuantumMLDSA65": false,
+   "Quantum": false,
+   "QuantumFalcon": false,
+   "MPTokensV1": true,
+   "BatchV1_1": false,
+   "QuantumUOV": false,
+   "QuantumShrincs": false
+  },
+  "lattice_proofs": {
+   "prover": "XRPLF/lether e873392 (the liblether.a of xrpld 5f17c29's build) through privnet/lattice-proof-driver.c, test-only; secrets drawn from getrandom(2) and kept in the driver's memory",
+   "driver_sha256": "15524CA181EFE643FBD0D5B424C9CACF326D5F0FC52E22D09DBD990E7030CDB4",
+   "contexts": "computed by this script from the engine doc L4 \u00a71",
+   "statements": "built from the validated ledger's entries, as xrpld's transactors read them"
+  },
+  "issuance": "00000006CFA4FA1291D2BA375ADAC10FCEBEF31466BEB73A",
+  "leaf_files": {},
+  "comparison_counts": {
+   "agree": 10
+  }
+ }
+}

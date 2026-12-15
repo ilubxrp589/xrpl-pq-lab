@@ -23,20 +23,25 @@
 #         ConfidentialTransferLattice at genesis (lt-on), the lattice vetoed (lt-off), or ConfidentialTransfer and the
 #         lattice vetoed (ct-off). Then three_drill.py run --mode lt-*|ct-off; the engine's checker is
 #         pq_mempool_check_lattice (with its predicted result).
+#   lp-on, lp-off, lp-ctoff   Lether L4 (2026-12-15, the engine doc lether-l4-2026-12-15.md §5): the same networks as
+#         lt-on, lt-off and ct-off, with GENUINE lattice proofs made by XRPLF's C prover through the test-only driver
+#         lattice-proof-driver.c (DRIVER, built on the build machine; its secrets stay in its memory). Then
+#         three_drill.py run --mode lp-*; the engine's checker is pq_mempool_check_lattice_l4 (it verifies the proofs).
 # Localhost only: every port on 127.0.0.1, [peer_private] 1, [ips_fixed] = the other local nodes, network_id 24199;
 # sockets recorded before and after. Never leaves anything running (the trap stops this script's xrpld PIDs only).
 # Seeds and tokens stay in ~/pq-work/privnet/three-keys (mode 700); node configs are mode 600 and copied out only with
 # the token or seed redacted; no record holds a seed or a secret key.
 set -uo pipefail
 MODE=${1:-on}
-case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|lt-on|lt-off|ct-off) ;;
-  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off or lt-on|lt-off|ct-off"; exit 2 ;; esac
-case "$MODE" in off|kt-*|pk-*|lt-*|ct-off) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
+case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|lt-on|lt-off|ct-off|lp-on|lp-off|lp-ctoff) ;;
+  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off, lt-on|lt-off|ct-off or lp-on|lp-off|lp-ctoff"; exit 2 ;; esac
+case "$MODE" in off|kt-*|pk-*|lt-*|ct-off|lp-*) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
 P=$HOME/pq-work/privnet
 XRPLD=${XRPLD:-$HOME/pq-work/bin/xrpld-alphanet-5f17c29}
 VK=${VK:-$HOME/pq-work/bin/validator-keys-shrincs-3bcfc37}
 REF=$P/bin/pq_referee_three
 case "$MODE" in pk-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_pk} ;; lt-*|ct-off) CHECK=${CHECK:-$P/bin/pq_mempool_check_lattice} ;;
+  lp-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_lattice_l4} ;;
   *) CHECK=${CHECK:-$P/bin/pq_mempool_check_three} ;; esac
 LISTEN=${LISTEN:-$HOME/pq-work/alphanet-listen/bin/pq_peer_listen_shrincs}
 KEYS=$P/three-keys
@@ -61,13 +66,18 @@ case "$MODE" in
   lt-on) AMENDS="MPTokensV1 Credentials ConfidentialTransfer ConfidentialTransferLattice" ;;
   lt-off) AMENDS="MPTokensV1 Credentials ConfidentialTransfer" ;;
   ct-off) AMENDS="MPTokensV1 Credentials" ;;
+  lp-on) AMENDS="MPTokensV1 Credentials ConfidentialTransfer ConfidentialTransferLattice" ;;
+  lp-off) AMENDS="MPTokensV1 Credentials ConfidentialTransfer" ;;
+  lp-ctoff) AMENDS="MPTokensV1 Credentials" ;;
 esac
 VETO=""
 case "$MODE" in kt-*) for a in Quantum QuantumUOV QuantumFalcon QuantumMLDSA65 QuantumSphincs QuantumShrincs Passkey; do
   case " $AMENDS " in *" $a "*) ;; *) VETO="$VETO $a" ;; esac; done ;;
   pk-off) VETO=" Passkey" ;;
   lt-off) VETO=" ConfidentialTransferLattice" ;;
-  ct-off) VETO=" ConfidentialTransfer ConfidentialTransferLattice" ;; esac
+  ct-off) VETO=" ConfidentialTransfer ConfidentialTransferLattice" ;;
+  lp-off) VETO=" ConfidentialTransferLattice" ;;
+  lp-ctoff) VETO=" ConfidentialTransfer ConfidentialTransferLattice" ;; esac
 declare -A PID
 
 [ "$(id_of Quantum)" = 8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B ] || { echo "amendment IDs?"; exit 2; }
@@ -292,6 +302,14 @@ case "$MODE" in
     [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
     echo "== the drill (three_drill.py run --mode $MODE)"
     XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/three_drill.py" run --mode "$MODE" --ref "$REF" \
+      --check "$CHECK" --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
+    [ "${PIPESTATUS[0]}" = 0 ] || rc=7
+    ;;
+  lp-on|lp-off|lp-ctoff)
+    [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
+    DRIVER=${DRIVER:-$HOME/pq-work/lattice-eng/driver/lattice-proof-driver}
+    echo "== the drill (three_drill.py run --mode $MODE --driver, the test-only proof driver)"
+    XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/three_drill.py" run --mode "$MODE" --ref "$REF" --driver "$DRIVER" \
       --check "$CHECK" --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
     [ "${PIPESTATUS[0]}" = 0 ] || rc=7
     ;;

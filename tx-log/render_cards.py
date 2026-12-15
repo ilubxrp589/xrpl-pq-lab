@@ -105,6 +105,10 @@ FIELD_NAMES = {
     (7, 39): "IssuerEncryptedAmount", (7, 40): "SenderEncryptedAmount", (7, 41): "DestinationEncryptedAmount",
     (7, 43): "AuditorEncryptedAmount", (7, 44): "AuditorEncryptionKey", (7, 46): "BalanceCommitment",
     (5, 40): "BlindingFactor", (8, 11): "Holder", (2, 33): "SetFlag", (19, 5): "CredentialIDs",
+    # the confidential state on MPToken and MPTokenIssuance, and Credentials' fields (the genuine-proof drill, 12-15)
+    (7, 32): "ConfidentialBalanceInbox", (7, 33): "ConfidentialBalanceSpending", (7, 34): "IssuerEncryptedBalance",
+    (2, 69): "ConfidentialBalanceVersion", (3, 32): "ConfidentialOutstandingAmount", (7, 31): "CredentialType",
+    (8, 5): "Authorize", (8, 24): "Subject", (14, 33): "Credential", (15, 26): "AuthorizeCredentials",
 }
 # The UInt64 fields rippled's JSON writes in base 10 (kSmdBaseTen in sfields.macro); every other UInt64 is hex.
 UINT64_BASE_TEN = {(3, 24), (3, 25), (3, 26), (3, 29), (3, 32)}
@@ -122,8 +126,8 @@ TX_TYPE_NAMES = {0: "Payment", 1: "EscrowCreate", 2: "EscrowFinish", 3: "Account
                  80: "LoanSet", 96: "PQKeySet", 97: "SetManifest",
                  85: "ConfidentialMPTConvert", 86: "ConfidentialMPTMergeInbox", 87: "ConfidentialMPTConvertBack",
                  88: "ConfidentialMPTSend", 89: "ConfidentialMPTClawback", 92: "ConfidentialMPTMirrorUpdate",
-                 93: "ConfidentialMPTHolderKeyUpdate"}
-ENTRY_NAMES = {513: "PasskeyList", 97: "AccountRoot", 67: "Check", 100: "DirectoryNode", 117: "Escrow", 77: "Manifest", 111: "Offer",
+                 93: "ConfidentialMPTHolderKeyUpdate", 58: "CredentialCreate", 59: "CredentialAccept", 60: "CredentialDelete"}
+ENTRY_NAMES = {513: "PasskeyList", 129: "Credential", 112: "DepositPreauth", 97: "AccountRoot", 67: "Check", 100: "DirectoryNode", 117: "Escrow", 77: "Manifest", 111: "Offer",
                146: "PQPublicKey", 120: "PayChannel", 114: "RippleState", 83: "SignerList", 84: "Ticket",
                126: "MPTokenIssuance", 127: "MPToken"}
 RESULT_NAMES = {0: "tesSUCCESS", 139: "tecNO_PERMISSION", 140: "tecNO_ENTRY", 141: "tecINSUFFICIENT_RESERVE",

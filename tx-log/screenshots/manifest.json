@@ -4414,6 +4414,838 @@
    "row": "drill-2026-12-14-three#X9",
    "card_sha256": "612618ad57c313c3d2cc047ceaa04a62698ad510aceae2e63f98aa07048f51b6"
   },
+  "drill-2026-12-15-lattice-proofs-ct-off/A1-F9D9B1465EA1.png": {
+   "row": "drill-2026-12-15-lattice-proofs-ct-off#A1",
+   "card_sha256": "ea6f3b46b48088cb7989bfbd9a55b477dcc645941ae23f26a2d18cbef7c7fce6"
+  },
+  "drill-2026-12-15-lattice-proofs-ct-off/A2-DCB7D3B19A8B.png": {
+   "row": "drill-2026-12-15-lattice-proofs-ct-off#A2",
+   "card_sha256": "23697b6efe03dec473927370794795503fb2dc006895936882b82de134ddf3ad"
+  },
+  "drill-2026-12-15-lattice-proofs-ct-off/A3-FA81B41E76F7.png": {
+   "row": "drill-2026-12-15-lattice-proofs-ct-off#A3",
+   "card_sha256": "2a2118f3148ea31e1a386853320cc72c98a1e906641bdf8e40e166a1f49f851a"
+  },
+  "drill-2026-12-15-lattice-proofs-ct-off/A4-3850B9219E07.png": {
+   "row": "drill-2026-12-15-lattice-proofs-ct-off#A4",
+   "card_sha256": "1c774d1854650cea86668684d0ad8f1c74cb6e06d271893ea37b2461f2a642a0"
+  },
+  "drill-2026-12-15-lattice-proofs-ct-off/A5-8987A01AC536.png": {
+   "row": "drill-2026-12-15-lattice-proofs-ct-off#A5",
+   "card_sha256": "008d5e0568e504c73cd7fe455dd545cf4681e1b1793f4dccfca780233d7360ec"
+  },
+  "drill-2026-12-15-lattice-proofs-ct-off/R5-3F6E6D238B82.png": {
+   "row": "drill-2026-12-15-lattice-proofs-ct-off#R5",
+   "card_sha256": "20b710e3a59db495474d96b894c1df98f488eef76af67f1b3ab0d3f63304ecc9"
+  },
+  "drill-2026-12-15-lattice-proofs-ct-off/S1-FBB6E2673A6B.png": {
+   "row": "drill-2026-12-15-lattice-proofs-ct-off#S1",
+   "card_sha256": "47bcc450d70dcd617c206ed317c98f38f24a8e6e4cd0d8540654ebbc1c51f347"
+  },
+  "drill-2026-12-15-lattice-proofs-ct-off/S2-21870863981D.png": {
+   "row": "drill-2026-12-15-lattice-proofs-ct-off#S2",
+   "card_sha256": "f6e0bb64b94cefe217b9a9ab842aec4967a01ae4087ae23b71871dfeb7b3dcc8"
+  },
+  "drill-2026-12-15-lattice-proofs-ct-off/S6-DE1FADD5B460.png": {
+   "row": "drill-2026-12-15-lattice-proofs-ct-off#S6",
+   "card_sha256": "99a6ecf247dc64f7043d52a0d4a78459eab6ffa08bf9d904a034bc0187bc8b5e"
+  },
+  "drill-2026-12-15-lattice-proofs-ct-off/V1-5FBAFD3BFEC2.png": {
+   "row": "drill-2026-12-15-lattice-proofs-ct-off#V1",
+   "card_sha256": "89903bd454b0fc5da77be696e1b3f2e9a979023089a065e964545036cb428c28"
+  },
+  "drill-2026-12-15-lattice-proofs-off/A1-3A24147E68C6.png": {
+   "row": "drill-2026-12-15-lattice-proofs-off#A1",
+   "card_sha256": "0ae6d3c116e75014ce70e54a2a8d0072a8568390c0f218788599c214481a1a22"
+  },
+  "drill-2026-12-15-lattice-proofs-off/A2-341547C34DBA.png": {
+   "row": "drill-2026-12-15-lattice-proofs-off#A2",
+   "card_sha256": "b7b2f4f378a1ae60999d633ca385627e93b2c36719ff16304b65b74e1c6da0b6"
+  },
+  "drill-2026-12-15-lattice-proofs-off/A3-F16C85F814BB.png": {
+   "row": "drill-2026-12-15-lattice-proofs-off#A3",
+   "card_sha256": "854a7612495957b64f6fb422c86bd1d2be06d9f812284257110946fe319a5f05"
+  },
+  "drill-2026-12-15-lattice-proofs-off/A4-E9C7B901E966.png": {
+   "row": "drill-2026-12-15-lattice-proofs-off#A4",
+   "card_sha256": "d3dc65170b505d6e4c84ee059b6978d31b26088d40e7e1fdba7f830c2997e5cd"
+  },
+  "drill-2026-12-15-lattice-proofs-off/A5-F961EB4F349B.png": {
+   "row": "drill-2026-12-15-lattice-proofs-off#A5",
+   "card_sha256": "fb71f67b558be0e615c7f46fb189c125db72f34d0a16bcc23aa2520663dbccd2"
+  },
+  "drill-2026-12-15-lattice-proofs-off/R5-B3FCBA5438E2.png": {
+   "row": "drill-2026-12-15-lattice-proofs-off#R5",
+   "card_sha256": "c1023cedd081cefe6ce83735bbc14f9c45e32c93009ff7f2a9f63407bffb9996"
+  },
+  "drill-2026-12-15-lattice-proofs-off/S1-419122B94B2D.png": {
+   "row": "drill-2026-12-15-lattice-proofs-off#S1",
+   "card_sha256": "b292801838fca4bdc2968d9482a823a474cd84939dd075822f6c223401f3f323"
+  },
+  "drill-2026-12-15-lattice-proofs-off/S2-57BE62412710.png": {
+   "row": "drill-2026-12-15-lattice-proofs-off#S2",
+   "card_sha256": "4b07019cd7e278ec66a03c46d4eb854427e253c053e19157cd2ffa9594fd3e9c"
+  },
+  "drill-2026-12-15-lattice-proofs-off/S6-C44079838C32.png": {
+   "row": "drill-2026-12-15-lattice-proofs-off#S6",
+   "card_sha256": "73f141d90640b4e4bb32b6559336a28e731d08de7083b2b7fc364f75afa6ad97"
+  },
+  "drill-2026-12-15-lattice-proofs-off/V1-4C74C14BB2BD.png": {
+   "row": "drill-2026-12-15-lattice-proofs-off#V1",
+   "card_sha256": "9aa8b6e9ba83e71486cb0f43bdc5f72aed58da125210419a6ab99c453555ebeb"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/A1-38B5502F40D1.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#A1",
+   "card_sha256": "685cd788cbf2dd99ae3b87c58cc028b66cbc3b3a5ceab9d2816bdcd49f460742"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/A2-AAB3A50F3BFB.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#A2",
+   "card_sha256": "fbaf8b3cf2befc5f273e0ec09dc4201bb94f461396d5afcde24a1cf5144aad55"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/A3-4C3F16DF11FD.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#A3",
+   "card_sha256": "c4a7ffb5aa6c2363026393bc8477ab401b4a233ea894d8a0bf5a1669f506eac4"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/A4-DC9433AB7B1E.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#A4",
+   "card_sha256": "774e3b69587425e55ed36e5be7d0962638a2ed88e3c3c415c0c9587aaf7361ff"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/A5-0C6C1E21C06F.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#A5",
+   "card_sha256": "587d7bfcc197cc0cf66694d8d605df1c19815b366e6170efb2f959a9c3680550"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/B1-A0E739BA2329.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#B1",
+   "card_sha256": "13da8497af7c25cd5fd80ef89bf875186a725fdbeedc92dd9757d587cfb4b5e7"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/B2-8D5CF3858D34.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#B2",
+   "card_sha256": "2ef720425a07290f951516ec72662bdeb44fffaeefc42f4fea4c31183fbbcdd5"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/B3-4BC268EFD23C.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#B3",
+   "card_sha256": "81d45026ae8016a2465081a4c512beffb571cc27b5b879e2bd3fa12e256b5c70"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/B4-D83A9BE47D04.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#B4",
+   "card_sha256": "f87891152d0f27e45729787b4e0df95b13213c5b6e2506c21f952c34d0f9ec55"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/B5-9393CD8F6B65.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#B5",
+   "card_sha256": "2f5b192423579cb94dd1873a21c4128d88719f586a8f214ef2af798d4476971b"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/B6-519E869971FC.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#B6",
+   "card_sha256": "bf8de52712baa4c1802bb4f5bd9205614ee1dfe5f2105a9a68b9858ee290f71c"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/C1-9085202961C2.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#C1",
+   "card_sha256": "5ec73a83f2a4945aeb673ad90f899f4f315d0e46b703c3fe9eac8fc3c8dbeb26"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/C2-8256FF20A50F.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#C2",
+   "card_sha256": "a31bb730cb88efe51ea622e22904119e9d249507e88ed32ac9ae0255b5afb038"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/C3-4B4D1B50C926.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#C3",
+   "card_sha256": "aa0adf2a1a6cc2aa1c95a21799fb6cc9e3cf074fc4bf8b148e5e0cb1e2727bc8"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/C4-5153D84D3EDE.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#C4",
+   "card_sha256": "c809ad1b8d9892ed0c0bb688b16c40c4b9dd2c5acf282ac90110560ba1ccabc4"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/D1-0D9AA18877FA.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#D1",
+   "card_sha256": "d9191a481f2c01ae06b02f3fac4888839e435b962b1f43a37576c5830e7f3276"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/D10-F36C71264EB3.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#D10",
+   "card_sha256": "6ca33795edabf4a500beaec37b51555e4238ab3257259c40eed1c1f1c70f2622"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/D11-D0C4ABF69CE3.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#D11",
+   "card_sha256": "2437235168fae8ee7674292c4173ec0580f3a5f27b4fb52364e3e909e36edca0"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/D12-F4961998AC0C.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#D12",
+   "card_sha256": "9646be8ca1026c730c3cc9161468185b8293c4ee225b3abdc665a19d122a2fba"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/D2-5976998ADD98.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#D2",
+   "card_sha256": "6eea1c8eaadb68cfe02026d06b3671ab0861e0e40122454dcc16f9751cddc7c9"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/D3-A6B6A7D3C778.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#D3",
+   "card_sha256": "8164da8c77c60e94d676b562948ce1035a9a73b67cc493eb12846775c817eeb7"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/D4-610C8C4D211F.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#D4",
+   "card_sha256": "7cb88299c69c3397c62f633a0c452c6a1d02b1daf4064e11acad172d6e8e7256"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/D5-97E5AAF0CF0F.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#D5",
+   "card_sha256": "0f890e36d4b0d29d76f7c92b195f4adb7792e33c0fdea047ffd6bb0bd2dfa3aa"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/D6-AED632C004AC.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#D6",
+   "card_sha256": "e10172f57f940c7680b26d52f53a99b57d5cca27ecbeaba6f7ea322039409c7b"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/D7-E928C97AEB42.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#D7",
+   "card_sha256": "cf5f1c05963ec17cc6102855de42a99e7fdbcd89e9ce0c393069a3d570ce5355"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/D8-0EE7CBBC92E0.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#D8",
+   "card_sha256": "984ce09e0ff23907a1f9be5ceb493510ab7a171a1d3651fac811cd0c6ffced1d"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/D9-08EE5F2349F8.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#D9",
+   "card_sha256": "7617b951e351e77414230b79cbee355739cbaa0430c5e25b7fc21e8be33916cf"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K1-2A5C2927FF0B.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K1",
+   "card_sha256": "fc0cc519123b0463d87c2833fe637a684a755ca20926397bc6c2894a38847aee"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K10-78F4C1F28E81.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K10",
+   "card_sha256": "e143fffdc053f00c8363626f2e4b9204554c898c9442eb182e2282c343a920c3"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K11-9DACD7B05915.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K11",
+   "card_sha256": "dfb679c5fb413dbbdc140413c814f1fe5eafba62eb9cac0a23412f12a9e2934f"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K12-5614C7755F8F.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K12",
+   "card_sha256": "8c30e85856d0583b3f628e74d39c34858fc355470aec6069b3f499160760bc68"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K13-2AF1A0FFFBC7.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K13",
+   "card_sha256": "e00b295c06dccdfabd26679196c868398c802cc057f7d9c0c4f27e528569b201"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K14-AEFCC2742B9C.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K14",
+   "card_sha256": "3ed598a58634beb046cbd4962b1d1e9658e8e560cd9602bf83782b354514af94"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K15-24335AAF024F.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K15",
+   "card_sha256": "f3a303e8a2dd764a97819f6e621c7ffe8454624a5d586e34247c00ed7ada4f57"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K16-746CEDFF866E.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K16",
+   "card_sha256": "f49ca0cf7470185b350f02cb3450630120f2f709e7e1b953411daf4d36c9b05b"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K17-7A90B55B5549.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K17",
+   "card_sha256": "32bb9614e92ca254058eb62d97b8137a927efccdf8588e2dab5ac530ab8f154c"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K18-D0533E5284E7.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K18",
+   "card_sha256": "e50d8c785b8597c7b8ae62a8112a679159f36259643ddf134dfd153f4b66caa0"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K19-A437AD495DC6.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K19",
+   "card_sha256": "93d607b6c87c8c173d41a3df40889c1bf245af697a03b6b394c394e32b5bd890"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K2-3F9C48D4639A.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K2",
+   "card_sha256": "9d050b4d6b282604fe6f1e679a64531bde496d462c895f1a7ed0c02f398e74a1"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K20-353A1317C8EF.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K20",
+   "card_sha256": "d771a3801af3c96912e29855d7bca0e665205792a47a4abddc326760bb2a7f62"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K21-C4EFBC9F09DD.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K21",
+   "card_sha256": "b96fbea24c34b9382da83d9e21f1ab818b2a552606c0698350579346a29b6c4f"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K22-6B65FA31ED5E.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K22",
+   "card_sha256": "ae02b82cc1f10f88acc3d602929cff806686c9209314e49a420f558c55f10c81"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K23-531D7CDDB4E0.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K23",
+   "card_sha256": "ca40aff002b4708e302a1dcf23541fc4a29a43b1e55dd1fa2bed7f3e28d47fbe"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K24-0E947468240E.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K24",
+   "card_sha256": "832f02e5dfc97a3d8520f078baae51dd62e276f3e703057994d62c5847eab131"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K25-5E5D6EC06327.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K25",
+   "card_sha256": "eed2184fb83f0b5611f7d20a3915431f2c89d3fdd6c11993c7c79ee210568fa8"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K26-A9833F343386.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K26",
+   "card_sha256": "e7c760d94ec7215566b88cbb7f32b4968c68d50b5657192511d7642fb4f4b9f9"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K3-5C4235EAFBC7.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K3",
+   "card_sha256": "db8b3a77badab22684732e053203eb8b0af618794f856ccb103adbb8cb2da399"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K4-A0FE7ACDD1C0.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K4",
+   "card_sha256": "8c0cae9c96d5fce2365a969b4513e6ec06a406cffaf4f17b1707b3cfe9889079"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K5-D6F63A380411.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K5",
+   "card_sha256": "12d7b012504896866ede0b879bada0a74ca517321d1065736a16fad551845769"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K6-7EEF3D2A8E7B.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K6",
+   "card_sha256": "16d81e97fa2075dedc4a72d9e45ba353d9618b0a021a113092651c5626f09abd"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K7-064839276F6A.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K7",
+   "card_sha256": "4167c1386a7cda4b40b95d153a65f5293c5c7c0b10bc3b3f29cbfd4016dbf915"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K8-5AFACD52F4F3.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K8",
+   "card_sha256": "4a471f53ca08cc8cca3814daafe7772d002bf1de13dc54909b0f0029f6330795"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/K9-2F3588642962.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#K9",
+   "card_sha256": "7b25d7b1b17c912363744a0dcf14b07bafeae16cd9307e9bced0c0271a023e6c"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/L1-0385CD7C00E3.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#L1",
+   "card_sha256": "e07bd646802251cd72ccfdd366b2f84148838a5f86b73fbe1f17b56e2d07dfc3"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/L2-41470A52D111.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#L2",
+   "card_sha256": "97fcae57a776561ac9e05df45f8ad432b16d4d4cf1bee866e05d97273f7f5c74"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/L3-9B323F7ECE1D.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#L3",
+   "card_sha256": "f69c1a42dcedb6fb33a186c2503a18f5996c51ecc6fb82e887e6105cdf665892"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/L4-A98103F6767A.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#L4",
+   "card_sha256": "f7374b582cc6a78900c339c52c966dbcd70568a117bc0640ec4ea5e3e3028e1d"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/M1-039B8A27C1F2.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#M1",
+   "card_sha256": "b6f943fcbdbb617fd111eb965b59aa5e93993d55afd67d13ed3a176bb2b2232c"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/M2-D0E568CA4FBF.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#M2",
+   "card_sha256": "2dcd0e7b2d938eb6472d9bab46059b97bbf95d50677d6f0c3e13582a428d4778"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/M3-958045E217D8.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#M3",
+   "card_sha256": "1874ba8d8295157054488c900ce0f0a82a98b92d49f770ec607d46dc801f4267"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/M4-7DA0482709B9.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#M4",
+   "card_sha256": "bdaf355cb073591208401baf5b47590e4a42b68951cdd77aba9111cb8933c3e6"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/M5-CFBB439C3D4E.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#M5",
+   "card_sha256": "cdf184df653f93f1ee7441252aec4a2a5b87a0529979d0492f21d95074944145"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/M6-AFC8AD55CC69.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#M6",
+   "card_sha256": "5b7f33b0f6ef3083f7b6445d429800e682e16a9494434807150d9ef3ef8f8832"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/R1-D550AD53ED0B.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#R1",
+   "card_sha256": "f19010715b3081a7122cd172f954a66cdf9028e8ecb20ffbb6754f8d7246f215"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/R2-AB0A51F44BFD.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#R2",
+   "card_sha256": "25da2592f1574c9811d2712af28641222165b3f5c1a055939c844f5ac1ae03ca"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/R3-EA963C75364C.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#R3",
+   "card_sha256": "6a45731cd2b58df7cd7d388a1492d512b4c78d235b711a6b37c47f53e133708e"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/R4-EDEDF685BA37.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#R4",
+   "card_sha256": "b80b5210ddd2a22c481ed713fc2a2953d2d483935d71387217d3f9ad643265b7"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/R5-C038B7DD8B28.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#R5",
+   "card_sha256": "1f76e6b9d4255a9d2977d737565735b2f483e17bde43885e2e93650c9d16eed4"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/R6-35D14658E8AC.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#R6",
+   "card_sha256": "bca2d76cb7e341f3145df50d5a4767e9e1847ad4793aa15a259c5ca262bf6ffd"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S1-3E97336ACBC8.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S1",
+   "card_sha256": "2f93e7da718c8c085ed8cd61afa758ba8cc3162f00027f56f1abfd83ba45739b"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S10-D6F716FD47DE.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S10",
+   "card_sha256": "0bdc3cef677dae6b73a8327d9424f6238a652b2a92da9daf780e25203f1bc6b7"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S11-B52719A1986C.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S11",
+   "card_sha256": "13e8b46b9307a702854862214a111d355f2f95303678f231e4185e864bdeb939"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S12-A3433FDF7C3A.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S12",
+   "card_sha256": "e83d17c23ac99d349822929159862806e0d751409e525e635d1942a503a609f6"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S13-A65E07DBCDF3.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S13",
+   "card_sha256": "4a09beac8d79b2c088fbeaea160f25d02154d0fe8b153350dbc6f00c9897ca1c"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S14-877A37010A49.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S14",
+   "card_sha256": "0d5c4c59e088509755fc40378e058f9120320a92744a077a12826ac18db04fd8"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S2-9906704F6796.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S2",
+   "card_sha256": "14e41daa464d22f165100ca7da60d5f6493938029b1e06b232c314e212138229"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S3-CE62FF0BDC7F.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S3",
+   "card_sha256": "4fec613f7ae777277142de1a0772614b674f09a9d248bbfea5512ecbd35f6f05"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S4-5566B1EDE7A1.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S4",
+   "card_sha256": "9b09c3a04027fe9e1ffbae2ee636d007348716710be07773c40da80dd6a8a3b7"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S5-E614F0793988.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S5",
+   "card_sha256": "496b23ce70fae0e98f213909dc03007b0bda32c85220e0387a0763b751170b05"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S6-5D95036EE4D5.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S6",
+   "card_sha256": "3718f7297c8c5074124d3c42d20a623999b5b88c6746fe1dfeacd581188ba584"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S7-DE8F3A007FD8.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S7",
+   "card_sha256": "b542d1f3fdd8fa507e383d63a91586e2c531e1b444813d5281b2ea1b7b1668a4"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S8-486C34FE7853.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S8",
+   "card_sha256": "42ac7c84b0c497e320a812c148a7ed6bdee0bc3f81e8ffb3ce609db369c2fa32"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/S9-2F8BD86A9170.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#S9",
+   "card_sha256": "48f858a6cfd9514d521bb9690dd4a5b9085a60fc0f6ec0846337e7900a415010"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/V1-AD10B84EBB4F.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#V1",
+   "card_sha256": "87dff89ea82bc35d7a7541fa15a3ab52e22f05f645f2c990be4ab63f0667cb89"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/V10-D530355ED90B.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#V10",
+   "card_sha256": "6a0c6309ae25828e7e3d993a0ca97021d40b509fd25d5a9a62b4f125a1919971"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/V11-C5861681339E.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#V11",
+   "card_sha256": "70c82015833bb6cf7eda57ea62a4372f4265c790a01cfaec329c611931025de8"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/V2-CE48B10165CE.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#V2",
+   "card_sha256": "799578e0e36897cb42826fbc4ade16a267043964c4efb3f3ce34314352d9da9b"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/V3-DE545CA34CC5.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#V3",
+   "card_sha256": "9a0107bb9bcfbc92553df481940931fb1d98d05eb0f5c071061566ec33c3723c"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/V4-934D63F6CC01.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#V4",
+   "card_sha256": "62557d0a25d1a7eb61ec77d893c72a8821e6f5a4bcbf40e09cde095b0b20b423"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/V5-FEC2D0C0C8CC.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#V5",
+   "card_sha256": "eed853fe2c2c6a6e5a8946338e93ff16e9218041a6a3ae06274cd70b3563bf33"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/V6-92CB65ECDBE5.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#V6",
+   "card_sha256": "fa1719c9841e288cd03f4fa08a7ae1eae7122ad9f9829a80bef9a8291a544434"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/V7-8FB6977743E1.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#V7",
+   "card_sha256": "bf93b115b1ad0caa1784829a6e16ab91e15c05df574652f1f4fd566044123d6f"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/V8-E5916AABA620.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#V8",
+   "card_sha256": "73d17fea115f0df2491939869d325f70dc4cd59c64db1143bd993e285e77146b"
+  },
+  "drill-2026-12-15-lattice-proofs-run1/V9-5722C42E63AD.png": {
+   "row": "drill-2026-12-15-lattice-proofs-run1#V9",
+   "card_sha256": "bab01ae43ecbadc22ce750c48ba2c1f5ef62dc2b515a31402e5f97f4bbb01d1e"
+  },
+  "drill-2026-12-15-lattice-proofs/A1-F322CAFA1FD3.png": {
+   "row": "drill-2026-12-15-lattice-proofs#A1",
+   "card_sha256": "6ebf75108d8d740810d293f1c64579928d79bfdb35f3f8bc6c04757997600967"
+  },
+  "drill-2026-12-15-lattice-proofs/A2-A8F243B9CE9B.png": {
+   "row": "drill-2026-12-15-lattice-proofs#A2",
+   "card_sha256": "c56dc6f7de8003b8879d5fdd39c7d190160714a3d236ce08007b2d0e0ee9beb9"
+  },
+  "drill-2026-12-15-lattice-proofs/A3-0FE1A6F7BFE3.png": {
+   "row": "drill-2026-12-15-lattice-proofs#A3",
+   "card_sha256": "fe4bd15f053ffcbbf35c64465bcdd3b5424af8166b502a4fb820af6274e9316d"
+  },
+  "drill-2026-12-15-lattice-proofs/A4-E7E7FDBBF853.png": {
+   "row": "drill-2026-12-15-lattice-proofs#A4",
+   "card_sha256": "ab83f8d5e733ae1967e9f1abe62c4dcecf8bfb0f3f44210ae557b2bbbba2cd1f"
+  },
+  "drill-2026-12-15-lattice-proofs/A5-F5669E040549.png": {
+   "row": "drill-2026-12-15-lattice-proofs#A5",
+   "card_sha256": "21935a9c1eaa545bdff8966da498e2908c4b6f468e6bfe67e6944703338dc3a7"
+  },
+  "drill-2026-12-15-lattice-proofs/B1-A9CF37F57715.png": {
+   "row": "drill-2026-12-15-lattice-proofs#B1",
+   "card_sha256": "53f0d4572ace23073c5516ccd67f1a9bb77109a77acf1521cc978874b44492f4"
+  },
+  "drill-2026-12-15-lattice-proofs/B2-C248FB2843B1.png": {
+   "row": "drill-2026-12-15-lattice-proofs#B2",
+   "card_sha256": "57290cbd153d7d79c5a363f1c7a8cc0bf08767e2782ada1f2ff03b2474217140"
+  },
+  "drill-2026-12-15-lattice-proofs/B3-04543F008F26.png": {
+   "row": "drill-2026-12-15-lattice-proofs#B3",
+   "card_sha256": "749d7332742b84672a5153ff003c5f37ffe0124a280d85a5ba58a7aa2594c319"
+  },
+  "drill-2026-12-15-lattice-proofs/B4-E964B7056435.png": {
+   "row": "drill-2026-12-15-lattice-proofs#B4",
+   "card_sha256": "52b65c136f862c68de909a283f159d8c7680d31a406929f3f0c38d99ff0064ac"
+  },
+  "drill-2026-12-15-lattice-proofs/B5-14ABA956E007.png": {
+   "row": "drill-2026-12-15-lattice-proofs#B5",
+   "card_sha256": "74ed308373379e3ef69899cdb871050d95aa5f3a80bb73db52351d54320dd1a3"
+  },
+  "drill-2026-12-15-lattice-proofs/B6-CED62C8664CA.png": {
+   "row": "drill-2026-12-15-lattice-proofs#B6",
+   "card_sha256": "4731d73cf65e66a334bab2f7ffd2327bbd36aac8982ac7d1399820861d21e5ca"
+  },
+  "drill-2026-12-15-lattice-proofs/C1-E119BFD63F2B.png": {
+   "row": "drill-2026-12-15-lattice-proofs#C1",
+   "card_sha256": "f85c404923deca133f1cb29573f9ffbd8cf4b1aa95b1f52a67fab383d276983f"
+  },
+  "drill-2026-12-15-lattice-proofs/C2-89AAE84E464F.png": {
+   "row": "drill-2026-12-15-lattice-proofs#C2",
+   "card_sha256": "5a244c2ed85090825aced96e418edf1f581d93d92d33cf7b2b7f5e5094fabd24"
+  },
+  "drill-2026-12-15-lattice-proofs/C3-D907F191E2B5.png": {
+   "row": "drill-2026-12-15-lattice-proofs#C3",
+   "card_sha256": "51216877bdb2cbb2e9759f287e52edce5d27ed0a8f4e484994c352ac5a4a2758"
+  },
+  "drill-2026-12-15-lattice-proofs/C4-8647BFE050FB.png": {
+   "row": "drill-2026-12-15-lattice-proofs#C4",
+   "card_sha256": "1e5e748b815a3cf28f9057d7bc8a99c9fd302c5f66a3b187ba6b4c82d09e91a8"
+  },
+  "drill-2026-12-15-lattice-proofs/D1-D7E76FA93EC3.png": {
+   "row": "drill-2026-12-15-lattice-proofs#D1",
+   "card_sha256": "aa2cf3522fefce3daf9ece3d3db592070ace80884df43c6137ef038a01c2c6ce"
+  },
+  "drill-2026-12-15-lattice-proofs/D10-4120C8FA57DD.png": {
+   "row": "drill-2026-12-15-lattice-proofs#D10",
+   "card_sha256": "a5a4207d7bf9915e2d53ac41f9351eb5629cf045a493bf13a577fed47c037661"
+  },
+  "drill-2026-12-15-lattice-proofs/D11-0EF1A94500A6.png": {
+   "row": "drill-2026-12-15-lattice-proofs#D11",
+   "card_sha256": "bc16d8fb03e699015629b0df8fc88f44cd6352fbeaac2b4eae99e940894e002e"
+  },
+  "drill-2026-12-15-lattice-proofs/D12-126B9BDEF2E9.png": {
+   "row": "drill-2026-12-15-lattice-proofs#D12",
+   "card_sha256": "6e4c3fabf9df66aa968c194ae798fcaf597f604c96c51ec2181a0a59f5f020a9"
+  },
+  "drill-2026-12-15-lattice-proofs/D2-391C746CC618.png": {
+   "row": "drill-2026-12-15-lattice-proofs#D2",
+   "card_sha256": "fac6842f039493a4e19200f1a7eab2724bff7cca84de43f9b19f508a05111b35"
+  },
+  "drill-2026-12-15-lattice-proofs/D3-85D1B12631EA.png": {
+   "row": "drill-2026-12-15-lattice-proofs#D3",
+   "card_sha256": "4c07f42bc193d219a55be8aa76fe9e4392eedf60dac32aef0ab05d5ab16dcc11"
+  },
+  "drill-2026-12-15-lattice-proofs/D4-638812C1FE0A.png": {
+   "row": "drill-2026-12-15-lattice-proofs#D4",
+   "card_sha256": "cc0fb35447ca7df10b855bfe5d287433f9994791239ae8df88462b6162413fbc"
+  },
+  "drill-2026-12-15-lattice-proofs/D5-816C6A1BC309.png": {
+   "row": "drill-2026-12-15-lattice-proofs#D5",
+   "card_sha256": "55c59709ab3ea6801747f9266d72092157d48abe9e1eb6fe5a91ae4d27a233b4"
+  },
+  "drill-2026-12-15-lattice-proofs/D6-8C9B38618B2A.png": {
+   "row": "drill-2026-12-15-lattice-proofs#D6",
+   "card_sha256": "72d108c6f3a6bdef3dea25b32ab5cf0fb3a33a09c1e8b1f54b936fed5d5f8550"
+  },
+  "drill-2026-12-15-lattice-proofs/D7-96894DD78ACF.png": {
+   "row": "drill-2026-12-15-lattice-proofs#D7",
+   "card_sha256": "32e936f222ae21465548fff10fefe3c72a0172df77b0aba00a45ec0e69adc37e"
+  },
+  "drill-2026-12-15-lattice-proofs/D8-92B7EA9E8E25.png": {
+   "row": "drill-2026-12-15-lattice-proofs#D8",
+   "card_sha256": "3d5e97d6c1b474d99e7e3b3d930ea43e56bc14bcf71d4383bcb2fd3c287a7e71"
+  },
+  "drill-2026-12-15-lattice-proofs/D9-F4FFE2F4442D.png": {
+   "row": "drill-2026-12-15-lattice-proofs#D9",
+   "card_sha256": "d90851ad0a0c0a16625fe345e430b00fa756692eb91ee2df063fa353204710c1"
+  },
+  "drill-2026-12-15-lattice-proofs/K1-AF03122A33D9.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K1",
+   "card_sha256": "1b055768708c2dbf42a69c8d676f771680f42490a3cb545c4775ef71cc3da831"
+  },
+  "drill-2026-12-15-lattice-proofs/K10-4ECB23C8902E.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K10",
+   "card_sha256": "d0cc3499703ab01152e4e97fe53f6668b90f0057b4b0c6e657e46689089e3f82"
+  },
+  "drill-2026-12-15-lattice-proofs/K11-CE9DF9F12889.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K11",
+   "card_sha256": "ded8c313cccc4e5a8814e11df36d733a47e08b4787caae48b2989ee5b5ca6dc0"
+  },
+  "drill-2026-12-15-lattice-proofs/K12-F4B48E708C96.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K12",
+   "card_sha256": "400d495e2b5b7b05826bd705b65e2b89548ebe909e16ece6c24e1ef6ec3338c3"
+  },
+  "drill-2026-12-15-lattice-proofs/K13-DAB86042F451.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K13",
+   "card_sha256": "d8bb98fd190dd75dbf2313a5ba3eade9a5131ca3f98f8657a2bc4655012b2434"
+  },
+  "drill-2026-12-15-lattice-proofs/K14-EF03AAA924DC.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K14",
+   "card_sha256": "8434bae157b546fc5f0fbc8ad7dc267fbba0679f43a4d81d356046555cbca8e8"
+  },
+  "drill-2026-12-15-lattice-proofs/K15-6FD0DA1897DA.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K15",
+   "card_sha256": "d9a70b0e85c1853465ac5bd3eb8b0abdae25399d518da177c4ebd3c54d7ba9f4"
+  },
+  "drill-2026-12-15-lattice-proofs/K16-ED8303EEDA99.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K16",
+   "card_sha256": "2f46b0f6f03d72642e323a68a49e1700fe4040ddcb0e47513772acb685e9dedd"
+  },
+  "drill-2026-12-15-lattice-proofs/K17-FAE4C19063B4.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K17",
+   "card_sha256": "8c1ca92726af93dc33dcf90fcd42bde3e4708a7f63943eaface8f544e2ffe0ed"
+  },
+  "drill-2026-12-15-lattice-proofs/K18-93F2B5D39AE2.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K18",
+   "card_sha256": "4e6dac045c6f1380132758d92267994f7947275abac4f73fbf2943fcd687ae66"
+  },
+  "drill-2026-12-15-lattice-proofs/K19-15768A7F580F.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K19",
+   "card_sha256": "9cb2814562cda6fd884329d3f02c6b6951f86e775f88c2a4d3ebf79fc923b117"
+  },
+  "drill-2026-12-15-lattice-proofs/K2-E56944376321.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K2",
+   "card_sha256": "220a7e18342a29859478c640933978ad1f3ec329f81361d36e93125596a83a64"
+  },
+  "drill-2026-12-15-lattice-proofs/K20-72135E365DFC.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K20",
+   "card_sha256": "7126a5bd6ac9fea005c75b6ebc9b10d21793a53cb6893339c648d3290c35a4f8"
+  },
+  "drill-2026-12-15-lattice-proofs/K21-0C0C84FF7298.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K21",
+   "card_sha256": "74c8dcea591a15be1e5763f9bb5311a5c97843b4dc2eb00d919b7016eef47ab6"
+  },
+  "drill-2026-12-15-lattice-proofs/K22-11D8BD45124A.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K22",
+   "card_sha256": "4970bde1983485740fe24acd4c64b525aaf491b491ed9ce3fb556dddec0d7b09"
+  },
+  "drill-2026-12-15-lattice-proofs/K23-A163C50610DF.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K23",
+   "card_sha256": "78f8d33c938cb508526f80a41e4d8af6ef7016640258c15926520a7a74075717"
+  },
+  "drill-2026-12-15-lattice-proofs/K24-CBEF96104CE6.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K24",
+   "card_sha256": "fddc2e05c309cdc977de6f8a7f09cd24483d26f28456f08e769f57cf22c90546"
+  },
+  "drill-2026-12-15-lattice-proofs/K25-9D3E9328E324.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K25",
+   "card_sha256": "7cbfd0792366e18af322b30d734a3e14fc2cf6f24f052cc490339104fec89c68"
+  },
+  "drill-2026-12-15-lattice-proofs/K26-6114E23B6409.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K26",
+   "card_sha256": "a777dbe518c2767dbdeaa5def40b10b059eb8c177ddfe6b8ccf0bd44f7677efb"
+  },
+  "drill-2026-12-15-lattice-proofs/K3-29E43CB7BD80.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K3",
+   "card_sha256": "2c350507a7602e6157f7f5b60405f6987d35b73c30fb65868e5d3bf0dfa189ad"
+  },
+  "drill-2026-12-15-lattice-proofs/K4-744F028C4F9A.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K4",
+   "card_sha256": "5cd3b6a5d831fe1716d0fa257ff7b9400dc6435a24fcef7a1a2f2beb5de472d1"
+  },
+  "drill-2026-12-15-lattice-proofs/K5-DF34DAA57FEA.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K5",
+   "card_sha256": "0ebcfcf737cf9baf61ffb2dc02dbe6b4e2667b74661c852f94a097c3c24fcf2b"
+  },
+  "drill-2026-12-15-lattice-proofs/K6-B2858CE26B8F.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K6",
+   "card_sha256": "7fbd4c5d258e2ab20b41bb27fb97c901d39c09fe681aa74527e5c1f2939f8ea5"
+  },
+  "drill-2026-12-15-lattice-proofs/K7-318073627342.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K7",
+   "card_sha256": "3171146a8fc4b8b23ec1ea1f783d2e012dd98b64a4ad40cab132b9644a77d775"
+  },
+  "drill-2026-12-15-lattice-proofs/K8-7ABE5EBCF80E.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K8",
+   "card_sha256": "cbe709aa6b5c6af21e86aa7616ea2dbcce2f1b4de2ecf5d39cc60a8668fbdf93"
+  },
+  "drill-2026-12-15-lattice-proofs/K9-BFB07BE6E254.png": {
+   "row": "drill-2026-12-15-lattice-proofs#K9",
+   "card_sha256": "b306a073bcbcf9e9cc8b24c966eeadd184af9d685194ca9fd0c52065bf040518"
+  },
+  "drill-2026-12-15-lattice-proofs/L1-3AB8AB7A4CC8.png": {
+   "row": "drill-2026-12-15-lattice-proofs#L1",
+   "card_sha256": "f81d6dd88e2a1938bf2942fa6987d1f5fab326605ebe7c3a4e0ae066247d0e79"
+  },
+  "drill-2026-12-15-lattice-proofs/L2-A77A80829803.png": {
+   "row": "drill-2026-12-15-lattice-proofs#L2",
+   "card_sha256": "aea94e732250a8e8c1a3a9558429dd239347ed886388c4a12aae34196ad5f2f2"
+  },
+  "drill-2026-12-15-lattice-proofs/L3-97538B188AF2.png": {
+   "row": "drill-2026-12-15-lattice-proofs#L3",
+   "card_sha256": "7772221d19a1b8aa3131a0ced3e98ca7709b128093c96093c74ff852b3f10cde"
+  },
+  "drill-2026-12-15-lattice-proofs/L4-A04C8C929665.png": {
+   "row": "drill-2026-12-15-lattice-proofs#L4",
+   "card_sha256": "7d4d6f819bc991b38d74a8e8610eab1ac47a7ead0e1c92913c02350fdd11b27a"
+  },
+  "drill-2026-12-15-lattice-proofs/M1-B7FAA26265C1.png": {
+   "row": "drill-2026-12-15-lattice-proofs#M1",
+   "card_sha256": "3964edc67fde9613a89b95e7ce62993919407cba777c38294969cb7d29be8bcc"
+  },
+  "drill-2026-12-15-lattice-proofs/M2-BF016683829F.png": {
+   "row": "drill-2026-12-15-lattice-proofs#M2",
+   "card_sha256": "368c548f55747f332c3480fd063eeadcf736bc6b166d886c9088b6336e6297af"
+  },
+  "drill-2026-12-15-lattice-proofs/M3-4ED78638E367.png": {
+   "row": "drill-2026-12-15-lattice-proofs#M3",
+   "card_sha256": "96e14b3abe5c9bc0ad4e71af894de0b81b2c37b6dad19ebf674f996afd71304d"
+  },
+  "drill-2026-12-15-lattice-proofs/M4-600D4B7C5DCE.png": {
+   "row": "drill-2026-12-15-lattice-proofs#M4",
+   "card_sha256": "f27c6b0f12bb10b4b601758fb144b5b90ee4625bb3f30d7041ed86932e7e310a"
+  },
+  "drill-2026-12-15-lattice-proofs/M5-D748EB511964.png": {
+   "row": "drill-2026-12-15-lattice-proofs#M5",
+   "card_sha256": "9ba5c228d6573a384946e9a637c5b57bf33184088d93a306f89ae7125b3bd372"
+  },
+  "drill-2026-12-15-lattice-proofs/M6-0120DEE46EEE.png": {
+   "row": "drill-2026-12-15-lattice-proofs#M6",
+   "card_sha256": "315b3b59a6cff5dbbbd708198d7b966f88e1169a6078f17830235a479e98a865"
+  },
+  "drill-2026-12-15-lattice-proofs/R1-FE6BC31B04BE.png": {
+   "row": "drill-2026-12-15-lattice-proofs#R1",
+   "card_sha256": "028122be5f632da5653b9d314f80940b6589c43e6e222bc9511d6e762c79a822"
+  },
+  "drill-2026-12-15-lattice-proofs/R2-7F4E6C337CB8.png": {
+   "row": "drill-2026-12-15-lattice-proofs#R2",
+   "card_sha256": "e15c87b907e3f069160efb0087cc4812fd7113973457fc70ed0d46c050a852b3"
+  },
+  "drill-2026-12-15-lattice-proofs/R3-22A690DDE881.png": {
+   "row": "drill-2026-12-15-lattice-proofs#R3",
+   "card_sha256": "8d5ae53ff1e962f66859f54abd9a1c6cd0eb37198cbc24af9f3a42482b1619db"
+  },
+  "drill-2026-12-15-lattice-proofs/R4-DA0C287B16B3.png": {
+   "row": "drill-2026-12-15-lattice-proofs#R4",
+   "card_sha256": "020d45a93cd52b6795113513c23533a06d788404062b5189eb14578ba187e0d1"
+  },
+  "drill-2026-12-15-lattice-proofs/R5-F712B765F37D.png": {
+   "row": "drill-2026-12-15-lattice-proofs#R5",
+   "card_sha256": "51521d2d10ea6c1e52c1fb26959b4a5c41c407869d3cb86d7d69631fead08c8a"
+  },
+  "drill-2026-12-15-lattice-proofs/R6-5C1E6416E8CC.png": {
+   "row": "drill-2026-12-15-lattice-proofs#R6",
+   "card_sha256": "3506795809ae524534a79603c5554fe0970332d40e8169a1d704e6bd29ba2004"
+  },
+  "drill-2026-12-15-lattice-proofs/S1-90B1B5B3948F.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S1",
+   "card_sha256": "22c85a08b92dde93a7e441181ea3965525576b73fb5df906c402a37bf6e9371f"
+  },
+  "drill-2026-12-15-lattice-proofs/S10-4DC54AB747B0.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S10",
+   "card_sha256": "c59edbc106ab47f78c0614347c114fa1e08ac17a0f14153fa47992cf767454cb"
+  },
+  "drill-2026-12-15-lattice-proofs/S11-FE207E266403.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S11",
+   "card_sha256": "b97d88137fc36ed6192ea53a943ff901ec54b7f9a70a09b063c7d3c23d7a8381"
+  },
+  "drill-2026-12-15-lattice-proofs/S12-DD9BA54BABB9.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S12",
+   "card_sha256": "9ed0fc9653ff3cca2fa5371085fb64b368dd08e5e7b84c19bab440a1d1f8c0dd"
+  },
+  "drill-2026-12-15-lattice-proofs/S13-5D505E63D798.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S13",
+   "card_sha256": "3d86a8c7fe241ce056f0102f1ec11c31a87ffe69a1d99c2e26b5e719dc1d4ca6"
+  },
+  "drill-2026-12-15-lattice-proofs/S14-CFDCF692D9B5.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S14",
+   "card_sha256": "113b3c40af3031e8e0e7d910e003285c8c614d66589787feb8b48b12f40df418"
+  },
+  "drill-2026-12-15-lattice-proofs/S2-D6AB446B6B84.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S2",
+   "card_sha256": "0395e58fc402f11e21dfbe0699440a13822e2ba44204474a7baa64fd70de5f8c"
+  },
+  "drill-2026-12-15-lattice-proofs/S3-5D17E1963F5F.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S3",
+   "card_sha256": "c4fe8163b413271fa5ff3305fa0f23971d95d8e91ff18cb36bc169fba98dbed6"
+  },
+  "drill-2026-12-15-lattice-proofs/S4-1759DCB0F259.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S4",
+   "card_sha256": "cf80be0d3041e57a1e82bbdebee07a0f43e3a647565fca3471b6739a4daaaa32"
+  },
+  "drill-2026-12-15-lattice-proofs/S5-69053A11E67E.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S5",
+   "card_sha256": "a90de5d225b2e0b1ad616086c2bc73be2205f80221e8d048206795d949cb03f5"
+  },
+  "drill-2026-12-15-lattice-proofs/S6-081D597FC743.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S6",
+   "card_sha256": "e07329cbe757a33c2a04e64b74fb70e7a7197252ee75a163850041e3911c7d0a"
+  },
+  "drill-2026-12-15-lattice-proofs/S7-70A70902FC47.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S7",
+   "card_sha256": "7c5079582f693c5a521b08746d7a476949a17afce64cf39b29286f1fcf0dc0a0"
+  },
+  "drill-2026-12-15-lattice-proofs/S8-39F6DC260C86.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S8",
+   "card_sha256": "ce74e8e681c400f18f799c49abc6e9b868ed8f0d72cb91807c5e1a853b75440a"
+  },
+  "drill-2026-12-15-lattice-proofs/S9-E7523502580E.png": {
+   "row": "drill-2026-12-15-lattice-proofs#S9",
+   "card_sha256": "9829b0eb3d6757d11312b4582c27e536f85c250748cb61143faad5589e23d4f3"
+  },
+  "drill-2026-12-15-lattice-proofs/V1-85046DE5F34F.png": {
+   "row": "drill-2026-12-15-lattice-proofs#V1",
+   "card_sha256": "d25182f2c30302126f199b9dff2ccb4b227caf48e8e8652f3a70dc69471d7eb3"
+  },
+  "drill-2026-12-15-lattice-proofs/V10-AEC91A5E922D.png": {
+   "row": "drill-2026-12-15-lattice-proofs#V10",
+   "card_sha256": "42e13ad3974f5dfc69bf09f85f0950146ee8ff931792504db04a18ad04d74b7a"
+  },
+  "drill-2026-12-15-lattice-proofs/V11-56E2B0646B92.png": {
+   "row": "drill-2026-12-15-lattice-proofs#V11",
+   "card_sha256": "d8e56719d1728cb1370664b37a43cca0b47872a03dc6934d1700ffd9b5562134"
+  },
+  "drill-2026-12-15-lattice-proofs/V2-8C031ED16059.png": {
+   "row": "drill-2026-12-15-lattice-proofs#V2",
+   "card_sha256": "998f8c62afaaee3ab45c12b8ba310a1ec050f662d891e2bb7c207194b2c80013"
+  },
+  "drill-2026-12-15-lattice-proofs/V3-7B91594632D0.png": {
+   "row": "drill-2026-12-15-lattice-proofs#V3",
+   "card_sha256": "35caa5d6ce83ad6e6cc84f9d3ddb4fce335960edb59cbf930689c82576238a4f"
+  },
+  "drill-2026-12-15-lattice-proofs/V4-BCC13CF27AE0.png": {
+   "row": "drill-2026-12-15-lattice-proofs#V4",
+   "card_sha256": "124e62230010f4afca4c716f41882b24c7b032b9be739858a5757af7807366ac"
+  },
+  "drill-2026-12-15-lattice-proofs/V5-4804F24863A6.png": {
+   "row": "drill-2026-12-15-lattice-proofs#V5",
+   "card_sha256": "22b3a755bb20e2b24014a15aa6d9fda011cf44da1cc5894dc2ebd88877cd419e"
+  },
+  "drill-2026-12-15-lattice-proofs/V6-6975D17FBC03.png": {
+   "row": "drill-2026-12-15-lattice-proofs#V6",
+   "card_sha256": "9f8ccb208e5831e435622f9c273115a2b13798d8405e73d13bc94c8fbb6e8d65"
+  },
+  "drill-2026-12-15-lattice-proofs/V7-A7354939A3FE.png": {
+   "row": "drill-2026-12-15-lattice-proofs#V7",
+   "card_sha256": "99a6238301422b2182fcaba9adecabf7a4a3deec51f2ba8fd9a014c1dc6e5bfd"
+  },
+  "drill-2026-12-15-lattice-proofs/V8-8E80687DA71E.png": {
+   "row": "drill-2026-12-15-lattice-proofs#V8",
+   "card_sha256": "5d28c30e1695798e959e54de719c318a5092614e5121514c4dfbfacd90db862a"
+  },
+  "drill-2026-12-15-lattice-proofs/V9-DAAE9CDDB653.png": {
+   "row": "drill-2026-12-15-lattice-proofs#V9",
+   "card_sha256": "9550bd4e01957edc2c4ae8a070cf52602b62670d13e27db2dbe697d47ac76d52"
+  },
   "falcon-sdk-drill-2026-12-08/fund-41EC1CD47669.png": {
    "row": "falcon-sdk-drill-2026-12-08#fund",
    "card_sha256": "86f7be238d5bd9b933c8e6037ef92726ed375264402b27641610d2db9787aa36"
