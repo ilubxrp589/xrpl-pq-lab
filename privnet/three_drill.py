@@ -32,6 +32,10 @@ lattice proof made by OUR SDK's prover through pq_referee's lattice-* commands (
 every command offline; `lo-table` prints the expected verdicts.
 `lc-on` (Lether L7, 2026-12-15, the engine doc lether-l4-2026-12-15.md §9): a confidential Send's CredentialIDs, our
 prover's proofs, the engine's checker built from the L7 code; `lc-table` prints the expected verdicts.
+`sa-on` (L8, 2026-12-15, the engine doc signing-authority-2026-12-15.md §4): who may sign (regular keys secp256k1 and
+ML-DSA-65, a disabled master, a random key, multi-signing, a confidential Send by a regular key); `--pq-ref` is a
+referee with the ML-DSA-65 commands; the checker runs with `--signing-authority on`; `sa-table` prints the expected
+verdicts.
 Seeds stay in this process's memory; leaf files (a SHRINCS key's used-leaf counter, no seed) stay in --keys. No record
 holds a seed or a secret key.
 """
@@ -2799,6 +2803,197 @@ def _drill_lattice_credentials(a):
     need(gone, "Q11 deleted the expired credential (tecEXPIRED keeps the deletion)")
 
 
+# ---- L8: who may sign (2026-12-15) -------------------------------------------------------------------------------
+# The engine doc docs/post-quantum/signing-authority-2026-12-15.md: xrpld 5f17c29's checkSingleSign and checkMultiSign,
+# which the engine's mempool now runs (pq_mempool_check --signing-authority on). One private network: the lattice
+# amendments as lc-on, and QuantumMLDSA65 for a post-quantum regular key.
+SA_NETS = {"sa-on": dict(LT_NETS["lt-on"], QuantumMLDSA65=True)}
+SA_NAME = {"sa-on": "signing-authority"}
+PQ_REF = [None]            # the referee with the ML-DSA-65 commands (the lattice referee is built without them)
+SA_AUTH, SA_MASTER = lt_no("tefBAD_AUTH"), lt_no("tefMASTER_DISABLED")
+SA_ROWS = [
+    ("R1", "SetRegularKey: SA sets RK (a secp256k1 key with no account of its own)", SETUP),
+    ("R2", "Payment SA → SB 1 XRP signed by RK, SA's regular key", SETUP),
+    ("R3", "Payment SA → SB 1 XRP signed by SA's master key (enabled; a regular key set)", SETUP),
+    ("R4", "Payment SA → SB 1 XRP signed by X, a random secp256k1 key (no account, nobody's regular key)", SA_AUTH),
+    ("Q1", "SetRegularKey: SQ sets KQ's account (an ML-DSA-65 key with no account of its own)", SETUP),
+    ("Q2", "AccountSet SQ asfDisableMaster, signed by SQ's master key", SETUP),
+    ("Q3", "Payment SQ → SB 1 XRP signed by KQ (ML-DSA-65), SQ's regular key, master disabled: the migration path",
+     SETUP),
+    ("Q4", "Payment SQ → SB 1 XRP signed by SQ's master key, disabled", SA_MASTER),
+    ("Q5", "Payment SB → SA 1 XRP signed by KQ (ML-DSA-65; SQ's regular key, nothing to SB)", SA_AUTH),
+    ("M1", "SignerListSet on SM: SB, SC, SD weight 1 each, quorum 2", SETUP),
+    ("M2", "Payment SM → SA 1 XRP multi-signed by SB and SC (2 of quorum 2)", SETUP),
+    ("M3", "Payment SM → SA 1 XRP multi-signed by SB alone (1, below quorum 2)", lt_no("tefBAD_QUORUM")),
+    ("M4", "Payment SM → SA 1 XRP multi-signed by SB and SA (SA is not in SM's list)", lt_no("tefBAD_SIGNATURE")),
+    ("M5", "Payment SA → SB 1 XRP multi-signed by SB and SC (SA has no SignerList)", lt_no("tefNOT_MULTI_SIGNING")),
+    ("L1", "SI creates the issuance: CanLock, CanTransfer, CanClawback, CanHoldConfidentialBalance", SETUP),
+    ("L2", "SA authorizes it", SETUP),
+    ("L3", "SB authorizes it", SETUP),
+    ("L4", "SI pays SA 1,000", SETUP),
+    ("L5", "IssuanceSet SI: SI's key and its register proof (our prover)", OKP),
+    ("L6", "Convert SA 500 with SA's key and register proof, signed by RK (SA's regular key)", OKP),
+    ("L7", "Convert SB 0 with SB's key", OKP),
+    ("L8", "MergeInbox SA, signed by RK", OKP),
+    ("D1", "Send SA → SB 10, our prover's proof, signed by X (a random key): refused before the proof", SA_AUTH),
+    ("D2", "Send SA → SB 10, our prover's proof, signed by RK (SA's regular key): applies", OKP),
+]
+SA_BY_ID = {r[0]: r for r in SA_ROWS}
+
+
+def sa_table():
+    """The engine doc signing-authority-2026-12-15.md §4: the expected verdicts, from SA_ROWS."""
+    print("| Row | What | xrpld | engine | predicted |")
+    print("|---|---|---|---|---|")
+    for i, what, e in SA_ROWS:
+        print(f"| {i} | {what} | {e[0]}{' → ' + e[1] if e[1] else ''} | `{e[2]}` | {e[3] or '—'} |")
+
+
+def sa_submit(step, signed, signed_by, algorithms, prover=None):
+    row = SA_BY_ID[step]
+    p, f, e, pred, k = row[2]
+    group = {"R": "regular key", "Q": "ML-DSA-65 regular key", "M": "multi-sign", "L": "lattice setup",
+             "D": "Send"}[step[0]]
+    rec = submit(step, group, row[1], signed, signed_by, algorithms, p, f, e, known=k)
+    eng = rec["engine"].get("validated", {})
+    got = eng.get("predicted")
+    ok = lt_pred_ok(pred, got)
+    vs = None
+    if isinstance(got, dict) and "code" in got:
+        vs = "same" if got["code"].split(":")[0] == rec["final"] else f"DIFFERENT: xrpld {rec['final']}"
+    rec.update(expected_predicted=pred, engine_predicted=got, predicted_as_expected=ok, predicted_vs_xrpld=vs,
+               engine_authority_note=eng.get("authority_note"), match=bool(rec["match"] and ok))
+    if prover:
+        rec["prover"] = {k2: prover.get(k2) for k2 in ("relation", "context_is_the_transactions", "proof_len",
+                                                        "tables_ms", "prove_ms", "rounds", "fee_drops")}
+        rec["prover"]["made_by"] = "our prover: pq_referee lattice-* (halcyon-xrpl-lattice prove)"
+    print(f"        {step:5} predicted {json.dumps(got)[:100]} {'ok' if ok else 'NOT AS EXPECTED'}"
+          f"{' (vs xrpld: ' + vs + ')' if vs else ''}"
+          f"{' NOTE ' + str(eng.get('authority_note')) if eng.get('authority_note') else ''}", flush=True)
+    md.save()
+    return rec
+
+
+def with_pq_ref(fn):
+    """`fn()` with the ML-DSA-65 referee as md's referee."""
+    old = REF[0]
+    REF[0] = PQ_REF[0]
+    try:
+        return fn()
+    finally:
+        REF[0] = old
+
+
+def drill_signing_authority(a):
+    try:
+        _drill_signing_authority(a)
+    finally:
+        LO_SECRET.clear()
+        for d in LO_ARGDIR:
+            shutil.rmtree(d, ignore_errors=True)
+
+
+def _drill_signing_authority(a):
+    b = md.base
+    made = make([(x, "secp256k1") for x in ("SA", "SB", "SC", "SD", "SM", "SQ", "SI", "RK", "X")])
+    made.update(with_pq_ref(lambda: make([("KQ", "ml-dsa-65")])))
+    md.fund(made, ["SA", "SB", "SC", "SD", "SM", "SQ", "SI"])
+    addr = {k: v["address"] for k, v in ACCOUNTS.items()}
+    need(base_fee() == 10, "the base fee is 10 drops (the referee's fees are written for it)")
+    by_s = "secp256k1, our SDK `sign-as`"
+    by_l = ("secp256k1, our SDK; the lattice fields, proofs and fees by our SDK (pq_referee lattice-*, "
+            "halcyon-xrpl-lattice prove)")
+    alg = ["secp256k1"]
+    OUT["notes"]["signing_authority"] = {
+        "checker": "pq_mempool_check built from the L8 code, run with --signing-authority on (xrpld 5f17c29's "
+                   "checkSingleSign and checkMultiSign in the engine's mempool)",
+        "ml_dsa_65_referee_sha256": md.sha256(open(PQ_REF[0], "rb").read()),
+        "keys_without_accounts": {"RK": "secp256k1, SA's regular key", "X": "secp256k1, nobody's key",
+                                  "KQ": "ML-DSA-65, SQ's regular key"},
+        "secrets": "every seed in this process's memory; each lattice key a 32-byte seed drawn here, given to "
+                   "pq_referee on standard input; never in an argument, a file or a record"}
+
+    def go(step, key, src, ttype, n_sig=1, **fields):
+        s = tool("sign-as", SEED[key], "secp256k1", json.dumps(b(addr[src], ttype, n_sig=n_sig, **fields)))
+        need(s["tx_json"]["Account"] == addr[src], f"{step}: the transaction is {src}'s")
+        return sa_submit(step, s, by_s + ("" if key == src else f" ({key}'s key)"), alg)
+
+    go("R1", "SA", "SA", "SetRegularKey", RegularKey=addr["RK"])
+    pay = {"Destination": addr["SB"], "Amount": str(XRP)}
+    go("R2", "RK", "SA", "Payment", **pay)
+    go("R3", "SA", "SA", "Payment", **pay)
+    go("R4", "X", "SA", "Payment", **pay)
+    go("Q1", "SQ", "SQ", "SetRegularKey", RegularKey=addr["KQ"])
+    go("Q2", "SQ", "SQ", "AccountSet", SetFlag=4)
+    s = with_pq_ref(lambda: sign("KQ", b(addr["SQ"], "Payment", **pay), "Q3"))
+    need(s["tx_json"]["SigningPubKey"].upper() == made["KQ"]["public_key"].upper(), "Q3: signed by KQ")
+    sa_submit("Q3", s, by("KQ") + " (SQ's regular key)", ["ML-DSA-65"])
+    go("Q4", "SQ", "SQ", "Payment", **pay)
+    s = with_pq_ref(lambda: sign("KQ", b(addr["SB"], "Payment", Destination=addr["SA"], Amount=str(XRP)), "Q5"))
+    sa_submit("Q5", s, by("KQ"), ["ML-DSA-65"])
+
+    go("M1", "SM", "SM", "SignerListSet", SignerQuorum=2, SignerEntries=[
+        {"SignerEntry": {"Account": addr[x], "SignerWeight": 1}} for x in ("SB", "SC", "SD")])
+
+    def multi(step, src, signers):
+        t = b(addr[src], "Payment", n_sig=len(signers) + 1, Destination=addr["SA" if src != "SA" else "SB"],
+              Amount=str(XRP))
+        s = tool("multisign", json.dumps(t), *[f"{SEED[x]}:secp256k1:key" for x in signers])
+        got = sorted(e["Signer"]["Account"] for e in s["tx_json"]["Signers"])
+        need(got == sorted(addr[x] for x in signers), f"{step}: Signers {', '.join(signers)}")
+        return sa_submit(step, s, "secp256k1, our SDK `multisign`", alg)
+
+    multi("M2", "SM", ("SB", "SC"))
+    multi("M3", "SM", ("SB",))
+    multi("M4", "SM", ("SB", "SA"))
+    multi("M5", "SA", ("SB", "SC"))
+
+    seq1 = md.seq_of(addr["SI"])
+    go("L1", "SI", "SI", "MPTokenIssuanceCreate", Flags=0xE2)
+    iss = f"{seq1:08X}" + account_id(addr["SI"]).hex().upper()
+    OUT["notes"]["issuance"] = iss
+    go("L2", "SA", "SA", "MPTokenAuthorize", MPTokenIssuanceID=iss)
+    go("L3", "SB", "SB", "MPTokenAuthorize", MPTokenIssuanceID=iss)
+    go("L4", "SI", "SI", "Payment", Destination=addr["SA"], Amount={"mpt_issuance_id": iss, "value": "1000"})
+    for who in ("SI", "SA", "SB"):
+        lo_key(who)
+
+    def make_l(who, key, cmd, ttype, label=None, entries=(), opts=(), lead=(), **fields):
+        tx = b(addr[who], ttype, **fields)
+        tx.pop("Fee", None)
+        rc, out = lo_call(label, cmd, SEED[key], "secp256k1", json.dumps(tx), *lead,
+                          *[json.dumps(e) for e in entries], *opts)
+        need(rc == 0 and out.get("tx_blob"), f"the referee made {cmd} for {who}: {str(out.get('error', ''))[:200]}")
+        need(out["tx_json"]["Account"] == addr[who] and out["tx_json"]["SigningPubKey"].upper()
+             == made[key]["public_key"].upper(), f"{cmd}: {who}'s transaction signed by {key}")
+        return out
+
+    def sub(step, out, key):
+        return sa_submit(step, out, by_l + ("" if key in ("SI", "SB") else f" ({key}'s key)"), alg,
+                         prover=out.get("lattice"))
+
+    def mpt(who):
+        return lp_entry(mptoken={"mpt_issuance_id": iss, "account": addr[who]})
+
+    sub("L5", make_l("SI", "SI", "lattice-issuer-key", "MPTokenIssuanceSet", label="SI", MPTokenIssuanceID=iss), "SI")
+    sub("L6", make_l("SA", "RK", "lattice-convert", "ConfidentialMPTConvert", label="SA", opts=("--with-key",),
+                     MPTokenIssuanceID=iss, MPTAmount="500"), "RK")
+    sub("L7", make_l("SB", "SB", "lattice-convert", "ConfidentialMPTConvert", label="SB", opts=("--with-key",),
+                     MPTokenIssuanceID=iss, MPTAmount="0"), "SB")
+    sub("L8", make_l("SA", "RK", "lattice-merge", "ConfidentialMPTMergeInbox", MPTokenIssuanceID=iss), "RK")
+    for r in TXS:
+        if r["id"].startswith("L"):
+            need(r["final"] == "tesSUCCESS", f"setup {r['id']} applied")
+
+    def send(key):
+        return make_l("SA", key, "lattice-send", "ConfidentialMPTSend", label="SA", lead=("10",),
+                      entries=(mpt("SA"), mpt("SB"), lp_entry(mpt_issuance=iss)), MPTokenIssuanceID=iss,
+                      Destination=addr["SB"])
+
+    sub("D1", send("X"), "X")
+    sub("D2", send("RK"), "RK")
+
+
 # ---- the run --------------------------------------------------------------------------------------------------------
 def run(a):
     REF[0] = a.ref
@@ -2811,7 +3006,8 @@ def run(a):
         if v.startswith("XRPL_FEATURE_"):
             env.pop(v)
     errlog = open(os.path.join(a.out, "engine-checker.stderr.log"), "w")
-    CHECKER[0] = subprocess.Popen([a.check, "--rpc", md.RPC, "--network-id", str(NETWORK_ID), "--profile", "alphanet"],
+    CHECKER[0] = subprocess.Popen([a.check, "--rpc", md.RPC, "--network-id", str(NETWORK_ID), "--profile", "alphanet",
+                                   *(["--signing-authority", "on"] if a.mode in SA_NETS else [])],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errlog, text=True, env=env)
     si = rpc("server_info")["info"]
     vl_ = rpc("server_state")["state"].get("validated_ledger", {})
@@ -2827,13 +3023,22 @@ def run(a):
     lp = a.mode in LP_NETS
     lo = a.mode in LO_NETS
     lc = a.mode in LC_NETS
-    nets = LC_NETS[a.mode] if lc else LO_NETS[a.mode] if lo else LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
-    name = LC_NAME[a.mode] if lc else LO_NAME[a.mode] if lo else LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
+    sa = a.mode in SA_NETS
+    nets = SA_NETS[a.mode] if sa else LC_NETS[a.mode] if lc else LO_NETS[a.mode] if lo else LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
+    name = SA_NAME[a.mode] if sa else LC_NAME[a.mode] if lc else LO_NAME[a.mode] if lo else LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
         f"{a.name}-{a.mode[3:]}"
     kt = a.mode.startswith("kt-")
     pk = a.mode.startswith("pk-")
     OUT.update(path=os.path.join(a.out, f"drill-transactions-{a.date}-{name}.json"), head={
-        "what": ("the Lether L7 drill: a confidential Send's CredentialIDs (ConfidentialTransferLattice) as xrpld judges "
+        "what": ("the L8 drill: who may sign (xrpld 5f17c29's checkSingleSign and checkMultiSign): a secp256k1 and an "
+                 "ML-DSA-65 regular key, a disabled master key, a random key, multi-signing at, below and outside the "
+                 "SignerList's quorum, and confidential MPT transactions (ConfidentialTransferLattice) signed by a "
+                 "regular key, proofs by OUR SDK's prover (pq_referee lattice-*), through XRPLF's xrpld 5f17c29 "
+                 "(AlphaNet's build, built here) and our engine's mempool check (pq_mempool_check built from the L8 "
+                 "code, --signing-authority on), verdict by verdict; every seed in the drill's memory; the expected "
+                 "answers are the engine doc docs/post-quantum/signing-authority-2026-12-15.md §4, committed before "
+                 "the run" if sa else
+                 "the Lether L7 drill: a confidential Send's CredentialIDs (ConfidentialTransferLattice) as xrpld judges "
                  "them (credentials::valid, checkDepositPreauth by account or by the credentials' sorted (Issuer, "
                  "CredentialType), the proof, doApply's expired-credential cleanup), every proof made by OUR SDK's "
                  "prover through pq_referee lattice-*, through XRPLF's xrpld 5f17c29 (AlphaNet's build, built here) and "
@@ -2881,7 +3086,7 @@ def run(a):
         "label": (f"private network of xrpld 5f17c29, classic validators, "
                   f"{', '.join(k + (' on' if v else ' off') for k, v in nets.items())} "
                   f"(off: vetoed, or ConfidentialMPTKeyRotation Supported::No): xrpld vs the engine's mempool"
-                  if lt or lp or lo or lc else
+                  if lt or lp or lo or lc or sa else
                   "private network of xrpld 5f17c29, the three amendments on: xrpld vs the engine's mempool"
                   if a.mode == "on" else
                   "private network of xrpld 5f17c29, the three amendments off: xrpld vs the engine's mempool"
@@ -2909,7 +3114,12 @@ def run(a):
     # tree's own cmake/XrplVersion.cmake names it 0.0.0-dev+5f17c29 (AlphaNet's reports 3.5.0-alphanet.3+5f17c29).
     need(str(si.get("build_version", "")).endswith("+5f17c29"), "xrpld built from 5f17c29")
     need(dd.get("sdk_reads_it") and dd.get("post_quantum_equal"), "the SDK's post-quantum numbers are this server's")
-    if lc:
+    if sa:
+        need({n: bool(feats.get(n)) for n in nets} == nets, f"the amendments as {a.mode} sets them: {nets}")
+        need(a.pq_ref and os.path.exists(a.pq_ref), "the ML-DSA-65 referee (--pq-ref)")
+        PQ_REF[0] = a.pq_ref
+        drill_signing_authority(a)
+    elif lc:
         need({n: bool(feats.get(n)) for n in nets} == nets, f"the amendments as {a.mode} sets them: {nets}")
         drill_lattice_credentials(a)
     elif lo:
@@ -3032,11 +3242,14 @@ def main():
     slo.add_argument("--ref", required=True)
     sp.add_parser("lo-table")
     sp.add_parser("lc-table")
+    sp.add_parser("sa-table")
     r = sp.add_parser("run")
     r.add_argument("--mode", choices=("on", "off", "kt-off", "kt-on", "kt-mix", "pk-on", "pk-off", "lt-on", "lt-off",
-                                      "ct-off", "lp-on", "lp-off", "lp-ctoff", "lo-on", "lo-off", "lo-ctoff", "lc-on"),
+                                      "ct-off", "lp-on", "lp-off", "lp-ctoff", "lo-on", "lo-off", "lo-ctoff", "lc-on",
+                                      "sa-on"),
                    required=True)
     r.add_argument("--driver", default=None)
+    r.add_argument("--pq-ref", default=None)
     r.add_argument("--ref", required=True)
     r.add_argument("--check", required=True)
     r.add_argument("--out", required=True)
@@ -3066,6 +3279,8 @@ def main():
         return lo_table()
     if a.cmd == "lc-table":
         return lc_table()
+    if a.cmd == "sa-table":
+        return sa_table()
     ok = False
     try:
         ok = run(a)

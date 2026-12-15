@@ -5918,6 +5918,130 @@
    "row": "drill-2026-12-15-lattice-proofs#V9",
    "card_sha256": "9550bd4e01957edc2c4ae8a070cf52602b62670d13e27db2dbe697d47ac76d52"
   },
+  "drill-2026-12-15-signing-authority/A1-46C1B9467C1A.png": {
+   "row": "drill-2026-12-15-signing-authority#A1",
+   "card_sha256": "38dfa1b41d05d95e704f32d85837543a7b237b710075ed058771580efb3feb43"
+  },
+  "drill-2026-12-15-signing-authority/A2-062D1054EC4F.png": {
+   "row": "drill-2026-12-15-signing-authority#A2",
+   "card_sha256": "471ac26a34ce8a26e4e1e47a5b5a487a4807355cf58cf3eb4dabe9c00f3db2a1"
+  },
+  "drill-2026-12-15-signing-authority/A3-1B627CA5D83B.png": {
+   "row": "drill-2026-12-15-signing-authority#A3",
+   "card_sha256": "468af497f1f15ddd6c1dbccb5a61f30bf5372e3760dba9fb7206e45063102bf4"
+  },
+  "drill-2026-12-15-signing-authority/A4-25B76ECF1AD6.png": {
+   "row": "drill-2026-12-15-signing-authority#A4",
+   "card_sha256": "e0f4b22731b0b0f35a48a762a36bfc8d71376bed828375e774584b5b659788ee"
+  },
+  "drill-2026-12-15-signing-authority/A5-DA035C411C84.png": {
+   "row": "drill-2026-12-15-signing-authority#A5",
+   "card_sha256": "0d6e18b28dd66529dc4567a89e4dbd167694b071b028fdbc4766e010afb1b7ef"
+  },
+  "drill-2026-12-15-signing-authority/A6-89D55511CF76.png": {
+   "row": "drill-2026-12-15-signing-authority#A6",
+   "card_sha256": "f1a6de4afe3664b903dbb1cdd760e8d6e903dd6d91d362ccd9171e9cca6696b9"
+  },
+  "drill-2026-12-15-signing-authority/A7-F39C748CCAE4.png": {
+   "row": "drill-2026-12-15-signing-authority#A7",
+   "card_sha256": "3920aded40fff4205139f2e3fa9d5996ddde2a2982d9001d675a3ab42d81fdff"
+  },
+  "drill-2026-12-15-signing-authority/D1-6EAF4CEE3104.png": {
+   "row": "drill-2026-12-15-signing-authority#D1",
+   "card_sha256": "a4d2d0aa3b74a55adb327da793392cdaba6af4faa4606aa44c460eae848cf3ac"
+  },
+  "drill-2026-12-15-signing-authority/D2-550BB3439B9D.png": {
+   "row": "drill-2026-12-15-signing-authority#D2",
+   "card_sha256": "faf53188ff3978e2b0be9e67bc0c0edf938e85a842b45cb20a12c7a04ea0eef1"
+  },
+  "drill-2026-12-15-signing-authority/L1-00CD04962662.png": {
+   "row": "drill-2026-12-15-signing-authority#L1",
+   "card_sha256": "7babfdea35e1d56e80067f27a1cd84a6b884467211bd967ec283a1ec8a4bc7fa"
+  },
+  "drill-2026-12-15-signing-authority/L2-93F882D6F21E.png": {
+   "row": "drill-2026-12-15-signing-authority#L2",
+   "card_sha256": "b0b8af4854668872ec7c81ee6967655007c8e0ca9d8c85c52c65123e91cf0646"
+  },
+  "drill-2026-12-15-signing-authority/L3-BD67C0BC606E.png": {
+   "row": "drill-2026-12-15-signing-authority#L3",
+   "card_sha256": "ebf05c54b13b62587c689420e53dd5f48d39cf55829ca73f8572f510b6b8dc57"
+  },
+  "drill-2026-12-15-signing-authority/L4-50BF2E3B46EC.png": {
+   "row": "drill-2026-12-15-signing-authority#L4",
+   "card_sha256": "227f3be84991ce51951e976d7549e5421592791fae342c12f10c3ed474488894"
+  },
+  "drill-2026-12-15-signing-authority/L5-36592ECC2B3D.png": {
+   "row": "drill-2026-12-15-signing-authority#L5",
+   "card_sha256": "7e8e0d81de911f8c22b2bb35ede0ad7f0a0166e907c84c6c28d30fc5c0f5e853"
+  },
+  "drill-2026-12-15-signing-authority/L6-375B4888CF3C.png": {
+   "row": "drill-2026-12-15-signing-authority#L6",
+   "card_sha256": "2c0b90d878da7afe802c4287a12b6672b181b3294f0d3953ee53df2616ed60d5"
+  },
+  "drill-2026-12-15-signing-authority/L7-3AC4A93D5C24.png": {
+   "row": "drill-2026-12-15-signing-authority#L7",
+   "card_sha256": "acb9a6d32286d5ecbfb9145e8c145773e59ecc778f370cabd7dda3282018a0b0"
+  },
+  "drill-2026-12-15-signing-authority/L8-8035D08E9365.png": {
+   "row": "drill-2026-12-15-signing-authority#L8",
+   "card_sha256": "71c88a78cb28326b73cb8d357ad6519edc1a86f67ab65a8008ade6c0b0ef54cf"
+  },
+  "drill-2026-12-15-signing-authority/M1-9DB5AEE6C937.png": {
+   "row": "drill-2026-12-15-signing-authority#M1",
+   "card_sha256": "b88782ae1e059d6bdfd8e46674b2ca54942689c8092ecc188b5080bed2b598af"
+  },
+  "drill-2026-12-15-signing-authority/M2-41CE528F4697.png": {
+   "row": "drill-2026-12-15-signing-authority#M2",
+   "card_sha256": "8e7c7d92accd9e950fad9d6be46bc20254927df0d800c0af0a8d490e1773c3af"
+  },
+  "drill-2026-12-15-signing-authority/M3-2CE647DE5727.png": {
+   "row": "drill-2026-12-15-signing-authority#M3",
+   "card_sha256": "d93fc1ae60f6d2e404881f3ee585a7072e3cef5f2adfb0ac5cee1337aac1fb68"
+  },
+  "drill-2026-12-15-signing-authority/M4-8228E35127C8.png": {
+   "row": "drill-2026-12-15-signing-authority#M4",
+   "card_sha256": "108774a82b9889308930cb05f942ed81a1928997eb9dc0faf8267828881ee6c6"
+  },
+  "drill-2026-12-15-signing-authority/M5-BBF16CD0EB13.png": {
+   "row": "drill-2026-12-15-signing-authority#M5",
+   "card_sha256": "a16a6b94c5800e29c8125cc29e6b2d3dcceb0911b8f7ac1ae23fa449f1c2a766"
+  },
+  "drill-2026-12-15-signing-authority/Q1-5C805A776F62.png": {
+   "row": "drill-2026-12-15-signing-authority#Q1",
+   "card_sha256": "eedec2efeb35d7cc4aa73036f12e2f544b1ab12ba4e7b7d63d9e3403bac6f566"
+  },
+  "drill-2026-12-15-signing-authority/Q2-7977983815CA.png": {
+   "row": "drill-2026-12-15-signing-authority#Q2",
+   "card_sha256": "048ee1711d2dbb39ad9e792fc3bd30e8c2842cc9d1578ce9b4a36dd6ef3b1487"
+  },
+  "drill-2026-12-15-signing-authority/Q3-9031DFB72F31.png": {
+   "row": "drill-2026-12-15-signing-authority#Q3",
+   "card_sha256": "e829bef146b96b7d051d6acee6ef2cfe0cb1ca87d047432045e878ca6075ea3b"
+  },
+  "drill-2026-12-15-signing-authority/Q4-AAE7EA9A5BA9.png": {
+   "row": "drill-2026-12-15-signing-authority#Q4",
+   "card_sha256": "486081f2cd5cf99a42f605c530e6925a3d805b8d26c8d5de0f9d29ddf1d91bae"
+  },
+  "drill-2026-12-15-signing-authority/Q5-3D0E1999DA55.png": {
+   "row": "drill-2026-12-15-signing-authority#Q5",
+   "card_sha256": "e7696349d06659c7dad48573dcc0fb133f74306e98043fa340969c0e50ccaf80"
+  },
+  "drill-2026-12-15-signing-authority/R1-41EDBD5008A3.png": {
+   "row": "drill-2026-12-15-signing-authority#R1",
+   "card_sha256": "c656875e973d0fa374fd6d1fe4928774cecc78c12b06ef449febec63057d43db"
+  },
+  "drill-2026-12-15-signing-authority/R2-A0DD7F4F45FE.png": {
+   "row": "drill-2026-12-15-signing-authority#R2",
+   "card_sha256": "126f693666f93c35bde18de0b1244b92b3146008c3029c3e49344a5c756dc335"
+  },
+  "drill-2026-12-15-signing-authority/R3-05B1FB39E19E.png": {
+   "row": "drill-2026-12-15-signing-authority#R3",
+   "card_sha256": "cd5c6bd223563a17c5356cea405ce36eb568b3d35d7a66c45ab51f83a13edfad"
+  },
+  "drill-2026-12-15-signing-authority/R4-3719ADA80592.png": {
+   "row": "drill-2026-12-15-signing-authority#R4",
+   "card_sha256": "276ab465bdba7fde339ff233f95e70b1ce78ccb458647934c066158d5b24d9a1"
+  },
   "falcon-sdk-drill-2026-12-08/fund-41EC1CD47669.png": {
    "row": "falcon-sdk-drill-2026-12-08#fund",
    "card_sha256": "86f7be238d5bd9b933c8e6037ef92726ed375264402b27641610d2db9787aa36"
