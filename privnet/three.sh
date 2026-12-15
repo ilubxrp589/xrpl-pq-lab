@@ -45,8 +45,10 @@
 # the token or seed redacted; no record holds a seed or a secret key.
 set -uo pipefail
 MODE=${1:-on}
-case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|lt-on|lt-off|ct-off|lp-on|lp-off|lp-ctoff|lo-on|lo-off|lo-ctoff|lc-on|sa-on|ol-on) ;;
-  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off, lt-on|lt-off|ct-off, lp-on|lp-off|lp-ctoff, lo-on|lo-off|lo-ctoff, lc-on, sa-on or ol-on"; exit 2 ;; esac
+#   ol-b    L10b (2026-12-15, open-ledger-2026-12-15.md §8): ol-on again, the checker built from the L10b code
+#         (pq_mempool_check_l10) run with --in-flight overlay: who may sign judged on the in-flight changes too.
+case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|lt-on|lt-off|ct-off|lp-on|lp-off|lp-ctoff|lo-on|lo-off|lo-ctoff|lc-on|sa-on|ol-on|ol-b) ;;
+  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off, lt-on|lt-off|ct-off, lp-on|lp-off|lp-ctoff, lo-on|lo-off|lo-ctoff, lc-on, sa-on, ol-on or ol-b"; exit 2 ;; esac
 case "$MODE" in off|kt-*|pk-*|lt-*|ct-off|lp-*|lo-*|lc-*|sa-*|ol-*) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
 P=$HOME/pq-work/privnet
 XRPLD=${XRPLD:-$HOME/pq-work/bin/xrpld-alphanet-5f17c29}
@@ -56,6 +58,7 @@ case "$MODE" in pk-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_pk} ;; lt-*|ct-off)
   lp-*|lo-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_lattice_l4} ;;
   lc-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_lattice_l7} ;;
   sa-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l8} ;;
+  ol-b) CHECK=${CHECK:-$P/bin/pq_mempool_check_l10} ;;
   ol-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l9} ;;
   *) CHECK=${CHECK:-$P/bin/pq_mempool_check_three} ;; esac
 LISTEN=${LISTEN:-$HOME/pq-work/alphanet-listen/bin/pq_peer_listen_shrincs}
@@ -89,7 +92,7 @@ case "$MODE" in
   lo-ctoff) AMENDS="MPTokensV1 Credentials" ;;
   lc-on) AMENDS="MPTokensV1 Credentials ConfidentialTransfer ConfidentialTransferLattice" ;;
   sa-on) AMENDS="MPTokensV1 Credentials ConfidentialTransfer ConfidentialTransferLattice QuantumMLDSA65" ;;
-  ol-on) AMENDS="MPTokensV1 Credentials ConfidentialTransfer ConfidentialTransferLattice" ;;
+  ol-on|ol-b) AMENDS="MPTokensV1 Credentials ConfidentialTransfer ConfidentialTransferLattice" ;;
 esac
 VETO=""
 case "$MODE" in kt-*) for a in Quantum QuantumUOV QuantumFalcon QuantumMLDSA65 QuantumSphincs QuantumShrincs Passkey; do
@@ -336,7 +339,7 @@ case "$MODE" in
       --check "$CHECK" --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
     [ "${PIPESTATUS[0]}" = 0 ] || rc=7
     ;;
-  lo-on|lo-off|lo-ctoff|lc-on|ol-on)
+  lo-on|lo-off|lo-ctoff|lc-on|ol-on|ol-b)
     [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
     LREF=${LREF:-$P/bin/pq_referee_lattice}
     [ -x "$LREF" ] || { echo "missing $LREF"; exit 2; }

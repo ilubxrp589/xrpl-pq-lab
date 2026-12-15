@@ -39,6 +39,31 @@ signing checks they were there for passed, and the engine's answers were as expe
 Three xrpld 5f17c29 validators on a private network, localhost only. The expected verdicts were written down before
 the first submission (their hash recorded, unchanged since). Lether proofs from our SDK's Rust prover.
 
+## Update the same day: option B for who may sign
+
+We then built the first part of option B: for **who may sign**, the engine now checks against an overlay, the
+validated ledger plus the changes of the transactions still in flight (a new regular key, the master key switched on
+or off, a new signer list, new passkeys; the latest wins). A pass through the overlay is valid; a refusal that depends
+on a transaction still in flight is held (that transaction could still fail); a refusal that holds either way stays
+final. Same switch, same `pq` feature; the normal build is unchanged (2,429 tests; 2,589 with the post-quantum
+feature, 0 failed).
+
+The same 39-row drill, re-run with the overlay (mode `ol-b`): **0 mismatches, 38 agree with xrpld, 1 documented.**
+
+| Row | Option A | Option B for who may sign | xrpld |
+|---|---|---|---|
+| K1b: signed by a regular key just set | held | **valid** | applied |
+| K3b: signed by a master key just re-enabled | held | **valid** | applied |
+| M1b: multi-signed with a signer list just set | held | **valid** | applied |
+| K2b: signed by a master key just disabled | valid (with a note) | **held**, naming the transaction that disables it | `tefMASTER_DISABLED` |
+
+What remains is the Lether half: three back-to-back Lether pairs still answer "unknown" (naming the transaction in
+flight); predicting them needs the confidential transactions' ledger effects, the next step. As before, 3 rows
+(K1b, K3b, M1b) missed our table only because it expected `tesSUCCESS` where the destination's deposit
+authorization gives `tecNO_PERMISSION`.
+
+Data: [`drill-transactions-2026-12-15-open-ledger-b.json`](drill-transactions-2026-12-15-open-ledger-b.json) ([ledgers](drill-ledgers-2026-12-15-open-ledger-b.json)); mode `ol-b` in [`three.sh`](three.sh) and [`three_drill.py`](three_drill.py).
+
 ## The data
 
 - [`drill-transactions-2026-12-15-open-ledger.json`](drill-transactions-2026-12-15-open-ledger.json) ([ledgers](drill-ledgers-2026-12-15-open-ledger.json)).

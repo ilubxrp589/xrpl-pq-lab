@@ -3005,8 +3005,9 @@ def _drill_signing_authority(a):
 # ledger with the in-flight record, the same without it (a second checker, --in-flight off: what L8 said), and against
 # xrpld's open ledger (the "current" column: what option B, an engine that applies what is in flight, could at best
 # say), against xrpld's result.
-OL_NETS = {"ol-on": LT_NETS["lt-on"]}
-OL_NAME = {"ol-on": "open-ledger"}
+OL_NETS = {"ol-on": LT_NETS["lt-on"], "ol-b": LT_NETS["lt-on"]}
+OL_NAME = {"ol-on": "open-ledger", "ol-b": "open-ledger-b"}
+OL_MODE = ["ol-on"]         # L10b: "ol-b", the checker with --in-flight overlay
 CHECKER_OFF = [None]       # the second checker: the in-flight record off
 
 
@@ -3062,12 +3063,48 @@ OL_NOTE = {"K1b": "SetRegularKey", "K2b": "AccountSet", "K3b": "AccountSet", "M1
            "L1b": "ConfidentialMPTSend", "L2b": "ConfidentialMPTMergeInbox", "L3b": "CredentialAccept"}
 OL_B_BETTER = ("K1b", "K2b", "K3b", "M1b", "L1b", "L2b", "L3b")
 
+# L10b (ol-b, the engine doc §8): who may sign judged on the in-flight overlay. The open ledger applied K1b, K3b and M1b
+# (tecNO_PERMISSION: SB's DepositAuth, as in L9) and the overlay passes them; it refused K2b (the master key disabled by
+# K2a, in flight), and the overlay holds it, naming K2a.
+OL_B_ROWS = {
+    "K1b": ("tesSUCCESS", "tecNO_PERMISSION", "Valid", None, ""),
+    "K2b": ("tefMASTER_DISABLED", None, "Held:tefMASTER_DISABLED", None, "open-ledger-held"),
+    "K3b": ("tesSUCCESS", "tecNO_PERMISSION", "Valid", None, ""),
+    "M1b": ("tesSUCCESS", "tecNO_PERMISSION", "Valid", None, ""),
+}
+OL_B_NOTE = {"K2b": "AccountSet"}   # the Held reason names K2a (and the note, as in L9)
+
+
+def ol_use_b():
+    OL_MODE[0] = "ol-b"
+    for i, r in enumerate(OL_ROWS):
+        if r[0] in OL_B_ROWS:
+            OL_ROWS[i] = (r[0], r[1], OL_B_ROWS[r[0]])
+            OL_BY_ID[r[0]] = OL_ROWS[i]
+
+
+def ol_keys():
+    """The record's names for the three columns: L9's (option A in the validated column) or L10b's (the overlay)."""
+    if OL_MODE[0] == "ol-b":
+        return ("validated_with_overlay (option B for who may sign)", "open_ledger (the engine against xrpld's current "
+                "ledger)", "current_better", "overlay_better")
+    return ("validated_with_in_flight (option A)", "open_ledger (option B at best)", "option_b_better",
+            "option_a_better")
+
+
+md.MAPPING.append(("DOCUMENTED (L10b): an open-ledger refusal that depends on an in-flight change; the engine holds it "
+                   "(not final), naming that transaction", "Held, the reason naming the in-flight transaction"))
 md.MAPPING.append(("DOCUMENTED (L9): an open-ledger refusal; the engine adds none (it says Valid, and its note names the "
                    "in-flight transaction that changes who may sign)", "Valid with an in_flight_note"))
 _judge_ol = md.judge
 
 
 def judge_ol(rec):
+    v_ = rec["engine"].get("validated", {})
+    if (rec.get("known") == "open-ledger-held" and v_.get("verdict") == "Held"
+            and "in flight" in (v_.get("reason") or "") and OL_B_NOTE.get(rec["id"], "") in (v_.get("reason") or "")
+            and xrpld_class(rec["prelim"], rec["final"], rec.get("prelim_detail")) == "refused"):
+        return "documented", "option B holds it: the open ledger refuses because of an in-flight change, which could fail"
     if (rec.get("known") == "open-ledger-refusal" and rec["engine"].get("validated", {}).get("verdict") == "Valid"
             and rec["engine"].get("validated", {}).get("in_flight_note")
             and xrpld_class(rec["prelim"], rec["final"], rec.get("prelim_detail")) == "refused"):
@@ -3085,6 +3122,8 @@ def ol_table():
     for i, what, e in OL_ROWS:
         print(f"| {i} | {what} | {e[0]}{' → ' + e[1] if e[1] else ''} | `{e[2]}` | {e[3] or '—'} | "
               f"{OL_NOTE.get(i, '—')} |")
+    if OL_MODE[0] == "ol-b":
+        return
     print(f"\nOption B (xrpld's open ledger, the `current` column) expected to answer better on {len(OL_B_BETTER)} "
           f"rows: {', '.join(OL_B_BETTER)}.")
 
@@ -3157,19 +3196,18 @@ def ol_done(rec):
     note_ok = word is None or bool(note and word in note)
     a_right, b_right = ol_right(rec, v), ol_right(rec, cur)
     l8_right = ol_right(rec, rec.get("engine_without_in_flight"))
+    ka, kb, kbb, kab = ol_keys()
     rec.update(expected_predicted=pred, engine_predicted=got, predicted_as_expected=ok,
                engine_in_flight_note=note, expected_note_names=word, note_as_expected=note_ok,
                engine_current_predicted=cur.get("predicted"), engine_in_flight_count=v.get("in_flight"),
-               answers_xrpld={"validated_with_in_flight (option A)": a_right,
-                              "validated_alone (L8, no record)": l8_right,
-                              "open_ledger (option B at best)": b_right},
-               option_b_better=bool(b_right and not a_right), option_a_better=bool(a_right and not b_right),
+               answers_xrpld={ka: a_right, "validated_alone (L8, no record)": l8_right, kb: b_right},
+               **{kbb: bool(b_right and not a_right), kab: bool(a_right and not b_right)},
                match=bool(rec["match"] and ok and note_ok))
     print(f"        {rec['id']:5} predicted {json.dumps(got)[:80]} {'ok' if ok else 'NOT AS EXPECTED'}; current "
           f"{cur.get('verdict')} {json.dumps(cur.get('predicted'))[:50]}; without the record "
           f"{rec['engine_without_in_flight'].get('verdict')} {json.dumps(rec['engine_without_in_flight'].get('predicted'))[:50]}"
           f"{'; NOTE ' + note[:110] if note else ''}{'' if note_ok else ' (NOTE NOT AS EXPECTED)'}"
-          f"{'; B better' if rec['option_b_better'] else ''}", flush=True)
+          f"{'; current better' if rec[kbb] else ''}{'; validated better' if rec[kab] else ''}", flush=True)
 
 
 def ol_pair(first, second):
@@ -3297,6 +3335,18 @@ def _drill_open_ledger(a):
     ol_pair(lambda: sub("L2a", make_l("SB", "lattice-merge", "ConfidentialMPTMergeInbox", MPTokenIssuanceID=iss),
                         wait=False),
             lambda: sub("L2b", send("SB", "SA", 5, "current"), wait=False))
+    if OL_MODE[0] == "ol-b":
+        OUT["notes"]["open_ledger"]["checker"] = (
+            "pq_mempool_check built from the L10b code, run with --signing-authority on --in-flight overlay (the record, "
+            "and who may sign judged on the validated state plus the in-flight SetRegularKey, AccountSet "
+            "asfDisableMaster, SignerListSet and PasskeyListSet); a second instance with --in-flight off answers each "
+            "row against the validated ledger alone (engine_without_in_flight)")
+        OUT["head"]["what"] = (
+            "the L10b drill: L9's open-ledger drill (the same 39 rows) again, the engine's checker built from the L10b "
+            "code with --in-flight overlay: option B for who may sign (a pass through the in-flight changes is Valid, "
+            "a refusal that depends on one is Held naming it). Through XRPLF's xrpld 5f17c29 (AlphaNet's build, built "
+            "here); proofs by OUR SDK's prover (pq_referee lattice-*); every seed in the drill's memory; the expected "
+            "answers are the engine doc docs/post-quantum/open-ledger-2026-12-15.md §8, written before the run")
     a_lether = entry("validated", credential={"subject": addr["SA"], "issuer": addr["SI"],
                                               "credential_type": LP_CRED})["index"]
     OUT["notes"]["credentials"] = {"SA LETHER": a_lether}
@@ -3307,13 +3357,13 @@ def _drill_open_ledger(a):
         "second_rows": len(pairs),
         "first_in_flight_at_second_check": sum(1 for t in pairs if t["pair"]["first_in_flight_at_second_check"]),
         "same_ledger": sum(1 for t in pairs if t["pair"]["same_ledger"]),
-        "option_b_better": [t["id"] for t in TXS if t.get("option_b_better")],
-        "option_a_better": [t["id"] for t in TXS if t.get("option_a_better")],
-        "expected_option_b_better": list(OL_B_BETTER),
+        ol_keys()[2]: [t["id"] for t in TXS if t.get(ol_keys()[2])],
+        ol_keys()[3]: [t["id"] for t in TXS if t.get(ol_keys()[3])],
+        **({} if OL_MODE[0] == "ol-b" else {"expected_option_b_better": list(OL_B_BETTER)}),
         "validated_alone_wrong": [t["id"] for t in TXS if t.get("answers_xrpld") and not t["answers_xrpld"][
             "validated_alone (L8, no record)"]],
         "with_record_wrong_or_not_final": [t["id"] for t in TXS if t.get("answers_xrpld") and not t["answers_xrpld"][
-            "validated_with_in_flight (option A)"]],
+            ol_keys()[0]]],
     }
     print(f"== open ledger: {json.dumps(OUT['notes']['open_ledger_counts'])}", flush=True)
 
@@ -3332,8 +3382,11 @@ def run(a):
     errlog = open(os.path.join(a.out, "engine-checker.stderr.log"), "w")
     CHECKER[0] = subprocess.Popen([a.check, "--rpc", md.RPC, "--network-id", str(NETWORK_ID), "--profile", "alphanet",
                                    *(["--signing-authority", "on"] if a.mode in SA_NETS or a.mode in OL_NETS else []),
-                                   *(["--in-flight", "on"] if a.mode in OL_NETS else [])],
+                                   *(["--in-flight", "overlay" if a.mode == "ol-b" else "on"] if a.mode in OL_NETS
+                                     else [])],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errlog, text=True, env=env)
+    if a.mode == "ol-b":
+        ol_use_b()
     if a.mode in OL_NETS:
         # L9: the same build without the in-flight record, for each row's "without the record" column.
         errlog2 = open(os.path.join(a.out, "engine-checker-off.stderr.log"), "w")
@@ -3593,10 +3646,11 @@ def main():
     sp.add_parser("lc-table")
     sp.add_parser("sa-table")
     sp.add_parser("ol-table")
+    sp.add_parser("ol-table-b")
     r = sp.add_parser("run")
     r.add_argument("--mode", choices=("on", "off", "kt-off", "kt-on", "kt-mix", "pk-on", "pk-off", "lt-on", "lt-off",
                                       "ct-off", "lp-on", "lp-off", "lp-ctoff", "lo-on", "lo-off", "lo-ctoff", "lc-on",
-                                      "sa-on", "ol-on"),
+                                      "sa-on", "ol-on", "ol-b"),
                    required=True)
     r.add_argument("--driver", default=None)
     r.add_argument("--pq-ref", default=None)
@@ -3632,6 +3686,9 @@ def main():
     if a.cmd == "sa-table":
         return sa_table()
     if a.cmd == "ol-table":
+        return ol_table()
+    if a.cmd == "ol-table-b":
+        ol_use_b()
         return ol_table()
     ok = False
     try:
