@@ -26,14 +26,20 @@ confidential MPT transactions with GENUINE lattice proofs, made by XRPLF's C pro
 lattice-proof-driver.c (`--driver`, built on the build machine; the secrets live in its memory only), and forgeries of
 them; `smoke-lattice-proofs` checks the driver's five proofs offline (with `--oracle`, against the C verifier);
 `lp-table` prints the expected verdicts.
+`lo-on`, `lo-off`, `lo-ctoff` (Lether L6, 2026-12-15, the engine doc lether-l4-2026-12-15.md §7): the same with every
+lattice proof made by OUR SDK's prover through pq_referee's lattice-* commands (`--ref`: a referee built with the
+`lattice` feature), the lattice secrets drawn here and given to it on standard input only; `smoke-lattice-ours` runs
+every command offline; `lo-table` prints the expected verdicts.
 Seeds stay in this process's memory; leaf files (a SHRINCS key's used-leaf counter, no seed) stay in --keys. No record
 holds a seed or a secret key.
 """
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -2077,6 +2083,512 @@ def smoke_lattice_proofs(a):
     print("SMOKE LATTICE PROOFS OK", flush=True)
 
 
+# ---- Lether L6: OUR OWN proofs (2026-12-15) -------------------------------------------------------------------------
+# L4's genuine-proof drill again, with every proof made by the SDK's own prover (halcyon-xrpl-lattice `prove`, Rust)
+# through pq_referee's lattice-* commands instead of XRPLF's C prover. Each command reads the ledger entries this script
+# hands it (the validated ledger's MPToken and MPTokenIssuance), builds the statement and the context as xrpld's
+# transactor does, proves, fills the lattice fields and the fee the amendment asks, checks the transaction as xrpld's
+# preflight does, signs it and prints the blob. Forgeries are those transactions changed in one way and signed again
+# (sign-as), or proved under another context (`--context`, computed here by lp_ctx, separately from the SDK's).
+# Secrets: each lattice key is a 32-byte seed drawn here (secrets.token_bytes: the OS's random source), held in this
+# process's memory only and handed to pq_referee on standard input; it is never in an argument, a file, a log or a
+# record. The expected verdicts are the engine doc L4 §7, committed before the first submission: L4's lp-on table
+# (B5 as corrected), plus the rows only our prover makes possible on a second issuance (edge amounts, a large mirror).
+import secrets as _secrets
+
+LO_NETS = {"lo-on": LT_NETS["lt-on"], "lo-off": LT_NETS["lt-off"], "lo-ctoff": LT_NETS["ct-off"]}
+LO_NAME = {"lo-on": "lattice-ours", "lo-off": "lattice-ours-off", "lo-ctoff": "lattice-ours-ct-off"}
+LO_COL = {"lo-on": 2, "lo-off": 3, "lo-ctoff": 4}
+LO_SECRET = {}          # label -> 64 hex digits; memory only
+LO_ARGDIR = []
+
+
+def _lo_text(what):
+    """L4's row text, said of our prover."""
+    what = what.replace("the C prover", "our prover").replace(
+        " (run 1 had 1,000 here, over COA: tecINSUFFICIENT_FUNDS, §6)", "")
+    return what
+
+
+LO_ROWS = [(i, _lo_text(w), on, off, ct) for i, w, on, off, ct in LP_ROWS]
+LO_ROWS = LO_ROWS[:14] + [
+    ("S15", "SI creates issuance #2 (the edge rows): CanLock, CanTransfer, CanClawback, CanHoldConfidentialBalance",
+     SETUP, None, None),
+    ("S16", "SA authorizes #2", SETUP, None, None),
+    ("S17", "SB authorizes #2", SETUP, None, None),
+    ("S18", "SI pays SA 9,000,000,000 of #2", SETUP, None, None),
+] + LO_ROWS[14:]
+LO_ROWS = [(i, w.replace("(at ConfidentialAdds 23)", "") if i != "K25" else
+            "MergeInbox SB, a refresh at ConfidentialAdds 23 (the counter starts again at 1)", on, off, ct)
+           for i, w, on, off, ct in LO_ROWS] + [
+    # E. what only our prover was asked to make: edge amounts and a large mirror, on issuance #2
+    ("E1", "IssuanceSet SI #2: SI's key, its register proof under #2's context", OKP, None, None),
+    ("E2", "Convert SA 0 with SA's key (an amount of 0; the register proof)", OKP, None, None),
+    ("E3", "Convert SB 0 with SB's key", OKP, None, None),
+    ("E4", "Convert SA 4,294,967,295 (2^32 - 1: COA reaches the limit exactly)", OKP, None, None),
+    ("E5", "MergeInbox SA, plain (spending 2^32 - 1)", OKP, None, None),
+    ("E6", "ConvertBack SA 4,294,967,295: 2^32 - 1, the whole balance", OKP, None, None),
+    ("E7", "Convert SA 4,294,967,295 again", OKP, None, None),
+    ("E8", "MergeInbox SA, plain", OKP, None, None),
+    ("E9", "Send SA → SB 0 (a proof of an amount of 0)", OKP, None, None),
+    ("E10", "Send SA → SB 1", OKP, None, None),
+    ("E11", "Send SA → SB 4,294,967,294: SA's whole balance (to 0)", OKP, None, None),
+    ("E12", "MergeInbox SB, a refresh of 2^32 - 1 (4 adds in the inbox)", OKP, None, None),
+    ("E13", "ConvertBack SB 1", OKP, None, None),
+    ("E14", "Clawback SI from SB: the mirror of 4,294,967,294 (a large mirror; MPTAmount is its value)", OKP, None,
+     None),
+]
+LO_BY_ID = {r[0]: r for r in LO_ROWS}
+
+
+def lo_table():
+    """The engine doc L4 §7: the expected verdicts, from LO_ROWS."""
+    def show(e):
+        if e is None:
+            return "(not run)"
+        p = e[3] or "—"
+        return f"{e[0]}{' → ' + e[1] if e[1] else ''} / `{e[2]}` / {p}" + (" (documented)" if e[4] else "")
+    print("| Row | What | lo-on: xrpld / engine / predicted | lo-off | lo-ctoff |")
+    print("|---|---|---|---|---|")
+    for i, what, on, off, ct in LO_ROWS:
+        print(f"| {i} | {what} | {show(on)} | {show(off)} | {show(ct)} |")
+
+
+def lo_submit(step, net, signed, signed_by, algorithms, prover=None, forged=None):
+    row = LO_BY_ID[step]
+    p, f, e, pred, k = row[LO_COL[net]]
+    group = {"S": "setup", "R": "issuer key", "V": "Convert", "M": "MergeInbox", "D": "Send", "K": "counter",
+             "B": "ConvertBack", "C": "Clawback", "L": "supply limit", "E": "edges"}[step[0]]
+    rec = submit(step, group, row[1], signed, signed_by, algorithms, p, f, e, known=k)
+    v = rec["engine"].get("validated", {})
+    got = v.get("predicted")
+    ok = lt_pred_ok(pred, got)
+    vs = None
+    if isinstance(got, dict) and "code" in got:
+        vs = "same" if got["code"].split(":")[0] == rec["final"] else f"DIFFERENT: xrpld {rec['final']}"
+    rec.update(expected_predicted=pred, engine_predicted=got, predicted_as_expected=ok, predicted_vs_xrpld=vs,
+               engine_verify_us=v.get("verify_us"), match=bool(rec["match"] and ok))
+    if prover:
+        rec["prover"] = {k2: prover.get(k2) for k2 in ("relation", "context_is_the_transactions", "proof_len",
+                                                        "tables_ms", "prove_ms", "rounds", "fee_drops")}
+        rec["prover"]["made_by"] = "our prover: pq_referee lattice-* (halcyon-xrpl-lattice prove)"
+        if forged:
+            rec["prover"]["forged"] = forged
+    pm = (prover or {}).get("prove_ms")
+    print(f"        {step:5} predicted {json.dumps(got)[:90]} {'ok' if ok else 'NOT AS EXPECTED'}"
+          f"{' (vs xrpld: ' + vs + ')' if vs else ''}"
+          f"{' verify ' + str(v.get('verify_us')) + ' us' if v.get('verify_us') else ''}"
+          f"{' prove %.0f ms' % pm if pm else ''}", flush=True)
+    md.save()
+    return rec
+
+
+def lo_args(args):
+    """Arguments past 100,000 characters go in a file (public ledger data only: entries and transactions)."""
+    out = []
+    for x in args:
+        if len(x) > 100_000:
+            if not LO_ARGDIR:
+                LO_ARGDIR.append(tempfile.mkdtemp(prefix="lattice-ours-args-"))
+            path = os.path.join(LO_ARGDIR[0], f"arg-{len(os.listdir(LO_ARGDIR[0]))}.json")
+            with open(path, "w") as fh:
+                fh.write(x)
+            out.append("@" + path)
+        else:
+            out.append(x)
+    return out
+
+
+def lo_call(label, *args):
+    """pq_referee lattice-*: the lattice secret `label` (None: none) on standard input. (exit code, answer)."""
+    stdin = (LO_SECRET[label] + "\n") if label else ""
+    p = subprocess.run([REF[0], *md.NUMBERING, *lo_args(args)], input=stdin, capture_output=True, text=True,
+                       timeout=600)
+    try:
+        out = json.loads(p.stdout) if p.stdout.strip() else {"error": p.stderr[-400:]}
+    except ValueError:
+        out = {"error": "not JSON"}
+    return p.returncode, out
+
+
+def lo_key(label):
+    """A new lattice key: its seed drawn here and kept in memory; the referee gives the public key."""
+    need(label not in LO_SECRET, f"a new lattice key {label}")
+    LO_SECRET[label] = _secrets.token_bytes(32).hex()
+    rc, out = lo_call(label, "lattice-keygen")
+    need(rc == 0 and out.get("public_key_len") == 8800, f"the referee made {label}'s lattice public key")
+    return out["public_key"]
+
+
+def drill_lattice_ours(a):
+    try:
+        _drill_lattice_ours(a, a.mode)
+    finally:
+        # The secrets end with the run; the argument files hold public data only.
+        LO_SECRET.clear()
+        for d in LO_ARGDIR:
+            shutil.rmtree(d, ignore_errors=True)
+
+
+def _drill_lattice_ours(a, net):
+    col = LO_COL[net]
+    b = md.base
+    made = make([(x, "secp256k1") for x in ("SI", "SA", "SB", "SC", "SD")])
+    md.fund(made, ["SI", "SA", "SB", "SC", "SD"])
+    addr = {k: v["address"] for k, v in ACCOUNTS.items()}
+    fee0 = base_fee()
+    need(fee0 == 10, f"the base fee is 10 drops (it is {fee0}): the referee's fees are written for it")
+    by_s = ("secp256k1, our SDK; the lattice fields, proofs and fees by our SDK (pq_referee lattice-*, "
+            "halcyon-xrpl-lattice prove)")
+    by_f = "secp256k1, our SDK `sign-as` (a forgery: our SDK's lattice transaction changed, then signed again)"
+    alg = ["secp256k1"]
+    OUT["notes"]["lattice_ours"] = {
+        "prover": "our SDK's (halcyon-xrpl-lattice prove, Rust) through pq_referee lattice-*",
+        "referee_sha256": md.sha256(open(a.ref, "rb").read()),
+        "secrets": "each lattice key a 32-byte seed drawn by the drill (the OS's random source), kept in its "
+                   "memory, given to pq_referee on standard input; never in an argument, a file or a record",
+        "contexts": "the referee's own (as xrpld builds them); forgeries' other contexts computed by the drill "
+                    "(lp_ctx, from the engine doc L4 §1)",
+        "statements": "the referee reads the validated ledger's MPToken and MPTokenIssuance entries"}
+
+    def runs(step):
+        return LO_BY_ID[step][col] is not None
+
+    def go(step, src, ttype, seq=None, **fields):
+        """A transaction without lattice parts, signed by sign-as."""
+        if not runs(step):
+            return None
+        s = tool("sign-as", SEED[src], "secp256k1", json.dumps(b(addr[src], ttype, seq=seq, **fields)))
+        return lo_submit(step, net, s, by_s, alg)
+
+    def make_l(who, cmd, ttype, label=None, entries=(), opts=(), lead=(), seq=None, ok=True, **fields):
+        """A lattice transaction by the referee (not submitted): its answer, or (rc, answer) when ok is False."""
+        tx = b(addr[who], ttype, seq=seq, **fields)
+        tx.pop("Fee", None)
+        rc, out = lo_call(label, cmd, SEED[who], "secp256k1", json.dumps(tx), *lead,
+                          *[json.dumps(e) for e in entries], *opts)
+        if not ok:
+            return rc, out
+        need(rc == 0 and out.get("tx_blob"), f"the referee made {cmd} for {who}: {str(out.get('error', ''))[:200]}")
+        return out
+
+    def sub(step, out):
+        return lo_submit(step, net, out, by_s, alg, prover=out.get("lattice"))
+
+    def lgo(step, who, cmd, ttype, **kw):
+        if not runs(step):
+            return None
+        return sub(step, make_l(who, cmd, ttype, **kw))
+
+    def forged(step, who, out, change, what):
+        """`out`'s transaction changed by `change`, signed again by `who`'s key, submitted."""
+        t = {k: v for k, v in out["tx_json"].items() if k not in ("TxnSignature", "SigningPubKey")}
+        change(t)
+        s = tool("sign-as", SEED[who], "secp256k1", json.dumps(t))
+        return lo_submit(step, net, s, by_f, alg, prover=out.get("lattice"), forged=what)
+
+    def flip_field(name, keep_tail=0):
+        def change(t):
+            h = t[name]
+            if keep_tail:
+                t[name] = lp_flip(h[:-keep_tail]) + h[-keep_tail:]
+            else:
+                t[name] = lp_flip(h)
+        return change
+
+    nxt = lambda who: md.seq_of(addr[who])  # noqa: E731
+    ctx = lambda *x: lp_ctx(*x).hex().upper()  # noqa: E731
+
+    # S. setup
+    seq1 = nxt("SI")
+    go("S1", "SI", "MPTokenIssuanceCreate", Flags=0x62 | (0 if net == "lo-ctoff" else 0x80))
+    iss = f"{seq1:08X}" + account_id(addr["SI"]).hex().upper()
+    OUT["notes"]["issuance"] = iss
+    for st, who in (("S2", "SA"), ("S3", "SB"), ("S4", "SC"), ("S5", "SD")):
+        go(st, who, "MPTokenAuthorize", MPTokenIssuanceID=iss)
+    pay = lambda i, v: {"mpt_issuance_id": i, "value": str(v)}  # noqa: E731
+    go("S6", "SI", "Payment", Destination=addr["SA"], Amount=pay(iss, 5_000_000_000))
+    for st, who in (("S7", "SB"), ("S8", "SC"), ("S9", "SD")):
+        go(st, "SI", "Payment", Destination=addr[who], Amount=pay(iss, 1000))
+    go("S10", "SB", "AccountSet", SetFlag=9)
+    go("S11", "SD", "AccountSet", SetFlag=9)
+    go("S12", "SI", "CredentialCreate", Subject=addr["SA"], CredentialType=LP_CRED)
+    go("S13", "SA", "CredentialAccept", Issuer=addr["SI"], CredentialType=LP_CRED)
+    go("S14", "SD", "DepositPreauth", AuthorizeCredentials=[{"Credential": {"Issuer": addr["SI"],
+                                                                           "CredentialType": LP_CRED}}])
+    iss2 = None
+    if runs("S15"):
+        seq2 = nxt("SI")
+        go("S15", "SI", "MPTokenIssuanceCreate", Flags=0xE2)
+        iss2 = f"{seq2:08X}" + account_id(addr["SI"]).hex().upper()
+        OUT["notes"]["issuance_2"] = iss2
+        go("S16", "SA", "MPTokenAuthorize", MPTokenIssuanceID=iss2)
+        go("S17", "SB", "MPTokenAuthorize", MPTokenIssuanceID=iss2)
+        go("S18", "SI", "Payment", Destination=addr["SA"], Amount=pay(iss2, 9_000_000_000))
+    for r in TXS:
+        if r["id"].startswith("S"):
+            need(r["final"] == "tesSUCCESS", f"setup {r['id']} applied")
+
+    keys = {who: lo_key(who) for who in ("SI", "SA", "SB", "SC", "SD")}
+    extra_key = {who: lo_key(who + "-2") for who in ("SI", "SA")}
+
+    def issuance(i=None):
+        return lp_entry(mpt_issuance=i or iss)
+
+    def mpt(who, i=None):
+        return lp_entry(mptoken={"mpt_issuance_id": i or iss, "account": addr[who]})
+
+    def ver(m):
+        return int(m.get("ConfidentialBalanceVersion", 0))
+
+    coa = lambda i=None: int(issuance(i).get("ConfidentialOutstandingAmount", "0"))  # noqa: E731
+
+    # R. the issuer's key
+    def iset(step, label="SI", opts=(), seq=None, i=None):
+        return make_l("SI", "lattice-issuer-key", "MPTokenIssuanceSet", label=label, opts=opts, seq=seq,
+                      MPTokenIssuanceID=i or iss)
+
+    if net == "lo-on":
+        forged("R1", "SI", iset("R1"), flip_field("ZKProof"), "one byte of the proof flipped")
+        s = nxt("SI")
+        sub("R2", iset("R2", opts=("--context", ctx(56, addr["SI"], iss, s + 1)), seq=s))
+        s = nxt("SI")
+        sub("R3", iset("R3", opts=("--context", ctx(85, addr["SI"], iss, s)), seq=s))
+        forged("R4", "SI", iset("R4", label="SA"), lambda t: t.update(IssuerEncryptionKey=keys["SI"]),
+               "SA's key and its proof under SI's context, then SI's key in IssuerEncryptionKey")
+    if runs("R5"):
+        sub("R5", iset("R5"))
+    if net == "lo-on":
+        sub("R6", iset("R6", label="SI-2"))
+
+    # V. Convert with key registration
+    def conv(who, amount, label=None, opts=(), seq=None, i=None):
+        return make_l(who, "lattice-convert", "ConfidentialMPTConvert", label=label,
+                      opts=(("--with-key",) if label else ()) + tuple(opts), seq=seq,
+                      MPTokenIssuanceID=i or iss, MPTAmount=str(amount))
+
+    v1 = conv("SA", 100, label="SA")
+    sub("V1", v1)
+    if net != "lo-on":
+        return
+    forged("V2", "SB", conv("SB", 100, label="SB"), flip_field("ZKProof"), "one byte of the proof flipped")
+    forged("V3", "SB", conv("SB", 100), lambda t: t.update(HolderEncryptionKey=v1["tx_json"]["HolderEncryptionKey"],
+                                                         ZKProof=v1["tx_json"]["ZKProof"]),
+           "SA's key and SA's proof of V1 put in SB's Convert")
+    s = nxt("SB")
+    sub("V4", conv("SB", 100, label="SB", opts=("--context", ctx(85, addr["SB"], iss, s + 1)), seq=s))
+    for st, who in (("V5", "SB"), ("V6", "SC"), ("V7", "SD")):
+        sub(st, conv(who, 100, label=who))
+    sub("V8", conv("SA", 50, label="SA-2"))
+    sub("V9", conv("SA", 50))
+    sub("V10", conv("SC", 2000))
+    sub("V11", conv("SA", LP_MAX - coa() + 1))
+
+    # M. MergeInbox
+    def merge(who, i=None, seq=None):
+        return make_l(who, "lattice-merge", "ConfidentialMPTMergeInbox", seq=seq, MPTokenIssuanceID=i or iss)
+
+    def refresh(who, opts=(), seq=None, i=None):
+        return make_l(who, "lattice-refresh", "ConfidentialMPTMergeInbox", label=who, opts=opts, seq=seq,
+                      entries=(mpt(who, i), issuance(i)), MPTokenIssuanceID=i or iss)
+
+    sub("M1", merge("SA"))
+    forged("M2", "SB", refresh("SB"), flip_field("ZKProof"), "one byte of the proof flipped")
+    s = nxt("SB")
+    sub("M3", refresh("SB", opts=("--context", ctx(86, addr["SB"], iss, s + 1, ver(mpt("SB")))), seq=s))
+    s = nxt("SB")
+    stale = refresh("SB", seq=s + 1)           # made now (version 0), for M5's sequence
+    sub("M4", refresh("SB", seq=s))
+    sub("M5", stale)
+
+    # D. Send
+    def send(who, to, amount, opts=(), seq=None, ok=True, i=None, **more):
+        return make_l(who, "lattice-send", "ConfidentialMPTSend", label=who, opts=opts, seq=seq, ok=ok,
+                      lead=(str(amount),), entries=(mpt(who, i), mpt(to, i), issuance(i)),
+                      MPTokenIssuanceID=i or iss, Destination=addr[to], **more)
+
+    sub("D1", send("SA", "SC", 20))
+    sub("D2", send("SA", "SB", 20))
+    go("D3", "SB", "DepositPreauth", Authorize=addr["SA"])
+    forged("D4", "SA", send("SA", "SB", 20), flip_field("ZKProof"), "one byte of the proof flipped")
+    forged("D5", "SA", send("SA", "SB", 20),
+           lambda t: t.update(DestinationEncryptedAmount=t["IssuerEncryptedAmount"],
+                              IssuerEncryptedAmount=t["DestinationEncryptedAmount"]),
+           "the destination and issuer parts swapped")
+    s = nxt("SA")
+    m = mpt("SA")
+    sub("D6", send("SA", "SB", 20, opts=("--context", ctx(88, addr["SA"], iss, s + 1, account_id(addr["SB"]),
+                                                            ver(m))), seq=s))
+    s = nxt("SA")
+    sub("D7", send("SA", "SB", 20, opts=("--context", ctx(88, addr["SA"], iss, s, account_id(addr["SC"]), ver(m))),
+                   seq=s))
+    s = nxt("SA")
+    m_before = mpt("SA")
+    stale = send("SA", "SB", 20, seq=s + 1)   # the version before M6, D8's sequence
+    sub("M6", merge("SA", seq=s))
+    m_after = mpt("SA")
+    need(m_after["ConfidentialBalanceSpending"] == m_before["ConfidentialBalanceSpending"]
+         and ver(m_after) == ver(m_before) + 1, "M6 left the spending's bytes and moved the version by one")
+    sub("D8", stale)
+    sub("D9", send("SA", "SB", 20))
+    s = nxt("SA")
+    rc, out = send("SA", "SB", 10_000, seq=s, ok=False)
+    need(rc != 0 and "the prover refused" in str(out.get("error")), "our prover refuses a Send over the spending")
+    rc, parts = lo_call(None, "lattice-send", SEED["SA"], "secp256k1",
+                        json.dumps(dict(b(addr["SA"], "ConfidentialMPTSend", seq=s, MPTokenIssuanceID=iss,
+                                          Destination=addr["SB"]))),
+                        "10000", json.dumps(mpt("SA")), json.dumps(mpt("SB")), json.dumps(issuance()), "--unproved")
+    need(rc == 0 and parts.get("unproved") is True, "the referee gave the parts of 10,000 (no proof)")
+    forged("D10", "SA", send("SA", "SB", 10, seq=s),
+           lambda t: t.update({k: parts[k] for k in ("SenderEncryptedAmount", "DestinationEncryptedAmount",
+                                                     "IssuerEncryptedAmount")}),
+           "the parts of 10,000 with the proof of a Send of 10")
+    sub("D11", send("SA", "SD", 20))
+    cred = rpc("account_objects", account=addr["SA"], type="credential", ledger_index="validated")
+    cid = [o["index"] for o in cred.get("account_objects", []) if o.get("CredentialType") == LP_CRED]
+    need(len(cid) == 1, "SA holds the LETHER credential")
+    OUT["notes"]["credential"] = cid[0]
+    sub("D12", send("SA", "SD", 20, CredentialIDs=cid))
+
+    # K. the counter
+    need(int(mpt("SB").get("ConfidentialAdds", 0)) == 2, "SB's ConfidentialAdds is 2 before the K rows")
+    for k in range(1, 22):
+        sub(f"K{k}", conv("SB", 1))
+    need(int(mpt("SB").get("ConfidentialAdds", 0)) == 23, "SB's ConfidentialAdds is 23 after K21")
+    sub("K22", conv("SB", 1))
+    sub("K23", send("SA", "SB", 5))
+
+    def back(who, amount, opts=(), seq=None, ok=True, i=None):
+        return make_l(who, "lattice-convert-back", "ConfidentialMPTConvertBack", label=who, opts=opts, seq=seq,
+                      ok=ok, entries=(mpt(who, i),), MPTokenIssuanceID=i or iss, MPTAmount=str(amount))
+
+    sub("K24", back("SB", 1))
+    need(int(mpt("SB").get("ConfidentialAdds", 0)) == 23, "SB's ConfidentialAdds is 23 before K25's refresh")
+    sub("K25", refresh("SB"))
+    sub("K26", send("SA", "SB", 5))
+
+    # B. ConvertBack
+    forged("B1", "SA", back("SA", 10), flip_field("ZKProof"), "one byte of the proof flipped")
+    forged("B2", "SA", back("SA", 10), lambda t: t.update(MPTAmount="9"), "the proof of 10, MPTAmount 9")
+    s = nxt("SA")
+    sub("B3", back("SA", 10, opts=("--context", ctx(87, addr["SA"], iss, s + 1, account_id(addr["SA"]),
+                                                      ver(mpt("SA")))), seq=s))
+    forged("B4", "SA", back("SA", 10), lambda t: t.update(MPTAmount=str(coa() + 1)), "the proof of 10, MPTAmount COA+1")
+    all_coa = coa()
+    rc, out = back("SA", all_coa, ok=False)
+    need(rc != 0 and "the prover refused" in str(out.get("error")),
+         "our prover refuses a ConvertBack over the spending")
+    forged("B5", "SA", back("SA", 10), lambda t: t.update(MPTAmount=str(all_coa)), "the proof of 10, MPTAmount COA")
+    sub("B6", back("SA", 10))
+
+    # C. Clawback
+    def claw(holder, opts=(), seq=None, i=None):
+        return make_l("SI", "lattice-clawback", "ConfidentialMPTClawback", label="SI", opts=opts, seq=seq,
+                      entries=(mpt(holder, i),), MPTokenIssuanceID=i or iss, Holder=addr[holder])
+
+    c = claw("SC")
+    need(c["tx_json"]["MPTAmount"] == "100", f"SC's mirror holds 100 (the message says {c['tx_json']['MPTAmount']})")
+    forged("C1", "SI", c, flip_field("ZKProof", keep_tail=128), "one byte of the proof (not the message) flipped")
+    s = nxt("SI")
+    sub("C2", claw("SC", opts=("--context", ctx(89, addr["SI"], iss, s + 1, account_id(addr["SC"]), 0)), seq=s))
+    forged("C3", "SI", claw("SC"), lambda t: t.update(Holder=addr["SA"]),
+           "the proof and message made for SC's mirror, Holder SA")
+    sub("C4", claw("SC"))
+
+    # L. the supply limit
+    big = LP_MAX - coa()
+    OUT["notes"]["limit_amount"] = big
+    sub("L1", conv("SA", big))
+    sub("L2", conv("SB", 1))
+    sub("L3", merge("SA"))
+    sub("L4", back("SA", big))
+    need(coa() <= LP_MAX - big, "L4 brought the confidential outstanding amount back down")
+
+    # E. the edges, on issuance #2
+    sub("E1", iset("E1", i=iss2))
+    sub("E2", conv("SA", 0, label="SA", i=iss2))
+    sub("E3", conv("SB", 0, label="SB", i=iss2))
+    sub("E4", conv("SA", LP_MAX, i=iss2))
+    need(coa(iss2) == LP_MAX, "COA of #2 is 2^32 - 1")
+    sub("E5", merge("SA", i=iss2))
+    sub("E6", back("SA", LP_MAX, i=iss2))
+    sub("E7", conv("SA", LP_MAX, i=iss2))
+    sub("E8", merge("SA", i=iss2))
+    sub("E9", send("SA", "SB", 0, i=iss2))
+    sub("E10", send("SA", "SB", 1, i=iss2))
+    sub("E11", send("SA", "SB", LP_MAX - 1, i=iss2))
+    sub("E12", refresh("SB", i=iss2))
+    sub("E13", back("SB", 1, i=iss2))
+    e14 = claw("SB", i=iss2)
+    need(e14["tx_json"]["MPTAmount"] == str(LP_MAX - 1), "SB's mirror on #2 holds 2^32 - 2")
+    sub("E14", e14)
+    need(coa(iss2) == 0, "COA of #2 is back to 0")
+
+
+def smoke_lattice_ours(a):
+    """Offline: keys in memory, every lattice-* command on a made-up state, each answer's blob a lattice
+    transaction; refusals; no secret in any answer. No network."""
+    REF[0] = a.ref
+    made = make([("SI", "secp256k1"), ("SA", "secp256k1"), ("SB", "secp256k1")])
+    ad = {k: v["address"] for k, v in made.items()}
+    iss = f"{5:08X}" + account_id(ad["SI"]).hex().upper()
+    try:
+        k = {w: lo_key(w) for w in ("SI", "SA", "SB")}
+        base = lambda src, ttype, **f: dict({"TransactionType": ttype, "Account": ad[src], "Sequence": 7,  # noqa
+                                             "Flags": 0, "NetworkID": NETWORK_ID, "LastLedgerSequence": 99,
+                                             "MPTokenIssuanceID": iss}, **f)
+        answers = []
+
+        def call(label, *args):
+            rc, out = lo_call(label, *args)
+            need(rc == 0, f"smoke: {args[0]}: {str(out.get('error', ''))[:200]}")
+            answers.append(out)
+            return out
+        r = call("SI", "lattice-issuer-key", SEED["SI"], "secp256k1", json.dumps(base("SI", "MPTokenIssuanceSet")))
+        need(r["tx_json"]["Fee"] == "100" and r["tx_json"]["IssuerEncryptionKey"] == k["SI"],
+             "smoke: IssuanceSet with SI's key, fee 100")
+        c = call("SA", "lattice-convert", SEED["SA"], "secp256k1",
+                 json.dumps(base("SA", "ConfidentialMPTConvert", MPTAmount="0")), "--with-key")
+        need(c["tx_json"]["HolderEncryptionKey"] == k["SA"], "smoke: Convert with SA's key")
+        # A made-up state: the trivial ciphertexts of the zero balance (every key decrypts them).
+        delta = (2 * LP_Q + 48) // 96
+        zero_bal = lp_pack([0] * (28 * LP_D) + [(delta * 23) % LP_Q] * LP_D)
+        zero_tr = lp_pack([0] * (29 * LP_D))
+        ent = lambda who, **f: dict({"LedgerEntryType": "MPToken", "Account": ad[who], "MPTokenIssuanceID": iss,  # noqa
+                                     "HolderEncryptionKey": k[who], "ConfidentialBalanceSpending": zero_bal,
+                                     "ConfidentialBalanceInbox": zero_tr, "IssuerEncryptedBalance": zero_bal}, **f)
+        ie = {"LedgerEntryType": "MPTokenIssuance", "IssuerEncryptionKey": k["SI"]}
+        s = call("SA", "lattice-send", SEED["SA"], "secp256k1",
+                 json.dumps(base("SA", "ConfidentialMPTSend", Destination=ad["SB"])), "0", json.dumps(ent("SA")),
+                 json.dumps(ent("SB")), json.dumps(ie))
+        need(s["tx_json"]["Fee"] == "350" and len(s["tx_json"]["SenderEncryptedAmount"]) == 2 * 10_208,
+             "smoke: a Send of 0 from the zero balance, fee 350")
+        rc, out = lo_call("SA", "lattice-send", SEED["SA"], "secp256k1",
+                          json.dumps(base("SA", "ConfidentialMPTSend", Destination=ad["SB"])), "1",
+                          json.dumps(ent("SA")), json.dumps(ent("SB")), json.dumps(ie))
+        need(rc != 0 and "the prover refused" in out.get("error", ""), "smoke: a Send of 1 from 0 is refused")
+        call("SA", "lattice-refresh", SEED["SA"], "secp256k1", json.dumps(base("SA", "ConfidentialMPTMergeInbox")),
+             json.dumps(ent("SA")), json.dumps(ie))
+        rc, out = lo_call("SA", "lattice-convert-back", SEED["SA"], "secp256k1",
+                          json.dumps(base("SA", "ConfidentialMPTConvertBack", MPTAmount="1")), json.dumps(ent("SA")))
+        need(rc != 0 and "the prover refused" in out.get("error", ""), "smoke: a ConvertBack of 1 from 0 is refused")
+        call(None, "lattice-merge", SEED["SA"], "secp256k1", json.dumps(base("SA", "ConfidentialMPTMergeInbox")))
+        rc, out = lo_call("SI", "lattice-clawback", SEED["SI"], "secp256k1",
+                          json.dumps(base("SI", "ConfidentialMPTClawback", Holder=ad["SA"])), json.dumps(ent("SA")))
+        need(rc != 0 or out.get("tx_json", {}).get("MPTAmount") == "0",
+             "smoke: a Clawback of a zero mirror has nothing to take")
+        for out in answers:
+            t = json.dumps(out).lower()
+            need(all(v not in t for v in LO_SECRET.values()), "smoke: no lattice secret in an answer")
+            need("tx_blob" in out and out["lattice"]["fee_drops"], "smoke: each answer a signed blob with its fee")
+    finally:
+        for key in list(LO_SECRET):
+            del LO_SECRET[key]
+        for d in LO_ARGDIR:
+            shutil.rmtree(d, ignore_errors=True)
+    print("SMOKE LATTICE OURS OK", flush=True)
+
+
 # ---- the run --------------------------------------------------------------------------------------------------------
 def run(a):
     REF[0] = a.ref
@@ -2103,13 +2615,22 @@ def run(a):
     dd = tool("uov-defs", "@" + path)
     lt = a.mode in LT_NETS
     lp = a.mode in LP_NETS
-    nets = LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
-    name = LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
+    lo = a.mode in LO_NETS
+    nets = LO_NETS[a.mode] if lo else LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
+    name = LO_NAME[a.mode] if lo else LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
         f"{a.name}-{a.mode[3:]}"
     kt = a.mode.startswith("kt-")
     pk = a.mode.startswith("pk-")
     OUT.update(path=os.path.join(a.out, f"drill-transactions-{a.date}-{name}.json"), head={
-        "what": ("the Lether L4 drill: confidential MPT transactions (ConfidentialTransferLattice) with GENUINE lattice "
+        "what": ("the Lether L6 drill: L4's confidential MPT transactions (ConfidentialTransferLattice) with every "
+                 "lattice proof made by OUR SDK's prover (halcyon-xrpl-lattice prove, Rust) through pq_referee's "
+                 "lattice-* commands, which read the ledger entries, build the statement and context as xrpld does, "
+                 "prove, fill the fee and sign; L4's forgeries of them; and edge rows (amounts 0, 1, 2^32 - 1, the "
+                 "whole balance, a large mirror), through XRPLF's xrpld 5f17c29 (AlphaNet's build, built here) and our "
+                 "engine's mempool check (pq_mempool_check at L4, unchanged), verdict by verdict; lattice secrets only "
+                 "in the drill's memory and on the referee's standard input; the expected answers are the engine doc "
+                 "docs/post-quantum/lether-l4-2026-12-15.md §7, committed before the run" if lo else
+                 "the Lether L4 drill: confidential MPT transactions (ConfidentialTransferLattice) with GENUINE lattice "
                  "proofs made by XRPLF's C prover (XRPLF/lether e873392) through a test-only driver, and forgeries of "
                  "them (flipped bytes, wrong contexts, stale versions, swapped parts, another account's proof), with the "
                  "rows L2 could not reach (DepositAuth with and without preauthorization or credentials, the "
@@ -2142,7 +2663,7 @@ def run(a):
         "label": (f"private network of xrpld 5f17c29, classic validators, "
                   f"{', '.join(k + (' on' if v else ' off') for k, v in nets.items())} "
                   f"(off: vetoed, or ConfidentialMPTKeyRotation Supported::No): xrpld vs the engine's mempool"
-                  if lt or lp else
+                  if lt or lp or lo else
                   "private network of xrpld 5f17c29, the three amendments on: xrpld vs the engine's mempool"
                   if a.mode == "on" else
                   "private network of xrpld 5f17c29, the three amendments off: xrpld vs the engine's mempool"
@@ -2170,7 +2691,10 @@ def run(a):
     # tree's own cmake/XrplVersion.cmake names it 0.0.0-dev+5f17c29 (AlphaNet's reports 3.5.0-alphanet.3+5f17c29).
     need(str(si.get("build_version", "")).endswith("+5f17c29"), "xrpld built from 5f17c29")
     need(dd.get("sdk_reads_it") and dd.get("post_quantum_equal"), "the SDK's post-quantum numbers are this server's")
-    if lp:
+    if lo:
+        need({n: bool(feats.get(n)) for n in nets} == nets, f"the amendments as {a.mode} sets them: {nets}")
+        drill_lattice_ours(a)
+    elif lp:
         need({n: bool(feats.get(n)) for n in nets} == nets, f"the amendments as {a.mode} sets them: {nets}")
         need(a.driver and os.path.exists(a.driver), "the test-only proof driver (--driver)")
         drill_lattice_proofs(a)
@@ -2283,9 +2807,13 @@ def main():
     slp.add_argument("--driver", required=True)
     slp.add_argument("--oracle", default=None)
     sp.add_parser("lp-table")
+    slo = sp.add_parser("smoke-lattice-ours")
+    slo.add_argument("--ref", required=True)
+    sp.add_parser("lo-table")
     r = sp.add_parser("run")
     r.add_argument("--mode", choices=("on", "off", "kt-off", "kt-on", "kt-mix", "pk-on", "pk-off", "lt-on", "lt-off",
-                                      "ct-off", "lp-on", "lp-off", "lp-ctoff"), required=True)
+                                      "ct-off", "lp-on", "lp-off", "lp-ctoff", "lo-on", "lo-off", "lo-ctoff"),
+                   required=True)
     r.add_argument("--driver", default=None)
     r.add_argument("--ref", required=True)
     r.add_argument("--check", required=True)
@@ -2310,6 +2838,10 @@ def main():
         return smoke_lattice_proofs(a)
     if a.cmd == "lp-table":
         return lp_table()
+    if a.cmd == "smoke-lattice-ours":
+        return smoke_lattice_ours(a)
+    if a.cmd == "lo-table":
+        return lo_table()
     ok = False
     try:
         ok = run(a)

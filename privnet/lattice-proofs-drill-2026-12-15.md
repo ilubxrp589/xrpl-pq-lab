@@ -78,6 +78,6 @@ process takes up to 424 ms, while it builds its tables.
 
 ## What's left
 
-- **Our Rust prover** (step 5), so that our SDK makes these proofs itself, followed by this drill again with our proofs.
+- ~~Our Rust prover (step 5), and this drill again with our proofs~~: done the same day, [`lattice-ours-drill-2026-12-15.md`](lattice-ours-drill-2026-12-15.md).
 - The engine's credential checks for `ConfidentialMPTSend` (D12), signing authority (as for every key), and the open
   ledger (the engine reads the last validated ledger).
