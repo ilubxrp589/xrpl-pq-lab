@@ -30,6 +30,8 @@ them; `smoke-lattice-proofs` checks the driver's five proofs offline (with `--or
 lattice proof made by OUR SDK's prover through pq_referee's lattice-* commands (`--ref`: a referee built with the
 `lattice` feature), the lattice secrets drawn here and given to it on standard input only; `smoke-lattice-ours` runs
 every command offline; `lo-table` prints the expected verdicts.
+`lc-on` (Lether L7, 2026-12-15, the engine doc lether-l4-2026-12-15.md §9): a confidential Send's CredentialIDs, our
+prover's proofs, the engine's checker built from the L7 code; `lc-table` prints the expected verdicts.
 Seeds stay in this process's memory; leaf files (a SHRINCS key's used-leaf counter, no seed) stay in --keys. No record
 holds a seed or a secret key.
 """
@@ -2589,6 +2591,214 @@ def smoke_lattice_ours(a):
     print("SMOKE LATTICE OURS OK", flush=True)
 
 
+# ---- Lether L7: a Send's credentials (2026-12-15) ---------------------------------------------------------------------
+# The engine now judges ConfidentialMPTSend's CredentialIDs as xrpld 5f17c29 does (credentials::valid, then
+# checkDepositPreauth by account or by the credentials' sorted (Issuer, CredentialType), then the lattice rules and the
+# proof, then doApply's expired-credential cleanup: tecEXPIRED). Every proof is our prover's (pq_referee lattice-*), the
+# lattice secrets only in this process's memory and on the referee's standard input, as in L6. The expected verdicts
+# are the engine doc L4 §9, committed before the first submission; the checker is built from the L7 code.
+LC_NETS = {"lc-on": LT_NETS["lt-on"]}
+LC_NAME = {"lc-on": "lattice-credentials"}
+LC_SOON = "534F4F4E"           # CredentialType "SOON"
+LC_PENDING = "50454E44494E47"  # CredentialType "PENDING"
+LC_ROWS = [
+    ("S1", "SI creates the issuance: CanLock, CanTransfer, CanClawback, CanHoldConfidentialBalance", SETUP),
+    ("S2", "SA authorizes it", SETUP),
+    ("S3", "SB authorizes it", SETUP),
+    ("S4", "SD authorizes it", SETUP),
+    ("S5", "SI pays SA 1,000", SETUP),
+    ("S6", "SB sets asfDepositAuth", SETUP),
+    ("S7", "SD sets asfDepositAuth", SETUP),
+    ("S8", "SI issues SA a LETHER credential (CredentialCreate)", SETUP),
+    ("S9", "SA accepts it (CredentialAccept)", SETUP),
+    ("S10", "SI issues SB a LETHER credential", SETUP),
+    ("S11", "SB accepts it", SETUP),
+    ("S12", "SI issues SA a PENDING credential, never accepted", SETUP),
+    ("S13", "SD preauthorizes the credential (SI, LETHER) (DepositPreauth AuthorizeCredentials)", SETUP),
+    ("S14", "SD preauthorizes the credential (SI, SOON)", SETUP),
+    ("S15", "IssuanceSet SI: SI's key and its register proof (our prover)", OKP),
+    ("S16", "Convert SA 500 with SA's key and register proof", OKP),
+    ("S17", "Convert SB 0 with SB's key", OKP),
+    ("S18", "Convert SD 0 with SD's key", OKP),
+    ("S19", "MergeInbox SA, plain (SA's spending 500)", OKP),
+    ("Q1", "Send SA → SD 10, CredentialIDs [an ID no entry has]: credentials::valid", LP_TEC("tecBAD_CREDENTIALS")),
+    ("Q2", "Send SA → SD 10, CredentialIDs [SB's LETHER credential]: another subject", LP_TEC("tecBAD_CREDENTIALS")),
+    ("Q3", "Send SA → SD 10, CredentialIDs [SA's PENDING credential]: not accepted", LP_TEC("tecBAD_CREDENTIALS")),
+    ("D11", "Send SA → SD 10, no CredentialIDs (SD preauthorizes credentials only)", LP_TEC("tecNO_PERMISSION")),
+    ("Q4", "Send SA → SB 10, CredentialIDs [SA's LETHER] (SB preauthorizes neither SA nor the credential)",
+     LP_TEC("tecNO_PERMISSION")),
+    ("D12", "Send SA → SD 10, CredentialIDs [SA's LETHER] (SD preauthorizes (SI, LETHER)): applies", OKP),
+    ("Q5", "SB preauthorizes SA by account (DepositPreauth Authorize)", SETUP),
+    ("Q6", "Send SA → SB 10, CredentialIDs [SA's LETHER] (preauthorized by account; the credential valid): applies",
+     OKP),
+    ("Q7", "Send SA → SB 10, CredentialIDs [SA's PENDING] (preauthorized by account: credentials::valid still refuses)",
+     LP_TEC("tecBAD_CREDENTIALS")),
+    ("Q8", "SI issues SA a SOON credential, Expiration 40 s after the validated ledger's close", SETUP),
+    ("Q9", "SA accepts it before it expires", SETUP),
+    ("Q10", "Send SA → SD 10, CredentialIDs [SA's SOON] once expired, the proof's first byte flipped: the proof is "
+     "judged first (preclaim), so tecBAD_PROOF and the credential stays", BADP),
+    ("Q11", "Send SA → SD 10, CredentialIDs [SA's SOON] expired, genuine: tecEXPIRED in doApply; xrpld deletes the "
+     "credential and keeps the deletion", LP_TEC("tecEXPIRED")),
+]
+LC_BY_ID = {r[0]: r for r in LC_ROWS}
+
+
+def lc_table():
+    """The engine doc L4 §9: the expected verdicts, from LC_ROWS."""
+    print("| Row | What | xrpld | engine | predicted |")
+    print("|---|---|---|---|---|")
+    for i, what, e in LC_ROWS:
+        print(f"| {i} | {what} | {e[0]}{' → ' + e[1] if e[1] else ''} | `{e[2]}` | {e[3] or '—'} |")
+
+
+def lc_submit(step, signed, signed_by, algorithms, prover=None, forged=None):
+    row = LC_BY_ID[step]
+    p, f, e, pred, k = row[2]
+    group = {"S": "setup", "Q": "credentials", "D": "Send"}[step[0]]
+    rec = submit(step, group, row[1], signed, signed_by, algorithms, p, f, e, known=k)
+    eng = rec["engine"].get("validated", {})
+    got = eng.get("predicted")
+    ok = lt_pred_ok(pred, got)
+    vs = None
+    if isinstance(got, dict) and "code" in got:
+        vs = "same" if got["code"].split(":")[0] == rec["final"] else f"DIFFERENT: xrpld {rec['final']}"
+    rec.update(expected_predicted=pred, engine_predicted=got, predicted_as_expected=ok, predicted_vs_xrpld=vs,
+               engine_verify_us=eng.get("verify_us"), engine_parent_close_time=eng.get("parent_close_time"),
+               match=bool(rec["match"] and ok))
+    if prover:
+        rec["prover"] = {k2: prover.get(k2) for k2 in ("relation", "context_is_the_transactions", "proof_len",
+                                                        "tables_ms", "prove_ms", "rounds", "fee_drops")}
+        rec["prover"]["made_by"] = "our prover: pq_referee lattice-* (halcyon-xrpl-lattice prove)"
+        if forged:
+            rec["prover"]["forged"] = forged
+    print(f"        {step:5} predicted {json.dumps(got)[:100]} {'ok' if ok else 'NOT AS EXPECTED'}"
+          f"{' (vs xrpld: ' + vs + ')' if vs else ''}", flush=True)
+    md.save()
+    return rec
+
+
+def drill_lattice_credentials(a):
+    try:
+        _drill_lattice_credentials(a)
+    finally:
+        LO_SECRET.clear()
+        for d in LO_ARGDIR:
+            shutil.rmtree(d, ignore_errors=True)
+
+
+def _drill_lattice_credentials(a):
+    b = md.base
+    made = make([(x, "secp256k1") for x in ("SI", "SA", "SB", "SD")])
+    md.fund(made, ["SI", "SA", "SB", "SD"])
+    addr = {k: v["address"] for k, v in ACCOUNTS.items()}
+    need(base_fee() == 10, "the base fee is 10 drops (the referee's fees are written for it)")
+    by_s = ("secp256k1, our SDK; the lattice fields, proofs and fees by our SDK (pq_referee lattice-*, "
+            "halcyon-xrpl-lattice prove)")
+    by_f = "secp256k1, our SDK `sign-as` (a forgery: our SDK's lattice transaction changed, then signed again)"
+    alg = ["secp256k1"]
+    OUT["notes"]["lattice_credentials"] = {
+        "prover": "our SDK's (halcyon-xrpl-lattice prove, Rust) through pq_referee lattice-*",
+        "referee_sha256": md.sha256(open(a.ref, "rb").read()),
+        "secrets": "each lattice key a 32-byte seed drawn by the drill (the OS's random source), kept in its "
+                   "memory, given to pq_referee on standard input; never in an argument, a file or a record",
+        "checker": "pq_mempool_check built from the L7 code: it passes the pinned ledger's close time (a closed "
+                   "ledger's close_time, the open ledger's parent_close_time) as the parent close time"}
+
+    def go(step, src, ttype, **fields):
+        s = tool("sign-as", SEED[src], "secp256k1", json.dumps(b(addr[src], ttype, **fields)))
+        return lc_submit(step, s, by_s, alg)
+
+    def make_l(who, cmd, ttype, label=None, entries=(), opts=(), lead=(), **fields):
+        tx = b(addr[who], ttype, **fields)
+        tx.pop("Fee", None)
+        rc, out = lo_call(label, cmd, SEED[who], "secp256k1", json.dumps(tx), *lead,
+                          *[json.dumps(e) for e in entries], *opts)
+        need(rc == 0 and out.get("tx_blob"), f"the referee made {cmd} for {who}: {str(out.get('error', ''))[:200]}")
+        return out
+
+    def sub(step, out):
+        return lc_submit(step, out, by_s, alg, prover=out.get("lattice"))
+
+    seq1 = md.seq_of(addr["SI"])
+    go("S1", "SI", "MPTokenIssuanceCreate", Flags=0xE2)
+    iss = f"{seq1:08X}" + account_id(addr["SI"]).hex().upper()
+    OUT["notes"]["issuance"] = iss
+    for st, who in (("S2", "SA"), ("S3", "SB"), ("S4", "SD")):
+        go(st, who, "MPTokenAuthorize", MPTokenIssuanceID=iss)
+    go("S5", "SI", "Payment", Destination=addr["SA"], Amount={"mpt_issuance_id": iss, "value": "1000"})
+    go("S6", "SB", "AccountSet", SetFlag=9)
+    go("S7", "SD", "AccountSet", SetFlag=9)
+    go("S8", "SI", "CredentialCreate", Subject=addr["SA"], CredentialType=LP_CRED)
+    go("S9", "SA", "CredentialAccept", Issuer=addr["SI"], CredentialType=LP_CRED)
+    go("S10", "SI", "CredentialCreate", Subject=addr["SB"], CredentialType=LP_CRED)
+    go("S11", "SB", "CredentialAccept", Issuer=addr["SI"], CredentialType=LP_CRED)
+    go("S12", "SI", "CredentialCreate", Subject=addr["SA"], CredentialType=LC_PENDING)
+    for st, ct in (("S13", LP_CRED), ("S14", LC_SOON)):
+        go(st, "SD", "DepositPreauth", AuthorizeCredentials=[{"Credential": {"Issuer": addr["SI"],
+                                                                           "CredentialType": ct}}])
+    keys = {who: lo_key(who) for who in ("SI", "SA", "SB", "SD")}
+    need(len(keys) == 4, "four lattice keys")
+
+    def issuance():
+        return lp_entry(mpt_issuance=iss)
+
+    def mpt(who):
+        return lp_entry(mptoken={"mpt_issuance_id": iss, "account": addr[who]})
+
+    def cred_id(subject, ct):
+        return lp_entry(credential={"subject": addr[subject], "issuer": addr["SI"], "credential_type": ct})["index"]
+
+    sub("S15", make_l("SI", "lattice-issuer-key", "MPTokenIssuanceSet", label="SI", MPTokenIssuanceID=iss))
+    for st, who, amount in (("S16", "SA", 500), ("S17", "SB", 0), ("S18", "SD", 0)):
+        sub(st, make_l(who, "lattice-convert", "ConfidentialMPTConvert", label=who, opts=("--with-key",),
+                       MPTokenIssuanceID=iss, MPTAmount=str(amount)))
+    sub("S19", make_l("SA", "lattice-merge", "ConfidentialMPTMergeInbox", MPTokenIssuanceID=iss))
+    for r in TXS:
+        if r["id"].startswith("S"):
+            need(r["final"] == "tesSUCCESS", f"setup {r['id']} applied")
+
+    def send(to, ids=None, seq=None):
+        more = {"CredentialIDs": ids} if ids is not None else {}
+        return make_l("SA", "lattice-send", "ConfidentialMPTSend", label="SA", lead=("10",), seq=seq,
+                      entries=(mpt("SA"), mpt(to), issuance()), MPTokenIssuanceID=iss, Destination=addr[to], **more)
+
+    a_lether, b_lether, a_pending = cred_id("SA", LP_CRED), cred_id("SB", LP_CRED), cred_id("SA", LC_PENDING)
+    OUT["notes"]["credentials"] = {"SA LETHER": a_lether, "SB LETHER": b_lether, "SA PENDING": a_pending}
+    nowhere = md.sha256(b"no such credential").upper()
+    need(rpc("ledger_entry", index=nowhere, ledger_index="validated").get("node") is None, "no entry at Q1's ID")
+    sub("Q1", send("SD", [nowhere]))
+    sub("Q2", send("SD", [b_lether]))
+    sub("Q3", send("SD", [a_pending]))
+    sub("D11", send("SD"))
+    sub("Q4", send("SB", [a_lether]))
+    sub("D12", send("SD", [a_lether]))
+    go("Q5", "SB", "DepositPreauth", Authorize=addr["SA"])
+    sub("Q6", send("SB", [a_lether]))
+    sub("Q7", send("SB", [a_pending]))
+    close = int(rpc("ledger", ledger_index="validated")["ledger"]["close_time"])
+    expires = close + 40
+    OUT["notes"]["soon_expiration"] = expires
+    go("Q8", "SI", "CredentialCreate", Subject=addr["SA"], CredentialType=LC_SOON, Expiration=expires)
+    go("Q9", "SA", "CredentialAccept", Issuer=addr["SI"], CredentialType=LC_SOON)
+    a_soon = cred_id("SA", LC_SOON)
+    OUT["notes"]["credentials"]["SA SOON"] = a_soon
+    deadline = time.time() + 180
+    while int(rpc("ledger", ledger_index="validated")["ledger"]["close_time"]) <= expires:
+        need(time.time() < deadline, "the validated ledger closed after the SOON credential's Expiration")
+        time.sleep(2)
+    out = send("SD", [a_soon])
+    t = {k: v for k, v in out["tx_json"].items() if k not in ("TxnSignature", "SigningPubKey")}
+    t["ZKProof"] = lp_flip(t["ZKProof"], 0)
+    lc_submit("Q10", tool("sign-as", SEED["SA"], "secp256k1", json.dumps(t)), by_f, alg, prover=out.get("lattice"),
+              forged="the proof's first byte flipped")
+    need(rpc("ledger_entry", index=a_soon, ledger_index="validated").get("node") is not None,
+         "the expired credential is still there after Q10 (its preclaim failed)")
+    sub("Q11", send("SD", [a_soon]))
+    gone = rpc("ledger_entry", index=a_soon, ledger_index="validated").get("node") is None
+    OUT["notes"]["soon_deleted_by_q11"] = gone
+    need(gone, "Q11 deleted the expired credential (tecEXPIRED keeps the deletion)")
+
+
 # ---- the run --------------------------------------------------------------------------------------------------------
 def run(a):
     REF[0] = a.ref
@@ -2616,13 +2826,21 @@ def run(a):
     lt = a.mode in LT_NETS
     lp = a.mode in LP_NETS
     lo = a.mode in LO_NETS
-    nets = LO_NETS[a.mode] if lo else LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
-    name = LO_NAME[a.mode] if lo else LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
+    lc = a.mode in LC_NETS
+    nets = LC_NETS[a.mode] if lc else LO_NETS[a.mode] if lo else LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
+    name = LC_NAME[a.mode] if lc else LO_NAME[a.mode] if lo else LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
         f"{a.name}-{a.mode[3:]}"
     kt = a.mode.startswith("kt-")
     pk = a.mode.startswith("pk-")
     OUT.update(path=os.path.join(a.out, f"drill-transactions-{a.date}-{name}.json"), head={
-        "what": ("the Lether L6 drill: L4's confidential MPT transactions (ConfidentialTransferLattice) with every "
+        "what": ("the Lether L7 drill: a confidential Send's CredentialIDs (ConfidentialTransferLattice) as xrpld judges "
+                 "them (credentials::valid, checkDepositPreauth by account or by the credentials' sorted (Issuer, "
+                 "CredentialType), the proof, doApply's expired-credential cleanup), every proof made by OUR SDK's "
+                 "prover through pq_referee lattice-*, through XRPLF's xrpld 5f17c29 (AlphaNet's build, built here) and "
+                 "our engine's mempool check (pq_mempool_check built from the L7 code), verdict by verdict; lattice "
+                 "secrets only in the drill's memory and on the referee's standard input; the expected answers are the "
+                 "engine doc docs/post-quantum/lether-l4-2026-12-15.md §9, committed before the run" if lc else
+                 "the Lether L6 drill: L4's confidential MPT transactions (ConfidentialTransferLattice) with every "
                  "lattice proof made by OUR SDK's prover (halcyon-xrpl-lattice prove, Rust) through pq_referee's "
                  "lattice-* commands, which read the ledger entries, build the statement and context as xrpld does, "
                  "prove, fill the fee and sign; L4's forgeries of them; and edge rows (amounts 0, 1, 2^32 - 1, the "
@@ -2663,7 +2881,7 @@ def run(a):
         "label": (f"private network of xrpld 5f17c29, classic validators, "
                   f"{', '.join(k + (' on' if v else ' off') for k, v in nets.items())} "
                   f"(off: vetoed, or ConfidentialMPTKeyRotation Supported::No): xrpld vs the engine's mempool"
-                  if lt or lp or lo else
+                  if lt or lp or lo or lc else
                   "private network of xrpld 5f17c29, the three amendments on: xrpld vs the engine's mempool"
                   if a.mode == "on" else
                   "private network of xrpld 5f17c29, the three amendments off: xrpld vs the engine's mempool"
@@ -2691,7 +2909,10 @@ def run(a):
     # tree's own cmake/XrplVersion.cmake names it 0.0.0-dev+5f17c29 (AlphaNet's reports 3.5.0-alphanet.3+5f17c29).
     need(str(si.get("build_version", "")).endswith("+5f17c29"), "xrpld built from 5f17c29")
     need(dd.get("sdk_reads_it") and dd.get("post_quantum_equal"), "the SDK's post-quantum numbers are this server's")
-    if lo:
+    if lc:
+        need({n: bool(feats.get(n)) for n in nets} == nets, f"the amendments as {a.mode} sets them: {nets}")
+        drill_lattice_credentials(a)
+    elif lo:
         need({n: bool(feats.get(n)) for n in nets} == nets, f"the amendments as {a.mode} sets them: {nets}")
         drill_lattice_ours(a)
     elif lp:
@@ -2810,9 +3031,10 @@ def main():
     slo = sp.add_parser("smoke-lattice-ours")
     slo.add_argument("--ref", required=True)
     sp.add_parser("lo-table")
+    sp.add_parser("lc-table")
     r = sp.add_parser("run")
     r.add_argument("--mode", choices=("on", "off", "kt-off", "kt-on", "kt-mix", "pk-on", "pk-off", "lt-on", "lt-off",
-                                      "ct-off", "lp-on", "lp-off", "lp-ctoff", "lo-on", "lo-off", "lo-ctoff"),
+                                      "ct-off", "lp-on", "lp-off", "lp-ctoff", "lo-on", "lo-off", "lo-ctoff", "lc-on"),
                    required=True)
     r.add_argument("--driver", default=None)
     r.add_argument("--ref", required=True)
@@ -2842,6 +3064,8 @@ def main():
         return smoke_lattice_ours(a)
     if a.cmd == "lo-table":
         return lo_table()
+    if a.cmd == "lc-table":
+        return lc_table()
     ok = False
     try:
         ok = run(a)

@@ -68,6 +68,6 @@ tool's own tests 5 → 8 with `lattice`.
 
 ## What's left
 
-- The engine's credential checks for `ConfidentialMPTSend` (D12), signing authority (as for every key), and the open
+- ~~The engine's credential checks for `ConfidentialMPTSend` (D12)~~: done the same day, [`lattice-credentials-drill-2026-12-15.md`](lattice-credentials-drill-2026-12-15.md). Signing authority (as for every key), and the open
   ledger (the engine reads the last validated ledger).
 - Our own transactions on AlphaNet itself: not done; that would be public traffic.
