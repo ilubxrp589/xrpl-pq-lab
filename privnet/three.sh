@@ -18,20 +18,26 @@
 #         classic secp256k1 validators; Passkey and BatchV1_1 at genesis (pk-on), or BatchV1_1 with Passkey vetoed
 #         (pk-off). Then three_drill.py run --mode pk-*, the driver acting as the authenticator; the engine's checker
 #         is pq_mempool_check_pk.
+#   lt-on, lt-off, ct-off   Lether L2 (2026-12-14, the engine doc lether-l2-2026-12-14.md §7): the confidential MPT
+#         rows that need no proof. Three classic secp256k1 validators; MPTokensV1, Credentials, ConfidentialTransfer and
+#         ConfidentialTransferLattice at genesis (lt-on), the lattice vetoed (lt-off), or ConfidentialTransfer and the
+#         lattice vetoed (ct-off). Then three_drill.py run --mode lt-*|ct-off; the engine's checker is
+#         pq_mempool_check_lattice (with its predicted result).
 # Localhost only: every port on 127.0.0.1, [peer_private] 1, [ips_fixed] = the other local nodes, network_id 24199;
 # sockets recorded before and after. Never leaves anything running (the trap stops this script's xrpld PIDs only).
 # Seeds and tokens stay in ~/pq-work/privnet/three-keys (mode 700); node configs are mode 600 and copied out only with
 # the token or seed redacted; no record holds a seed or a secret key.
 set -uo pipefail
 MODE=${1:-on}
-case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off) ;;
-  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix or pk-on|off"; exit 2 ;; esac
-case "$MODE" in off|kt-*|pk-*) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
+case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|lt-on|lt-off|ct-off) ;;
+  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off or lt-on|lt-off|ct-off"; exit 2 ;; esac
+case "$MODE" in off|kt-*|pk-*|lt-*|ct-off) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
 P=$HOME/pq-work/privnet
 XRPLD=${XRPLD:-$HOME/pq-work/bin/xrpld-alphanet-5f17c29}
 VK=${VK:-$HOME/pq-work/bin/validator-keys-shrincs-3bcfc37}
 REF=$P/bin/pq_referee_three
-case "$MODE" in pk-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_pk} ;; *) CHECK=${CHECK:-$P/bin/pq_mempool_check_three} ;; esac
+case "$MODE" in pk-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_pk} ;; lt-*|ct-off) CHECK=${CHECK:-$P/bin/pq_mempool_check_lattice} ;;
+  *) CHECK=${CHECK:-$P/bin/pq_mempool_check_three} ;; esac
 LISTEN=${LISTEN:-$HOME/pq-work/alphanet-listen/bin/pq_peer_listen_shrincs}
 KEYS=$P/three-keys
 SKEYS=$P/falcon-keys/keys.json
@@ -52,11 +58,16 @@ case "$MODE" in
   kt-mix) AMENDS="Quantum QuantumMLDSA65 QuantumShrincs" ;;
   pk-on) AMENDS="Passkey BatchV1_1" ;;
   pk-off) AMENDS="BatchV1_1" ;;
+  lt-on) AMENDS="MPTokensV1 Credentials ConfidentialTransfer ConfidentialTransferLattice" ;;
+  lt-off) AMENDS="MPTokensV1 Credentials ConfidentialTransfer" ;;
+  ct-off) AMENDS="MPTokensV1 Credentials" ;;
 esac
 VETO=""
 case "$MODE" in kt-*) for a in Quantum QuantumUOV QuantumFalcon QuantumMLDSA65 QuantumSphincs QuantumShrincs Passkey; do
   case " $AMENDS " in *" $a "*) ;; *) VETO="$VETO $a" ;; esac; done ;;
-  pk-off) VETO=" Passkey" ;; esac
+  pk-off) VETO=" Passkey" ;;
+  lt-off) VETO=" ConfidentialTransferLattice" ;;
+  ct-off) VETO=" ConfidentialTransfer ConfidentialTransferLattice" ;; esac
 declare -A PID
 
 [ "$(id_of Quantum)" = 8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B ] || { echo "amendment IDs?"; exit 2; }
@@ -274,6 +285,13 @@ case "$MODE" in
     [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
     echo "== the drill (three_drill.py run --mode $MODE --name passkey)"
     XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/three_drill.py" run --mode "$MODE" --name passkey --ref "$REF" \
+      --check "$CHECK" --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
+    [ "${PIPESTATUS[0]}" = 0 ] || rc=7
+    ;;
+  lt-on|lt-off|ct-off)
+    [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
+    echo "== the drill (three_drill.py run --mode $MODE)"
+    XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/three_drill.py" run --mode "$MODE" --ref "$REF" \
       --check "$CHECK" --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
     [ "${PIPESTATUS[0]}" = 0 ] || rc=7
     ;;

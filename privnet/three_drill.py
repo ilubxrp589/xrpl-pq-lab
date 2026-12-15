@@ -1057,6 +1057,356 @@ def smoke_passkey(a):
     print("SMOKE PASSKEY OK", flush=True)
 
 
+# ---- Lether L2: the confidential MPT rows that need no proof (2026-12-14) ---------------------------------------------
+# ConfidentialTransferLattice ("Lether"), xrpld 5f17c29 against the engine (pq/lattice, the engine doc
+# docs/post-quantum/lether-l2-2026-12-14.md §7, written and committed before the run). Three networks of classic
+# secp256k1 validators: `lt-on` (MPTokensV1, Credentials, ConfidentialTransfer, ConfidentialTransferLattice),
+# `lt-off` (the same, ConfidentialTransferLattice vetoed) and `ct-off` (MPTokensV1, Credentials; ConfidentialTransfer
+# and ConfidentialTransferLattice vetoed). ConfidentialMPTKeyRotation is Supported::No in 5f17c29: off everywhere.
+# Every row runs on every network. No genuine lattice proof exists here (the engine verifies none before phase L4, and
+# our SDK makes none yet), so the proofs are junk of the right lengths and no issuer key can be registered: with the
+# lattice on, a row reaches at most the first preclaim check that needs the issuer key, or the issuer key's proof
+# (tecBAD_PROOF). Each row's expected answers: xrpld's preliminary and final result, the engine's verdict, and what the
+# engine predicts xrpld will apply (`predicted` of pq_mempool_check: a code, or why it cannot say, or nothing).
+LT_NETS = {"lt-on": {"MPTokensV1": True, "Credentials": True, "ConfidentialTransfer": True,
+                     "ConfidentialTransferLattice": True, "ConfidentialMPTKeyRotation": False},
+           "lt-off": {"MPTokensV1": True, "Credentials": True, "ConfidentialTransfer": True,
+                      "ConfidentialTransferLattice": False, "ConfidentialMPTKeyRotation": False},
+           "ct-off": {"MPTokensV1": True, "Credentials": True, "ConfidentialTransfer": False,
+                      "ConfidentialTransferLattice": False, "ConfidentialMPTKeyRotation": False}}
+LT_NAME = {"lt-on": "lattice-on", "lt-off": "lattice-off", "ct-off": "lattice-ct-off"}
+LT_KEY, LT_CT, LT_PART = 8_800, 10_208, 352
+LT_PROOF = "proof not verified"
+LT_OFF = "the lattice rules are off"
+
+
+def lt_ok(code, predicted):
+    """Applied with `code` (tes or tec); the engine says Valid and predicts `predicted`."""
+    return (code, code, "Valid", predicted, "")
+
+
+def lt_no(code, engine=None):
+    """Refused or held: xrpld's preliminary `code`, never in a validated ledger; the engine's verdict (default: Invalid
+    with the same code; tel codes Held), nothing predicted."""
+    if engine is None:
+        engine = ("Held:" if code.startswith("tel") else "Invalid:") + code
+    return (code, None, engine, None, "")
+
+
+TEM_MAL, TEM_DIS, TEM_AMT, TEM_CT = (lt_no("temMALFORMED"), lt_no("temDISABLED"), lt_no("temBAD_AMOUNT"),
+                                     lt_no("temBAD_CIPHERTEXT"))
+INSUF = lt_no("telINSUF_FEE_P")
+INVALID = lt_no("invalidTransaction")
+PERM_ON = lt_ok("tecNO_PERMISSION", "code:tecNO_PERMISSION")
+PERM_OFF = lt_ok("tecNO_PERMISSION", "unknown:" + LT_OFF)
+SETUP = lt_ok("tesSUCCESS", None)
+
+# (id, what, lt-on, lt-off, ct-off). The rows run in this order; the setup rows (S) first.
+LT_ROWS = [
+    ("S1", "SI creates issuance #1: CanLock, CanTransfer, CanClawback and (not on ct-off) CanHoldConfidentialBalance",
+     SETUP, SETUP, SETUP),
+    ("S2", "SI creates issuance #2: CanLock, CanTransfer, CanClawback, no confidential balances", SETUP, SETUP, SETUP),
+    ("S3", "SA authorizes issuance #1 (MPTokenAuthorize)", SETUP, SETUP, SETUP),
+    ("S4", "SB authorizes issuance #1", SETUP, SETUP, SETUP),
+    ("S5", "SI pays SA 100 of issuance #1", SETUP, SETUP, SETUP),
+    ("S6", "SI pays SB 100 of issuance #1", SETUP, SETUP, SETUP),
+    ("S7", "SE sets asfRequireDest", SETUP, SETUP, SETUP),
+    # E1: the template (xrpld throws while it builds the transaction, whatever the rules)
+    ("T1", "SA pays SB 1 XRP with ConfidentialAdds (UInt8 245) appended to the signed blob (the signature does not "
+     "cover it)", INVALID, INVALID, INVALID),
+    ("T2", "a lattice Send SA → SB without ZKProof (soeREQUIRED)", INVALID, INVALID, INVALID),
+    # E2: the gates (ConfidentialMPTKeyRotation is Supported::No: the type gate refuses 92 and 93 on every network)
+    ("G1", "ConfidentialMPTMirrorUpdate by SA (a 64-byte ZKProof)", TEM_DIS, TEM_DIS, TEM_DIS),
+    ("G2", "ConfidentialMPTHolderKeyUpdate by SA", TEM_DIS, TEM_DIS, TEM_DIS),
+    # Convert (85)
+    ("V1", "Convert SA 10 of #1, a lattice HolderEncryptionKey (8,800 B) and a junk 1,000-byte proof, fee 100: no "
+     "issuer key on #1", PERM_ON, TEM_MAL, TEM_DIS),
+    ("V2", "Convert by the issuer SI (lattice form)", TEM_MAL, TEM_MAL, TEM_DIS),
+    ("V3", "Convert SA 2^32 (lattice form)", TEM_AMT, TEM_MAL, TEM_DIS),
+    ("V4", "Convert SA 10, a lattice key without ZKProof", TEM_MAL, TEM_MAL, TEM_DIS),
+    ("V5", "Convert SA 10, the key's first coefficient 2^44 - 1 (not below q)", TEM_MAL, TEM_MAL, TEM_DIS),
+    ("V6", "Convert SA 10, a 49,153-byte proof", TEM_MAL, TEM_MAL, TEM_DIS),
+    ("V7", "V1 with fee 99 (the floor is 10 + 9 × 10)", INSUF, TEM_MAL, TEM_DIS),
+    ("V8", "Convert SA 10, the EC form (two 66-byte ElGamal ciphertexts of curve points, a BlindingFactor, no key), "
+     "fee 100", TEM_MAL, PERM_OFF, TEM_DIS),
+    ("V9", "V8 with a point off the curve (02 ‖ FF×32) in IssuerEncryptedAmount", TEM_MAL, TEM_CT, TEM_DIS),
+    ("V10", "V8 with fee 99", TEM_MAL, INSUF, TEM_DIS),
+    ("V11", "Convert SA 10 (lattice form) of an issuance that does not exist (SB's sequence 999)",
+     lt_ok("tecOBJECT_NOT_FOUND", "code:tecOBJECT_NOT_FOUND"), TEM_MAL, TEM_DIS),
+    # MergeInbox (86)
+    ("M1", "MergeInbox SA, plain (no fields), fee 100: SA has no inbox", PERM_ON, PERM_OFF, TEM_DIS),
+    ("M2", "M1 with fee 99", INSUF, INSUF, TEM_DIS),
+    ("M3", "MergeInbox SA, a refresh (HolderEncryptedAmount 10,208 B, IssuerEncryptedAmount 352 B, a junk proof), "
+     "fee 350", PERM_ON, TEM_MAL, TEM_DIS),
+    ("M4", "M3 with the issuer part 351 B and the holder part 10,209 B", TEM_CT, TEM_MAL, TEM_DIS),
+    ("M5", "M3 with fee 349 (the floor is 10 + 34 × 10)", INSUF, TEM_MAL, TEM_DIS),
+    ("M6", "MergeInbox by the issuer SI, plain", TEM_MAL, TEM_MAL, TEM_DIS),
+    # ConvertBack (87)
+    ("B1", "ConvertBack SA 10, a junk 2,000-byte proof, fee 350", PERM_ON, TEM_MAL, TEM_DIS),
+    ("B2", "ConvertBack SA 0", TEM_AMT, TEM_AMT, TEM_DIS),
+    ("B3", "B1 with a BalanceCommitment (a curve point)", TEM_MAL, TEM_MAL, TEM_DIS),
+    ("B4", "B1 with fee 349", INSUF, TEM_MAL, TEM_DIS),
+    ("B5", "ConvertBack SA 2^32", TEM_AMT, TEM_MAL, TEM_DIS),
+    # Send (88)
+    ("D1", "Send SA → SB (sender 10,208 B, destination 352 B, issuer 352 B, a junk proof), fee 350", PERM_ON, TEM_MAL,
+     TEM_DIS),
+    ("D2", "Send SA → SD (SD has no account)", lt_ok("tecNO_TARGET", "code:tecNO_TARGET"), TEM_MAL, TEM_DIS),
+    ("D3", "Send SA → SE (lsfRequireDestTag), no DestinationTag", lt_ok("tecDST_TAG_NEEDED", "code:tecDST_TAG_NEEDED"),
+     TEM_MAL, TEM_DIS),
+    ("D4", "D1 with the destination part 351 B and the sender part 10,209 B", TEM_CT, TEM_MAL, TEM_DIS),
+    ("D5", "Send SA → SA", TEM_MAL, TEM_MAL, TEM_DIS),
+    ("D6", "D1 with CredentialIDs naming one ID twice", TEM_MAL, TEM_MAL, TEM_DIS),
+    ("D7", "D1 with fee 349", INSUF, TEM_MAL, TEM_DIS),
+    ("D8", "D1 with an AuditorEncryptedAmount (352 B)", TEM_MAL, TEM_MAL, TEM_DIS),
+    # Clawback (89)
+    ("C1", "Clawback SI from SA 10 (a junk 1,000-byte proof and the 64-byte message of 10), fee 350", PERM_ON,
+     TEM_MAL, TEM_DIS),
+    ("C2", "C1 from SD (no account)", lt_ok("tecNO_TARGET", "code:tecNO_TARGET"), TEM_MAL, TEM_DIS),
+    ("C3", "C1 with the message of 11 (amount 10)", TEM_AMT, TEM_MAL, TEM_DIS),
+    ("C4", "C1 with a message byte 47", TEM_MAL, TEM_MAL, TEM_DIS),
+    ("C5", "Clawback by SA (not the issuer) from SB", TEM_MAL, TEM_MAL, TEM_DIS),
+    ("C6", "C1 with fee 349", INSUF, TEM_MAL, TEM_DIS),
+    ("C7", "Clawback SI from SA 10, the EC form (a 64-byte proof), fee 100", TEM_MAL, PERM_OFF, TEM_DIS),
+    # MPTokenIssuanceSet (56)
+    ("I1", "IssuanceSet SI on #1: a lattice IssuerEncryptionKey and a junk 1,000-byte proof, fee 100",
+     ("tecBAD_PROOF", "tecBAD_PROOF", "Valid", "unknown:" + LT_PROOF, "proof"), TEM_MAL, TEM_DIS),
+    ("I2", "I1 on #2 (no confidential balances)", PERM_ON, TEM_MAL, TEM_DIS),
+    ("I3", "I1 without ZKProof", TEM_MAL, TEM_MAL, TEM_DIS),
+    ("I4", "I1 with an AuditorEncryptionKey (8,800 B)", TEM_MAL, TEM_MAL, TEM_DIS),
+    ("I5", "I1 with fee 99", INSUF, TEM_MAL, TEM_DIS),
+    ("I7", "IssuanceSet SI: lock issuance #2 (tfMPTLock)", lt_ok("tesSUCCESS", "unknown:MPTokenIssuanceSet's other rules"),
+     lt_ok("tesSUCCESS", "unknown:" + LT_OFF), lt_ok("tesSUCCESS", "unknown:" + LT_OFF)),
+    ("I6", "IssuanceSet SI on #1: an EC IssuerEncryptionKey (a 33-byte point), no proof, fee 10 (last: on lt-off it "
+     "registers the key)", TEM_MAL, lt_ok("tesSUCCESS", "unknown:" + LT_OFF), TEM_DIS),
+]
+LT_BY_ID = {r[0]: r for r in LT_ROWS}
+
+md.MAPPING.append(("DOCUMENTED: tecBAD_PROOF, a lattice proof xrpld verifies and refuses (applied, the fee taken)",
+                   "Valid, predicted unknown (\"proof not verified\"): the engine has no lattice verifier before "
+                   "phase L4 (engine docs/post-quantum/lether-l2-2026-12-14.md, known difference 3)"))
+md.MAPPING.append(("the result xrpld applied (tes, tec)", "the engine's prediction (pq_mempool_check `predicted`): "
+                   "the same code when it names one; why not when it cannot"))
+
+
+def lt_table():
+    """The engine doc's §7: the expected verdicts, from LT_ROWS."""
+    def show(e):
+        p = e[3] or "—"
+        return f"{e[0]}{' → ' + e[1] if e[1] else ''} / `{e[2]}` / {p}" + (" (documented)" if e[4] else "")
+    print("| Row | What | lt-on: xrpld / engine / predicted | lt-off | ct-off |")
+    print("|---|---|---|---|---|")
+    for i, what, on, off, ct in LT_ROWS:
+        print(f"| {i} | {what} | {show(on)} | {show(off)} | {show(ct)} |")
+
+
+def lt_pred_ok(want, got):
+    """The engine's prediction against the row's: None, "code:<code>" (the code before ":"), "unknown:<start>"."""
+    if want is None:
+        return got is None
+    kind, _, text = want.partition(":")
+    if not isinstance(got, dict) or kind not in got:
+        return False
+    return got[kind].split(":")[0] == text if kind == "code" else got[kind].startswith(text)
+
+
+def lt_submit(step, net, signed, signed_by, algorithms, intent_extra="", **kw):
+    row = LT_BY_ID[step]
+    p, f, e, pred, k = row[{"lt-on": 2, "lt-off": 3, "ct-off": 4}[net]]
+    group = {"S": "setup", "T": "template", "G": "gates", "V": "Convert", "M": "MergeInbox", "B": "ConvertBack",
+             "D": "Send", "C": "Clawback", "I": "IssuanceSet"}[step[0]]
+    rec = submit(step, group, row[1] + intent_extra, signed, signed_by, algorithms, p, f, e, known=k, **kw)
+    got = rec["engine"].get("validated", {}).get("predicted")
+    ok = lt_pred_ok(pred, got)
+    vs = None
+    if isinstance(got, dict) and "code" in got:
+        vs = "same" if got["code"].split(":")[0] == rec["final"] else f"DIFFERENT: xrpld {rec['final']}"
+    rec.update(expected_predicted=pred, engine_predicted=got, predicted_as_expected=ok, predicted_vs_xrpld=vs,
+               match=bool(rec["match"] and ok))
+    print(f"        {step:5} predicted {json.dumps(got)[:90]} {'ok' if ok else 'NOT AS EXPECTED'}"
+          f"{' (vs xrpld: ' + vs + ')' if vs else ''}", flush=True)
+    md.save()
+    return rec
+
+
+def lt_message(v):
+    return "".join(f"{23 + ((v >> j) & 1) if j < 32 else 23:02X}" for j in range(64))
+
+
+def drill_lattice(a):
+    """The rows of LT_ROWS on this network (lt-on, lt-off or ct-off)."""
+    net = a.mode
+    b = md.base
+    made = make([("SI", "secp256k1"), ("SA", "secp256k1"), ("SB", "secp256k1"), ("SE", "secp256k1"),
+                 ("SD", "secp256k1")])
+    md.fund(made, ["SI", "SA", "SB", "SE"])
+    addr = {k: v["address"] for k, v in ACCOUNTS.items()}
+    pt = {k: ACCOUNTS[k]["public_key"].upper() for k in ("SI", "SA", "SB", "SE", "SD")}
+    off_curve = "02" + "FF" * 32
+    fee0 = base_fee()
+    need(fee0 == 10, f"the base fee is 10 drops (it is {fee0}): the rows' fees are written for it")
+    fee = lambda m: str(fee0 + m * fee0)  # noqa: E731
+    key, ct, part = "11" * LT_KEY, "11" * LT_CT, "11" * LT_PART
+    bad = lambda n: "FF" * 6 + "11" * (n - 6)  # noqa: E731
+    proof = lambda n: "AB" * n  # noqa: E731
+    by_s = "secp256k1, our SDK `sign-as`"
+    alg = ["secp256k1"]
+    OUT["notes"]["lattice_bytes"] = {
+        "polynomials": "every lattice field is 0x11 bytes: each 44-bit coefficient 0x111_1111_1111 < q",
+        "not_reduced": "the first 6 bytes FF: coefficient 0 is 2^44 - 1 (not below q = 8,796,093,022,933)",
+        "proofs": "junk bytes AB of the stated length", "clawback_message": "m_j = 23 + bit j of the amount, j < 32",
+        "ec_points": "the accounts' own secp256k1 public keys (compressed points on the curve)",
+        "off_curve": off_curve}
+
+    def go(step, src, ttype, extra=None, **fields):
+        s = tool("sign-as", SEED[src], "secp256k1", json.dumps(b(addr[src], ttype, **fields)))
+        return lt_submit(step, net, s, by_s, alg, intent_extra=extra or "")
+
+    # S. setup
+    seq1 = md.seq_of(addr["SI"])
+    hold = 0 if net == "ct-off" else 0x80
+    go("S1", "SI", "MPTokenIssuanceCreate", Flags=0x62 | hold)
+    iss1 = f"{seq1:08X}" + account_id(addr["SI"]).hex().upper()
+    seq2 = md.seq_of(addr["SI"])
+    go("S2", "SI", "MPTokenIssuanceCreate", Flags=0x62)
+    iss2 = f"{seq2:08X}" + account_id(addr["SI"]).hex().upper()
+    nowhere = f"{999:08X}" + account_id(addr["SB"]).hex().upper()
+    OUT["notes"]["issuances"] = {"#1": iss1, "#2": iss2, "nonexistent": nowhere}
+    go("S3", "SA", "MPTokenAuthorize", MPTokenIssuanceID=iss1)
+    go("S4", "SB", "MPTokenAuthorize", MPTokenIssuanceID=iss1)
+    go("S5", "SI", "Payment", Destination=addr["SA"], Amount={"mpt_issuance_id": iss1, "value": "100"})
+    go("S6", "SI", "Payment", Destination=addr["SB"], Amount={"mpt_issuance_id": iss1, "value": "100"})
+    go("S7", "SE", "AccountSet", SetFlag=1)
+    for r in TXS:
+        if r["id"].startswith("S"):
+            need(r["final"] == "tesSUCCESS", f"setup {r['id']} applied")
+
+    # T. the template
+    s = tool("sign-as", SEED["SA"], "secp256k1", json.dumps(b(addr["SA"], "Payment", Destination=addr["SB"],
+                                                              Amount=str(XRP))))
+    blob = s["tx_blob"].upper() + "0010F501"
+    lt_submit("T1", net, {"tx_json": s["tx_json"], "tx_blob": blob, "hash": md.txid(blob)},
+              by_s + ", then ConfidentialAdds appended by this driver", alg)
+    send = dict(MPTokenIssuanceID=iss1, Destination=addr["SB"], SenderEncryptedAmount=ct,
+                DestinationEncryptedAmount=part, IssuerEncryptedAmount=part, Fee=fee(34))
+    go("T2", "SA", "ConfidentialMPTSend", **send)
+
+    # G. the gates
+    go("G1", "SA", "ConfidentialMPTMirrorUpdate", MPTokenIssuanceID=iss1, ZKProof=proof(64), Fee=fee(9))
+    go("G2", "SA", "ConfidentialMPTHolderKeyUpdate", MPTokenIssuanceID=iss1, Fee=fee(9))
+
+    # V. Convert
+    conv = dict(MPTokenIssuanceID=iss1, MPTAmount="10", HolderEncryptionKey=key, ZKProof=proof(1000), Fee=fee(9))
+    go("V1", "SA", "ConfidentialMPTConvert", **conv)
+    go("V2", "SI", "ConfidentialMPTConvert", **conv)
+    go("V3", "SA", "ConfidentialMPTConvert", **dict(conv, MPTAmount=str(2 ** 32)))
+    go("V4", "SA", "ConfidentialMPTConvert", **{k: v for k, v in conv.items() if k != "ZKProof"})
+    go("V5", "SA", "ConfidentialMPTConvert", **dict(conv, HolderEncryptionKey=bad(LT_KEY)))
+    go("V6", "SA", "ConfidentialMPTConvert", **dict(conv, ZKProof=proof(49_153)))
+    go("V7", "SA", "ConfidentialMPTConvert", **dict(conv, Fee=str(int(fee(9)) - 1)))
+    ec = dict(MPTokenIssuanceID=iss1, MPTAmount="10", HolderEncryptedAmount=pt["SA"] + pt["SB"],
+              IssuerEncryptedAmount=pt["SI"] + pt["SE"], BlindingFactor="05" * 32, Fee=fee(9))
+    go("V8", "SA", "ConfidentialMPTConvert", **ec)
+    go("V9", "SA", "ConfidentialMPTConvert", **dict(ec, IssuerEncryptedAmount=pt["SI"] + off_curve))
+    go("V10", "SA", "ConfidentialMPTConvert", **dict(ec, Fee=str(int(fee(9)) - 1)))
+    go("V11", "SA", "ConfidentialMPTConvert", **dict(conv, MPTokenIssuanceID=nowhere))
+
+    # M. MergeInbox
+    go("M1", "SA", "ConfidentialMPTMergeInbox", MPTokenIssuanceID=iss1, Fee=fee(9))
+    go("M2", "SA", "ConfidentialMPTMergeInbox", MPTokenIssuanceID=iss1, Fee=str(int(fee(9)) - 1))
+    ref = dict(MPTokenIssuanceID=iss1, HolderEncryptedAmount=ct, IssuerEncryptedAmount=part, ZKProof=proof(3000),
+               Fee=fee(34))
+    go("M3", "SA", "ConfidentialMPTMergeInbox", **ref)
+    go("M4", "SA", "ConfidentialMPTMergeInbox", **dict(ref, HolderEncryptedAmount=ct + "11",
+                                                       IssuerEncryptedAmount=part[:-2]))
+    go("M5", "SA", "ConfidentialMPTMergeInbox", **dict(ref, Fee=str(int(fee(34)) - 1)))
+    go("M6", "SI", "ConfidentialMPTMergeInbox", MPTokenIssuanceID=iss1, Fee=fee(9))
+
+    # B. ConvertBack
+    back = dict(MPTokenIssuanceID=iss1, MPTAmount="10", ZKProof=proof(2000), Fee=fee(34))
+    go("B1", "SA", "ConfidentialMPTConvertBack", **back)
+    go("B2", "SA", "ConfidentialMPTConvertBack", **dict(back, MPTAmount="0"))
+    go("B3", "SA", "ConfidentialMPTConvertBack", **dict(back, BalanceCommitment=pt["SB"]))
+    go("B4", "SA", "ConfidentialMPTConvertBack", **dict(back, Fee=str(int(fee(34)) - 1)))
+    go("B5", "SA", "ConfidentialMPTConvertBack", **dict(back, MPTAmount=str(2 ** 32)))
+
+    # D. Send
+    send = dict(send, ZKProof=proof(2000))
+    go("D1", "SA", "ConfidentialMPTSend", **send)
+    go("D2", "SA", "ConfidentialMPTSend", **dict(send, Destination=addr["SD"]))
+    go("D3", "SA", "ConfidentialMPTSend", **dict(send, Destination=addr["SE"]))
+    go("D4", "SA", "ConfidentialMPTSend", **dict(send, DestinationEncryptedAmount=part[:-2],
+                                                 SenderEncryptedAmount=ct + "11"))
+    go("D5", "SA", "ConfidentialMPTSend", **dict(send, Destination=addr["SA"]))
+    cid = os.urandom(32).hex().upper()
+    go("D6", "SA", "ConfidentialMPTSend", **dict(send, CredentialIDs=[cid, cid]))
+    go("D7", "SA", "ConfidentialMPTSend", **dict(send, Fee=str(int(fee(34)) - 1)))
+    go("D8", "SA", "ConfidentialMPTSend", **dict(send, AuditorEncryptedAmount=part))
+
+    # C. Clawback
+    claw = dict(MPTokenIssuanceID=iss1, Holder=addr["SA"], MPTAmount="10", ZKProof=proof(1000) + lt_message(10),
+                Fee=fee(34))
+    go("C1", "SI", "ConfidentialMPTClawback", **claw)
+    go("C2", "SI", "ConfidentialMPTClawback", **dict(claw, Holder=addr["SD"]))
+    go("C3", "SI", "ConfidentialMPTClawback", **dict(claw, ZKProof=proof(1000) + lt_message(11)))
+    go("C4", "SI", "ConfidentialMPTClawback", **dict(claw, ZKProof=proof(1000) + lt_message(10)[:-2] + "2F"))
+    go("C5", "SA", "ConfidentialMPTClawback", **dict(claw, Holder=addr["SB"]))
+    go("C6", "SI", "ConfidentialMPTClawback", **dict(claw, Fee=str(int(fee(34)) - 1)))
+    go("C7", "SI", "ConfidentialMPTClawback", **dict(claw, ZKProof=proof(64), Fee=fee(9)))
+
+    # I. MPTokenIssuanceSet
+    iset = dict(MPTokenIssuanceID=iss1, IssuerEncryptionKey=key, ZKProof=proof(1000), Fee=fee(9))
+    go("I1", "SI", "MPTokenIssuanceSet", **iset)
+    go("I2", "SI", "MPTokenIssuanceSet", **dict(iset, MPTokenIssuanceID=iss2))
+    go("I3", "SI", "MPTokenIssuanceSet", **{k: v for k, v in iset.items() if k != "ZKProof"})
+    go("I4", "SI", "MPTokenIssuanceSet", **dict(iset, AuditorEncryptionKey=key))
+    go("I5", "SI", "MPTokenIssuanceSet", **dict(iset, Fee=str(int(fee(9)) - 1)))
+    go("I7", "SI", "MPTokenIssuanceSet", MPTokenIssuanceID=iss2, Flags=1, Fee=fee(0))
+    go("I6", "SI", "MPTokenIssuanceSet", MPTokenIssuanceID=iss1, IssuerEncryptionKey=pt["SI"], Fee=fee(0))
+
+
+def smoke_lattice(a):
+    """Offline: every row's transaction shape signed and encoded by the SDK (AlphaNet's numbers), no network."""
+    REF[0] = a.ref
+    made = make([("SI", "secp256k1"), ("SA", "secp256k1")])
+    ad = {k: v["address"] for k, v in made.items()}
+    iss = f"{5:08X}" + account_id(ad["SI"]).hex().upper()
+    tx = lambda src, ttype, **f: dict({"TransactionType": ttype, "Account": ad[src], "Sequence": 5, "Fee": "350",  # noqa
+                                       "Flags": 0, "NetworkID": NETWORK_ID, "LastLedgerSequence": 99}, **f)
+    shapes = [
+        tx("SA", "ConfidentialMPTConvert", MPTokenIssuanceID=iss, MPTAmount="10", HolderEncryptionKey="11" * LT_KEY,
+           ZKProof="AB" * 49_153),
+        tx("SA", "ConfidentialMPTMergeInbox", MPTokenIssuanceID=iss, HolderEncryptedAmount="11" * LT_CT,
+           IssuerEncryptedAmount="11" * LT_PART, ZKProof="AB" * 3000),
+        tx("SA", "ConfidentialMPTConvertBack", MPTokenIssuanceID=iss, MPTAmount="10", ZKProof="AB" * 2000,
+           BalanceCommitment=made["SA"]["public_key"]),
+        tx("SA", "ConfidentialMPTSend", MPTokenIssuanceID=iss, Destination=ad["SI"], SenderEncryptedAmount="11" * LT_CT,
+           DestinationEncryptedAmount="11" * LT_PART, IssuerEncryptedAmount="11" * LT_PART, ZKProof="AB" * 2000,
+           CredentialIDs=["CD" * 32, "CD" * 32]),
+        tx("SI", "ConfidentialMPTClawback", MPTokenIssuanceID=iss, Holder=ad["SA"], MPTAmount="10",
+           ZKProof="AB" * 1000 + lt_message(10)),
+        tx("SI", "MPTokenIssuanceSet", MPTokenIssuanceID=iss, IssuerEncryptionKey="11" * LT_KEY,
+           AuditorEncryptionKey="11" * LT_KEY, ZKProof="AB" * 1000),
+        tx("SA", "ConfidentialMPTMirrorUpdate", MPTokenIssuanceID=iss, ZKProof="AB" * 64),
+        tx("SA", "ConfidentialMPTHolderKeyUpdate", MPTokenIssuanceID=iss),
+        tx("SI", "MPTokenIssuanceCreate", Flags=0xE2),
+        tx("SA", "MPTokenAuthorize", MPTokenIssuanceID=iss),
+        tx("SI", "Payment", Destination=ad["SA"], Amount={"mpt_issuance_id": iss, "value": "100"}),
+        tx("SA", "AccountSet", SetFlag=1),
+        tx("SI", "MPTokenIssuanceSet", MPTokenIssuanceID=iss, Flags=1),
+        tx("SI", "MPTokenIssuanceSet", MPTokenIssuanceID=iss, IssuerEncryptionKey=made["SI"]["public_key"]),
+    ]
+    for t in shapes:
+        label = "SI" if t["Account"] == ad["SI"] else "SA"
+        s = tool("sign-as", SEED[label], "secp256k1", json.dumps(t))
+        back = s["tx_json"]
+        same = all(str(back.get(k)).upper() == str(v).upper() for k, v in t.items() if isinstance(v, (str, int)))
+        same = same and all(back.get(k) == v for k, v in t.items() if isinstance(v, (dict, list)))
+        need(same and s["tx_blob"], f"smoke: {t['TransactionType']} signed, its fields kept "
+             f"({len(s['tx_blob']) // 2:,} bytes)")
+    need(lt_message(10)[:4] == "1718" and len(lt_message(10)) == 128, "smoke: the clawback message of 10")
+    print("SMOKE LATTICE OK", flush=True)
+
+
 # ---- the run --------------------------------------------------------------------------------------------------------
 def run(a):
     REF[0] = a.ref
@@ -1074,17 +1424,26 @@ def run(a):
     si = rpc("server_info")["info"]
     vl_ = rpc("server_state")["state"].get("validated_ledger", {})
     allf = rpc("feature").get("features", {})
-    feats = {v.get("name"): bool(v.get("enabled")) for v in allf.values() if v.get("name") in THREE + OTHERS + KT_GATES}
+    feats = {v.get("name"): bool(v.get("enabled")) for v in allf.values()
+             if v.get("name") in THREE + OTHERS + KT_GATES + tuple(LT_NETS["lt-on"])}
     # The SDK's numbers against this server's own definitions (as the AlphaNet drills check them).
     sd = rpc("server_definitions")
     path = os.path.join(a.out, "server_definitions.json")
     json.dump(sd, open(path, "w"))
     dd = tool("uov-defs", "@" + path)
-    name = f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else f"{a.name}-{a.mode[3:]}"
+    lt = a.mode in LT_NETS
+    name = LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
+        f"{a.name}-{a.mode[3:]}"
     kt = a.mode.startswith("kt-")
     pk = a.mode.startswith("pk-")
     OUT.update(path=os.path.join(a.out, f"drill-transactions-{a.date}-{name}.json"), head={
-        "what": ("the Passkey drill: P-256 keys and passkey (WebAuthn) signatures in every place xrpld checks one "
+        "what": ("the Lether L2 drill: the confidential MPT transactions (ConfidentialTransferLattice) that fail or "
+                 "apply before any proof is verified (the template, the gates, each type's preflight with the lattice "
+                 "encodings, the fee floor, and preclaim up to the issuer key), through XRPLF's xrpld 5f17c29 "
+                 "(AlphaNet's build, built here) and through our engine's mempool check (pq_mempool_check, with its "
+                 "predicted result), verdict by verdict; junk proofs, no secret; the expected answers are the engine "
+                 "doc docs/post-quantum/lether-l2-2026-12-14.md §7, committed before the run" if lt else
+                 "the Passkey drill: P-256 keys and passkey (WebAuthn) signatures in every place xrpld checks one "
                  "(a single signature, plain or passkey; forgeries; PasskeyListSet and what a list grants; a multi-"
                  "signer; a BatchSigner; a channel claim), through XRPLF's xrpld 5f17c29 (AlphaNet's build, built "
                  "here) and through our engine's mempool check (pq_mempool_check), verdict by verdict; this driver is "
@@ -1099,7 +1458,11 @@ def run(a):
                  "(pq_mempool_check), verdict by verdict; the expected answers are the engine doc's §9.1, committed "
                  "before the run"),
         "mode": name, "network_id": NETWORK_ID, "numbering": "AlphaNet",
-        "label": ("private network of xrpld 5f17c29, the three amendments on: xrpld vs the engine's mempool"
+        "label": (f"private network of xrpld 5f17c29, classic validators, "
+                  f"{', '.join(k + (' on' if v else ' off') for k, v in LT_NETS[a.mode].items())} "
+                  f"(off: vetoed, or ConfidentialMPTKeyRotation Supported::No): xrpld vs the engine's mempool"
+                  if lt else
+                  "private network of xrpld 5f17c29, the three amendments on: xrpld vs the engine's mempool"
                   if a.mode == "on" else
                   "private network of xrpld 5f17c29, the three amendments off: xrpld vs the engine's mempool"
                   if a.mode == "off" else
@@ -1126,7 +1489,11 @@ def run(a):
     # tree's own cmake/XrplVersion.cmake names it 0.0.0-dev+5f17c29 (AlphaNet's reports 3.5.0-alphanet.3+5f17c29).
     need(str(si.get("build_version", "")).endswith("+5f17c29"), "xrpld built from 5f17c29")
     need(dd.get("sdk_reads_it") and dd.get("post_quantum_equal"), "the SDK's post-quantum numbers are this server's")
-    if pk:
+    if lt:
+        need({n: bool(feats.get(n)) for n in LT_NETS[a.mode]} == LT_NETS[a.mode],
+             f"the amendments as {a.mode} sets them: {LT_NETS[a.mode]}")
+        drill_lattice(a)
+    elif pk:
         need(bool(feats.get("Passkey")) == (a.mode == "pk-on") and feats.get("BatchV1_1"),
              f"Passkey {'on' if a.mode == 'pk-on' else 'off'}, BatchV1_1 on")
         drill_passkey(a)
@@ -1223,8 +1590,12 @@ def main():
     spk = sp.add_parser("smoke-passkey")
     spk.add_argument("--ref", required=True)
     sp.add_parser("pk-table")
+    sl = sp.add_parser("smoke-lattice")
+    sl.add_argument("--ref", required=True)
+    sp.add_parser("lt-table")
     r = sp.add_parser("run")
-    r.add_argument("--mode", choices=("on", "off", "kt-off", "kt-on", "kt-mix", "pk-on", "pk-off"), required=True)
+    r.add_argument("--mode", choices=("on", "off", "kt-off", "kt-on", "kt-mix", "pk-on", "pk-off", "lt-on", "lt-off",
+                                      "ct-off"), required=True)
     r.add_argument("--ref", required=True)
     r.add_argument("--check", required=True)
     r.add_argument("--out", required=True)
@@ -1240,6 +1611,10 @@ def main():
         return smoke_passkey(a)
     if a.cmd == "pk-table":
         return pk_table()
+    if a.cmd == "smoke-lattice":
+        return smoke_lattice(a)
+    if a.cmd == "lt-table":
+        return lt_table()
     ok = False
     try:
         ok = run(a)

@@ -99,6 +99,12 @@ FIELD_NAMES = {
     (16, 6): "LEVersion", (16, 20): "WithdrawalPolicy", (21, 2): "ShareMPTID", (5, 16): "BookDirectory",
     (3, 6): "ExchangeRate", (6, 6): "LowLimit", (6, 7): "HighLimit", (17, 1): "TakerPaysCurrency",
     (17, 2): "TakerPaysIssuer", (17, 3): "TakerGetsCurrency", (17, 4): "TakerGetsIssuer",
+    # XLS-96's confidential MPT fields (the same numbers in rippled 3.5.0 and xrpld 5f17c29, whose lattice port reuses
+    # them; server_definitions 42FEACC3) and two older fields the Lether drill's rows carry (12-14).
+    (7, 36): "HolderEncryptionKey", (7, 37): "ZKProof", (7, 38): "HolderEncryptedAmount",
+    (7, 39): "IssuerEncryptedAmount", (7, 40): "SenderEncryptedAmount", (7, 41): "DestinationEncryptedAmount",
+    (7, 43): "AuditorEncryptedAmount", (7, 44): "AuditorEncryptionKey", (7, 46): "BalanceCommitment",
+    (5, 40): "BlindingFactor", (8, 11): "Holder", (2, 33): "SetFlag", (19, 5): "CredentialIDs",
 }
 # The UInt64 fields rippled's JSON writes in base 10 (kSmdBaseTen in sfields.macro); every other UInt64 is hex.
 UINT64_BASE_TEN = {(3, 24), (3, 25), (3, 26), (3, 29), (3, 32)}
@@ -113,7 +119,10 @@ TX_TYPE_NAMES = {0: "Payment", 1: "EscrowCreate", 2: "EscrowFinish", 3: "Account
                  17: "CheckCash", 18: "CheckCancel", 19: "DepositPreauth", 20: "TrustSet", 21: "AccountDelete",
                  25: "NFTokenMint", 54: "MPTokenIssuanceCreate", 55: "MPTokenIssuanceDestroy",
                  56: "MPTokenIssuanceSet", 57: "MPTokenAuthorize", 65: "VaultCreate", 68: "VaultDeposit", 71: "Batch", 74: "LoanBrokerSet",
-                 80: "LoanSet", 96: "PQKeySet", 97: "SetManifest"}
+                 80: "LoanSet", 96: "PQKeySet", 97: "SetManifest",
+                 85: "ConfidentialMPTConvert", 86: "ConfidentialMPTMergeInbox", 87: "ConfidentialMPTConvertBack",
+                 88: "ConfidentialMPTSend", 89: "ConfidentialMPTClawback", 92: "ConfidentialMPTMirrorUpdate",
+                 93: "ConfidentialMPTHolderKeyUpdate"}
 ENTRY_NAMES = {513: "PasskeyList", 97: "AccountRoot", 67: "Check", 100: "DirectoryNode", 117: "Escrow", 77: "Manifest", 111: "Offer",
                146: "PQPublicKey", 120: "PayChannel", 114: "RippleState", 83: "SignerList", 84: "Ticket",
                126: "MPTokenIssuance", 127: "MPToken"}
@@ -131,7 +140,9 @@ NUMBERINGS = {
                   (3, 253): "VoteLockedAmount",
                   # Passkey's fields at xrpld 5f17c29 (sfields.macro:453-458), in AlphaNet's build since Passkey
                   (7, 252): "ClientDataJSON", (7, 253): "AuthenticatorData", (7, 254): "PasskeyID",
-                  (14, 253): "Passkey", (14, 254): "PasskeySignature", (15, 254): "Passkeys"},
+                  (14, 253): "Passkey", (14, 254): "PasskeySignature", (15, 254): "Passkeys",
+                  # ConfidentialTransferLattice's counter on MPToken (UInt8 245, server_definitions 42FEACC3)
+                  (16, 245): "ConfidentialAdds"},
                  {242: "PQKeySet", 253: "SetManifest", 201: "PasskeyListSet"}),
 }
 NAMES = [FIELD_NAMES, TX_TYPE_NAMES]   # the tables in use for the row being drawn (see use_numbering)

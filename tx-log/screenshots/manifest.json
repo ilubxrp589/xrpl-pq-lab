@@ -2722,6 +2722,714 @@
    "row": "drill-2026-12-14-keytypes-on#M9",
    "card_sha256": "dfc53c53ddf3e1696ee55805819700443cdb9e21c82d7e552455f734fe4a29cd"
   },
+  "drill-2026-12-14-lattice-ct-off/A1-1372A34E5564.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#A1",
+   "card_sha256": "1c35585137a8bd3c73967b0d834fd24ef3b768d0101cc5f96846ee2fc7c77d9f"
+  },
+  "drill-2026-12-14-lattice-ct-off/A2-095A6811CAC6.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#A2",
+   "card_sha256": "9386e41ef3b8e564ec973faaea448be1368b5eff3925f626a2ad8aa268bdbca2"
+  },
+  "drill-2026-12-14-lattice-ct-off/A3-F36467A29A97.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#A3",
+   "card_sha256": "97f594671284ae6d87d16c67f3670b5865d151c6404cf0aa20475969e5ce31d7"
+  },
+  "drill-2026-12-14-lattice-ct-off/A4-FA40449635B7.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#A4",
+   "card_sha256": "fba363ab7d04999ea448b288897d5222a6f6892e2b04747d5a8e105ebd5e6195"
+  },
+  "drill-2026-12-14-lattice-ct-off/B1-A8B7E54EF9C9.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#B1",
+   "card_sha256": "2d7a2a14b00013274720fe1b04efc8cab449362751c5d399e56023a5c246725d"
+  },
+  "drill-2026-12-14-lattice-ct-off/B2-9D532085801C.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#B2",
+   "card_sha256": "1e53c2699cc5a0abe7d88295726f7cdfad13665ff6ee80839927e729fd70c208"
+  },
+  "drill-2026-12-14-lattice-ct-off/B3-0FA49BA40018.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#B3",
+   "card_sha256": "0f51f2f3a62e480d486701a048186e13660799047650178d2b5d366b29e22b50"
+  },
+  "drill-2026-12-14-lattice-ct-off/B4-6C06B2D25AC4.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#B4",
+   "card_sha256": "029bc42d9af90faba8a8c0924e8759431bec16e02420dfd5424b780a9663020f"
+  },
+  "drill-2026-12-14-lattice-ct-off/B5-A161D310B383.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#B5",
+   "card_sha256": "2d32bfa869ce84df8256352beade3d518a67aa6f28bfc02740958e46605d3899"
+  },
+  "drill-2026-12-14-lattice-ct-off/C1-0779FA771302.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#C1",
+   "card_sha256": "a44e301bca11bbcf20c9e4352d63ac91ef53028f74fe92060d76096f7739c112"
+  },
+  "drill-2026-12-14-lattice-ct-off/C2-1EA08A1D2582.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#C2",
+   "card_sha256": "e96bf555eea1ed39abed38130978fd50a7ea7b0be8a69e6dec2479df47996635"
+  },
+  "drill-2026-12-14-lattice-ct-off/C3-6F87792D4E12.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#C3",
+   "card_sha256": "ebd35079c84112c15ee3cf3713576806c3a1a28c81b63ee46c2dd5ae57912347"
+  },
+  "drill-2026-12-14-lattice-ct-off/C4-DEBBC423DDBF.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#C4",
+   "card_sha256": "5286a47cb58d90118cb6ef5808422344fccfb5aecf626128490c42087cc2cd64"
+  },
+  "drill-2026-12-14-lattice-ct-off/C5-F0177BAD708D.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#C5",
+   "card_sha256": "8e1f251d1a19d73a0bf4e06275565c2d33aa3817678a859b18da34e7f626dbf7"
+  },
+  "drill-2026-12-14-lattice-ct-off/C6-3C45906B68D8.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#C6",
+   "card_sha256": "2fbfe1a1001d0868728def813b5a2087fb541d17b1de9943fe15e93267822823"
+  },
+  "drill-2026-12-14-lattice-ct-off/C7-6162B8C91346.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#C7",
+   "card_sha256": "5a8617f293086460ee23a41530d0181b49bce73e531c1579762dada61c37c9c3"
+  },
+  "drill-2026-12-14-lattice-ct-off/D1-BDD01F818AC1.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#D1",
+   "card_sha256": "961081ea6c484518973b442c4dab4b1a37891f4256397ee8a7200945e6604fc6"
+  },
+  "drill-2026-12-14-lattice-ct-off/D2-2B9FC34990BF.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#D2",
+   "card_sha256": "2c9e1cf6318d953c27ee83ed5a975972caf1202f73b042152db4bc85ca1697ab"
+  },
+  "drill-2026-12-14-lattice-ct-off/D3-6D185724CA23.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#D3",
+   "card_sha256": "2077020eaed3bd667271de4f0a03a9d3dde67a13df59570c15a39284bc90c924"
+  },
+  "drill-2026-12-14-lattice-ct-off/D4-BB2F609802DB.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#D4",
+   "card_sha256": "69ac161608dd21cafe7e7d5ecc6b9bacd751c4b5632402895c6807dc1762155d"
+  },
+  "drill-2026-12-14-lattice-ct-off/D5-10109E2B37C9.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#D5",
+   "card_sha256": "eb12b738d5ba4112f378ab4c9548a0fc15f3e668dc2a52d6207c5bf22478cde7"
+  },
+  "drill-2026-12-14-lattice-ct-off/D6-156E461120FE.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#D6",
+   "card_sha256": "72040a7dbe77a7d7da07d7657c1648af854403660dbc79aa507839ba0b472cea"
+  },
+  "drill-2026-12-14-lattice-ct-off/D7-893C6EF6FC1F.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#D7",
+   "card_sha256": "3c6f81e7ed06079f16a851c52d333a03f560b9ccadf2851cf502803b77eed326"
+  },
+  "drill-2026-12-14-lattice-ct-off/D8-AB016A13C9B7.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#D8",
+   "card_sha256": "4f4e3708c8c37ba202ea0a18b757a131a6c9c9992c2e3e9f6791e0312eadd99d"
+  },
+  "drill-2026-12-14-lattice-ct-off/G1-8D93DE5BA264.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#G1",
+   "card_sha256": "76b8d644fc86b1b9b97b6723f1a096cd6ec324073aaa554490611af02e7210cc"
+  },
+  "drill-2026-12-14-lattice-ct-off/G2-E0C7F094E2F9.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#G2",
+   "card_sha256": "282734249ba94f5df919bf4351d558bb7fc6b3848a03f30fea5fa38e9c0e38af"
+  },
+  "drill-2026-12-14-lattice-ct-off/I1-30825D96BEED.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#I1",
+   "card_sha256": "559a42e4b8d297a60710f56459d117f6b49346985941727a4f991846548111a6"
+  },
+  "drill-2026-12-14-lattice-ct-off/I2-B51C70578BC0.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#I2",
+   "card_sha256": "53367fefea892469a3761dfb6191976742558f9a0ebe99827ecb9df067fb7a50"
+  },
+  "drill-2026-12-14-lattice-ct-off/I3-01BFE3C39BE4.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#I3",
+   "card_sha256": "d1d58a041f24ea68f4b97fb9a8be8f04bc1b2e28d8d5553a57d5dab7c67b65ab"
+  },
+  "drill-2026-12-14-lattice-ct-off/I4-652EE39D198A.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#I4",
+   "card_sha256": "9f972c8bfd1e16aba041a3d7774005b551a46079ee7dcbf90cb0882e09ab2656"
+  },
+  "drill-2026-12-14-lattice-ct-off/I5-C364B2052B60.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#I5",
+   "card_sha256": "b6d9ad54aa7b510fbe7a1c0e41db95847a0023e8c8a99f46b443ecbde93be31b"
+  },
+  "drill-2026-12-14-lattice-ct-off/I6-031DA9AEBBC4.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#I6",
+   "card_sha256": "1b8d66ca5662ce6baa0c878e529f4b109ba062f62e0f39f4c66d05cd96c2378d"
+  },
+  "drill-2026-12-14-lattice-ct-off/I7-6B7BFC1A4961.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#I7",
+   "card_sha256": "4fa43fffbba261538e9987639e5471b275d7b080bcf308955873433d00c822f4"
+  },
+  "drill-2026-12-14-lattice-ct-off/M1-F83744FD83AA.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#M1",
+   "card_sha256": "9c66f26ed8bf2991fbbf66b884608046a2298c4d8458ca4c9a4e07abdaa9c48b"
+  },
+  "drill-2026-12-14-lattice-ct-off/M2-F1D9FC12A127.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#M2",
+   "card_sha256": "8ac2426b63169b86a13d51f6d1e7d894b6ba13d4703417b5b0b38d13e6c27b64"
+  },
+  "drill-2026-12-14-lattice-ct-off/M3-F686B8DDA73A.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#M3",
+   "card_sha256": "52ad143df2626f158706ef9c49486e9efa007e4d17dbc1718b1dbf38e8062d1c"
+  },
+  "drill-2026-12-14-lattice-ct-off/M4-A7E492593BA3.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#M4",
+   "card_sha256": "e3bbeba5644a4bcbbb8dfb5ae87fa0df31bdef728cbf2a9ded257b66eb176de0"
+  },
+  "drill-2026-12-14-lattice-ct-off/M5-FE25AB1C17AF.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#M5",
+   "card_sha256": "989924420910bfe20b3987f566e634be231f53f50520e46c9bd76a5d5f332dae"
+  },
+  "drill-2026-12-14-lattice-ct-off/M6-52DC59872C78.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#M6",
+   "card_sha256": "c7dd97ca743823d6f8a8f0504cb0c74722d680182498edfa4d4ed40a5c62bb65"
+  },
+  "drill-2026-12-14-lattice-ct-off/S1-300CF8EFF93C.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#S1",
+   "card_sha256": "ece02d2365cdcfa38143f8f20ba5be43746035c0351994dbf3fb0eaca347a804"
+  },
+  "drill-2026-12-14-lattice-ct-off/S2-4C72A4206455.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#S2",
+   "card_sha256": "98e6a7cf0d9f6d40827d1aa24bf28b4966224b20d22546925fb1cd7e63fb30e3"
+  },
+  "drill-2026-12-14-lattice-ct-off/S3-D1079B2A3CF7.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#S3",
+   "card_sha256": "dcfffdff98711f071a59a58cd20f0858cf2cc22b36313d962fb4fa98757141de"
+  },
+  "drill-2026-12-14-lattice-ct-off/S4-857A99CA2988.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#S4",
+   "card_sha256": "d68fba210f2913447f690352515d1fdde36ae48157ac75a53e2cb7f7b1c792ce"
+  },
+  "drill-2026-12-14-lattice-ct-off/S5-E2B3F7E6034B.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#S5",
+   "card_sha256": "9fda4393d59732b55581d3ec3180d556c9d728f4a8f8a8f962ae3d60903e66d3"
+  },
+  "drill-2026-12-14-lattice-ct-off/S6-91E4199D20CD.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#S6",
+   "card_sha256": "cf5e2050abda49c4fd9d0e8e17a849a3bd66e9705b43382384d33f58e976d167"
+  },
+  "drill-2026-12-14-lattice-ct-off/S7-3B7E4DAA3DED.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#S7",
+   "card_sha256": "e836dbc2e99431255dc30ce8e39691f7be149c93e1d82dd5daf3766a5e917d47"
+  },
+  "drill-2026-12-14-lattice-ct-off/T1-23A79CFBE86B.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#T1",
+   "card_sha256": "08ff8649e13b2ac52c01de52934957607e5c204f63a2fc5e1a4369f92339e6cc"
+  },
+  "drill-2026-12-14-lattice-ct-off/T2-2B1A0B1AA80C.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#T2",
+   "card_sha256": "34d6065817705d4fef1b53056d57fd47dfc8bf072bbca67ca8194b41976f5828"
+  },
+  "drill-2026-12-14-lattice-ct-off/V1-68C193911C1F.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#V1",
+   "card_sha256": "3057bb955aada07f70ee7abd930698065802ac4c2068a1ab5581a061b46805e6"
+  },
+  "drill-2026-12-14-lattice-ct-off/V10-5ABBD6DF6D92.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#V10",
+   "card_sha256": "c50cbcc84d66f25b1a339e3db18967d2ab47f0dfb62f6d324343dcf6659ccea3"
+  },
+  "drill-2026-12-14-lattice-ct-off/V11-F25D79AF1003.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#V11",
+   "card_sha256": "db02006e0b3664352e1a802f475b5350ee319706f8a40e6f4f468a4d0cf7214d"
+  },
+  "drill-2026-12-14-lattice-ct-off/V2-8651FE1E3552.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#V2",
+   "card_sha256": "c20aae68a248b521f7b45683233270c1be305a424cf59c45f2b0b73a6458b5ca"
+  },
+  "drill-2026-12-14-lattice-ct-off/V3-AD0765B8C5B9.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#V3",
+   "card_sha256": "b169598c9b992b5f6001ac6e5766aae8a2961d76736c4e3f51dfa6dcc4a86a6e"
+  },
+  "drill-2026-12-14-lattice-ct-off/V4-D46A799F8390.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#V4",
+   "card_sha256": "e7d1f3d8e4c86c4fedec08e40e3f5192cc8d484823e326d5287c271953bb31f3"
+  },
+  "drill-2026-12-14-lattice-ct-off/V5-1F6C23D10F36.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#V5",
+   "card_sha256": "08692cd324cb2b5647f511b9da3786271821135e0e75ac99ebd4646b032ee3ed"
+  },
+  "drill-2026-12-14-lattice-ct-off/V6-6F6B164B61E1.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#V6",
+   "card_sha256": "f4cfa6b5b0d52ed401356519c1d52180873672dd9ea8fb8ebdd561f430023e15"
+  },
+  "drill-2026-12-14-lattice-ct-off/V7-EDCCE658432F.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#V7",
+   "card_sha256": "b9bdd6eabaf9b1c1bc9241b73176eea7d4a4af2fbd8e899a87e24fdaaf5ab071"
+  },
+  "drill-2026-12-14-lattice-ct-off/V8-46479EC7C02D.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#V8",
+   "card_sha256": "b36087a72c600c636aa0b86c56cfc8f3f72203a2e610c1071b6e4c8b31f10dca"
+  },
+  "drill-2026-12-14-lattice-ct-off/V9-5DE493ECC20A.png": {
+   "row": "drill-2026-12-14-lattice-ct-off#V9",
+   "card_sha256": "7213ea85bc6a221e9937e4018ab40e3d34ffd3a5a0e4aaf163282f353c887e69"
+  },
+  "drill-2026-12-14-lattice-off/A1-FE3AC7B52A3A.png": {
+   "row": "drill-2026-12-14-lattice-off#A1",
+   "card_sha256": "689dc99e0c68099aed129d9a9c7ad76f05547c0540982ca1a9ae08a1e990e1ed"
+  },
+  "drill-2026-12-14-lattice-off/A2-35C80F405348.png": {
+   "row": "drill-2026-12-14-lattice-off#A2",
+   "card_sha256": "8b0eb0e4c03774afb3095ac0c22bb647af481633d5f6acaaba4e9d99c21e001d"
+  },
+  "drill-2026-12-14-lattice-off/A3-7F4678B0C698.png": {
+   "row": "drill-2026-12-14-lattice-off#A3",
+   "card_sha256": "ec941185f71740e8d3da30e3f7a6bb1723eecc2f5a13cc57fce354f4592b0542"
+  },
+  "drill-2026-12-14-lattice-off/A4-1C68378E62C9.png": {
+   "row": "drill-2026-12-14-lattice-off#A4",
+   "card_sha256": "afde92db3bb62505b12993fd247149f57ddf4acb0c65ff7da84f505ae980c5ce"
+  },
+  "drill-2026-12-14-lattice-off/B1-28F13C96ED2C.png": {
+   "row": "drill-2026-12-14-lattice-off#B1",
+   "card_sha256": "0d0ee80918de879cec3a7bd4d388df445dc45390d80365ece68c1b3da968c32a"
+  },
+  "drill-2026-12-14-lattice-off/B2-6B62E4CDD17F.png": {
+   "row": "drill-2026-12-14-lattice-off#B2",
+   "card_sha256": "6021a822b588fa6653455143dd501b18fe1dbb76287f42b8ad348d929e3a3a7e"
+  },
+  "drill-2026-12-14-lattice-off/B3-4B3ABBB0E002.png": {
+   "row": "drill-2026-12-14-lattice-off#B3",
+   "card_sha256": "8ee3a1a99f5c0f357960986118b3f0f960127d554fdc740c67a6ed24562fa061"
+  },
+  "drill-2026-12-14-lattice-off/B4-B349DFB75DF0.png": {
+   "row": "drill-2026-12-14-lattice-off#B4",
+   "card_sha256": "136961d0c56770e9e04c810a3bbc92820bb6fb55056c3544fd36faf265c3a028"
+  },
+  "drill-2026-12-14-lattice-off/B5-8CFD655BE944.png": {
+   "row": "drill-2026-12-14-lattice-off#B5",
+   "card_sha256": "e703b87b0fddbd5cc53725f1b1094fec50e7d26ceb0e86341c903912e9b90802"
+  },
+  "drill-2026-12-14-lattice-off/C1-935170C86EF9.png": {
+   "row": "drill-2026-12-14-lattice-off#C1",
+   "card_sha256": "3142ca858a677bd88b2138bb3068567ad347f7d2778839c64e234a9aa7dabf55"
+  },
+  "drill-2026-12-14-lattice-off/C2-4060FDCEAF46.png": {
+   "row": "drill-2026-12-14-lattice-off#C2",
+   "card_sha256": "568ab5ba2a59eb5d3eb723ea9055d038175a0da037d3bdc83c9190be1476135a"
+  },
+  "drill-2026-12-14-lattice-off/C3-F736C9B0FA89.png": {
+   "row": "drill-2026-12-14-lattice-off#C3",
+   "card_sha256": "b31342b62fd9eee443f78c239db6e7754b7db58768297486c59441de5a8b888d"
+  },
+  "drill-2026-12-14-lattice-off/C4-1FCABBAFE8EE.png": {
+   "row": "drill-2026-12-14-lattice-off#C4",
+   "card_sha256": "3100849e1030076d2e92b8d71cb97b158450f71f78d876097e7647ab4a81e035"
+  },
+  "drill-2026-12-14-lattice-off/C5-8C308E8C41A3.png": {
+   "row": "drill-2026-12-14-lattice-off#C5",
+   "card_sha256": "c07f5ede2560fd0b6373b8d1cfb8d645e7f81925e3b3ff470445e67eaeac921c"
+  },
+  "drill-2026-12-14-lattice-off/C6-EB5AC0922ADC.png": {
+   "row": "drill-2026-12-14-lattice-off#C6",
+   "card_sha256": "b122e5988bfa78f50e24746b10778ea4504eda26d932d029375a5b7e745d3237"
+  },
+  "drill-2026-12-14-lattice-off/C7-D9AA6E9BDE28.png": {
+   "row": "drill-2026-12-14-lattice-off#C7",
+   "card_sha256": "937a55586265bd0e2c84c9b8325074d9aa365246b6a5f8f375eff0b8c3bd2f8e"
+  },
+  "drill-2026-12-14-lattice-off/D1-AFB66B36A0EE.png": {
+   "row": "drill-2026-12-14-lattice-off#D1",
+   "card_sha256": "a7426d5f203849386ca216122483a4e194f19ea16529bff4460e3ecc5b663f7c"
+  },
+  "drill-2026-12-14-lattice-off/D2-1514CB7E5F92.png": {
+   "row": "drill-2026-12-14-lattice-off#D2",
+   "card_sha256": "8ecfccda6adf3ec2f258531c23d999c1a2ae995e2a8da4a7d5800439a95f06dc"
+  },
+  "drill-2026-12-14-lattice-off/D3-59840ABB58C7.png": {
+   "row": "drill-2026-12-14-lattice-off#D3",
+   "card_sha256": "127f4953b82805371e5cedd1bc48559eacd53414744ed2b1a58957536d9e09db"
+  },
+  "drill-2026-12-14-lattice-off/D4-F10EE35E7F5D.png": {
+   "row": "drill-2026-12-14-lattice-off#D4",
+   "card_sha256": "43294f939efd4f7bc1a905d6b43814eaf948222956497c2ae49c513106ac7377"
+  },
+  "drill-2026-12-14-lattice-off/D5-BFA6619418EE.png": {
+   "row": "drill-2026-12-14-lattice-off#D5",
+   "card_sha256": "a9f629cbadc1d13b3aad007a353913341625275acf556053af6f03e7cdf8950f"
+  },
+  "drill-2026-12-14-lattice-off/D6-B1C0ADC74910.png": {
+   "row": "drill-2026-12-14-lattice-off#D6",
+   "card_sha256": "d4cde1aa545d1308a64037c312da4db5472f25ad17d3bf54321fb2873b97de78"
+  },
+  "drill-2026-12-14-lattice-off/D7-78BA5A73E6C3.png": {
+   "row": "drill-2026-12-14-lattice-off#D7",
+   "card_sha256": "e54d91a3089f0a916c7a15b5fe1830bedcc24800922192edf23f38425d7b23f3"
+  },
+  "drill-2026-12-14-lattice-off/D8-48F7E43E1E5C.png": {
+   "row": "drill-2026-12-14-lattice-off#D8",
+   "card_sha256": "e710082a18c78674f1a4f146f0694ff63131444298955ad4ab91393b7f1aea44"
+  },
+  "drill-2026-12-14-lattice-off/G1-66E77AE33B92.png": {
+   "row": "drill-2026-12-14-lattice-off#G1",
+   "card_sha256": "83f5dbf4682e0383b0098f50d3e1898c8f25740d225a1021b4d2d24822e86468"
+  },
+  "drill-2026-12-14-lattice-off/G2-EC9E95452009.png": {
+   "row": "drill-2026-12-14-lattice-off#G2",
+   "card_sha256": "21037722ce1cb26f30f9ea76c5da76c8058c5761c98ac6acf0bbd0946042a4b4"
+  },
+  "drill-2026-12-14-lattice-off/I1-8AAB4D1B2FD2.png": {
+   "row": "drill-2026-12-14-lattice-off#I1",
+   "card_sha256": "9b91091c8c58cb7bdc89580f4c9ee7a7906d61f0b5c826f8a5f2aa119814fb24"
+  },
+  "drill-2026-12-14-lattice-off/I2-2FE634DC6CB9.png": {
+   "row": "drill-2026-12-14-lattice-off#I2",
+   "card_sha256": "8c03a33abb18eea33986f20df78ebdc8fe0d6e8772211ec25808588cdfd03c0d"
+  },
+  "drill-2026-12-14-lattice-off/I3-06FEB3E35058.png": {
+   "row": "drill-2026-12-14-lattice-off#I3",
+   "card_sha256": "eddb3bda41856b28bba140ed772151ad87879345f4ec473a412d6ac407187109"
+  },
+  "drill-2026-12-14-lattice-off/I4-B8E71835CB4C.png": {
+   "row": "drill-2026-12-14-lattice-off#I4",
+   "card_sha256": "5a1623677b72b010a6eaba17267e157f2d7af33f34bdad9b3844f725c944ad9a"
+  },
+  "drill-2026-12-14-lattice-off/I5-DA5184A3EC41.png": {
+   "row": "drill-2026-12-14-lattice-off#I5",
+   "card_sha256": "99672316dedb03f3742769464f2383864eafde6c1b8fffda2c2db3e00da59ec5"
+  },
+  "drill-2026-12-14-lattice-off/I6-C8969810004D.png": {
+   "row": "drill-2026-12-14-lattice-off#I6",
+   "card_sha256": "1f1f3ec4abe0e4c4b33bd13b9e20f520a10f9e53fa0ff1d2e916595ace132744"
+  },
+  "drill-2026-12-14-lattice-off/I7-FCB5C4AA2858.png": {
+   "row": "drill-2026-12-14-lattice-off#I7",
+   "card_sha256": "80e38ab03684406f39d6dd345a868caee667669abced1b5692c47f0b2fed03f2"
+  },
+  "drill-2026-12-14-lattice-off/M1-2380395AA33C.png": {
+   "row": "drill-2026-12-14-lattice-off#M1",
+   "card_sha256": "c7883b572b310c343be854a626d67c7b73c2f0de01bfdb4f1b52fa2c36d38abb"
+  },
+  "drill-2026-12-14-lattice-off/M2-8201CD89C71E.png": {
+   "row": "drill-2026-12-14-lattice-off#M2",
+   "card_sha256": "666db7c20d610dd9bbc3eaafc7d8099d212a42e4251ff9c3268295b1f9698dd3"
+  },
+  "drill-2026-12-14-lattice-off/M3-0318C0DC48C0.png": {
+   "row": "drill-2026-12-14-lattice-off#M3",
+   "card_sha256": "bbd398de837785a5f6b4102b30254a75a030964242d3b9e95ebe76a465116201"
+  },
+  "drill-2026-12-14-lattice-off/M4-4802ECFC3F6E.png": {
+   "row": "drill-2026-12-14-lattice-off#M4",
+   "card_sha256": "436d696e33d66b5e0bab6fff4e72d17ff37623cd52a1763efffc9f364209e10a"
+  },
+  "drill-2026-12-14-lattice-off/M5-B92036205955.png": {
+   "row": "drill-2026-12-14-lattice-off#M5",
+   "card_sha256": "4042939e96b5c864d881a258c562d1fb67a08b9cafdd3da93c0bd8e25e6ec3d9"
+  },
+  "drill-2026-12-14-lattice-off/M6-C972BFA6055A.png": {
+   "row": "drill-2026-12-14-lattice-off#M6",
+   "card_sha256": "3821f44a7d301860d79f9bcca8a611ff67f2e3de1c9333b665115ad14a3f0dc0"
+  },
+  "drill-2026-12-14-lattice-off/S1-8E335686CEBD.png": {
+   "row": "drill-2026-12-14-lattice-off#S1",
+   "card_sha256": "99ba278e116083314680f9414d64c0e016f32e250d59790920d1bf7e3acac0a4"
+  },
+  "drill-2026-12-14-lattice-off/S2-0404A7905C50.png": {
+   "row": "drill-2026-12-14-lattice-off#S2",
+   "card_sha256": "a4d58a7e0ccf7262a75c6b9bea20096b12e04f247507f5b6154ee4fd59a121d5"
+  },
+  "drill-2026-12-14-lattice-off/S3-3B3A134E32A8.png": {
+   "row": "drill-2026-12-14-lattice-off#S3",
+   "card_sha256": "81dc3f64a79a99ab950c4db25f9ad742afee3950094c0222853f848c9876288d"
+  },
+  "drill-2026-12-14-lattice-off/S4-FE0312E9192A.png": {
+   "row": "drill-2026-12-14-lattice-off#S4",
+   "card_sha256": "0d9b1275498274618c4ceada389b30e82a1bc88948b6ea64008bf11336176cea"
+  },
+  "drill-2026-12-14-lattice-off/S5-1A60FD3466C2.png": {
+   "row": "drill-2026-12-14-lattice-off#S5",
+   "card_sha256": "03218703ac8437bbdb019fe3f0664a5644cbd02fb0c05c01d8753ce3f720b217"
+  },
+  "drill-2026-12-14-lattice-off/S6-D13C1DCCC0F3.png": {
+   "row": "drill-2026-12-14-lattice-off#S6",
+   "card_sha256": "040deb12acef6756e1eeeac9106931fbe970a5a25034fe23b577b1433bf80a80"
+  },
+  "drill-2026-12-14-lattice-off/S7-8B03354B57B9.png": {
+   "row": "drill-2026-12-14-lattice-off#S7",
+   "card_sha256": "60ddeefb0f653ee02ddcd1fb8092c37838fb2589918ed580d8b2b77ebba9be30"
+  },
+  "drill-2026-12-14-lattice-off/T1-D574C5346D70.png": {
+   "row": "drill-2026-12-14-lattice-off#T1",
+   "card_sha256": "c3100d7be23a0bc0dc8f945b8495d63ff99efe5f489729a41ae72dcc2ce18e3f"
+  },
+  "drill-2026-12-14-lattice-off/T2-A1644B4174AB.png": {
+   "row": "drill-2026-12-14-lattice-off#T2",
+   "card_sha256": "916ec72227377bca413b6834d29a731273a0a9931f6779320aec6323e79186ce"
+  },
+  "drill-2026-12-14-lattice-off/V1-6A8EA6F42737.png": {
+   "row": "drill-2026-12-14-lattice-off#V1",
+   "card_sha256": "8def3ec26a2fc5f8a6b92af286395d113f42b4b4009702c4a51f429a78678c86"
+  },
+  "drill-2026-12-14-lattice-off/V10-1DA95197FBD9.png": {
+   "row": "drill-2026-12-14-lattice-off#V10",
+   "card_sha256": "0d788a25f7470cda23afee50707fe130d7167d9a55097b89622f30b139b84776"
+  },
+  "drill-2026-12-14-lattice-off/V11-1D3DBD20CAED.png": {
+   "row": "drill-2026-12-14-lattice-off#V11",
+   "card_sha256": "b9e7e9bdbcbea6284b77c82cee305900536d1009cefe657d2e82ef6c020e9621"
+  },
+  "drill-2026-12-14-lattice-off/V2-6FB6718B5B2F.png": {
+   "row": "drill-2026-12-14-lattice-off#V2",
+   "card_sha256": "91db3401a02fdef219528801492e77460c5ab4a4f0b70029c0b0d56b8f262bf7"
+  },
+  "drill-2026-12-14-lattice-off/V3-8F48A967995E.png": {
+   "row": "drill-2026-12-14-lattice-off#V3",
+   "card_sha256": "cde6562b4e884ffdde5596a4bb9e12d55446a468d7a84395de9058bbdda90d85"
+  },
+  "drill-2026-12-14-lattice-off/V4-71EF40B1C48C.png": {
+   "row": "drill-2026-12-14-lattice-off#V4",
+   "card_sha256": "d3aa30c9cc3f1bb8fcf1983dc2205ea9c9d6ebea9990986660f606548e13e65a"
+  },
+  "drill-2026-12-14-lattice-off/V5-C7416A9ABA48.png": {
+   "row": "drill-2026-12-14-lattice-off#V5",
+   "card_sha256": "e4cf458f28d88eba6128d3c907348b4e83672e4eddc263989a5306df949cf4b7"
+  },
+  "drill-2026-12-14-lattice-off/V6-BC80FB3935AB.png": {
+   "row": "drill-2026-12-14-lattice-off#V6",
+   "card_sha256": "25073a35f836aedc34bd6f9b84a93e728ec92fcbb3066afad4fdecc11579832e"
+  },
+  "drill-2026-12-14-lattice-off/V7-DDA58F43CE9A.png": {
+   "row": "drill-2026-12-14-lattice-off#V7",
+   "card_sha256": "d9dec3616e09b7084d43bc766367129439151ef1604f64afd613f409254efc6e"
+  },
+  "drill-2026-12-14-lattice-off/V8-799D7C18081A.png": {
+   "row": "drill-2026-12-14-lattice-off#V8",
+   "card_sha256": "b953608b17a9c115e0ac4f7cbdccc308d36adb2ea332a1d8be4e53d884561936"
+  },
+  "drill-2026-12-14-lattice-off/V9-8EEC10F9FF1B.png": {
+   "row": "drill-2026-12-14-lattice-off#V9",
+   "card_sha256": "8604ef37b85bb00216ac863470696bbdb130365aa1df49c4ef3952818d47a879"
+  },
+  "drill-2026-12-14-lattice-on/A1-15E2BFC3A37C.png": {
+   "row": "drill-2026-12-14-lattice-on#A1",
+   "card_sha256": "56bd2dab3f1a859546e30eed44cc738193f0b3e86a7cb721c303f32d0645ac31"
+  },
+  "drill-2026-12-14-lattice-on/A2-5E9002BB9B0E.png": {
+   "row": "drill-2026-12-14-lattice-on#A2",
+   "card_sha256": "5ef7404c20c7bd9d96d00a26713ae82bffb9ce7f858db412ce5ab7ab79a406b9"
+  },
+  "drill-2026-12-14-lattice-on/A3-14A8458D6FA9.png": {
+   "row": "drill-2026-12-14-lattice-on#A3",
+   "card_sha256": "585a993c34b4e729d66dcfa497c7f4be72fddafe91ad04126e42a02b28a026e3"
+  },
+  "drill-2026-12-14-lattice-on/A4-B36C5ABF8B34.png": {
+   "row": "drill-2026-12-14-lattice-on#A4",
+   "card_sha256": "2d8888c2124a31e3e5a4b101d257311c736a895b124d772ec4024320ba868741"
+  },
+  "drill-2026-12-14-lattice-on/B1-18EBB817281F.png": {
+   "row": "drill-2026-12-14-lattice-on#B1",
+   "card_sha256": "a5ff4a69922b461297bce41e8dbf1e5998705c799af4a8cd9e28f61355c609d9"
+  },
+  "drill-2026-12-14-lattice-on/B2-801A4B7F5F74.png": {
+   "row": "drill-2026-12-14-lattice-on#B2",
+   "card_sha256": "2dd5939555898504bee17a7e3253c854a1597ee9f6a2301a87f274c1336cc28b"
+  },
+  "drill-2026-12-14-lattice-on/B3-911E4427B8FF.png": {
+   "row": "drill-2026-12-14-lattice-on#B3",
+   "card_sha256": "210eddfc27bec46e01cb6d174670a0f847362f3c697ddc3a74c8af7762073c76"
+  },
+  "drill-2026-12-14-lattice-on/B4-1D553061AC8D.png": {
+   "row": "drill-2026-12-14-lattice-on#B4",
+   "card_sha256": "5c92b0356e2dac63278401bef0d2a55efd5445032ebc9832faad590f86c1bb3c"
+  },
+  "drill-2026-12-14-lattice-on/B5-3893C2467AE2.png": {
+   "row": "drill-2026-12-14-lattice-on#B5",
+   "card_sha256": "e5affe6491c23bc01deec0dd155bf7f787f4e1bf6cd721ca8475a93bd20103c4"
+  },
+  "drill-2026-12-14-lattice-on/C1-DC5080F89595.png": {
+   "row": "drill-2026-12-14-lattice-on#C1",
+   "card_sha256": "176d4522639dc357bf441bcb27712c2b358c1d60ceba7b1c244aafc68e14214f"
+  },
+  "drill-2026-12-14-lattice-on/C2-B18D8922FEF9.png": {
+   "row": "drill-2026-12-14-lattice-on#C2",
+   "card_sha256": "689c15bb4568dcd406ac733afc415c1697fdf551b07901c8e2c1528d7ddb315e"
+  },
+  "drill-2026-12-14-lattice-on/C3-F3660E026915.png": {
+   "row": "drill-2026-12-14-lattice-on#C3",
+   "card_sha256": "6ae804e23d8e79e8d39c3c675dc407cbaef58cae0b91d87f98ad16d04a7f4b41"
+  },
+  "drill-2026-12-14-lattice-on/C4-76FBE28F4B61.png": {
+   "row": "drill-2026-12-14-lattice-on#C4",
+   "card_sha256": "9aab0cdba4b744708bd0a2be2870a8e96185608405239d4174f1554bcf89de82"
+  },
+  "drill-2026-12-14-lattice-on/C5-6CE374CD60FA.png": {
+   "row": "drill-2026-12-14-lattice-on#C5",
+   "card_sha256": "479114667898a716b1a5f433dc2368c9f9ed66832bff7176db6a085bb197a806"
+  },
+  "drill-2026-12-14-lattice-on/C6-8401E52BC681.png": {
+   "row": "drill-2026-12-14-lattice-on#C6",
+   "card_sha256": "3f45574616d10d402af15ecc030fe3d2e22b89f23fb8ba55994850a089a1e6d1"
+  },
+  "drill-2026-12-14-lattice-on/C7-BEB801160BDE.png": {
+   "row": "drill-2026-12-14-lattice-on#C7",
+   "card_sha256": "d7421689f76ac7f33a8680d1dc0bd807307179f8563afdc571b89adea5dff51a"
+  },
+  "drill-2026-12-14-lattice-on/D1-BAE18290829D.png": {
+   "row": "drill-2026-12-14-lattice-on#D1",
+   "card_sha256": "196a6e6e57a13c35a90287212ada033c8f840a6769fae00b14810ce252beb862"
+  },
+  "drill-2026-12-14-lattice-on/D2-6912EC40B41B.png": {
+   "row": "drill-2026-12-14-lattice-on#D2",
+   "card_sha256": "cc6e131344b494f03cbd4a1ab5f3d4cdfc58d80dccd336e2a7e34fafec47df7f"
+  },
+  "drill-2026-12-14-lattice-on/D3-EA19E3330521.png": {
+   "row": "drill-2026-12-14-lattice-on#D3",
+   "card_sha256": "7975fd58ec97b270814c1e3de01cfb96f2b33b37113b4dd2ef696595de2f86b4"
+  },
+  "drill-2026-12-14-lattice-on/D4-80FCE589638A.png": {
+   "row": "drill-2026-12-14-lattice-on#D4",
+   "card_sha256": "2e0be840e29762bf1062a96390c0af6a670a803f7d8e6e2874567b8436044412"
+  },
+  "drill-2026-12-14-lattice-on/D5-4FE7B8CE091C.png": {
+   "row": "drill-2026-12-14-lattice-on#D5",
+   "card_sha256": "f186aa1dd7fefdd0d0fbc476a000571ae0d03c9d0a6db82605eb49fe0b1b1448"
+  },
+  "drill-2026-12-14-lattice-on/D6-00D5020AA261.png": {
+   "row": "drill-2026-12-14-lattice-on#D6",
+   "card_sha256": "2ffa51f9a1e25b92374e33550d50adfd056bade04f8f8e6c65d47572a7a527fc"
+  },
+  "drill-2026-12-14-lattice-on/D7-06E5C161D021.png": {
+   "row": "drill-2026-12-14-lattice-on#D7",
+   "card_sha256": "7586c908c034db6c5927a391ef1435e96acb41886fbf0e736e193723293ac7dc"
+  },
+  "drill-2026-12-14-lattice-on/D8-53F3CB17E0BD.png": {
+   "row": "drill-2026-12-14-lattice-on#D8",
+   "card_sha256": "45fcf7eeac832d79f0411c8c51865de24cfe210990d7649f46b161cfc6bee37c"
+  },
+  "drill-2026-12-14-lattice-on/G1-A95CDCE8886A.png": {
+   "row": "drill-2026-12-14-lattice-on#G1",
+   "card_sha256": "40af46d5634c6f0793318259abda2ad57a6f8fe30b812e4cd9e94fe811052e15"
+  },
+  "drill-2026-12-14-lattice-on/G2-98A48E4EA2C1.png": {
+   "row": "drill-2026-12-14-lattice-on#G2",
+   "card_sha256": "17da952a9e34d77c740688f0f93f0590bed55e537c0a439140e96a2724bc4ce0"
+  },
+  "drill-2026-12-14-lattice-on/I1-07EC8250BD46.png": {
+   "row": "drill-2026-12-14-lattice-on#I1",
+   "card_sha256": "5d505b7c13ac2cb068b9f68c3edda8911cd8d6a6defc1606d6c84b808eeb7107"
+  },
+  "drill-2026-12-14-lattice-on/I2-CDC4616B9806.png": {
+   "row": "drill-2026-12-14-lattice-on#I2",
+   "card_sha256": "9d77a1e832c02c9c14885c3dec9ca4eb78ad478a862fe3b599920f39c3d30ec4"
+  },
+  "drill-2026-12-14-lattice-on/I3-CD982F037B83.png": {
+   "row": "drill-2026-12-14-lattice-on#I3",
+   "card_sha256": "0e3a8f056cd72f1437afdf33de076c485e0729f815ccc8fd468ed44d75c5263b"
+  },
+  "drill-2026-12-14-lattice-on/I4-108FA8AA042F.png": {
+   "row": "drill-2026-12-14-lattice-on#I4",
+   "card_sha256": "8ac15e3b4933afa7799c46fd8c6bd2a07ba9032b6626b97316d4f4cea37ff170"
+  },
+  "drill-2026-12-14-lattice-on/I5-E56475BE8D96.png": {
+   "row": "drill-2026-12-14-lattice-on#I5",
+   "card_sha256": "79f7d0a70085c7ed0a4f99d2fc6146e7a190f2bf34a3756afe487eef41adf5ad"
+  },
+  "drill-2026-12-14-lattice-on/I6-D9B13C23FD72.png": {
+   "row": "drill-2026-12-14-lattice-on#I6",
+   "card_sha256": "f6899281b1884dee6113cf15ee3997f02f045ce3d2572ad4ae10a0897383d977"
+  },
+  "drill-2026-12-14-lattice-on/I7-FB4E059A800D.png": {
+   "row": "drill-2026-12-14-lattice-on#I7",
+   "card_sha256": "1c824a96f17b4c7019ac0e33df1870e4372ca157f0435a73b0d751d33f89ca68"
+  },
+  "drill-2026-12-14-lattice-on/M1-A6F2E381E748.png": {
+   "row": "drill-2026-12-14-lattice-on#M1",
+   "card_sha256": "3f39f58b25aaac015e7f553249392cda3806d64281b603da811a699c5d6b5f2b"
+  },
+  "drill-2026-12-14-lattice-on/M2-9CF487C2C354.png": {
+   "row": "drill-2026-12-14-lattice-on#M2",
+   "card_sha256": "073c1da3edd88a2f158943c5274a5fa1e97e5b000948cfefcb4b42d739309925"
+  },
+  "drill-2026-12-14-lattice-on/M3-F38EB4E3FCFC.png": {
+   "row": "drill-2026-12-14-lattice-on#M3",
+   "card_sha256": "b79eca6fe39999865287eff80fb8f8465f98ab0196b50d5932e4594a6e70ee46"
+  },
+  "drill-2026-12-14-lattice-on/M4-9094BF05DA16.png": {
+   "row": "drill-2026-12-14-lattice-on#M4",
+   "card_sha256": "7f4e35a1580ebe512ae1f9144470225d89d049065a76247a53b843c71a1dd61b"
+  },
+  "drill-2026-12-14-lattice-on/M5-3B6D73B623A2.png": {
+   "row": "drill-2026-12-14-lattice-on#M5",
+   "card_sha256": "c0f36c175ebe6e031bd1813dc32826e9d0c9bd3d351ae51bc746d84f8f876601"
+  },
+  "drill-2026-12-14-lattice-on/M6-3118FBDCEFAC.png": {
+   "row": "drill-2026-12-14-lattice-on#M6",
+   "card_sha256": "080222ef5ab57c89a9c9943c348ba7ce8bcbf9ff3b3f7acb0a9fce21cd6c1747"
+  },
+  "drill-2026-12-14-lattice-on/S1-2E0A4190C7CD.png": {
+   "row": "drill-2026-12-14-lattice-on#S1",
+   "card_sha256": "6f21c6b486ef8ad39b4924febb0684dc6b9f5da4aa79ec54e1a484d610e5b83f"
+  },
+  "drill-2026-12-14-lattice-on/S2-2876A2E25193.png": {
+   "row": "drill-2026-12-14-lattice-on#S2",
+   "card_sha256": "6f42a9c4a96f7817eaf2009262d07643a387c43c7aa8ce0f431d394e9b55b25d"
+  },
+  "drill-2026-12-14-lattice-on/S3-95D7F2341202.png": {
+   "row": "drill-2026-12-14-lattice-on#S3",
+   "card_sha256": "55552e92f29aafea51f4eb3f9d5ed00d8d2e017e2ee98e1efe9848a37b889c25"
+  },
+  "drill-2026-12-14-lattice-on/S4-5B47DC86DD1D.png": {
+   "row": "drill-2026-12-14-lattice-on#S4",
+   "card_sha256": "69e5c04c786bb462e94441dc43030da9a1a035cebfa224abb92acb3f20c3f612"
+  },
+  "drill-2026-12-14-lattice-on/S5-4B2E1D26A3A0.png": {
+   "row": "drill-2026-12-14-lattice-on#S5",
+   "card_sha256": "741576b8f2fb39ed87f5c55a99691cf3ea52ba4eb2a9596bf32954f90d4300b6"
+  },
+  "drill-2026-12-14-lattice-on/S6-58D079FAE395.png": {
+   "row": "drill-2026-12-14-lattice-on#S6",
+   "card_sha256": "e3f96cb8695c64eacd4ed2864a0d914642ec79a55fdfc5aba36eb54d080ec0db"
+  },
+  "drill-2026-12-14-lattice-on/S7-27BE86D40A5D.png": {
+   "row": "drill-2026-12-14-lattice-on#S7",
+   "card_sha256": "77cae5c82569673a385946058064591a530f71db857b74729d49a46655711177"
+  },
+  "drill-2026-12-14-lattice-on/T1-1D1807516FF9.png": {
+   "row": "drill-2026-12-14-lattice-on#T1",
+   "card_sha256": "79bb531d2b7642da8c9050abfd6d8350d0d40c4768373e3fd90d807c3796eac8"
+  },
+  "drill-2026-12-14-lattice-on/T2-4F2F41E9D74F.png": {
+   "row": "drill-2026-12-14-lattice-on#T2",
+   "card_sha256": "07549d94c2646cd1bf2abaf67af34ac3da2df0f6140868417ec3bfa4580489e1"
+  },
+  "drill-2026-12-14-lattice-on/V1-321AA8645A50.png": {
+   "row": "drill-2026-12-14-lattice-on#V1",
+   "card_sha256": "34f6c538e8dc08ee53620fb5008d6b587ac6a2608a326cd9fae3109ee5debdf6"
+  },
+  "drill-2026-12-14-lattice-on/V10-F713E08FC307.png": {
+   "row": "drill-2026-12-14-lattice-on#V10",
+   "card_sha256": "95984487d4ee89338f3f2977cf217a7c742a2c61b039b2270600041bf3c0bf66"
+  },
+  "drill-2026-12-14-lattice-on/V11-D2AD586142E2.png": {
+   "row": "drill-2026-12-14-lattice-on#V11",
+   "card_sha256": "992c58eb5ea4a8831b87a69a164c4a81d585e5c20797fed65a6abd0afa60f567"
+  },
+  "drill-2026-12-14-lattice-on/V2-8671A6BAB99A.png": {
+   "row": "drill-2026-12-14-lattice-on#V2",
+   "card_sha256": "dd66e9e2e5accd632f10d399ff43f2fdb50fe085c6ad939d9064e0c8c344451c"
+  },
+  "drill-2026-12-14-lattice-on/V3-1F517F94CE17.png": {
+   "row": "drill-2026-12-14-lattice-on#V3",
+   "card_sha256": "649710b6a6f967fcb9605727f2fcae6390fff398ec4ba309ceada1fc0bdc192c"
+  },
+  "drill-2026-12-14-lattice-on/V4-E12F7FDEF3CA.png": {
+   "row": "drill-2026-12-14-lattice-on#V4",
+   "card_sha256": "d191f74e67e4bb682d37061d3f79c838c821ebf0b91667ba251c732b04cb8f0d"
+  },
+  "drill-2026-12-14-lattice-on/V5-8CBA8C4538A4.png": {
+   "row": "drill-2026-12-14-lattice-on#V5",
+   "card_sha256": "2d6e0d904f45519b69c7a74761e4928a51b93f334df9622f3affa20591503806"
+  },
+  "drill-2026-12-14-lattice-on/V6-AE3F37D900AF.png": {
+   "row": "drill-2026-12-14-lattice-on#V6",
+   "card_sha256": "8c9c8defacf21643deef9232db6afb4617975b5f415ff40fd02d5f0dfdc9105f"
+  },
+  "drill-2026-12-14-lattice-on/V7-76DDA438DA0E.png": {
+   "row": "drill-2026-12-14-lattice-on#V7",
+   "card_sha256": "8f32317bc52192aad7a9d63c67d54116de0313f4782d3e85ccb91982b46b04ab"
+  },
+  "drill-2026-12-14-lattice-on/V8-0F98BCA02919.png": {
+   "row": "drill-2026-12-14-lattice-on#V8",
+   "card_sha256": "60d794fa9b887ace8459b47378c873c03cf5a0fcd57f4190ea89adff0b16ed25"
+  },
+  "drill-2026-12-14-lattice-on/V9-D3DB455BE391.png": {
+   "row": "drill-2026-12-14-lattice-on#V9",
+   "card_sha256": "8827fe2a38fbbf036db14dd930df21d7dba64bdfa14681881f8acc64ea8ab309"
+  },
   "drill-2026-12-14-passkey-off-run1/A1-EBD676BD53D2.png": {
    "row": "drill-2026-12-14-passkey-off-run1#A1",
    "card_sha256": "84594119c5359e277a159ffe46318d3428ce3e4c1e497fc3b2471901d79a467e"
