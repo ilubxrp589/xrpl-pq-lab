@@ -45,8 +45,8 @@ two proofs of 4); those cannot be right by construction, and we list them only t
   options would also need padding or more than one proof.
 - XRPLF's tests (`src/test/app/ConfidentialVoting_test.cpp`) apply votes on 2-option ballots only.
 
-The same check is in mpt-crypto 1.0.5, 1.1.0-rc1 and `main` today, and `BallotCastVote` makes the same call in the
-newest `alphanet` compose (`a867de5e66`).
+The same check is in mpt-crypto 1.0.5, 1.1.0-rc1 and `main` today. The `alphanet` branch's head (`a867de5e66`) holds the
+same code as 5f17c29: it only records how that build was composed.
 
 ## Our question
 
