@@ -29,6 +29,13 @@
  *   V <n> <choice> <weight> <ctx>
  *                              -> {"cts":[..],"pcs":[..],"links":[..],"proof":"..","blinding":".."}
  *         a cast of `weight` on option `choice` (0-based) and 0 on the others
+ *   X <n> <choice> <weight> <ctx> -> as V for n options (1..8), built as xrpld's test helper builds a cast
+ *         (src/test/jtx/Ballot.h makeBallotCast and ballot::rangeProof: one aggregated range proof over all n
+ *         values). Where mpt-crypto's prover refuses m = n, the nearest proof it makes: the values padded with
+ *         zeros to 4 (n = 3), or one proof per four options (n = 5..8). Each range proof is checked twice: by
+ *         mpt_verify_aggregated_bulletproof over the n commitments, as xrpld calls it (CT:752-773), and by the
+ *         library's own secp256k1_bulletproof_verify_agg over the commitments each proof covers. The output
+ *         adds "range": how it was made and both answers.
  *   D <ct> <max>               -> <the amount ct encrypts under the tally key, searched in 0..max>
  *   F <amount> <ct> <ctx>      -> <decryption proof, 64 bytes hex>   (ct: 66 bytes hex)
  *   Q                          -> exit
@@ -216,6 +223,140 @@ out:
         err("a cast proof failed or did not verify");
 }
 
+/* The library's own verifier, as mpt_verify_aggregated_bulletproof calls it but without its m check
+ * (mpt_utility.cpp:938-1000): generators "BP_G" and "BP_H" of length 64*m. 1 when the proof verifies. */
+static int verify_internal(uint8_t const* proof, size_t len, uint8_t const* const* pcs, size_t m, uint8_t const* ctx)
+{
+    secp256k1_context* sc = mpt_secp256k1_context();
+    secp256k1_pubkey G[64 * 4], H[64 * 4], C[4], h;
+    if (m == 0 || m > 4)
+        return 0;
+    for (size_t i = 0; i < m; ++i)
+        if (secp256k1_ec_pubkey_parse(sc, &C[i], pcs[i], kMPT_PEDERSEN_COMMIT_SIZE) != 1)
+            return 0;
+    if (secp256k1_mpt_get_generator_vector(sc, G, 64 * m, (unsigned char const*)"BP_G", 4) != 1 ||
+        secp256k1_mpt_get_generator_vector(sc, H, 64 * m, (unsigned char const*)"BP_H", 4) != 1 ||
+        secp256k1_mpt_get_h_generator(sc, &h) != 1)
+        return 0;
+    return secp256k1_bulletproof_verify_agg(sc, G, H, proof, len, C, m, &h, ctx);
+}
+
+static void cmd_cast_n(unsigned n, unsigned choice, unsigned long long weight, char const* ctx_hex)
+{
+    uint8_t ctx[32];
+    uint64_t values[MAX_OPTIONS] = {0};
+    uint8_t r[MAX_OPTIONS][kMPT_BLINDING_FACTOR_SIZE];
+    uint8_t ct[MAX_OPTIONS][kMPT_ELGAMAL_TOTAL_SIZE];
+    uint8_t pc[MAX_OPTIONS][kMPT_PEDERSEN_COMMIT_SIZE];
+    uint8_t link[MAX_OPTIONS][SIGMA_LEN];
+    uint8_t agg[kMPT_SCALAR_SIZE] = {0};
+    uint8_t range[2 * 1024];
+    size_t range_len = 0;
+    uint8_t const* pcs[MAX_OPTIONS];
+    secp256k1_context* sc = mpt_secp256k1_context();
+    secp256k1_pubkey h, pk, pk_a, c1, c2, pcm;
+    uint8_t one[32] = {0};
+    int ok = 0, prove_n = 0, wrapper = -1, internal = 1;
+    char const* how = "prove_agg over all n values (as Ballot.h rangeProof)";
+
+    one[31] = 1;
+    if (!have_key)
+        return err("no tally key");
+    if (n < 1 || n > MAX_OPTIONS || choice >= n)
+        return err("the option count or the choice");
+    if (!hex_in(ctx_hex, ctx, sizeof ctx))
+        return err("the context is not 32 bytes of hex");
+    values[choice] = (uint64_t)weight;
+    if (secp256k1_mpt_get_h_generator(sc, &h) != 1 || secp256k1_ec_pubkey_parse(sc, &pk, tally_pub, 33) != 1 ||
+        secp256k1_ec_pubkey_create(sc, &pk_a, one) != 1)
+        return err("the generators");
+    /* Every option and the padding: one scalar r is the ElGamal randomness and the Pedersen blinding. */
+    for (unsigned i = 0; i < MAX_OPTIONS; ++i)
+    {
+        if (mpt_generate_blinding_factor(r[i]) != 0 || mpt_get_pedersen_commitment(values[i], r[i], pc[i]) != 0)
+            goto out;
+        pcs[i] = pc[i];
+        if (i >= n)
+            continue;
+        if (mpt_encrypt_amount(values[i], tally_pub, r[i], ct[i]) != 0)
+            goto out;
+        uint8_t sum[kMPT_SCALAR_SIZE];
+        secp256k1_mpt_scalar_add(sum, agg, r[i]);
+        memcpy(agg, sum, sizeof agg);
+        wipe(sum, sizeof sum);
+    }
+    range_len = sizeof range;
+    prove_n = secp256k1_bulletproof_prove_agg(sc, range, &range_len, values, &r[0][0], n, &h, ctx);
+    if (prove_n == 1)
+        internal = verify_internal(range, range_len, pcs, n, ctx);
+    else
+    {
+        /* The prover refuses m = n: chunks of four, the last padded with zero values (their commitments are
+         * pcs[n..], not in the cast). */
+        size_t off = 0;
+        how = n == 3 ? "prove_agg refused m = 3; the values padded with a zero to 4, one 4-value proof"
+                     : "prove_agg refused m = n; one 4-value proof per four options, the last padded with zeros";
+        for (unsigned c = 0; c < n; c += 4)
+        {
+            size_t len = sizeof range - off;
+            if (secp256k1_bulletproof_prove_agg(sc, range + off, &len, values + c, &r[c][0], 4, &h, ctx) != 1)
+                goto out;
+            if (verify_internal(range + off, len, pcs + c, 4, ctx) != 1)
+                internal = 0;
+            off += len;
+        }
+        range_len = off;
+    }
+    wrapper = mpt_verify_aggregated_bulletproof(range, range_len, pcs, n, ctx);
+    if (internal != 1)
+        goto out;
+    for (unsigned i = 0; i < n; ++i)
+    {
+        if (!mpt_make_ec_pair(ct[i], &c1, &c2) || secp256k1_ec_pubkey_parse(sc, &pcm, pc[i], 33) != 1)
+            goto out;
+        if (secp256k1_compact_standard_prove(sc, link[i], values[i], 0, r[i], one, one, 1, &c1, &c2, &pk, &pcm, &pk_a,
+                                             &h, &pk_a, &pk_a, ctx) != 1)
+            goto out;
+        if (secp256k1_compact_standard_verify(sc, link[i], 1, &c1, &c2, &pk, &pcm, &pk_a, &h, &pk_a, &pk_a, ctx) != 1)
+            goto out;
+    }
+    ok = 1;
+    printf("{\"cts\":[");
+    for (unsigned i = 0; i < n; ++i)
+    {
+        printf(i ? ",\"" : "\"");
+        hex_out(ct[i], sizeof ct[i]);
+        printf("\"");
+    }
+    printf("],\"pcs\":[");
+    for (unsigned i = 0; i < n; ++i)
+    {
+        printf(i ? ",\"" : "\"");
+        hex_out(pc[i], sizeof pc[i]);
+        printf("\"");
+    }
+    printf("],\"links\":[");
+    for (unsigned i = 0; i < n; ++i)
+    {
+        printf(i ? ",\"" : "\"");
+        hex_out(link[i], sizeof link[i]);
+        printf("\"");
+    }
+    printf("],\"proof\":\"");
+    hex_out(range, range_len);
+    printf("\",\"blinding\":\"");
+    hex_out(agg, sizeof agg);
+    printf("\",\"range\":{\"how\":\"%s\",\"prove_agg_m_n\":%d,\"bytes\":%zu,"
+           "\"mpt_verify_aggregated_bulletproof_m_n\":%d,\"secp256k1_bulletproof_verify_agg\":%d}}\n",
+           how, prove_n, range_len, wrapper, internal);
+    fflush(stdout);
+out:
+    wipe(r, sizeof r);
+    wipe(values, sizeof values);
+    if (!ok)
+        err("a cast proof failed or did not verify (X)");
+}
+
 static void cmd_decrypt(char const* ct_hex, unsigned long long max)
 {
     uint8_t ct[kMPT_ELGAMAL_TOTAL_SIZE];
@@ -264,6 +405,8 @@ int main(void)
             cmd_schnorr(a);
         else if (sscanf(line, "V %u %u %llu %127s", &n, &choice, &weight, a) == 4)
             cmd_cast(n, choice, weight, a);
+        else if (sscanf(line, "X %u %u %llu %127s", &n, &choice, &weight, a) == 4)
+            cmd_cast_n(n, choice, weight, a);
         else if (sscanf(line, "D %159s %llu", a, &weight) == 2)
             cmd_decrypt(a, weight);
         else if (sscanf(line, "F %llu %159s %159s", &weight, a, b) == 3)

@@ -1,0 +1,5018 @@
+{
+ "what": "ballots of 3, 4 and 8 options: can they be voted on in xrpld 5f17c29? A ballot of 2 (the control), 3, 4 and 8 options, each on its own issuance, and a vote of 1,000 on each, built as xrpld's test helper builds a cast (src/test/jtx/Ballot.h makeBallotCast; where mpt-crypto's prover refuses the option count, the nearest proof it makes), the range proof's checks by mpt-crypto recorded; through XRPLF's xrpld 5f17c29 (AlphaNet's build, built here) with AlphaNet's 78 amendments and our engine's mempool check (from the ballots code), verdict by verdict and prediction by prediction; every signature by OUR SDK; the expected answers are the engine doc docs/post-quantum/ballots-2026-12-17.md \u00a77, committed before the run",
+ "mode": "ballot-options",
+ "network_id": 24199,
+ "numbering": "AlphaNet",
+ "label": "private network of xrpld 5f17c29, classic validators, (AlphaNet's enabled amendments less the two obsolete in 5f17c29) on (off: vetoed, or ConfidentialMPTKeyRotation Supported::No): xrpld vs the engine's mempool",
+ "when": "2026-12-17T11:08:22-0500",
+ "mapping": [
+  {
+   "xrpld": "applied (tesSUCCESS, tec) or queued (terQUEUED)",
+   "engine": "Valid"
+  },
+  {
+   "xrpld": "invalidTransaction at ingress: a bad signature, the local checks, an inner Batch transaction alone, an amendment gate",
+   "engine": "Invalid"
+  },
+  {
+   "xrpld": "tem (preflight) or tef",
+   "engine": "Invalid, with the same code when the engine names one"
+  },
+  {
+   "xrpld": "ter or tel (terNO_PQ_KEY, terNO_ACCOUNT, terINSUF_FEE_B, telINSUF_FEE_P, the NetworkID codes)",
+   "engine": "Held, with the same code"
+  },
+  {
+   "xrpld": "a SetManifest envelope refused for now (\"Fee is not the canonical SetManifest fee\", \"An amendment this SetManifest needs is not enabled.\": invalidTransaction, no verdict cached)",
+   "engine": "Held"
+  },
+  {
+   "xrpld": "DOCUMENTED: accepted because xrpld's open ledger holds an entry the validated ledger does not yet",
+   "engine": "Held (terNO_PQ_KEY): the engine has no open ledger; its check against the open ledger says Valid"
+  },
+  {
+   "xrpld": "DOCUMENTED: accepted with a fee above the mempool's cap (10 XRP)",
+   "engine": "Invalid (\"fee too high ... local policy\"): a deliberate local policy, XRPL_MEMPOOL_MAX_FEE_DROPS"
+  },
+  {
+   "xrpld": "submit {manifest} refused by the RPC itself (invalidParams, \"The manifest does not parse or verify, or it has no canonical Fee.\": xrpld builds no transaction)",
+   "engine": "Invalid, on the envelope the driver built"
+  },
+  {
+   "xrpld": "DOCUMENTED: a P-256 channel claim under Passkey: xrpld verifies its signature (here a wrong one: temBAD_SIGNATURE)",
+   "engine": "Held (\"the engine does not verify P-256 (Passkey) claim signatures\"): the engine has no P-256 verification, so it never relays one"
+  },
+  {
+   "xrpld": "DOCUMENTED: tefBAD_AUTH, a key with no authority over the account (here a P-256 key in no PasskeyList)",
+   "engine": "Valid: the engine checks no signing authority for any key (engine docs/post-quantum/mempool-complete-2026-12-09.md \u00a73; passkey-2026-12-14.md \u00a75)"
+  },
+  {
+   "xrpld": "DOCUMENTED: tecBAD_PROOF, a lattice proof xrpld verifies and refuses (applied, the fee taken)",
+   "engine": "Valid, predicted unknown (\"proof not verified\"): the engine has no lattice verifier before phase L4 (engine docs/post-quantum/lether-l2-2026-12-14.md, known difference 3)"
+  },
+  {
+   "xrpld": "the result xrpld applied (tes, tec)",
+   "engine": "the engine's prediction (pq_mempool_check `predicted`): the same code when it names one; why not when it cannot"
+  },
+  {
+   "xrpld": "tecBAD_PROOF (L4: genuine proofs and forgeries)",
+   "engine": "Valid, predicted tecBAD_PROOF: the engine verifies the proof (engine docs/post-quantum/lether-l4-2026-12-15.md)"
+  },
+  {
+   "xrpld": "DOCUMENTED (L10b): an open-ledger refusal that depends on an in-flight change; the engine holds it (not final), naming that transaction",
+   "engine": "Held, the reason naming the in-flight transaction"
+  },
+  {
+   "xrpld": "DOCUMENTED (L9): an open-ledger refusal; the engine adds none (it says Valid, and its note names the in-flight transaction that changes who may sign)",
+   "engine": "Valid with an in_flight_note"
+  }
+ ],
+ "fees": {
+  "base_fee": 10,
+  "reserve_base": 1000000,
+  "reserve_inc": 200000
+ },
+ "server_definitions": {
+  "hash": "42FEACC3E793389C5C866D7F34DB4B4BF6486468591DFA4AC634C9F43E64AEA7",
+  "sdk_reads_it": true,
+  "sdk_hash": "42FEACC3E793389C5C866D7F34DB4B4BF6486468591DFA4AC634C9F43E64AEA7",
+  "sdk_profile": "AlphaNet",
+  "whole_hash_equal": true,
+  "post_quantum_equal": true
+ },
+ "pq_referee_sha256": "E83CA98447B440195C889F99BA0C370FE49ED07A574E11B5F2E54FE3C7DE573F",
+ "pq_mempool_check_sha256": "2BD3EACC435F9C56D33F0C041E007AF6AD24BC7B354E7E99D9B92D238B60F9D2",
+ "finished": "2026-12-17T11:09:32-0500",
+ "accounts": {
+  "SI": {
+   "address": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+   "key_type": "secp256k1",
+   "public_key": "0218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED3",
+   "key_field": "0218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED3"
+  },
+  "AV": {
+   "address": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+   "key_type": "secp256k1",
+   "public_key": "02430480C1D897CB8B8D875C203571E6FE8D4A46583204FEC14F842973A80579CA",
+   "key_field": "02430480C1D897CB8B8D875C203571E6FE8D4A46583204FEC14F842973A80579CA"
+  }
+ },
+ "transactions": [
+  {
+   "id": "A1",
+   "group": "A funding",
+   "intent": "fund SI (secp256k1) with 1000 XRP",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1 (genesis), our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "21DBBD8E08731580E55FDA598212261C564EB844DC6E4C5885AF522EE98284F0",
+   "blob": "1200002100005E8722000000002400000001201B0000001361400000003B9ACA0068400000000000001473210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD02074473045022100FF5C67E115D07218D3FB86A82D9D8B47161C949BC267D8969FBC0D98A59A66E20220766213C804DA8199AB908F71EFF2D54BDDB1809883E12B943353971D8BCFE5F68114B5F762798A53D543A014CAF8B297CFF8F2F937E88314AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 1
+     },
+     "hash": "21DBBD8E08731580E55FDA598212261C564EB844DC6E4C5885AF522EE98284F0",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 4,
+     "parent_close_time": 850838900,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 1
+     },
+     "hash": "21DBBD8E08731580E55FDA598212261C564EB844DC6E4C5885AF522EE98284F0",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 5,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 19,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 5,
+   "meta": "201C00000000F8E5110061562B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8E6240000000162416345785D8A0000E1E7220000000024000000022D00000000624163457821EF35EC8114B5F762798A53D543A014CAF8B297CFF8F2F937E8E1E1E31100615683CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8E8240000000562400000003B9ACA008114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true
+  },
+  {
+   "id": "A2",
+   "group": "A funding",
+   "intent": "fund AV (secp256k1) with 1000 XRP",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1 (genesis), our SDK `sign-as`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "72824323F1DC54075BBF7500C4BA9FCB6F34CC6E240DF41E7E6BEE96C02B0E24",
+   "blob": "1200002100005E8722000000002400000002201B0000001361400000003B9ACA0068400000000000001473210330E7FC9D56BB25D6893BA3F317AE5BCF33B3291BD63DB32654A313222F7FD0207446304402205243DBB88F72B5E318F128E8813EC2C18FA618227469CDD99E12333883DFC732022076C2D0D7F4E4E33E4B5BAC04BAF262893ED608CF40BA9F9C96633149A51C8C5B8114B5F762798A53D543A014CAF8B297CFF8F2F937E883142029EABA9C64F1727E8E2E3685096E793769A38C",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 2
+     },
+     "hash": "72824323F1DC54075BBF7500C4BA9FCB6F34CC6E240DF41E7E6BEE96C02B0E24",
+     "in_flight": 1,
+     "in_flight_note": "Payment 21DBBD8E08731580\u2026 from rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh (not yet in a validated ledger) changes the account's sequence and balance",
+     "ledger": "validated",
+     "ledger_index": 4,
+     "parent_close_time": 850838900,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
+      "fee": 20,
+      "last_ledger_seq": 19,
+      "sequence": 2
+     },
+     "hash": "72824323F1DC54075BBF7500C4BA9FCB6F34CC6E240DF41E7E6BEE96C02B0E24",
+     "in_flight": 1,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 5,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "2B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 19,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 5,
+   "meta": "201C00000001F8E511006125000000055521DBBD8E08731580E55FDA598212261C564EB844DC6E4C5885AF522EE98284F0562B6AC232AA4C4BE41BF49D2459FA4A0347E1B543A4C92FCEE0821C0201E2E9A8E62400000002624163457821EF35ECE1E7220000000024000000032D000000006241634577E6546BD88114B5F762798A53D543A014CAF8B297CFF8F2F937E8E1E1E311006156A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45E8240000000562400000003B9ACA0081142029EABA9C64F1727E8E2E3685096E793769A38CE1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true
+  },
+  {
+   "id": "S1",
+   "group": "ballot options",
+   "intent": "MPTokenIssuanceCreate by SI: the issuance of the 2-option ballot",
+   "tx_type": "MPTokenIssuanceCreate",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "470DCA6D2C79708176AC7BD5F7877D62A4B583CDA4FD3189FC39364B6F00D32A",
+   "blob": "1200362100005E8722000000222400000005201B0000001468400000000000001473210218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED37446304402202DE1821038FAE79D0DEC7577C0A99AC312B448E30600BC1844F72A31A10958CE02207BB3E945F7323F73AF24CFBB1177A302A4FB7B52976E02161448D53C6B8393618114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 20,
+      "sequence": 5
+     },
+     "hash": "470DCA6D2C79708176AC7BD5F7877D62A4B583CDA4FD3189FC39364B6F00D32A",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 5,
+     "parent_close_time": 850838901,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 20,
+      "sequence": 5
+     },
+     "hash": "470DCA6D2C79708176AC7BD5F7877D62A4B583CDA4FD3189FC39364B6F00D32A",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 6,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 20,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 6,
+   "meta": "201C00000000F8E3110064567BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE8E8587BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE88214AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511006125000000055521DBBD8E08731580E55FDA598212261C564EB844DC6E4C5885AF522EE98284F05683CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8E624000000052D0000000062400000003B9ACA00E1E7220000000024000000062D0000000162400000003B9AC9EC8114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E311007E569215FBBF9A925B601CD44A9D5BF1BA65621563AB91A80904FEBB4295CD7F5918E8220000002224000000058414AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "engine_close_time": 850838901,
+   "blob_bytes": 162
+  },
+  {
+   "id": "S2",
+   "group": "ballot options",
+   "intent": "MPTokenIssuanceCreate by SI: the issuance of the 3-option ballot",
+   "tx_type": "MPTokenIssuanceCreate",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "82A248469A00C53805416C4703EFB13613595E017E65263B66E5D4084DEB6940",
+   "blob": "1200362100005E8722000000222400000006201B0000001568400000000000001473210218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED374473045022100ECC54966F55C95F49E91823D891976E01E4F4F3FA64E6A74D883FD4545740D890220139868925B9A6866B022E149AC5D46DEDD8041907423C8369BEAB9B66B569A298114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "82A248469A00C53805416C4703EFB13613595E017E65263B66E5D4084DEB6940",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 6,
+     "parent_close_time": 850838910,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 21,
+      "sequence": 6
+     },
+     "hash": "82A248469A00C53805416C4703EFB13613595E017E65263B66E5D4084DEB6940",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 7,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 21,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 7,
+   "meta": "201C00000000F8E5110064250000000655470DCA6D2C79708176AC7BD5F7877D62A4B583CDA4FD3189FC39364B6F00D32A567BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE8E72200000000587BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE88214AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E5110061250000000655470DCA6D2C79708176AC7BD5F7877D62A4B583CDA4FD3189FC39364B6F00D32A5683CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8E624000000062D0000000162400000003B9AC9ECE1E7220000000024000000072D0000000262400000003B9AC9D88114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E311007E56FFE9AE0E0AB213C13C164CE20EDBEA6AE78F29CEDFB2642F19522DF394BE473CE8220000002224000000068414AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "engine_close_time": 850838910,
+   "blob_bytes": 163
+  },
+  {
+   "id": "S3",
+   "group": "ballot options",
+   "intent": "MPTokenIssuanceCreate by SI: the issuance of the 4-option ballot",
+   "tx_type": "MPTokenIssuanceCreate",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "10526EEB54FC4814D986A221A419D8EA453AFFFE7097C257E23F1BF0C255C47B",
+   "blob": "1200362100005E8722000000222400000007201B0000001668400000000000001473210218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED374473045022100EB70385AAA63B837109AF424FBB6A14EAE8E7D90A39B93F876264F8C4EEDFF60022047CB81CE2ADA13292851E837C11C1B24B1961CD8D20A0D63B48765C1BBE8775E8114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 22,
+      "sequence": 7
+     },
+     "hash": "10526EEB54FC4814D986A221A419D8EA453AFFFE7097C257E23F1BF0C255C47B",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 7,
+     "parent_close_time": 850838911,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 22,
+      "sequence": 7
+     },
+     "hash": "10526EEB54FC4814D986A221A419D8EA453AFFFE7097C257E23F1BF0C255C47B",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 8,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 22,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 8,
+   "meta": "201C00000000F8E511006425000000075582A248469A00C53805416C4703EFB13613595E017E65263B66E5D4084DEB6940567BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE8E72200000000587BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE88214AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511006125000000075582A248469A00C53805416C4703EFB13613595E017E65263B66E5D4084DEB69405683CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8E624000000072D0000000262400000003B9AC9D8E1E7220000000024000000082D0000000362400000003B9AC9C48114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E311007E56CF80C72663B5F521543E56F6F494743789BA60A38AA6FF4686BCA1E7C2BCC298E8220000002224000000078414AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "engine_close_time": 850838911,
+   "blob_bytes": 163
+  },
+  {
+   "id": "S4",
+   "group": "ballot options",
+   "intent": "MPTokenIssuanceCreate by SI: the issuance of the 8-option ballot",
+   "tx_type": "MPTokenIssuanceCreate",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "3095F98FB9E17F49CACE3DAB8510CF0B58B36285A52CB6E45D1F64E1D27B851D",
+   "blob": "1200362100005E8722000000222400000008201B0000001768400000000000001473210218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED374473045022100D5406473EB68F849EA23889AAFAD82316AB7234C87DD999AC1CC5A33EAB382AA02201025A5B6B15D4AEE39A4B10A8FE1D413D3C41BCC702E01FC68428F0F41D352128114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 23,
+      "sequence": 8
+     },
+     "hash": "3095F98FB9E17F49CACE3DAB8510CF0B58B36285A52CB6E45D1F64E1D27B851D",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 8,
+     "parent_close_time": 850838912,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 23,
+      "sequence": 8
+     },
+     "hash": "3095F98FB9E17F49CACE3DAB8510CF0B58B36285A52CB6E45D1F64E1D27B851D",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 9,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 23,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 9,
+   "meta": "201C00000000F8E511006425000000085510526EEB54FC4814D986A221A419D8EA453AFFFE7097C257E23F1BF0C255C47B567BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE8E72200000000587BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE88214AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511006125000000085510526EEB54FC4814D986A221A419D8EA453AFFFE7097C257E23F1BF0C255C47B5683CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8E624000000082D0000000362400000003B9AC9C4E1E7220000000024000000092D0000000462400000003B9AC9B08114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E311007E56F1C1B5A791EE71874CCFA3E8078AA7D1E4185EC37A403D9C8354CCAA7A553EA2E8220000002224000000088414AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "engine_close_time": 850838912,
+   "blob_bytes": 163
+  },
+  {
+   "id": "S5",
+   "group": "ballot options",
+   "intent": "MPTokenAuthorize by AV of the 2-option ballot's issuance",
+   "tx_type": "MPTokenAuthorize",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "2ED613DF65E6A3A76A4853911DFE62C9ABF25D0AFE618D01151761DE3AA0B9B8",
+   "blob": "1200392100005E8722000000002400000005201B00000018684000000000000014732102430480C1D897CB8B8D875C203571E6FE8D4A46583204FEC14F842973A80579CA7446304402201774A1F3B172E94ECABC4154A56737E74512DC592C5842E008D3E96692166EA4022075EF9ECD7BD18BD7BCC328F94AF87A75D9F18F04B13463138BC30EB89550806D81142029EABA9C64F1727E8E2E3685096E793769A38C011500000005AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 20,
+      "last_ledger_seq": 24,
+      "sequence": 5
+     },
+     "hash": "2ED613DF65E6A3A76A4853911DFE62C9ABF25D0AFE618D01151761DE3AA0B9B8",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 9,
+     "parent_close_time": 850838920,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 20,
+      "last_ledger_seq": 24,
+      "sequence": 5
+     },
+     "hash": "2ED613DF65E6A3A76A4853911DFE62C9ABF25D0AFE618D01151761DE3AA0B9B8",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 10,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 24,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 10,
+   "meta": "201C00000000F8E3110064563EA9293792795B93D1E63110EB196AFA88A208D98A605F54669284E523D540ABE8583EA9293792795B93D1E63110EB196AFA88A208D98A605F54669284E523D540AB82142029EABA9C64F1727E8E2E3685096E793769A38CE1E1E511006125000000055572824323F1DC54075BBF7500C4BA9FCB6F34CC6E240DF41E7E6BEE96C02B0E2456A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45E624000000052D0000000062400000003B9ACA00E1E7220000000024000000062D0000000162400000003B9AC9EC81142029EABA9C64F1727E8E2E3685096E793769A38CE1E1E311007F56FABA5B42B5E6D7F37C0382B75941CDDD6A80F2416BAF24AC5A61E35A35068E95E881142029EABA9C64F1727E8E2E3685096E793769A38C011500000005AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "engine_close_time": 850838920,
+   "blob_bytes": 188
+  },
+  {
+   "id": "S6",
+   "group": "ballot options",
+   "intent": "MPTokenAuthorize by AV of the 3-option ballot's issuance",
+   "tx_type": "MPTokenAuthorize",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "E0DDCFA2DB795EA1B6CEE6D560F471EBD5DEFCAE9C02DC2A9FDC7BF67C31F335",
+   "blob": "1200392100005E8722000000002400000006201B00000019684000000000000014732102430480C1D897CB8B8D875C203571E6FE8D4A46583204FEC14F842973A80579CA7446304402207145AF8F7A06126316537CC9F0D75C71814DD86F222960EB1A9FA229EB08E6F602201BD109246CA6F91906982DBFFD36807C8C7B072E92A1B64FADBA7837737C5BFD81142029EABA9C64F1727E8E2E3685096E793769A38C011500000006AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 20,
+      "last_ledger_seq": 25,
+      "sequence": 6
+     },
+     "hash": "E0DDCFA2DB795EA1B6CEE6D560F471EBD5DEFCAE9C02DC2A9FDC7BF67C31F335",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 10,
+     "parent_close_time": 850838921,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 20,
+      "last_ledger_seq": 25,
+      "sequence": 6
+     },
+     "hash": "E0DDCFA2DB795EA1B6CEE6D560F471EBD5DEFCAE9C02DC2A9FDC7BF67C31F335",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 11,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 25,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 11,
+   "meta": "201C00000000F8E311007F56129F9F26C80FDAE616B8056AD79CF4C1384F8F0E6AB958E21F315F10D18D4D63E881142029EABA9C64F1727E8E2E3685096E793769A38C011500000006AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E5110064250000000A552ED613DF65E6A3A76A4853911DFE62C9ABF25D0AFE618D01151761DE3AA0B9B8563EA9293792795B93D1E63110EB196AFA88A208D98A605F54669284E523D540ABE72200000000583EA9293792795B93D1E63110EB196AFA88A208D98A605F54669284E523D540AB82142029EABA9C64F1727E8E2E3685096E793769A38CE1E1E5110061250000000A552ED613DF65E6A3A76A4853911DFE62C9ABF25D0AFE618D01151761DE3AA0B9B856A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45E624000000062D0000000162400000003B9AC9ECE1E7220000000024000000072D0000000262400000003B9AC9D881142029EABA9C64F1727E8E2E3685096E793769A38CE1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "engine_close_time": 850838921,
+   "blob_bytes": 188
+  },
+  {
+   "id": "S7",
+   "group": "ballot options",
+   "intent": "MPTokenAuthorize by AV of the 4-option ballot's issuance",
+   "tx_type": "MPTokenAuthorize",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "1A8E6C326EA2E58731B8E49B2E51CB0EA874F67C6E33079262B1021707B1593A",
+   "blob": "1200392100005E8722000000002400000007201B0000001A684000000000000014732102430480C1D897CB8B8D875C203571E6FE8D4A46583204FEC14F842973A80579CA74473045022100CC57A64F9E82E165AE1A7732FC3982BCCB6330500F3E7020A8CE69E142198DE202200956A9D39D0DB67E60F654DDC18ABD9B82543845366D99337F6AE35CB49955F081142029EABA9C64F1727E8E2E3685096E793769A38C011500000007AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 20,
+      "last_ledger_seq": 26,
+      "sequence": 7
+     },
+     "hash": "1A8E6C326EA2E58731B8E49B2E51CB0EA874F67C6E33079262B1021707B1593A",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 11,
+     "parent_close_time": 850838922,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 20,
+      "last_ledger_seq": 26,
+      "sequence": 7
+     },
+     "hash": "1A8E6C326EA2E58731B8E49B2E51CB0EA874F67C6E33079262B1021707B1593A",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 12,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 26,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 12,
+   "meta": "201C00000000F8E5110064250000000B55E0DDCFA2DB795EA1B6CEE6D560F471EBD5DEFCAE9C02DC2A9FDC7BF67C31F335563EA9293792795B93D1E63110EB196AFA88A208D98A605F54669284E523D540ABE72200000000583EA9293792795B93D1E63110EB196AFA88A208D98A605F54669284E523D540AB82142029EABA9C64F1727E8E2E3685096E793769A38CE1E1E311007F568523BAD8BDB7FCF910536AA5043649027125F68CBF756203CD03BCCCE741E40AE881142029EABA9C64F1727E8E2E3685096E793769A38C011500000007AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E5110061250000000B55E0DDCFA2DB795EA1B6CEE6D560F471EBD5DEFCAE9C02DC2A9FDC7BF67C31F33556A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45E624000000072D0000000262400000003B9AC9D8E1E7220000000024000000082D0000000362400000003B9AC9C481142029EABA9C64F1727E8E2E3685096E793769A38CE1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "engine_close_time": 850838922,
+   "blob_bytes": 189
+  },
+  {
+   "id": "S8",
+   "group": "ballot options",
+   "intent": "MPTokenAuthorize by AV of the 8-option ballot's issuance",
+   "tx_type": "MPTokenAuthorize",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "7E2BC7750D179A93372932622BEE8E55AD21B8A3F90F5B8E21EEB25EB78EC367",
+   "blob": "1200392100005E8722000000002400000008201B0000001B684000000000000014732102430480C1D897CB8B8D875C203571E6FE8D4A46583204FEC14F842973A80579CA7447304502210089B33185E0883F66F7E997CA111B7C268D0C6680056C33635FD629C57E9214DC02206A39737BCB03EF9A36192D641EC59974CBBA2700C302D913AD63330962A1D1ED81142029EABA9C64F1727E8E2E3685096E793769A38C011500000008AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 20,
+      "last_ledger_seq": 27,
+      "sequence": 8
+     },
+     "hash": "7E2BC7750D179A93372932622BEE8E55AD21B8A3F90F5B8E21EEB25EB78EC367",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 12,
+     "parent_close_time": 850838923,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 20,
+      "last_ledger_seq": 27,
+      "sequence": 8
+     },
+     "hash": "7E2BC7750D179A93372932622BEE8E55AD21B8A3F90F5B8E21EEB25EB78EC367",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 13,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 27,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 14,
+   "meta": "201C00000000F8E5110064250000000C551A8E6C326EA2E58731B8E49B2E51CB0EA874F67C6E33079262B1021707B1593A563EA9293792795B93D1E63110EB196AFA88A208D98A605F54669284E523D540ABE72200000000583EA9293792795B93D1E63110EB196AFA88A208D98A605F54669284E523D540AB82142029EABA9C64F1727E8E2E3685096E793769A38CE1E1E5110061250000000C551A8E6C326EA2E58731B8E49B2E51CB0EA874F67C6E33079262B1021707B1593A56A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45E624000000082D0000000362400000003B9AC9C4E1E7220000000024000000092D0000000462400000003B9AC9B081142029EABA9C64F1727E8E2E3685096E793769A38CE1E1E311007F56B9BCBD4B531447C5CBC3B41464DDC4E38B40D6AC18DE40C1716C29B3827CC1F3E881142029EABA9C64F1727E8E2E3685096E793769A38C011500000008AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "engine_close_time": 850838923,
+   "blob_bytes": 189
+  },
+  {
+   "id": "S9",
+   "group": "ballot options",
+   "intent": "Payment of 1,000 of that issuance from SI to AV (2 options)",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "D1F4FF256F632E8238E0C39CB8CB5547D6A45A58B6FED986F405E31D02D46955",
+   "blob": "1200002100005E8722000000002400000009201B0000001D616000000000000003E800000005AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D868400000000000001473210218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED37446304402206763DF407A088DC7E0B3724F051D9A1E1B37EEA34829D58B15E75EBF085700F8022077ADEE85D1818E680BC92CDCA50B922C1F5FA9B3355F9D210FF07E39785DDCFF8114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D883142029EABA9C64F1727E8E2E3685096E793769A38C",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 29,
+      "sequence": 9
+     },
+     "hash": "D1F4FF256F632E8238E0C39CB8CB5547D6A45A58B6FED986F405E31D02D46955",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 14,
+     "parent_close_time": 850838931,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 29,
+      "sequence": 9
+     },
+     "hash": "D1F4FF256F632E8238E0C39CB8CB5547D6A45A58B6FED986F405E31D02D46955",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 15,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 29,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 15,
+   "meta": "201C00000000F8E51100612500000009553095F98FB9E17F49CACE3DAB8510CF0B58B36285A52CB6E45D1F64E1D27B851D5683CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8E6240000000962400000003B9AC9B0E1E72200000000240000000A2D0000000462400000003B9AC99C8114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511007E250000000655470DCA6D2C79708176AC7BD5F7877D62A4B583CDA4FD3189FC39364B6F00D32A569215FBBF9A925B601CD44A9D5BF1BA65621563AB91A80904FEBB4295CD7F5918E630190000000000000000E1E722000000222400000005340000000000000000301900000000000003E88414AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511007F250000000A552ED613DF65E6A3A76A4853911DFE62C9ABF25D0AFE618D01151761DE3AA0B9B856FABA5B42B5E6D7F37C0382B75941CDDD6A80F2416BAF24AC5A61E35A35068E95E6E1E72200000000340000000000000000301A00000000000003E881142029EABA9C64F1727E8E2E3685096E793769A38C011500000005AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "engine_close_time": 850838931,
+   "blob_bytes": 218
+  },
+  {
+   "id": "S10",
+   "group": "ballot options",
+   "intent": "Payment of 1,000 of that issuance from SI to AV (3 options)",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "3AE1620159247A58AD26CB81F89CF31DC6320F6C84906DBECB39110C390BAAFA",
+   "blob": "1200002100005E872200000000240000000A201B0000001E616000000000000003E800000006AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D868400000000000001473210218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED374473045022100900B50F20ACA6D03BB892E2C96E0CD849D377EBEBEC9D7E1A8A0CA4BA03ADBBE02202035FA5C671F22FCD37FFD677627D11A3E6F92936647D93479222129E0EC531F8114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D883142029EABA9C64F1727E8E2E3685096E793769A38C",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 30,
+      "sequence": 10
+     },
+     "hash": "3AE1620159247A58AD26CB81F89CF31DC6320F6C84906DBECB39110C390BAAFA",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 15,
+     "parent_close_time": 850838932,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 30,
+      "sequence": 10
+     },
+     "hash": "3AE1620159247A58AD26CB81F89CF31DC6320F6C84906DBECB39110C390BAAFA",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 16,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 30,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 16,
+   "meta": "201C00000000F8E511007F250000000B55E0DDCFA2DB795EA1B6CEE6D560F471EBD5DEFCAE9C02DC2A9FDC7BF67C31F33556129F9F26C80FDAE616B8056AD79CF4C1384F8F0E6AB958E21F315F10D18D4D63E6E1E72200000000340000000000000000301A00000000000003E881142029EABA9C64F1727E8E2E3685096E793769A38C011500000006AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E5110061250000000F55D1F4FF256F632E8238E0C39CB8CB5547D6A45A58B6FED986F405E31D02D469555683CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8E6240000000A62400000003B9AC99CE1E72200000000240000000B2D0000000462400000003B9AC9888114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511007E25000000075582A248469A00C53805416C4703EFB13613595E017E65263B66E5D4084DEB694056FFE9AE0E0AB213C13C164CE20EDBEA6AE78F29CEDFB2642F19522DF394BE473CE630190000000000000000E1E722000000222400000006340000000000000000301900000000000003E88414AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "engine_close_time": 850838932,
+   "blob_bytes": 219
+  },
+  {
+   "id": "S11",
+   "group": "ballot options",
+   "intent": "Payment of 1,000 of that issuance from SI to AV (4 options)",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "A83CEF828E9020017FDEAD1441DB8263EDE5D29953E6BBF1E1DA575C0F6204FE",
+   "blob": "1200002100005E872200000000240000000B201B0000001F616000000000000003E800000007AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D868400000000000001473210218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED37446304402206FCFAF73D095037B0F5EADD248D52B823E871D16F50884631D8474BD34D88F31022012077468CFF9D20CD7891E0C92CBB4E24770971E918C128127A54DC87232FCF48114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D883142029EABA9C64F1727E8E2E3685096E793769A38C",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 31,
+      "sequence": 11
+     },
+     "hash": "A83CEF828E9020017FDEAD1441DB8263EDE5D29953E6BBF1E1DA575C0F6204FE",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 16,
+     "parent_close_time": 850838940,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 31,
+      "sequence": 11
+     },
+     "hash": "A83CEF828E9020017FDEAD1441DB8263EDE5D29953E6BBF1E1DA575C0F6204FE",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 17,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 31,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 17,
+   "meta": "201C00000000F8E51100612500000010553AE1620159247A58AD26CB81F89CF31DC6320F6C84906DBECB39110C390BAAFA5683CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8E6240000000B62400000003B9AC988E1E72200000000240000000C2D0000000462400000003B9AC9748114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511007F250000000C551A8E6C326EA2E58731B8E49B2E51CB0EA874F67C6E33079262B1021707B1593A568523BAD8BDB7FCF910536AA5043649027125F68CBF756203CD03BCCCE741E40AE6E1E72200000000340000000000000000301A00000000000003E881142029EABA9C64F1727E8E2E3685096E793769A38C011500000007AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511007E25000000085510526EEB54FC4814D986A221A419D8EA453AFFFE7097C257E23F1BF0C255C47B56CF80C72663B5F521543E56F6F494743789BA60A38AA6FF4686BCA1E7C2BCC298E630190000000000000000E1E722000000222400000007340000000000000000301900000000000003E88414AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "engine_close_time": 850838940,
+   "blob_bytes": 218
+  },
+  {
+   "id": "S12",
+   "group": "ballot options",
+   "intent": "Payment of 1,000 of that issuance from SI to AV (8 options)",
+   "tx_type": "Payment",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "0C5D3B7F62A1F90B2B2C4AADFA2772215C80F39795442271CB110085FFA73428",
+   "blob": "1200002100005E872200000000240000000C201B00000020616000000000000003E800000008AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D868400000000000001473210218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED374473045022100FD75D19EE1F865A5BA81B18349C596972CF10326CD5156C3E31E28FF685391E30220021AADDCF975BF50745211C470FFB0D045C4FCB053592BF2084173EE357E49068114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D883142029EABA9C64F1727E8E2E3685096E793769A38C",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 32,
+      "sequence": 12
+     },
+     "hash": "0C5D3B7F62A1F90B2B2C4AADFA2772215C80F39795442271CB110085FFA73428",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 17,
+     "parent_close_time": 850838941,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 20,
+      "last_ledger_seq": 32,
+      "sequence": 12
+     },
+     "hash": "0C5D3B7F62A1F90B2B2C4AADFA2772215C80F39795442271CB110085FFA73428",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 18,
+     "parent_close_time": null,
+     "predicted": null,
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 32,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 18,
+   "meta": "201C00000000F8E5110061250000001155A83CEF828E9020017FDEAD1441DB8263EDE5D29953E6BBF1E1DA575C0F6204FE5683CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8E6240000000C62400000003B9AC974E1E72200000000240000000D2D0000000462400000003B9AC9608114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511007F250000000E557E2BC7750D179A93372932622BEE8E55AD21B8A3F90F5B8E21EEB25EB78EC36756B9BCBD4B531447C5CBC3B41464DDC4E38B40D6AC18DE40C1716C29B3827CC1F3E6E1E72200000000340000000000000000301A00000000000003E881142029EABA9C64F1727E8E2E3685096E793769A38C011500000008AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511007E2500000009553095F98FB9E17F49CACE3DAB8510CF0B58B36285A52CB6E45D1F64E1D27B851D56F1C1B5A791EE71874CCFA3E8078AA7D1E4185EC37A403D9C8354CCAA7A553EA2E630190000000000000000E1E722000000222400000008340000000000000000301900000000000003E88414AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": null,
+   "engine_predicted": null,
+   "predicted_as_expected": true,
+   "engine_close_time": 850838941,
+   "blob_bytes": 219
+  },
+  {
+   "id": "C2",
+   "group": "ballot options",
+   "intent": "BallotCreate by SI: 2 options on its own issuance, closing 240 s later",
+   "tx_type": "BallotCreate",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "36D7FB441D7FE4CFB207E63AA0622BFABD4EA0263A86F0830CF84B69E8E084FD",
+   "blob": "1200D62100005E872200000000240000000D2732B6C68E201B0000002120F232B6C59E50152A8E18B56384F3F0FF6B84F8C3DE79192E28C9895F11194CF9FDB290A1880DFD68400000000000006473210218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED37447304502210097E9D31D70E5A10413752A25EC028AACDECB3C34FD97F88C2F6782C1CB4BD18702207E8B8E809E0720CAA3AAE27E833FD9C82D03DF7098F71F24306EC0934E1FD0D57025409F255300D3C2BC45CA9705441334889162924EC92096CD96D4AA4ECBF7509526BA5EA96CF7A4D07B78751F32B54A340ED100847E2B0A1D9C0A872EE1138BAD6270F92102807BF8BE7CD82CD986F8C9602127AC6E6DB3F13A2CC03D754BBAE3033CF298FB8114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D80010FC02011500000005AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 100,
+      "last_ledger_seq": 33,
+      "sequence": 13
+     },
+     "hash": "36D7FB441D7FE4CFB207E63AA0622BFABD4EA0263A86F0830CF84B69E8E084FD",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 18,
+     "parent_close_time": 850838942,
+     "predicted": {
+      "unknown": "the tally key's Schnorr proof (verifySchnorrProof, V/BallotCreate.cpp:108-113) is an EC proof the engine does not verify; past it: the issuance or domain, the issuer or owner, one open ballot"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 100,
+      "last_ledger_seq": 33,
+      "sequence": 13
+     },
+     "hash": "36D7FB441D7FE4CFB207E63AA0622BFABD4EA0263A86F0830CF84B69E8E084FD",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 19,
+     "parent_close_time": null,
+     "predicted": {
+      "unknown": "the tally key's Schnorr proof (verifySchnorrProof, V/BallotCreate.cpp:108-113) is an EC proof the engine does not verify; past it: the issuance or domain, the issuer or owner, one open ballot"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 33,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 19,
+   "meta": "201C00000000F8E51100642500000009553095F98FB9E17F49CACE3DAB8510CF0B58B36285A52CB6E45D1F64E1D27B851D567BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE8E72200000000587BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE88214AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E51100612500000012550C5D3B7F62A1F90B2B2C4AADFA2772215C80F39795442271CB110085FFA734285683CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8E6240000000D2D0000000462400000003B9AC960E1E72200000000240000000E2D0000000562400000003B9AC8FC8114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511007E250000000F55D1F4FF256F632E8238E0C39CB8CB5547D6A45A58B6FED986F405E31D02D46955569215FBBF9A925B601CD44A9D5BF1BA65621563AB91A80904FEBB4295CD7F5918E6E1E722000000222400000005340000000000000000301900000000000003E850FBF75BF6476F5EA6C544C4D9B6DD589300215B8608E14F7ADE62F5BCB754C8B6D08414AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E311020656F75BF6476F5EA6C544C4D9B6DD589300215B8608E14F7ADE62F5BCB754C8B6D0E8240000000D2732B6C68E20F232B6C59E50152A8E18B56384F3F0FF6B84F8C3DE79192E28C9895F11194CF9FDB290A1880DFD70F92102807BF8BE7CD82CD986F8C9602127AC6E6DB3F13A2CC03D754BBAE3033CF298FB8214AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8F0FDE0FC70FA42035F085BE2E668BFA652483D894C1BF486FB1399436C489530943CA1F68291C7AE023F20B7871E78C2023E445831F6324E33BF7B7684BEA6907DADDF5B10E3A865F6E1E0FC70FA4203DFD179E614B6FBC353DD9430491C754D5B72855FFD9B7805C58934A4F036548F02A88D6B9C4D7D86B5CDBD313AB2A1F2E2EBA06CED022065497551F4122CEB66B6E1F10010FC02011500000005AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": "unknown:the tally key's Schnorr proof",
+   "engine_predicted": {
+    "unknown": "the tally key's Schnorr proof (verifySchnorrProof, V/BallotCreate.cpp:108-113) is an EC proof the engine does not verify; past it: the issuance or domain, the issuer or owner, one open ballot"
+   },
+   "predicted_as_expected": true,
+   "engine_close_time": 850838942,
+   "blob_bytes": 341
+  },
+  {
+   "id": "C3",
+   "group": "ballot options",
+   "intent": "BallotCreate by SI: 3 options on its own issuance, closing 240 s later",
+   "tx_type": "BallotCreate",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "8440C057E7CDB3FA055703D64542BE7F8813F521C9A5205E117D2AB606F5DF5B",
+   "blob": "1200D62100005E872200000000240000000E2732B6C696201B0000002220F232B6C5A6501505A74ED946166976D992F99F5E152A73F74DA290DA48E5D634A81B588755704668400000000000006473210218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED374473045022100DD59D6A8E98F3E8EAA12DBCFCB6ACA0585DB302B46FEC1B3926D2B8397078D0D02201319847BDA5740D3C399DB2530D163F1B86B4E158C705DFB463EB786F8D05DBC7025409E09A0061BEB20C0DDD1A1137F3D46D447AD3B26F13D04ECF9E05B1C4F9E0762437CB1CD91F83349F57CE2367C768C156FC100234CB75B4685EA8B508E34D74070F92102807BF8BE7CD82CD986F8C9602127AC6E6DB3F13A2CC03D754BBAE3033CF298FB8114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D80010FC03011500000006AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 100,
+      "last_ledger_seq": 34,
+      "sequence": 14
+     },
+     "hash": "8440C057E7CDB3FA055703D64542BE7F8813F521C9A5205E117D2AB606F5DF5B",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 19,
+     "parent_close_time": 850838950,
+     "predicted": {
+      "unknown": "the tally key's Schnorr proof (verifySchnorrProof, V/BallotCreate.cpp:108-113) is an EC proof the engine does not verify; past it: the issuance or domain, the issuer or owner, one open ballot"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 100,
+      "last_ledger_seq": 34,
+      "sequence": 14
+     },
+     "hash": "8440C057E7CDB3FA055703D64542BE7F8813F521C9A5205E117D2AB606F5DF5B",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 20,
+     "parent_close_time": null,
+     "predicted": {
+      "unknown": "the tally key's Schnorr proof (verifySchnorrProof, V/BallotCreate.cpp:108-113) is an EC proof the engine does not verify; past it: the issuance or domain, the issuer or owner, one open ballot"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 34,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 20,
+   "meta": "201C00000000F8E31102065630EAD9FAA2107ADC6783B5D13684AFA9363C803D9E9651B25B92851EE50B241CE8240000000E2732B6C69620F232B6C5A6501505A74ED946166976D992F99F5E152A73F74DA290DA48E5D634A81B588755704670F92102807BF8BE7CD82CD986F8C9602127AC6E6DB3F13A2CC03D754BBAE3033CF298FB8214AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8F0FDE0FC70FA420389E10DB516FB0B4F9A49730E37503685E729B69B67DFBE6CD4C7A0ABCD02701002033A98FE87369949B5D9AE5C7DF91A54B5B07AFB6D351D827344AE6EB63D32EDE1E0FC70FA4203455523FA16E31EB607F448C5CC617BC8DB539884EC396888F37C29E9A26AE9B703E647FE851F6D96D5657E49983566CC53B204A3B1048C9706F0702ECD14942C2DE1E0FC70FA42032F3E0AA2B8F3E9EE838B8FCB79BCF637159B711C965E2061C93A1870E8DF21F6023AEB3F49B302403E5C7C092B8FCF5656DC9F7820A0DE13CA19BA9EBB1CD84952E1F10010FC03011500000006AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511006425000000135536D7FB441D7FE4CFB207E63AA0622BFABD4EA0263A86F0830CF84B69E8E084FD567BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE8E72200000000587BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE88214AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511006125000000135536D7FB441D7FE4CFB207E63AA0622BFABD4EA0263A86F0830CF84B69E8E084FD5683CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8E6240000000E2D0000000562400000003B9AC8FCE1E72200000000240000000F2D0000000662400000003B9AC8988114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511007E2500000010553AE1620159247A58AD26CB81F89CF31DC6320F6C84906DBECB39110C390BAAFA56FFE9AE0E0AB213C13C164CE20EDBEA6AE78F29CEDFB2642F19522DF394BE473CE6E1E722000000222400000006340000000000000000301900000000000003E850FB30EAD9FAA2107ADC6783B5D13684AFA9363C803D9E9651B25B92851EE50B241C8414AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": "unknown:the tally key's Schnorr proof",
+   "engine_predicted": {
+    "unknown": "the tally key's Schnorr proof (verifySchnorrProof, V/BallotCreate.cpp:108-113) is an EC proof the engine does not verify; past it: the issuance or domain, the issuer or owner, one open ballot"
+   },
+   "predicted_as_expected": true,
+   "engine_close_time": 850838950,
+   "blob_bytes": 341
+  },
+  {
+   "id": "C4",
+   "group": "ballot options",
+   "intent": "BallotCreate by SI: 4 options on its own issuance, closing 240 s later",
+   "tx_type": "BallotCreate",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "97A0F0786FA62585476C64ADA2A2099062288C24B5D4F05559A36B21B5A03491",
+   "blob": "1200D62100005E872200000000240000000F2732B6C697201B0000002320F232B6C5A7501594DC0CBD07770C0C3C518E77F21D3FCB00F6431F6C40AFD23A3472DBAC9612CD68400000000000006473210218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED374473045022100A8C76540F6EE5CCEC211F8489561F8D104B497038D2289E6853742005B771BE002205D6430D6CEF431599CE3DDE3E1F23FD8B193C2FD17CB88209E68598704B4152B7025409BE987712E40D84D49FE54743FD9A0FB00946CFE06CDC0A0C8C2D3086954D91A24283975FC069038AFA6D40A1A490182943EAC380ABC5BF606FA82BE6036EDF570F92102807BF8BE7CD82CD986F8C9602127AC6E6DB3F13A2CC03D754BBAE3033CF298FB8114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D80010FC04011500000007AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 100,
+      "last_ledger_seq": 35,
+      "sequence": 15
+     },
+     "hash": "97A0F0786FA62585476C64ADA2A2099062288C24B5D4F05559A36B21B5A03491",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 20,
+     "parent_close_time": 850838951,
+     "predicted": {
+      "unknown": "the tally key's Schnorr proof (verifySchnorrProof, V/BallotCreate.cpp:108-113) is an EC proof the engine does not verify; past it: the issuance or domain, the issuer or owner, one open ballot"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 100,
+      "last_ledger_seq": 35,
+      "sequence": 15
+     },
+     "hash": "97A0F0786FA62585476C64ADA2A2099062288C24B5D4F05559A36B21B5A03491",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 21,
+     "parent_close_time": null,
+     "predicted": {
+      "unknown": "the tally key's Schnorr proof (verifySchnorrProof, V/BallotCreate.cpp:108-113) is an EC proof the engine does not verify; past it: the issuance or domain, the issuer or owner, one open ballot"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 35,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 21,
+   "meta": "201C00000000F8E51100642500000014558440C057E7CDB3FA055703D64542BE7F8813F521C9A5205E117D2AB606F5DF5B567BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE8E72200000000587BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE88214AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E51100612500000014558440C057E7CDB3FA055703D64542BE7F8813F521C9A5205E117D2AB606F5DF5B5683CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8E6240000000F2D0000000662400000003B9AC898E1E7220000000024000000102D0000000762400000003B9AC8348114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E311020656B34FA8F09632FB6BE6D4248AE64F070701CDDDB17B93721476E0D61D126E9E24E8240000000F2732B6C69720F232B6C5A7501594DC0CBD07770C0C3C518E77F21D3FCB00F6431F6C40AFD23A3472DBAC9612CD70F92102807BF8BE7CD82CD986F8C9602127AC6E6DB3F13A2CC03D754BBAE3033CF298FB8214AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8F0FDE0FC70FA4202F099F074B106A966CFC5E14D00C09697B038975A209B59CC660BE92CFBDB0DC402FAB4BD15A470E2536E07F02BAFA64A15DEDF211E33353CF41065DA0EB9C64492E1E0FC70FA4203B8F79E61023E134E0BEFA4FC2E65755509600557C2A316F5A6E0F063A6FFF564026F184BD7A76607E4918F07A631C52FC442FFCCD73BBE3A54883AFAF1C1D26F53E1E0FC70FA42034FCB81FDBDCFA8893A37CF6CA9F59E6C3C60DD9A0697C6BAA7328D5D39C203AF0319AB4DAAD745CC1138D4FD8494282855E053AD682A7CEA0B8AA70C0EE17B8C9BE1E0FC70FA4203D06F67BAD24E0BA346947193EE5265C660748FFB3BCA1D0CA335C462AB885C9603C104EBF6BD50B36B293EBF8C71BE7D1D630BDE436F9D4AEC49BB91A19263EF57E1F10010FC04011500000007AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511007E250000001155A83CEF828E9020017FDEAD1441DB8263EDE5D29953E6BBF1E1DA575C0F6204FE56CF80C72663B5F521543E56F6F494743789BA60A38AA6FF4686BCA1E7C2BCC298E6E1E722000000222400000007340000000000000000301900000000000003E850FBB34FA8F09632FB6BE6D4248AE64F070701CDDDB17B93721476E0D61D126E9E248414AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": "unknown:the tally key's Schnorr proof",
+   "engine_predicted": {
+    "unknown": "the tally key's Schnorr proof (verifySchnorrProof, V/BallotCreate.cpp:108-113) is an EC proof the engine does not verify; past it: the issuance or domain, the issuer or owner, one open ballot"
+   },
+   "predicted_as_expected": true,
+   "engine_close_time": 850838951,
+   "blob_bytes": 341
+  },
+  {
+   "id": "C8",
+   "group": "ballot options",
+   "intent": "BallotCreate by SI: 8 options on its own issuance, closing 240 s later",
+   "tx_type": "BallotCreate",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "F04E78DB41A1720743F6F4D74FFB0F1A9AE7BC20B5275878E01C9AF7B65208BC",
+   "blob": "1200D62100005E87220000000024000000102732B6C698201B0000002420F232B6C5A85015C262F2E466E354A3CAED84DE46376CBC1651B8C348E63829FEF24C3A6BD9D61068400000000000006473210218AAF88951960DDF28B6C3DC6B8BD366844D5734D540237508CB337F7BDE7ED37446304402203D77917583E797EB6A32590DA15348E03A7426FD47C711843BD0F5A30A8260BA022037C7FA8EFF773F3985AD3E1B5AC2FE0989EB37AF94BAE81CF5BCCD06CAEA0DF6702540F0BC3B5E6CE9C0647A492292B075AFFAF7CC808226075328C5C93146F0A9FC5B73EAE01829C6AF938048B0940F497978231B7B3E45D766A31901A8CFB9DC70E770F92102807BF8BE7CD82CD986F8C9602127AC6E6DB3F13A2CC03D754BBAE3033CF298FB8114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D80010FC08011500000008AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 100,
+      "last_ledger_seq": 36,
+      "sequence": 16
+     },
+     "hash": "F04E78DB41A1720743F6F4D74FFB0F1A9AE7BC20B5275878E01C9AF7B65208BC",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 21,
+     "parent_close_time": 850838952,
+     "predicted": {
+      "unknown": "the tally key's Schnorr proof (verifySchnorrProof, V/BallotCreate.cpp:108-113) is an EC proof the engine does not verify; past it: the issuance or domain, the issuer or owner, one open ballot"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+      "fee": 100,
+      "last_ledger_seq": 36,
+      "sequence": 16
+     },
+     "hash": "F04E78DB41A1720743F6F4D74FFB0F1A9AE7BC20B5275878E01C9AF7B65208BC",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 22,
+     "parent_close_time": null,
+     "predicted": {
+      "unknown": "the tally key's Schnorr proof (verifySchnorrProof, V/BallotCreate.cpp:108-113) is an EC proof the engine does not verify; past it: the issuance or domain, the issuer or owner, one open ballot"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 36,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 22,
+   "meta": "201C00000000F8E31102065614191B912817FC9908652BD5B3680D98280DF3FB6673278ABD4B29F99D7CB8B2E824000000102732B6C69820F232B6C5A85015C262F2E466E354A3CAED84DE46376CBC1651B8C348E63829FEF24C3A6BD9D61070F92102807BF8BE7CD82CD986F8C9602127AC6E6DB3F13A2CC03D754BBAE3033CF298FB8214AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8F0FDE0FC70FA4203F6CED8C58B750A43F849B07E3D5969B5827DAF91A333700ECC7A528547DB1B88021FDAF3C2415BABBC5633BF1A5B87A2CA7FDD6369927855865AB16D863106EEA0E1E0FC70FA42036E6C6DDD0FB76BE7222218017ECF6ABAD795A7BAA8175B1D167082258E6D478702BB6B6E2BF0A66BDBCD4F886B7877C21A4284835105544086EAA6512369409A76E1E0FC70FA4202BC34DBC57B72CCEA98472A9DA440DACD35B5081D1D684A8244D67205D8FE16DC02BC3699CFDCDDFDDD996239469B96137FC0A9F2BCE6B635888871EE55D851DC34E1E0FC70FA4202087E296A7A3D58537309940137E47F6F2EB5A93D72B87F71E898984051A3BA3E035E927A2529FFD16AE5164CE20D639795E2226E28A0322774429DB536FC4F989EE1E0FC70FA420287F20267D6046B2AAF27E9C0EFA2607CC6390241E3E0BC412C40699346D0C2FF02007703C956DA4B46393661F725C9B3D424095BDD9183CF870683EEA2CA352C1AE1E0FC70FA42036C1C4D85E48830CF24E6CD9CE1045A6D7689FA2EC7F1FEA102F2540E633CF108037EA16B5FB0DEC451404E9BFE59AFDA1C37DB61D0C01E90412D8E5C4AE91E20A2E1E0FC70FA420251C65BA5C28481C2120DE0A6ED298A68A1B0739CC1A975FFD5E9B76652837FD703186302F33FBFD30F2DB6C86CFFE9832D61A7D596B6453FD771DDE1BE65998D7EE1E0FC70FA42033F18166895A33CB3129BA9D2AF7EADD51D1CC75870AAC5C3BD90329EC9DC594202ECF01AD6B5EE248344FE83A748712E564F98C11CFF8C94D4373DF19DED380712E1F10010FC08011500000008AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511006425000000155597A0F0786FA62585476C64ADA2A2099062288C24B5D4F05559A36B21B5A03491567BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE8E72200000000587BE31F9E6926EDA9D3D6D8698A02307FABBD86C14AD3C5558BCCDA047EEA0DE88214AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511006125000000155597A0F0786FA62585476C64ADA2A2099062288C24B5D4F05559A36B21B5A034915683CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8E624000000102D0000000762400000003B9AC834E1E7220000000024000000112D0000000862400000003B9AC7D08114AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511007E2500000012550C5D3B7F62A1F90B2B2C4AADFA2772215C80F39795442271CB110085FFA7342856F1C1B5A791EE71874CCFA3E8078AA7D1E4185EC37A403D9C8354CCAA7A553EA2E6E1E722000000222400000008340000000000000000301900000000000003E850FB14191B912817FC9908652BD5B3680D98280DF3FB6673278ABD4B29F99D7CB8B28414AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": "unknown:the tally key's Schnorr proof",
+   "engine_predicted": {
+    "unknown": "the tally key's Schnorr proof (verifySchnorrProof, V/BallotCreate.cpp:108-113) is an EC proof the engine does not verify; past it: the issuance or domain, the issuer or owner, one open ballot"
+   },
+   "predicted_as_expected": true,
+   "engine_close_time": 850838952,
+   "blob_bytes": 340
+  },
+  {
+   "id": "V2",
+   "group": "ballot options",
+   "intent": "BallotCastVote by AV: 1,000 on option 0 of 2 (the control), the range proof prove_agg over the 2 values as Ballot.h's rangeProof makes it (754 bytes)",
+   "tx_type": "BallotCastVote",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "B7F94D49233AA28510CB328FA5656F9AB55E159348B4DA751BC8ADC565BF446C",
+   "blob": "1200D72100005E8722000000002400000009201B000000255028511F0ADFBEB1402445CA70153983051B7E07D1EF7E4B356DE1DEB444BD7A408350FBF75BF6476F5EA6C544C4D9B6DD589300215B8608E14F7ADE62F5BCB754C8B6D0684000000000000064732102430480C1D897CB8B8D875C203571E6FE8D4A46583204FEC14F842973A80579CA74463044022016D0A187BDE91BA7B42CB2C479D530E04927782DC51161DA0092F547B64A4D1C02206F37A96FC7CFACFE0FDDB384078C242E92F3E14A9E3C67FED5A339B9DD5A14EA7025C331030B606874C5DC8B8D75164C5B80FD036A242586519F2C520004CC8D8D7782070B0253B4B18DE88CB282DA73D751D0BDFB131E4D09EA2068F422FEE12165BF7FDBD702718B5BE0BBE7FC0B360ED7131563F3BEB36DD86FD2761F042CEDC2E3B574AF0103F58DC88451A5EE5654EB60C74DDD74FA1817A6AFACCDA03F70016931A76EC18D02E7B36869F6006AE6DE77E5C031C641D522255E52B744C142DFE62372B594196E02C747BF69819F044F0D28CC7B4034EB8602EEA624FA8A3E660D93D38E7BB01A5802C903B0A129D51725D99D9416E77B926AA3547363ACDE5F7BF5F7DF155C8E2A750213E68D62FE85F572DCCB7A94268FE149729158CE42D3FB992FC3FA1EFA05A7EE02309CFE97276C85094F9F1CA5442F98B68182EA1225B7A286462EE84BD734C8B903AC0C0C43855B736F52240D7018645160DA4253AE8BDC27153FC779320864F2C002AE63A67754088BEDB66A814F1FE90DBDA507ADBDA0AB6B5305E954BC467EAC9002AE91308A6F723DAC56407A08094B1BF987BC504F95C3D3F7CABB1701E8EA75B402A126C50D9E0A09E6850CFF0342A7C1C931DC5A050EA97299BA3C8A9AABA1D4BA03410AEA94C54320C209A63D9EE57AAB2C2B9552177B1A71F79FB23C8835D5F0F203444399554AFD9AD91AC0DB6BEFCBD0EE25B9E892F85E777FAFF2290C2C294F860285C39240481F1F07DF00DA3C5460E9B438A7F05BAAFADF5EA9D5BBF42AF324FA0330CA515818A0430C2D83F41E292026F77DC55B18E3A7E89789E0261266FC0AC50287117EFA03BEA2BC31DD79E2D09E6016AD5F61848AF6D6A1B7EB9FE592F8EBA456DB0195E06891E0B184939BEB4C3DCE031E374A6D44FED0897B57957097143812D05319E55A822FCE8696265026101BA12E7EB2D0433CEE207D498039BFAEA185925F1D23C243E6E0B64BFCC73AC85219843219C3E0A5DBDFF99D9F49D3841186D55FCE881E611B2C085E0B3EBB1EC5CD1861D219FCC5C902EB022DE16C29D02A54153338CDA74C5AF1F0D9288CE2B6D431452FEC6DC80932711F2641E875C681142029EABA9C64F1727E8E2E3685096E793769A38CF0FCE0FC7025C0BF3C54AC6570D219A05A1FC6A8770F62CD01E8C166E288B7F8AFB55174B83E092EA89A74EC0A948050461A4E59C472EAC5A8872DA7FFA8AD5AA06B156B7BB363429761E455CA038908710AC4C35F2B9102D5DFA7C14FE0E1CF59D66732EE72F171EF7278775FABEB0F1AB57F5843B7642A7B6AC6496CB4069997FE55712A537F7D0681BFC8466A60BF3D4923C81F1363C58FEDFB0A9DAB751BD08DBAAFD580DB10B06C4E383979742965CD93C2A8EAE5839BD1B46F8F86E560309D33C0DD846B702D2102DF59ECAF0A8BBCF925275F0A53E2AC6AC69629DB5695954427E413B2D0C5059C70FA420238BB6C067E8E03856FD2D926EC6836A46AC95950BB3F72FE99E944C52991F4B0035EB24D0E9105242E5926FC28164A9921FDEBF259E1365D5ADD8739CEE0B63953E1E0FC7025C00DC8032C85727F4E0BD4E5F9C02A77B292AA89129D56735913E8EB0180879143670F71763C30A6F43689AC5F6397BD43534038C31E7C0EBA1AB2398E630BFF0CFA9CDA675363FEAFC3DD9E5BA9B383A78070F1ABC304B0132DAE40CBC5C9024C917704B4B9CDA69ADF21646815E2AB32870E59A141C609C3041890C454DFF5E88C3CB18D23BA6DB1EDB06817A961F9321CD239D20C49FE912C5BD04A1EBCBE8C90AF7FB5012C1B40A30DEC4D15AD27B798BB95CCD90DF0F3164376B99FD8D1FA702D21039C74F73375A47A26DFC76D5FA9A05C1262CB4E6DA0F18398A07839273657BE5370FA4203EF7A0C271044F8C43ABD48C8C8A6D82FD80879A798513F7209681D095C789E34035C022E97EFF98831FD4961236939CE3CE0254C173E471F54019F48C9238A5B29E1F1",
+   "prelim": "tesSUCCESS",
+   "prelim_detail": "The transaction was applied. Only final in a validated ledger.",
+   "submit_answer": {
+    "engine_result": "tesSUCCESS",
+    "engine_result_code": 0,
+    "engine_result_message": "The transaction was applied. Only final in a validated ledger.",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tesSUCCESS",
+   "expected_final": "tesSUCCESS",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 100,
+      "last_ledger_seq": 37,
+      "sequence": 9
+     },
+     "hash": "B7F94D49233AA28510CB328FA5656F9AB55E159348B4DA751BC8ADC565BF446C",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 22,
+     "parent_close_time": 850838960,
+     "predicted": {
+      "unknown": "the cast's range proof (verifyBallotRangeProof, V/BallotCastVote.cpp:262-276) is an EC proof the engine does not verify; past it: sum-to-weight, the mirrors, the linkage proofs"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 340,
+       "entry_type": "0206",
+       "error": null,
+       "found": true,
+       "key": "F75BF6476F5EA6C544C4D9B6DD589300215B8608E14F7ADE62F5BCB754C8B6D0"
+      },
+      {
+       "bytes": null,
+       "entry_type": null,
+       "error": null,
+       "found": false,
+       "key": "C9B7654DC84DD8B78CAA2A9E27076AD49CE7F6E56C702113CA2EC3BC6B1167F1"
+      },
+      {
+       "bytes": 113,
+       "entry_type": "007F",
+       "error": null,
+       "found": true,
+       "key": "FABA5B42B5E6D7F37C0382B75941CDDD6A80F2416BAF24AC5A61E35A35068E95"
+      },
+      {
+       "bytes": 126,
+       "entry_type": "007E",
+       "error": null,
+       "found": true,
+       "key": "9215FBBF9A925B601CD44A9D5BF1BA65621563AB91A80904FEBB4295CD7F5918"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 113,
+       "entry_type": "007F",
+       "error": null,
+       "found": true,
+       "key": "FABA5B42B5E6D7F37C0382B75941CDDD6A80F2416BAF24AC5A61E35A35068E95"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 100,
+      "last_ledger_seq": 37,
+      "sequence": 9
+     },
+     "hash": "B7F94D49233AA28510CB328FA5656F9AB55E159348B4DA751BC8ADC565BF446C",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 23,
+     "parent_close_time": null,
+     "predicted": {
+      "unknown": "a ballot's window needs the parent close time, which is not known here"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 340,
+       "entry_type": "0206",
+       "error": null,
+       "found": true,
+       "key": "F75BF6476F5EA6C544C4D9B6DD589300215B8608E14F7ADE62F5BCB754C8B6D0"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 37,
+   "final": "tesSUCCESS",
+   "validated": true,
+   "ledger_index": 23,
+   "meta": "201C00000000F8E5110064250000000E557E2BC7750D179A93372932622BEE8E55AD21B8A3F90F5B8E21EEB25EB78EC367563EA9293792795B93D1E63110EB196AFA88A208D98A605F54669284E523D540ABE72200000000583EA9293792795B93D1E63110EB196AFA88A208D98A605F54669284E523D540AB82142029EABA9C64F1727E8E2E3685096E793769A38CE1E1E5110061250000000E557E2BC7750D179A93372932622BEE8E55AD21B8A3F90F5B8E21EEB25EB78EC36756A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45E624000000092D0000000462400000003B9AC9B0E1E72200000000240000000A2D0000000562400000003B9AC94C81142029EABA9C64F1727E8E2E3685096E793769A38CE1E1E311020756C9B7654DC84DD8B78CAA2A9E27076AD49CE7F6E56C702113CA2EC3BC6B1167F1E830FE00000000000003E850FBF75BF6476F5EA6C544C4D9B6DD589300215B8608E14F7ADE62F5BCB754C8B6D081142029EABA9C64F1727E8E2E3685096E793769A38CF0FCE0FC70FA420238BB6C067E8E03856FD2D926EC6836A46AC95950BB3F72FE99E944C52991F4B0035EB24D0E9105242E5926FC28164A9921FDEBF259E1365D5ADD8739CEE0B63953E1E0FC70FA4203EF7A0C271044F8C43ABD48C8C8A6D82FD80879A798513F7209681D095C789E34035C022E97EFF98831FD4961236939CE3CE0254C173E471F54019F48C9238A5B29E1F1E1E1E511020625000000135536D7FB441D7FE4CFB207E63AA0622BFABD4EA0263A86F0830CF84B69E8E084FD56F75BF6476F5EA6C544C4D9B6DD589300215B8608E14F7ADE62F5BCB754C8B6D0E6F0FDE0FC70FA42035F085BE2E668BFA652483D894C1BF486FB1399436C489530943CA1F68291C7AE023F20B7871E78C2023E445831F6324E33BF7B7684BEA6907DADDF5B10E3A865F6E1E0FC70FA4203DFD179E614B6FBC353DD9430491C754D5B72855FFD9B7805C58934A4F036548F02A88D6B9C4D7D86B5CDBD313AB2A1F2E2EBA06CED022065497551F4122CEB66B6E1F1E1E72200000000240000000D2732B6C68E20F10000000120F232B6C59E34000000000000000050152A8E18B56384F3F0FF6B84F8C3DE79192E28C9895F11194CF9FDB290A1880DFD70F92102807BF8BE7CD82CD986F8C9602127AC6E6DB3F13A2CC03D754BBAE3033CF298FB8214AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8F0FDE0FC70FA420386993093C86CACBFDA7EC5C421584207A6F607E90FF1D52B002C3AE33E72A06E02C4D320D923F662283C7AD1BFB5F35B8FC58B741B268D6FFA0ADB2D0951B96DD1E1E0FC70FA42035FD4C5177DC81BEDE4F92C82CEBB35A0CD5C7C9FE919F18DED6788316943C4EC0293BA4377D7577DD5DA42F186C0822881DB19E55C43672639AFF36A5DB18DF1FFE1F10010FC02011500000005AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1E511007F250000000F55D1F4FF256F632E8238E0C39CB8CB5547D6A45A58B6FED986F405E31D02D4695556FABA5B42B5E6D7F37C0382B75941CDDD6A80F2416BAF24AC5A61E35A35068E95E6E1E72200000000340000000000000000301A00000000000003E830FD00000000000003E850FBF75BF6476F5EA6C544C4D9B6DD589300215B8608E14F7ADE62F5BCB754C8B6D081142029EABA9C64F1727E8E2E3685096E793769A38C011500000005AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8E1E1F1031000",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": "unknown:the cast's range proof",
+   "engine_predicted": {
+    "unknown": "the cast's range proof (verifyBallotRangeProof, V/BallotCastVote.cpp:262-276) is an EC proof the engine does not verify; past it: sum-to-weight, the mirrors, the linkage proofs"
+   },
+   "predicted_as_expected": true,
+   "engine_close_time": 850838960,
+   "blob_bytes": 1597,
+   "range_proof": {
+    "how": "prove_agg over all n values (as Ballot.h rangeProof)",
+    "prove_agg_m_n": 1,
+    "bytes": 754,
+    "mpt_verify_aggregated_bulletproof_m_n": 0,
+    "secp256k1_bulletproof_verify_agg": 1,
+    "made_by": "the test-only ballot-proof-driver.c, X command"
+   }
+  },
+  {
+   "id": "V3",
+   "group": "ballot options",
+   "intent": "BallotCastVote by AV: 1,000 on option 0 of 3. prove_agg refuses 3 values (Ballot.h's rangeProof would throw); the range proof is the 3 values padded with a zero to 4 (820 bytes, which the library's own verifier accepts over the 4 commitments)",
+   "tx_type": "BallotCastVote",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "6CD82FAE3697ED83D428651EFFB9D541C9DCF552364F6452394E9F8A4DD28887",
+   "blob": "1200D72100005E872200000000240000000A201B000000265028D090038BCFA36670D649AE2A458754B92E4AD7C583DF9888B743CCA6C17D2A3F50FB30EAD9FAA2107ADC6783B5D13684AFA9363C803D9E9651B25B92851EE50B241C684000000000000064732102430480C1D897CB8B8D875C203571E6FE8D4A46583204FEC14F842973A80579CA744630440220464DFAD59AC11BF82EB4ED3E866822380BE15DC238B6552F98CF5E15AF178E49022074CAF78C6C7531C9321A1DD77E54BCA1DAC8629A37F6DE54464E88F9D82E6A3B7025C373030DC7355736C8BBAAE79B58A553FF8D958DA59EDE82D3341DD34D11AA96E7F6E1024B1C8B1FCE378A6D0942135FD59A57F1969D8A8235AE62E2E13F3BE8153E504D03A8F827DA83CC82E6E2BEFD8048E9690BC8A39696BECB7F09D9F76431C19A962403544323F2CF64F73D109AADE913EAD3D6D01AB1EE84323A7F6FB0EE45625AA40D03854390F94961B986DB2F38A36EEF4F4A2E3EBC9BF37A735030B7387A95989A8A0339B12AC5BE895E7549BE4DECBD95F37E05489DE2080278726E3EDA177D28C56E039219E7BAD931621B51BD49F2713515F8CF60C85203D75F01514BD1CCE300430E02CC122F802A0B537EB2F2D559928B907473AB6A993E30CEFD0F34EB14C544A38303BC798409DEF5BB353E80213F4E32A8473106D3E3161FD6E137F781D93104D31F0370D7A4222C8C38EE2EFB9B86E2EF93DDC2E9A7D94D8F4A9581B0A62E89340503030CCBEC2EFC31564FD8F7D8B1E710DA35B012CA271BD98D0BEB8DF3E5085F285302AA9B0AC1DEB27E9FBF285CBE6B2BEFD5AF442E8957ECC8A9E7149883E71D2EB502FF90EAD4D85F0103894259D8AB4A2FA162BF6E4AD9F984C152CF3891CF7AE1B202264215BD01851F70E94149FDFD423D54BC206CC4D882A72BC18C0D4EE31B1BCB02C1ED41D52F98AF3253C6C2EE858055C8D22A8E227CF4B467BEDE92858041469D031065BAA375FF10393E7FA91702D2EB858805C34FA041C515D7E1D5CAC38765FE02860DF181A47A4DE89A994F410615766940B70AFC3E020B1960A11A293C6A32C803D0C6D3CA0B369BF77E6DBA602F39A949B33D3BD23E971766FD53829E6137F21C0312FB0B928BCB1FF0904AAFCD2011D397CA85D942941101271A6A631BA714D77903010091D920679452A304FDD60E430D93A3D2D5344B57A5E08BB6C5409941A9085E4CEED88ABD26B939B74ECDB0FBA98DFCA748B1487131848DDDF0218B2F70B4724ED9F3454D39A289EAB6474B7357433855CA9A488E658A91B8B9A58E3DFA36D57A60DAFFD5D5089EF12A7D43159EAA34752697DE08C6D74FC87550E06C0E2DD187622BE4FF0DF76E1596DEC04B7A6151429BA46E474951EAA02F01EBFB6A5BB2AD4FB3FA9BF1F0247E49C42A0EFDB5CF57444E361D6C32FE7B1C6DCD9A92FF81142029EABA9C64F1727E8E2E3685096E793769A38CF0FCE0FC7025C08A54A7E6EB9BAE0FD02E9007EDF6161E1A96C78EB836F837A540EF214FCFB52C00573F761C18E1DF0B83CAEF58C70475322E96EDB7FFC5A57002C83C3DBE14B93324CF417946246C403DED98FF105E26263395D763F04FDAB8FBF536B1C62B30B1B15FFD18A7FC5E851339D95E0F3E5E71ED3978FD0B6889FD3461483CA93E10A25C37A52B234D37C6436C3F3BC1F0F83CF114774685DE2A409DB83E2216AC580AC8CEEB1813BA3F0AA4517D4451C60B561CC4624D154885278F0BF5B91D7AA8702D210206B114E959531D4DC6C8605331F6223F1FB8A66D0D2769507A7BD04DD2BB0C8070FA4202C3D896B883662E72EBB7F920F5F05A8C03D01FDF77D0CD592E355B846AD846390339E1F483C967F0419D4183D9EC6B3A6E69FAEF890A906DC74014F5DDEA0507C2E1E0FC7025C0976E929FED56A6F3CE6D399EA4A7993858E8014097A0D6FD0EBE4405755CFB6DEDBA025C572FC486646C2DA8D07EA535CE394D017D06A139148923C4C74C97A304ABCD79E0F9AB129D841E47E10F592A18EEA5FA88D3FD786A2317E7699F144CDF274C0544DE42C608168D3E2519EEB6170A9A31DFB7E960D4B69A822CD577F886501E1BFB3159D5EC2D6849607BB0ED3D6F503EE5C471E1CDEBF5D2CD07F9BBE426C8CF19D3CFE46C427AED36A86D040390FEAF748F67363E40E004B06260D5702D21031CB29C4E40CF2021965508DE64EF24DFE3097A6CEC6EDA3D4E69F7CF6CAA9A6270FA4203EEE8A881D9B96C9BFD4859821B92C881EB84FA90130057B362DF778AC4E7E15802560BB83B6C1141B96B2FAE6730A7F26C3156223EF760FDFC03F30A58064F6320E1E0FC7025C08E16D3873F4460E4E9909A19DA87243A527C53E99C1147000E6436776E4536A65281E5136741DC1511F8485FCCC379C5C4124489C7A7C401A406C8189D7D9C67D4C63550C0FE6AF918463BDFE16D2D753C617F1761A84AE523B6A2ED58A83A886606211E0F7AFDA8D423D1EF83A029C7CF8CEBFE91E9073AFE01638384FAADE934CFB6B059921B2EE8073FD48D60481E50DB43F3C4C724A4D8CE61BF58FADADA80BC2F5126E71A740D7C4161E23413432FF282F262A7A1A5D791E69B4941FC9B702D2102781E4EF9890BAF5948C07000C45D60E2907F07A5F032E51FDF4B1935BD35DD9F70FA42035D29E2248D111789166A52A64B13D17C1C18C35C5FDA42FFCF8DD0252CDA036202D498DE99167FCE103ADAFB1B6D9924807C1EFC6B1F8EB96AB2C995718A11A539E1F1",
+   "prelim": "tecBAD_PROOF",
+   "prelim_detail": "Proof cannot be verified",
+   "submit_answer": {
+    "engine_result": "tecBAD_PROOF",
+    "engine_result_code": 199,
+    "engine_result_message": "Proof cannot be verified",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tecBAD_PROOF",
+   "expected_final": "tecBAD_PROOF",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 100,
+      "last_ledger_seq": 38,
+      "sequence": 10
+     },
+     "hash": "6CD82FAE3697ED83D428651EFFB9D541C9DCF552364F6452394E9F8A4DD28887",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 23,
+     "parent_close_time": 850838961,
+     "predicted": {
+      "unknown": "the cast's range proof (verifyBallotRangeProof, V/BallotCastVote.cpp:262-276) is an EC proof the engine does not verify; past it: sum-to-weight, the mirrors, the linkage proofs"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 412,
+       "entry_type": "0206",
+       "error": null,
+       "found": true,
+       "key": "30EAD9FAA2107ADC6783B5D13684AFA9363C803D9E9651B25B92851EE50B241C"
+      },
+      {
+       "bytes": null,
+       "entry_type": null,
+       "error": null,
+       "found": false,
+       "key": "04FCF9FDC92354FCCEDFD6DD349CA7108001CDD56A320123EA4EC2000E2C8B47"
+      },
+      {
+       "bytes": 113,
+       "entry_type": "007F",
+       "error": null,
+       "found": true,
+       "key": "129F9F26C80FDAE616B8056AD79CF4C1384F8F0E6AB958E21F315F10D18D4D63"
+      },
+      {
+       "bytes": 126,
+       "entry_type": "007E",
+       "error": null,
+       "found": true,
+       "key": "FFE9AE0E0AB213C13C164CE20EDBEA6AE78F29CEDFB2642F19522DF394BE473C"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 113,
+       "entry_type": "007F",
+       "error": null,
+       "found": true,
+       "key": "129F9F26C80FDAE616B8056AD79CF4C1384F8F0E6AB958E21F315F10D18D4D63"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 100,
+      "last_ledger_seq": 38,
+      "sequence": 10
+     },
+     "hash": "6CD82FAE3697ED83D428651EFFB9D541C9DCF552364F6452394E9F8A4DD28887",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 24,
+     "parent_close_time": null,
+     "predicted": {
+      "unknown": "a ballot's window needs the parent close time, which is not known here"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 412,
+       "entry_type": "0206",
+       "error": null,
+       "found": true,
+       "key": "30EAD9FAA2107ADC6783B5D13684AFA9363C803D9E9651B25B92851EE50B241C"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 38,
+   "final": "tecBAD_PROOF",
+   "validated": true,
+   "ledger_index": 24,
+   "meta": "201C00000000F8E5110061250000001755B7F94D49233AA28510CB328FA5656F9AB55E159348B4DA751BC8ADC565BF446C56A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45E6240000000A62400000003B9AC94CE1E72200000000240000000B2D0000000562400000003B9AC8E881142029EABA9C64F1727E8E2E3685096E793769A38CE1E1F10310C7",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": "unknown:the cast's range proof",
+   "engine_predicted": {
+    "unknown": "the cast's range proof (verifyBallotRangeProof, V/BallotCastVote.cpp:262-276) is an EC proof the engine does not verify; past it: sum-to-weight, the mirrors, the linkage proofs"
+   },
+   "predicted_as_expected": true,
+   "engine_close_time": 850838961,
+   "blob_bytes": 1966,
+   "range_proof": {
+    "how": "prove_agg refused m = 3; the values padded with a zero to 4, one 4-value proof",
+    "prove_agg_m_n": 0,
+    "bytes": 820,
+    "mpt_verify_aggregated_bulletproof_m_n": -1,
+    "secp256k1_bulletproof_verify_agg": 1,
+    "made_by": "the test-only ballot-proof-driver.c, X command"
+   }
+  },
+  {
+   "id": "V4",
+   "group": "ballot options",
+   "intent": "BallotCastVote by AV: 1,000 on option 0 of 4, exactly as Ballot.h's makeBallotCast builds it (prove_agg over the 4 values, 820 bytes, which the library's own verifier accepts)",
+   "tx_type": "BallotCastVote",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "6D959B195E89BC79278416F35BD0A02C26266A78F9ED21E6CE7ECC71E6F0D1D7",
+   "blob": "1200D72100005E872200000000240000000B201B000000275028CE6162E302D2CB2848BBB45527B9D2B84168C54F4764B38F0D99758AE24824FC50FBB34FA8F09632FB6BE6D4248AE64F070701CDDDB17B93721476E0D61D126E9E24684000000000000064732102430480C1D897CB8B8D875C203571E6FE8D4A46583204FEC14F842973A80579CA7447304502210086474422CC4AE916FEA05EB4AFF0C44ADBB6DD52A3B15FD6F30C807F65FC9ABF022004CB198572C712FF4B12903C55D97947575A4323A5EA19853AC0DF90760A173D7025C3730282D49C6643E97328F797EA8B85CE827304C157554876E39B431FBD9F9ECBCB7603D1615F7FBA9EEEE46AC6255C65A7E6E1EABF9A89775502E582D9E37E7632B6500297902E6181ADF9A9B5FB4569CC83080F5DCCB53F85A687B78019833143671DB403E4C97D8B249818F8532195CB81766D2E604F7FCBAE133348989E3F34E50D137E0233B490DD8FD346582DCBA0D31850E6ED22898FA706921858EF95FE50E4F4DE53039D93E7150551EB9E91A57168445513E94A22FD9E7F63AF9793CBDF9277F0FA0D035D247B38209F83EEEAED0CE1A485645C963F438BEAB0463E34F04D895ABF1EAD022466942C8052129B232C6835D8F4664225A0B766AA4833946403FDCC0611FA240276ABAF972E36FE4C3CF40B497A1332BC1DD97DEA1BAE0E491EE9CF7FCD44CB7203DACC779DCE26A26B98B3A31E2E51C69C8B1C3B361969C8CA9AF5F2C950B259B002FAD59AF5A3DF5DB03A20EC24F10BCB4460BDE558338CF662C09F665EBCB20AD2035F527B0023A84B1CC069035A3CFFEBB0D15869D3A36D8E22920409D47FCBAC1A02F3225FB7C16999B834543516E9CF0C06619EBB2AE9F6A92286E6481DB9E9CE9C02ED2805F377CE2B17E0E8BAE651DCB05F21C62C5F0FC119B361D2D81CC3D0CFCE0326F635505B951242627D37B653CDE2474DCBEE30A10B2A338B9CE4E0BB67F9A302E156D2ECA2D8BA58EC5B4DE0D922201FE9F3C094A44511CA09C8FFFB7A745F400284FB77B4EB55923B1BF22328E959D76652C54A268B451FB1EC308D50EF9DA27C036F5E04BCC76201108DFBF8BE5D901361B7488F445757562A31B1E8E8F75E8AE003F705011B4B5740D98230A1CD490A1AC960D774CCED0AB8D2B5C501DE5AC6D11803F2C633131F8E4AE35A9588857F180B978E91095357EF407DBD3502DC03485A2E63DD9728720C04FEA2C1BD90BED8422F21FAE6FCE64E56656F48AA5FF46DCF80DB84710A654FCF6EC580728E0134178F106266A6F5EE9E6B5D6E78A1FFF6038990A4B6088F26A48ECAB555623916273F52FED2EA150B04FFBEE861B85BF710D439DEAB86171D8345477C47E5C8944BBA4EC2AED206750BD39874EE414EAD179A54E8EB63E08BBD253812A536808DF8260FCFCF2D3472E54265EE2ABB0146131081142029EABA9C64F1727E8E2E3685096E793769A38CF0FCE0FC7025C0387A1327437CD5FB64AD45C285B06E3D371499893CF7EB2F09C8DA53314046F77F5B3949D272EF87D6DC0E58DD2A898FA56A1EFE390B2D1BA177C70F4265E75986D41E81A991D23C42B2F78BE9AD6AE95B525D3B3FD9FC7857754A4D59D54C2FE715EAADAFFE6F09FAFC26D4F922BB290CD285B2E00CE49F8444A4CB9CEE8210EBA83B886FE510DAE184A998EAA478D27439D807FB9627E8DAEE4C66AAAFDC3CA431895D1F09A5074607326F8E90EB742E71179DD9A33C2F089E19E6F22C9E9E702D2103C2578B542601DBD32D73359A5CA54437725FEE8BA40003BE65B9EC1F355467C470FA4203A915823EB6FAA492B1153116F554927270D2B6EE283FAE4A8DFCB18B265B2D8303D220681AACA988D3F1881E091D034A96ACC5D9C05C320A1656EC69EB7CD1D8AFE1E0FC7025C001B6D8E76F57FCF537851DEB4CFE9C27B6995573AF7C2DA7BD75C76C24EFD6833467369A25CA263D953A6C32BA83702E60082921C4E1A3A2EDAAE7BF62D00EF43E67515F8507576CAF0E57E1E6C09855616FE97F86C4E69E460602F62A7F483413D96994B3A8E91850215EBBF74FBF0482E22395D828DA7347D690E536A86503065D8722AB05BD926652EF93FCF43C578856659A90171E852715AE67177BCFAC1B35E578F2F93C8A24CB4AF7DF5E0D195DA00B1B95FBB31BC9D38753C6B29B5E702D2103B3BEC05702E42341A1EB33FA0751EC09F6C0C8345281C41E347865C8BC4539EF70FA42030AC1CC03C969DFA11EF7348F02A32586365B7EF66F472BE42F78FC2E7C97ED7C03443F7DA0840256805C9BB827BDFFF39DEC2BDCBC18C210F44CFDF526F3959B55E1E0FC7025C0750406626EEE466A8A73F319923B9230F1E6EEB5A7414AC9DC73E0A962A62E0AB02DD21B03A85E6F91ABB96DFC78DD889E131580B334951F214CD90D92DF371E3DDB4614ED73D3E9FBA4ADBB1A75F9973F68A9099B63E0D2750C0C722B1AC6FC8B941C8C0B87D9BDC9659FA1BDF3E6D94CB88630D020F5F8529CBEE5468FD2C89FBB18ABE5DC3602E985E3CE5C02862332719D003696246775DA83B0F9059A03FB586E6E016C4AC30D19E5EC2BFF1084F51AE49B85200A54E49AC857145321E6702D21020D4C1F28B44117191AA33CDFB547FC25D0C2EB0E06FBB8668C9C88277BF7FF6770FA4203CB2362DB34876CE9A8C646E99DD7A14032BDF983A6BF6E7F605A44599740E971024B6DC0853370EB2824972C5C053D1E3C6B614E8B77957818FDB64B11FFDCFEACE1E0FC7025C01D183E68FF7DE12386A574CE669548F9D5017E8768FFC214CFF4DCBD6AB8C68CDD5E043F539DC9B465265CB12CF71C155D6D93EB647FD46A7334A2470EB963E79E925B1E37D55DD4DAE605C97D900F1EB34A2574846E9121EC3F286B19C8BAE0EA94351A67B479555830D12A99B467C05844012F922C61C894580E0419B257C7CE2B14C24CDF5BEAAF8909FCD73327E2C64848AF3DCF40C1BFD8B65A6D212D01BCDB6F67C67D43F277CD2DFCC6729A137A9C2F5AEB74CABB19A71CDB8A58C243702D210269C91A128321DDC0D4BE8832D39DF8A06B4981553DD6FFBAEE15C17B4E2AA55F70FA420231A6CE8C56DFDAB44D387167664D20D3ADC19314C5799AF39ABCCA769353C26C03890580109177A771F5E608CD205CEE8CBA0447041515A1BF5A67D5F22412154DE1F1",
+   "prelim": "tecBAD_PROOF",
+   "prelim_detail": "Proof cannot be verified",
+   "submit_answer": {
+    "engine_result": "tecBAD_PROOF",
+    "engine_result_code": 199,
+    "engine_result_message": "Proof cannot be verified",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tecBAD_PROOF",
+   "expected_final": "tecBAD_PROOF",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 100,
+      "last_ledger_seq": 39,
+      "sequence": 11
+     },
+     "hash": "6D959B195E89BC79278416F35BD0A02C26266A78F9ED21E6CE7ECC71E6F0D1D7",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 24,
+     "parent_close_time": 850838962,
+     "predicted": {
+      "unknown": "the cast's range proof (verifyBallotRangeProof, V/BallotCastVote.cpp:262-276) is an EC proof the engine does not verify; past it: sum-to-weight, the mirrors, the linkage proofs"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 484,
+       "entry_type": "0206",
+       "error": null,
+       "found": true,
+       "key": "B34FA8F09632FB6BE6D4248AE64F070701CDDDB17B93721476E0D61D126E9E24"
+      },
+      {
+       "bytes": null,
+       "entry_type": null,
+       "error": null,
+       "found": false,
+       "key": "6207EC6EDE466FD6F17250713D689A100728931620513DF7D018479B781629AB"
+      },
+      {
+       "bytes": 113,
+       "entry_type": "007F",
+       "error": null,
+       "found": true,
+       "key": "8523BAD8BDB7FCF910536AA5043649027125F68CBF756203CD03BCCCE741E40A"
+      },
+      {
+       "bytes": 126,
+       "entry_type": "007E",
+       "error": null,
+       "found": true,
+       "key": "CF80C72663B5F521543E56F6F494743789BA60A38AA6FF4686BCA1E7C2BCC298"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 113,
+       "entry_type": "007F",
+       "error": null,
+       "found": true,
+       "key": "8523BAD8BDB7FCF910536AA5043649027125F68CBF756203CD03BCCCE741E40A"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 100,
+      "last_ledger_seq": 39,
+      "sequence": 11
+     },
+     "hash": "6D959B195E89BC79278416F35BD0A02C26266A78F9ED21E6CE7ECC71E6F0D1D7",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 25,
+     "parent_close_time": null,
+     "predicted": {
+      "unknown": "a ballot's window needs the parent close time, which is not known here"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 484,
+       "entry_type": "0206",
+       "error": null,
+       "found": true,
+       "key": "B34FA8F09632FB6BE6D4248AE64F070701CDDDB17B93721476E0D61D126E9E24"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 39,
+   "final": "tecBAD_PROOF",
+   "validated": true,
+   "ledger_index": 25,
+   "meta": "201C00000000F8E51100612500000018556CD82FAE3697ED83D428651EFFB9D541C9DCF552364F6452394E9F8A4DD2888756A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45E6240000000B62400000003B9AC8E8E1E72200000000240000000C2D0000000562400000003B9AC88481142029EABA9C64F1727E8E2E3685096E793769A38CE1E1F10310C7",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": "unknown:the cast's range proof",
+   "engine_predicted": {
+    "unknown": "the cast's range proof (verifyBallotRangeProof, V/BallotCastVote.cpp:262-276) is an EC proof the engine does not verify; past it: sum-to-weight, the mirrors, the linkage proofs"
+   },
+   "predicted_as_expected": true,
+   "engine_close_time": 850838962,
+   "blob_bytes": 2270,
+   "range_proof": {
+    "how": "prove_agg over all n values (as Ballot.h rangeProof)",
+    "prove_agg_m_n": 1,
+    "bytes": 820,
+    "mpt_verify_aggregated_bulletproof_m_n": -1,
+    "secp256k1_bulletproof_verify_agg": 1,
+    "made_by": "the test-only ballot-proof-driver.c, X command"
+   }
+  },
+  {
+   "id": "V8",
+   "group": "ballot options",
+   "intent": "BallotCastVote by AV: 1,000 on option 0 of 8. prove_agg refuses 8 values (more than 4); the range proof is two 4-value proofs, each accepted by the library's own verifier (1,640 bytes)",
+   "tx_type": "BallotCastVote",
+   "signed_by": "secp256k1, our SDK `sign-as secp256k1`",
+   "algorithms": [
+    "secp256k1"
+   ],
+   "hash": "561077FE718E508887EBB695C4555D05AB4A9E740B36359C7C1C7633CFBC7D3C",
+   "blob": "1200D72100005E872200000000240000000C201B000000285028A720C66ED773ADBD024C3959A240E73AAB83FDEA6BB43BC4447AFA6FFEAE79CA50FB14191B912817FC9908652BD5B3680D98280DF3FB6673278ABD4B29F99D7CB8B2684000000000000064732102430480C1D897CB8B8D875C203571E6FE8D4A46583204FEC14F842973A80579CA74463044022023F8E0C41AF401D581415E8E9D2012AACCC9E095E4BC4CD175200C61B4CB6792022039051F19751ABCDB6ABB1957CD30CB827A7B5FF9F43CA248B0275A19CD4FD7067025C6A703902EEE58EA59694A15B1FC514F4558661505BAAC10864E427E55C7850AE310AB033C281D95BBCF05AB6A7BD5E380E26D53C091A75DA5E23B97ED9FF5CD7BCA93B702FD7FAB5E1CBEA0FC37ABD0F2F67588630F6074FA79A705E953ABE431313AE01A03CECFA38B7B1830F2AE2ADDBC7171A3D205F244C9AF8F62834A4A479188D224EB02AE1784F9F254E3105DB9A6C365210FA89F9115390C701BB0AFD1BC8E37154B9C0344E05793936B3EAC76D0807CA9AF96CE7179F802E434693060E55C5E865A13F2027F3368440B5355E0921E9A6E106473A3979BAD95A130C4693A5E71917EB3520A02968227EC687A11DDA9D83B2075DF2D7E4FCE0EA67989580DE8207874A8123925039D08AE14A3E79316FCAC2FBE74870FD50084B6AB994F8384715D8628DBDEB39A02130F40A8B01D6CA3C77948F3D68182522666AE8A0631ACCE332ACAEA444E582A030518FF88BD613D0BBEA0BD8CADA35EE1AFB093BA2DE75130BDE62E20AB7A16D50396BD7255E6310750CE758DFC23D3D7B5EFDA8A1EC266D8A778219F53EEE628ED0352B256FBB5B57FAB21DAF5EBA9BF058CDC40560D2BE41DC00D69DBF08F3CC9AF0396EF9BD20EE1A1361ECFD5EA1520B45ED08D343DE6326C360724B8163EAA6B6302909D487099F5E37D0E217CEA6C83492729A6E35093A9E0F6568888429D5640DE029764EC9EFE78E2B0E89AFC30E26F54B8C6062230A2B0D4B27CCEEA790F23E88F02C6EEED19C695B26E6F387E407F910BF37D838BFB776DF4291209BF4B296457BC02EAA40AE9A886357EF650D941503AB95D1C3DD6A9D4E5F94C069D6CEC512AC6950228462AAD888824E06FDB32A10707D3927576EB88B224BA34A095177ABB5CB0A102DF44591A66A3984F58CBE6CF2000322DBAA14AEDE9734156732313DF50D2AD29F7ED4A3B64B934C1AE7CCF4FCF45E1079ED7D0948CCE88FAC074FA3FE21214B81F6BD19BAD713B094649C3B2CD43B592CBCA664EB1388884CDFA7FF7E28F98A0FA7CB45DA70170F6E5D0D55BDAA9FB77B0363E8A03D686005111003B64FD4C1CC30E166CAA39E05A19EE9FD990B72C04F596AE5412558781E1AF31A0E608AE8C7EC78B7A3F1F008C6AD468AA39C90F09F785C68046357A5D6B6A26A49EA16B96036B089B5C06F90AB88237AF709A2854EDFAF6E3F95A37840CB32023830E7AB01D024B33482A418F6649A0B411FD61F67CD3BF5E116A5E2C1B712AAA2E940575CCB80229FE609FF31D5C4D0A9AD9AAD6D26A1CD9D8F2576E3A6AE42AAC81A8783C9FFC0383E8A8A4FC3E9F32E68BD096F5CC745C48C926D1D5D1EDD4B4905EEF9BB95B170250A401B4721D65B8A17E58591901B81D1B499434043CA46C5B69E1DA64009CF30233B301A443D67863A4ADA179F95F2E4D7870DC980267B9A7C772406887B7248203B44CF202489DAA1F34D5690A63095387E92470BE0864E23E9F34A7270E71CFB402B80EF9AE311E008CA2465A36F09F303BCB6A1773D14E82796850B148D8B3A0F90347BB9CAAEB6FE93D3B5D0B6CCBB226381DA28CEEC0B7164CB2C144A3598B6C8B038E996D4B6CBD04D427A3A5FF1CEC39475EB48CBD0D9C80D8F7EA47B88E476C5703F98767B66C893A1334E0E0BF92AA483DAD8C5073DF75D69B83643FB92624E1C303D6EC44ECD841C483CB2DE4DC8CBD967338292D37041F15A7274B32CFD7C063880301041944E2E47D07E2799C3B8E8D2F70B356B262A41886FC68B57D4D6906AC9603C461BABFC318D63C661D8EF85AEB91863A85B1567D0D6B7A5F3CC0EEAACE8465036EEE7E68CFBFBB4C70117D0C33704D98F3F816CDADB4952378D27F455C591C0902C62205EBB648CEB62B74E87E8FF8C7D0ED73B29A0D5DA0B6E85657F666582DCC0280417707C9183C31A6A66EE0F9EAB1DA7B0264BBDF5988E025A86A84F7C3A9B203D67F7F2C98FC5E4D8814AA4575288233FD1C1C9C1FE856D21DEF8E516C463D58031AC83121CFD596C614ACB05B7F4B7B4BBEBFF8F7C3102821AB004351B74EC42D03C5E84C63087C5ACED6FE0B745E2203582DB7E4332768EB1091C54530E2B7F19163B51F2A161550C7813164DF55CFCBDDF531846D12382E14003D215D064362FA478E188CEAAF5BA496DEF14FDE997314C34D82C78FC362444B8FF5AC9BE47DD9EA7929CCAC5523E0BAB911831B4272F4DD5564F083A1BA262475ECE6467AD03EBE0049D09380EDBEBCCCAB4E3C05026ED8F1F96BA30625C5EC8747F84384E8BA58AD62B65BAA244D8105A554CFC6C95CE66F1F35159507B33B6235268E3868E081142029EABA9C64F1727E8E2E3685096E793769A38CF0FCE0FC7025C0C3A8ACDF2D1F7A897BFB5B89DFA9A6D7462FBCCFEFF519FCF75D212C6798C1BD9B2B84F24C2B543CE6E567CD0633F4A0D631134B02786EBB5FC89CEA17FF08BA16AA41CC306EF328ED5DC3EBBA9966515C9A695F87FEAD8C0C91FE7F5BA09E13434F7537FDBA3E1638BCD19A9508A27A11778E61BE673CAA0C3B956C761D7176E102C17F3E2E63FE00F9BED546A1B7BA8DF03747B58FE094A7578618F61BB06CCB7457C24461921027DEF0AE54432B8E72E36F3E84690E5E99716775D512BF4E702D21033D08FD24ADAF2F7B463360E64A5AD37E72C03FBE6AF82D8743C61F777917A50070FA4203C2869FE4BF1D602581FB3655B6DE0AB1676924557CBBD4B7BDD3CC2F076AE171020210832C3391DC26246B5A95E697789C3691D67A8BC0C93DCCBF3D3DCE5B9E69E1E0FC7025C07BB9AF0FB5904EB4F0AF12D2BB3EB7BC7A548B30D36F2750FE5A33493AF61003D909D3F1037A5DC4D879BB443BA4A7E6081F2EDAB2A1FE312737E14934AFBDC463EE52C6D6ACFAD3B2F1B64680743B9EF89F73A099DB787DA0E0DA295257C06F64127EE78101B2E25CEACE0806726E01AA45B3CA8693E0BF33320A446438B270D611CE40AC8D459E31D0ACA6751CAA73C3A43A688809D912423F562AB1765469D66F38615107DE5EA4B5FE18AD2ECCEBDCDF34E1B2F6DEBB2C12C25020A40662702D2102105BB45246B48964556CABDB53F12231044351F10C3C9B70AC4AB140EBEA7E7670FA420377686B0B73D5494E8ADC36BBD403BA44A62F370994F3248DFEE8FB9BA869FD1B030191375E8702917EE37EED94FC521C9FF30A2907C63842FBA1FF6429C78D6BA2E1E0FC7025C0494896A50A52DE6929D2F9B223756951FD2E579DEB393C354A411971C7F718BC46F9242FC527A740D01588202FAE70261CB84F8D62D832374FE81AA2BE207E4BFD133710130FC62C3BA7681E23E272C923F4BD6F89FD9E022B04B85AC6CE849675E2332C613AD7A706381C440AC2CDBD57AE1EE036464B69EEA11AA1E99CA34A41FD88C488B645A75425163FEA83C13F6B1043EDA1A5AAFD56CFEFFCB3D49FA390E015486153F401DD73B5566AAC46B4A855722FF124D934D67660DEF266EB78702D2103A5E87184BCBFD26DC009C7946D0F1CC23A80013851DD62046483ACB86E9C304B70FA420342A2BC61DF710187DE8746D648C6EE097229755513D2911E617D242670423468033B466AC2646E571AACAFA9CC75278E93CDC4D9E92179E79B5AEBE74F4DA3C21AE1E0FC7025C082C579E59BA3BA88D9957350CA700100124862D9DFB6EF08B152426892F7B0C9BF8A67646F68D30385E1E25ED99446EDD04BD2B5FAF7ECA3A3D9D037EA896DDC4C9115D5CB58CD28989549CB082BB5A7BBBDE8A28485964E3529C1EF4BA0DDFC609F8A47DC6D2F035D688D431D300DAB4E6F9BF0060344B37E33EF68F06C5041C78DCDEDA5CA9539BE91EDB4A9812BFB48343BC4F27302D6367E24C801DF20E89128BDAE04BD113767D624BE345C7FEA0E41A22003AF67D55FA4E354CC10BF05702D21023A183FE0492918058AE588BBC666A8D638E5DA718EC29C491287337A05178AEE70FA4202AA69343DB2DD4F78337A3457DE731C95D23DAC5D4D3F70593A06D122B551958F03FAC7D3BE2CC29901109ED0D337EDB896D6DA1785D8D1270CA36AB9EF214AB75AE1E0FC7025C07ABB421D416BC5DFB756EAB66F15CC4DCB62706977A4C832C5C2884AA4EFBF5BE013CEDB8232E2FFE15CB3E8C17710CCE85D1104EBE5BA674DB46E0D66B0E6E17591A544B4D45BB311838262C25B05F2DE52E5CDB405F61D7EA9769C4585267E18BFCAAB346CEC361633761C207B5D34199C36FBC85BF6373230E52EB347C1FD21F54E7C46C7EA35EE0D7E50E595038C6481D5E57C7F2CCE0218715D9E1EFE2BB53B30776B157DE2DAF0AE36AB5ED08C4B147CEE163DCE798A63BB77D188BD93702D2102BE22E4D3B7EC13180107D5C092DBD0B064276ECA28EFDF141B583CCD094CCEF070FA4202977D8205DFC49AB6FA46485DC66E1BD6062DFCC7B61BD9B9E215924A0560E0F9035E5B4FA870D0FFC6F514A08589C5BD8B802CA166AB3951F14591761AF596B164E1E0FC7025C025F1C41A2A2274A7186EFCCBEA9A79DE36A0C522637182D68A400181D7606EB3A98C382346CACDC88D36E32D8D3983D2CA0CEBDDA4B702108AD1FD515009FA924F4ED7761E8D55014B94937A2A440D3154D0CDC8DA31CBFB990E4F9BE2EF3E1475CDA72DF11B4F97FA7D6A8C338B9C1F9064954D41C0914FACAB12C8DEDA97F2C0267FEE7374A3B1A1E25C70A9C1CDB9785C3C38CBEAF983598BCC50D031B89E41EEC3E16C42B5C8881440BA62C679882809D9653A84649545F9544523B90CEC702D21039370ACF5B5E536A830A2C136C37358AD831D3834B82AB47CECF9C7BF9EE07FED70FA4202159A44BE6ABAFFD8D651B3F507C0BACB8419FD0654701A57DEF7D953E8637C9303FCEDF6D468956F47385A5F1BC98851E567E0CAB22687846D5E6780F0445FDF71E1E0FC7025C01D99BADFE36E899541FEE8817E3FD69F659C25ACBBC57E2DEDCDE352DDE74B97152492B2B029E8369CDEE3D7EA88BA6C28AEFC1C7B8E1FC61E6F9A1DCA6ABF7212CBD61CC4325D77C8EF2626AA6F310C30506A749AC07C98DFB5D3D491CE541458A3B4B22FE7BCE7F0D9B67A0CE743A4D241C8DA7F95AEBDD76BDFBFE17B3310458A38D0D27530734F325C114EF547AB4D8E19E81DBFFA404EDA1FE33EED65FC817A2ABA076F266B82545A91FAD293D9E08F80FAABB170452BAA5EA8A0A28586702D210396595158B767158B0BA4D2934C6823261C3CD3414CBDC2EF8D83F6776CADB4C470FA4203FF9E0D9FA007026E5A2C946CD09A3C4B84E9D76A4065FC78CC8DEF086DAC2A2A02D8CC4E7C4D9B504E2270C94F6A07BC516E3A2EE13E6381158E0AC2C2E8924311E1E0FC7025C0640E9881F8F4EAC6EA0D1F8F1A9B2B8D73BAA355918EF8455CA0CFFD8066041C5D96C793386408994A0E51B60D1C7B33A1CBACE6376C7E60D7C1E7C4B539AC7890605D56B1D9A0634DA57931CD70647E818A362057A4151B1B14C50481F687954348B5383D5B72D6987D3F7DEBF0C964E6C433A1289D7252E425B062579BE092276ED45B76ED7AE6389DB4417E651EA5E07BE9DB8D0E023C47A789A0907106512AF8B1D183698B286C189BFBD89967BF67AB41D0389CC746AD270A5C551C339A702D21028A44970AF85F1C7A7466482F55D6B81938BB6D84BA954980CF4F88CFE1FD16D570FA42037DCD828CCB8BBABB58A21651DAA8ECA0E5A4E7F4F61BC4C5B1F123A842A2CD14031A835184CB9A8227FADE1B156DDAF6495F1826BE1CFF9310EDE76413FC4B3937E1F1",
+   "prelim": "tecBAD_PROOF",
+   "prelim_detail": "Proof cannot be verified",
+   "submit_answer": {
+    "engine_result": "tecBAD_PROOF",
+    "engine_result_code": 199,
+    "engine_result_message": "Proof cannot be verified",
+    "applied": true,
+    "broadcast": true,
+    "kept": true,
+    "queued": false,
+    "accepted": true
+   },
+   "expected_prelim": "tecBAD_PROOF",
+   "expected_final": "tecBAD_PROOF",
+   "expected_engine": "Valid",
+   "known": "",
+   "note": "",
+   "submitted_as": "submit (tx_blob)",
+   "signing_tool": "our SDK",
+   "engine": {
+    "validated": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 100,
+      "last_ledger_seq": 40,
+      "sequence": 12
+     },
+     "hash": "561077FE718E508887EBB695C4555D05AB4A9E740B36359C7C1C7633CFBC7D3C",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "validated",
+     "ledger_index": 25,
+     "parent_close_time": 850838963,
+     "predicted": {
+      "unknown": "the cast's range proof (verifyBallotRangeProof, V/BallotCastVote.cpp:262-276) is an EC proof the engine does not verify; past it: sum-to-weight, the mirrors, the linkage proofs"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 772,
+       "entry_type": "0206",
+       "error": null,
+       "found": true,
+       "key": "14191B912817FC9908652BD5B3680D98280DF3FB6673278ABD4B29F99D7CB8B2"
+      },
+      {
+       "bytes": null,
+       "entry_type": null,
+       "error": null,
+       "found": false,
+       "key": "F9E6F76CE1DF6ED1F552975A37CE413B5FC1DD3D71A117EFD9CC6EB03FCD1A7A"
+      },
+      {
+       "bytes": 113,
+       "entry_type": "007F",
+       "error": null,
+       "found": true,
+       "key": "B9BCBD4B531447C5CBC3B41464DDC4E38B40D6AC18DE40C1716C29B3827CC1F3"
+      },
+      {
+       "bytes": 126,
+       "entry_type": "007E",
+       "error": null,
+       "found": true,
+       "key": "F1C1B5A791EE71874CCFA3E8078AA7D1E4185EC37A403D9C8354CCAA7A553EA2"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "83CA348CF8B14B0E2D2790017B6A15E779FD8D9EAECD70ED03C4BE8372B4A5A8"
+      },
+      {
+       "bytes": 113,
+       "entry_type": "007F",
+       "error": null,
+       "found": true,
+       "key": "B9BCBD4B531447C5CBC3B41464DDC4E38B40D6AC18DE40C1716C29B3827CC1F3"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    },
+    "current": {
+     "amendments": {
+      "BatchV1_1": true,
+      "ConfidentialMPTKeyRotation": true,
+      "ConfidentialTransfer": true,
+      "ConfidentialTransferLattice": true,
+      "Credentials": true,
+      "MPTokensV1": true,
+      "OnChainManifests": true,
+      "Passkey": true,
+      "Quantum": true,
+      "QuantumFalcon": true,
+      "QuantumMLDSA65": true,
+      "QuantumShrincs": true,
+      "QuantumSphincs": true,
+      "QuantumUOV": true,
+      "Sponsor": true,
+      "WitnessSeparation": false,
+      "fixBatchV1_2": true,
+      "fixCleanup3_4_0": true
+     },
+     "authority_note": null,
+     "engine_flags": {
+      "on_chain_manifests": true,
+      "quantum": true,
+      "quantum_falcon": true,
+      "quantum_mldsa65": true,
+      "quantum_shrincs": true,
+      "quantum_sphincs": true,
+      "quantum_uov": true
+     },
+     "fields": {
+      "account": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+      "fee": 100,
+      "last_ledger_seq": 40,
+      "sequence": 12
+     },
+     "hash": "561077FE718E508887EBB695C4555D05AB4A9E740B36359C7C1C7633CFBC7D3C",
+     "in_flight": 0,
+     "in_flight_note": null,
+     "ledger": "current",
+     "ledger_index": 26,
+     "parent_close_time": null,
+     "predicted": {
+      "unknown": "a ballot's window needs the parent close time, which is not known here"
+     },
+     "reason": "",
+     "state_reads": [
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 87,
+       "entry_type": "0061",
+       "error": null,
+       "found": true,
+       "key": "A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45"
+      },
+      {
+       "bytes": 56,
+       "entry_type": "0073",
+       "error": null,
+       "found": true,
+       "key": "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651"
+      },
+      {
+       "bytes": 772,
+       "entry_type": "0206",
+       "error": null,
+       "found": true,
+       "key": "14191B912817FC9908652BD5B3680D98280DF3FB6673278ABD4B29F99D7CB8B2"
+      }
+     ],
+     "verdict": "Valid",
+     "verify_us": null
+    }
+   },
+   "last_ledger_sequence": 40,
+   "final": "tecBAD_PROOF",
+   "validated": true,
+   "ledger_index": 27,
+   "meta": "201C00000000F8E51100612500000019556D959B195E89BC79278416F35BD0A02C26266A78F9ED21E6CE7ECC71E6F0D1D756A6B69E2778747952EFA4677B0C6D292E9112E54798A260CE53CE5565E9754B45E6240000000C62400000003B9AC884E1E72200000000240000000D2D0000000562400000003B9AC82081142029EABA9C64F1727E8E2E3685096E793769A38CE1E1F10310C7",
+   "ledger_blob_equal": true,
+   "xrpld_as_expected": true,
+   "engine_verdict": "Valid",
+   "engine_reason": "",
+   "engine_current": "Valid",
+   "comparison": "agree",
+   "comparison_note": "",
+   "engine_as_expected": true,
+   "match": true,
+   "expected_predicted": "unknown:the cast's range proof",
+   "engine_predicted": {
+    "unknown": "the cast's range proof (verifyBallotRangeProof, V/BallotCastVote.cpp:262-276) is an EC proof the engine does not verify; past it: sum-to-weight, the mirrors, the linkage proofs"
+   },
+   "predicted_as_expected": true,
+   "engine_close_time": 850838963,
+   "blob_bytes": 4301,
+   "range_proof": {
+    "how": "prove_agg refused m = n; one 4-value proof per four options, the last padded with zeros",
+    "prove_agg_m_n": 0,
+    "bytes": 1640,
+    "mpt_verify_aggregated_bulletproof_m_n": -1,
+    "secp256k1_bulletproof_verify_agg": 1,
+    "made_by": "the test-only ballot-proof-driver.c, X command"
+   }
+  }
+ ],
+ "notes": {
+  "server_info_start": {
+   "n1": {
+    "build_version": "0.0.0-dev+5f17c29",
+    "server_state": "proposing",
+    "validated_ledger": 4
+   }
+  },
+  "features": {
+   "Credentials": true,
+   "ConfidentialTransfer": true,
+   "ConfidentialMPTKeyRotation": true,
+   "Passkey": true,
+   "QuantumSphincs": true,
+   "OnChainManifests": true,
+   "ConfidentialTransferLattice": true,
+   "QuantumMLDSA65": true,
+   "Quantum": true,
+   "QuantumFalcon": true,
+   "MPTokensV1": true,
+   "BatchV1_1": true,
+   "QuantumUOV": true,
+   "QuantumShrincs": true
+  },
+  "features_enabled": [
+   "AMMClawback",
+   "AMMCurves",
+   "BatchV1_1",
+   "Beneficiary",
+   "ConfidentialMPTKeyRotation",
+   "ConfidentialTransfer",
+   "ConfidentialTransferLattice",
+   "ConfidentialVoting",
+   "Cosign",
+   "CouponPayments",
+   "Credentials",
+   "DID",
+   "DeepFreeze",
+   "DynamicMPT",
+   "DynamicNFT",
+   "Firewall",
+   "LendingProtocol",
+   "LendingProtocolV1_1",
+   "LendingProtocolV1_2",
+   "LoanCollateral",
+   "MPTStructuredData",
+   "MPTokensV1",
+   "MPTokensV2",
+   "ManagedVault",
+   "NFTokenMintOffer",
+   "OfferQualifiers",
+   "OnChainManifests",
+   "Options",
+   "Passkey",
+   "PermissionDelegationV1_1",
+   "PermissionedDEX",
+   "PermissionedDomains",
+   "PerpetualFutures",
+   "PriceOracle",
+   "Quantum",
+   "QuantumFalcon",
+   "QuantumMLDSA65",
+   "QuantumShrincs",
+   "QuantumSphincs",
+   "QuantumUOV",
+   "Repo",
+   "SingleAssetVault",
+   "SmartContract",
+   "SmartEscrow",
+   "Sponsor",
+   "StructuredCredit",
+   "Subscription",
+   "TokenEscrow",
+   "TokenIssuance",
+   "TokenPaychan",
+   "VaultContinuousAccrual",
+   "fixAMMClawbackRounding",
+   "fixAMMv1_2",
+   "fixAMMv1_3",
+   "fixBatchV1_2",
+   "fixCleanup3_1_3",
+   "fixCleanup3_2_0",
+   "fixCleanup3_3_0",
+   "fixCleanup3_4_0",
+   "fixCleanup3_5_0",
+   "fixCleanup3_6_0",
+   "fixDirectoryLimit",
+   "fixEmptyDID",
+   "fixEnforceNFTokenTrustline",
+   "fixEnforceNFTokenTrustlineV2",
+   "fixFrozenLPTokenTransfer",
+   "fixIncludeKeyletFields",
+   "fixInnerObjTemplate2",
+   "fixInvalidTxFlags",
+   "fixMPTDeliveredAmount",
+   "fixNFTokenPageLinks",
+   "fixPayChanCancelAfter",
+   "fixPreviousTxnID",
+   "fixPriceOracleOrder",
+   "fixReducedOffersV2",
+   "fixRemoveNFTokenAutoTrustLine",
+   "fixTokenEscrowV1",
+   "fixTokenEscrowV1_1"
+  ],
+  "ballot_options": {
+   "accounts": {
+    "SI": {
+     "address": "rGokUVec6vST9Fv8VtrpPEKukPWPpHAUJm",
+     "key_type": "secp256k1"
+    },
+    "AV": {
+     "address": "rsAhq2S7p5MCmboYbQnAkLWyYegMGMBczV",
+     "key_type": "secp256k1"
+    }
+   },
+   "secrets": "every family seed in this process's memory; the tally key and each option's randomness in the ballot driver's memory only; never in a file or a record",
+   "ballot_driver_sha256": "01BC939AF6432104C35406D43C77975F24AAC03AFD79F1B96CE79E313AC0E136",
+   "issuances": {
+    "2": "00000005AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+    "3": "00000006AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+    "4": "00000007AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8",
+    "8": "00000008AD6114BD7EE4D14C8DA2DF01A0BC7279FA88B1D8"
+   },
+   "ballots": {
+    "2": {
+     "id": "F75BF6476F5EA6C544C4D9B6DD589300215B8608E14F7ADE62F5BCB754C8B6D0",
+     "open_time": 850838942,
+     "close_time": 850839182,
+     "option_count": 2,
+     "tally_len": 2
+    },
+    "3": {
+     "id": "30EAD9FAA2107ADC6783B5D13684AFA9363C803D9E9651B25B92851EE50B241C",
+     "open_time": 850838950,
+     "close_time": 850839190,
+     "option_count": 3,
+     "tally_len": 3
+    },
+    "4": {
+     "id": "B34FA8F09632FB6BE6D4248AE64F070701CDDDB17B93721476E0D61D126E9E24",
+     "open_time": 850838951,
+     "close_time": 850839191,
+     "option_count": 4,
+     "tally_len": 4
+    },
+    "8": {
+     "id": "14191B912817FC9908652BD5B3680D98280DF3FB6673278ABD4B29F99D7CB8B2",
+     "open_time": 850838952,
+     "close_time": 850839192,
+     "option_count": 8,
+     "tally_len": 8
+    }
+   },
+   "votes": {
+    "2": {
+     "result": "tesSUCCESS",
+     "range": {
+      "how": "prove_agg over all n values (as Ballot.h rangeProof)",
+      "prove_agg_m_n": 1,
+      "bytes": 754,
+      "mpt_verify_aggregated_bulletproof_m_n": 0,
+      "secp256k1_bulletproof_verify_agg": 1
+     },
+     "cast_bytes": 1597,
+     "VoteLockedAmount": "1000",
+     "ballot_vote_count": 1
+    },
+    "3": {
+     "result": "tecBAD_PROOF",
+     "range": {
+      "how": "prove_agg refused m = 3; the values padded with a zero to 4, one 4-value proof",
+      "prove_agg_m_n": 0,
+      "bytes": 820,
+      "mpt_verify_aggregated_bulletproof_m_n": -1,
+      "secp256k1_bulletproof_verify_agg": 1
+     },
+     "cast_bytes": 1966,
+     "VoteLockedAmount": null,
+     "ballot_vote_count": null
+    },
+    "4": {
+     "result": "tecBAD_PROOF",
+     "range": {
+      "how": "prove_agg over all n values (as Ballot.h rangeProof)",
+      "prove_agg_m_n": 1,
+      "bytes": 820,
+      "mpt_verify_aggregated_bulletproof_m_n": -1,
+      "secp256k1_bulletproof_verify_agg": 1
+     },
+     "cast_bytes": 2270,
+     "VoteLockedAmount": null,
+     "ballot_vote_count": null
+    },
+    "8": {
+     "result": "tecBAD_PROOF",
+     "range": {
+      "how": "prove_agg refused m = n; one 4-value proof per four options, the last padded with zeros",
+      "prove_agg_m_n": 0,
+      "bytes": 1640,
+      "mpt_verify_aggregated_bulletproof_m_n": -1,
+      "secp256k1_bulletproof_verify_agg": 1
+     },
+     "cast_bytes": 4301,
+     "VoteLockedAmount": null,
+     "ballot_vote_count": null
+    }
+   },
+   "tally_public_key": "02807BF8BE7CD82CD986F8C9602127AC6E6DB3F13A2CC03D754BBAE3033CF298FB"
+  },
+  "leaf_files": {},
+  "comparison_counts": {
+   "agree": 22
+  }
+ }
+}

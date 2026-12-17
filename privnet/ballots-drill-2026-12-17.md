@@ -68,9 +68,9 @@ It would also have predicted B5 `tesSUCCESS`, wrongly: a second checker with the
 **Things to know.**
 - **A first run stopped at B7.** The driver could not make a 4-option vote. It gets its range proof from mpt-crypto's
   aggregated Bulletproof, which worked for 1 or 2 values and failed for 3, 4 and 8. B7 now repeats the members of a
-  2-option vote. xrpld refuses B7 on the option count before the proof, so the test is the same. Whether a ballot with
-  3 to 8 options can be voted on in xrpld 5f17c29 is an open question we did not check. The first run's 26 rows, up to
-  B6, were all as expected; its record is kept.
+  2-option vote. xrpld refuses B7 on the option count before the proof, so the test is the same. The first run's 26
+  rows, up to B6, were all as expected; its record is kept. (Update: whether a ballot of 3 to 8 options can be voted on
+  is now answered: no, in xrpld 5f17c29. See [`ballot-options-drill-2026-12-17.md`](ballot-options-drill-2026-12-17.md).)
 - **Two row descriptions changed after the expected table was saved.** F10's last-ledger margin and B7's construction.
   The expected results did not change.
 

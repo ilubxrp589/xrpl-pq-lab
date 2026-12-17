@@ -6854,6 +6854,94 @@
    "row": "drill-2026-12-16-account-matrix#XF6",
    "card_sha256": "7239b46a0eab18a81870086151610f0db0582c2a1de86a3d5ba0331a0bcdf1d9"
   },
+  "drill-2026-12-17-ballot-options/A1-21DBBD8E0873.png": {
+   "row": "drill-2026-12-17-ballot-options#A1",
+   "card_sha256": "f416a6c8084ed5c3c00ece0fad4606fbf7709681864087cc68638a5369168437"
+  },
+  "drill-2026-12-17-ballot-options/A2-72824323F1DC.png": {
+   "row": "drill-2026-12-17-ballot-options#A2",
+   "card_sha256": "ae37e3195e71520351ed22378330f08d48202a88867b35ac22a1f53a44c39f22"
+  },
+  "drill-2026-12-17-ballot-options/C2-36D7FB441D7F.png": {
+   "row": "drill-2026-12-17-ballot-options#C2",
+   "card_sha256": "fa245ffa5a47572d86a38a1a644b1c1365343906fd893b0db114123abbe8c930"
+  },
+  "drill-2026-12-17-ballot-options/C3-8440C057E7CD.png": {
+   "row": "drill-2026-12-17-ballot-options#C3",
+   "card_sha256": "2a0916e3e954fec259b9e1f27535e1d9d3d69a0355b7b4cbe351b371265b0c2b"
+  },
+  "drill-2026-12-17-ballot-options/C4-97A0F0786FA6.png": {
+   "row": "drill-2026-12-17-ballot-options#C4",
+   "card_sha256": "1bcefa50c6b64c698658812a8a00af391cf1852018a2256e9006c5d605a0a7f3"
+  },
+  "drill-2026-12-17-ballot-options/C8-F04E78DB41A1.png": {
+   "row": "drill-2026-12-17-ballot-options#C8",
+   "card_sha256": "9d3675b00a60db9d579ecd25c935deb5d9e3b03fffc8fa45e5397af54cb26b5e"
+  },
+  "drill-2026-12-17-ballot-options/S1-470DCA6D2C79.png": {
+   "row": "drill-2026-12-17-ballot-options#S1",
+   "card_sha256": "de1eaa7547f814d83307acd6684eacc7af241b62f7fc1f47161bb9dcbadabdff"
+  },
+  "drill-2026-12-17-ballot-options/S10-3AE162015924.png": {
+   "row": "drill-2026-12-17-ballot-options#S10",
+   "card_sha256": "07c30e1df5a23615a7ec4731637ba6c3e73756990b65975f76290040860aa6bd"
+  },
+  "drill-2026-12-17-ballot-options/S11-A83CEF828E90.png": {
+   "row": "drill-2026-12-17-ballot-options#S11",
+   "card_sha256": "1fd3238d15759a41fe3fc2fc94dd6e50dd86c5170fee87b85cbdab10a06ac567"
+  },
+  "drill-2026-12-17-ballot-options/S12-0C5D3B7F62A1.png": {
+   "row": "drill-2026-12-17-ballot-options#S12",
+   "card_sha256": "1acbf2675f56b805106dc644813fda366d26f2b1c8f4e8715eab086b01fef9e7"
+  },
+  "drill-2026-12-17-ballot-options/S2-82A248469A00.png": {
+   "row": "drill-2026-12-17-ballot-options#S2",
+   "card_sha256": "cb565c7950a62d402b051da1d417bf817a6b4f247174a9d5aaca333aa984ffb4"
+  },
+  "drill-2026-12-17-ballot-options/S3-10526EEB54FC.png": {
+   "row": "drill-2026-12-17-ballot-options#S3",
+   "card_sha256": "4ba702b2806f8ec35d9e9fba785dcdcc17783bf067fd56ac2d54746396df2d1c"
+  },
+  "drill-2026-12-17-ballot-options/S4-3095F98FB9E1.png": {
+   "row": "drill-2026-12-17-ballot-options#S4",
+   "card_sha256": "da4251945940587b74c140f4368ff30a71a6638e373f3d99efcb806ac6fef7e6"
+  },
+  "drill-2026-12-17-ballot-options/S5-2ED613DF65E6.png": {
+   "row": "drill-2026-12-17-ballot-options#S5",
+   "card_sha256": "1fa90ba82a765d77fdaf524a2776171ec52e502d1968d21c8d73f04ab750a0ea"
+  },
+  "drill-2026-12-17-ballot-options/S6-E0DDCFA2DB79.png": {
+   "row": "drill-2026-12-17-ballot-options#S6",
+   "card_sha256": "d7fc0a1f9a9640f7a77b2edc9ebb3a7766a2a2c98902ae5aa5a664ef66f353d3"
+  },
+  "drill-2026-12-17-ballot-options/S7-1A8E6C326EA2.png": {
+   "row": "drill-2026-12-17-ballot-options#S7",
+   "card_sha256": "31d56a8c80e43662475b6e7527899127944354803d80a95c8f99ca8283432c0b"
+  },
+  "drill-2026-12-17-ballot-options/S8-7E2BC7750D17.png": {
+   "row": "drill-2026-12-17-ballot-options#S8",
+   "card_sha256": "89649e3e101664d9e5b9494e81a5ca07f760db028f10557def8c929abf30b35b"
+  },
+  "drill-2026-12-17-ballot-options/S9-D1F4FF256F63.png": {
+   "row": "drill-2026-12-17-ballot-options#S9",
+   "card_sha256": "5f1c4ff3c569ab8ef88224bfb3d63e6602993cd73050bc0389e4ff52cdf3d6e5"
+  },
+  "drill-2026-12-17-ballot-options/V2-B7F94D49233A.png": {
+   "row": "drill-2026-12-17-ballot-options#V2",
+   "card_sha256": "39fbc44e87b2cf4dcb004a24b3a15af22ad74be126b44c778f4724159ce4372d"
+  },
+  "drill-2026-12-17-ballot-options/V3-6CD82FAE3697.png": {
+   "row": "drill-2026-12-17-ballot-options#V3",
+   "card_sha256": "39d174bdb045b33987748bf8133ba18aaf487da9812a8c165d8919e95fba7af2"
+  },
+  "drill-2026-12-17-ballot-options/V4-6D959B195E89.png": {
+   "row": "drill-2026-12-17-ballot-options#V4",
+   "card_sha256": "d498d9a7d2f9b47fc7d2ab477e77d2a9043d8e1c61db17e4cc5daf75f06708fa"
+  },
+  "drill-2026-12-17-ballot-options/V8-561077FE718E.png": {
+   "row": "drill-2026-12-17-ballot-options#V8",
+   "card_sha256": "70bd380d8a040fff93727617622113b9e8fa12ca9f8b735d2339eeb36d0f7801"
+  },
   "drill-2026-12-17-ballots-off/A1-64E75B3406BB.png": {
    "row": "drill-2026-12-17-ballots-off#A1",
    "card_sha256": "b150f7b80a373e59d00a97335f19bdbc0b20081110f3c190795bc9702990c1e5"
