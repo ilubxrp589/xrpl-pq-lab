@@ -51,9 +51,14 @@ MODE=${1:-on}
 #         with our SDK signing (pq_referee_matrix: every key type and the lattice prover) and L10's checker
 #         (--signing-authority on --in-flight overlay); AlphaNet's enabled amendments less the two obsolete in 5f17c29 (78).
 #   am-lether  L11's second record (account-matrix-2026-12-16.md §5): the Lether rows alone, DepositAuth set.
-case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|lt-on|lt-off|ct-off|lp-on|lp-off|lp-ctoff|lo-on|lo-off|lo-ctoff|lc-on|sa-on|ol-on|ol-b|am|am-lether) ;;
-  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off, lt-on|lt-off|ct-off, lp-on|lp-off|lp-ctoff, lo-on|lo-off|lo-ctoff, lc-on, sa-on, ol-on, ol-b, am or am-lether"; exit 2 ;; esac
-case "$MODE" in off|kt-*|pk-*|lt-*|ct-off|lp-*|lo-*|lc-*|sa-*|ol-*|am|am-lether) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
+#   pl      GAP A (2026-12-17, the engine doc publisher-keys-2026-12-17.md §2): validator-list publisher keys of every
+#         type. The am network (AlphaNet's 78), then four servers that do not validate and read lists from files:
+#         n4 (peers, no [validators]), n5, n6 (no key-type amendment) and n7 (an ML-DSA-65 publisher) alone, each
+#         with [ips_fixed] on a closed local port. publisher_drill.py make signs the lists with our SDK
+#         (pq_referee_vl: vl-sign), collect reads each server's view and runs the engine's pq_vl_check (CHECK).
+case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|lt-on|lt-off|ct-off|lp-on|lp-off|lp-ctoff|lo-on|lo-off|lo-ctoff|lc-on|sa-on|ol-on|ol-b|am|am-lether|pl) ;;
+  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off, lt-on|lt-off|ct-off, lp-on|lp-off|lp-ctoff, lo-on|lo-off|lo-ctoff, lc-on, sa-on, ol-on, ol-b, am, am-lether or pl"; exit 2 ;; esac
+case "$MODE" in off|kt-*|pk-*|lt-*|ct-off|lp-*|lo-*|lc-*|sa-*|ol-*|am|am-lether|pl) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
 P=$HOME/pq-work/privnet
 XRPLD=${XRPLD:-$HOME/pq-work/bin/xrpld-alphanet-5f17c29}
 VK=${VK:-$HOME/pq-work/bin/validator-keys-shrincs-3bcfc37}
@@ -63,6 +68,7 @@ case "$MODE" in pk-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_pk} ;; lt-*|ct-off)
   lc-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_lattice_l7} ;;
   sa-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l8} ;;
   ol-b|am|am-lether) CHECK=${CHECK:-$P/bin/pq_mempool_check_l10} ;;
+  pl) CHECK=${CHECK:-$P/bin/pq_vl_check} ;;
   ol-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l9} ;;
   *) CHECK=${CHECK:-$P/bin/pq_mempool_check_three} ;; esac
 LISTEN=${LISTEN:-$HOME/pq-work/alphanet-listen/bin/pq_peer_listen_shrincs}
@@ -100,7 +106,7 @@ case "$MODE" in
   # am: AlphaNet's 80 enabled amendments (its public RPC, 16 Dec 2026) less XChainBridge and fixXChainRewardRounding,
   # VoteBehavior::Obsolete in 5f17c29: the server vetoes an obsolete amendment, so no genesis vote enables it. The
   # Supported::No ones are supported in this build (as on AlphaNet), so they are on.
-  am|am-lether) AMENDS="AMMClawback AMMCurves BatchV1_1 Beneficiary ConfidentialMPTKeyRotation ConfidentialTransfer ConfidentialTransferLattice ConfidentialVoting Cosign CouponPayments Credentials DID DeepFreeze DynamicMPT DynamicNFT Firewall LendingProtocol LendingProtocolV1_1 LendingProtocolV1_2 LoanCollateral MPTStructuredData MPTokensV1 MPTokensV2 ManagedVault NFTokenMintOffer OfferQualifiers OnChainManifests Options Passkey PermissionDelegationV1_1 PermissionedDEX PermissionedDomains PerpetualFutures PriceOracle Quantum QuantumFalcon QuantumMLDSA65 QuantumShrincs QuantumSphincs QuantumUOV Repo SingleAssetVault SmartContract SmartEscrow Sponsor StructuredCredit Subscription TokenEscrow TokenIssuance TokenPaychan VaultContinuousAccrual fixAMMClawbackRounding fixAMMv1_2 fixAMMv1_3 fixBatchV1_2 fixCleanup3_1_3 fixCleanup3_2_0 fixCleanup3_3_0 fixCleanup3_4_0 fixCleanup3_5_0 fixCleanup3_6_0 fixDirectoryLimit fixEmptyDID fixEnforceNFTokenTrustline fixEnforceNFTokenTrustlineV2 fixFrozenLPTokenTransfer fixIncludeKeyletFields fixInnerObjTemplate2 fixInvalidTxFlags fixMPTDeliveredAmount fixNFTokenPageLinks fixPayChanCancelAfter fixPreviousTxnID fixPriceOracleOrder fixReducedOffersV2 fixRemoveNFTokenAutoTrustLine fixTokenEscrowV1 fixTokenEscrowV1_1" ;;
+  am|am-lether|pl) AMENDS="AMMClawback AMMCurves BatchV1_1 Beneficiary ConfidentialMPTKeyRotation ConfidentialTransfer ConfidentialTransferLattice ConfidentialVoting Cosign CouponPayments Credentials DID DeepFreeze DynamicMPT DynamicNFT Firewall LendingProtocol LendingProtocolV1_1 LendingProtocolV1_2 LoanCollateral MPTStructuredData MPTokensV1 MPTokensV2 ManagedVault NFTokenMintOffer OfferQualifiers OnChainManifests Options Passkey PermissionDelegationV1_1 PermissionedDEX PermissionedDomains PerpetualFutures PriceOracle Quantum QuantumFalcon QuantumMLDSA65 QuantumShrincs QuantumSphincs QuantumUOV Repo SingleAssetVault SmartContract SmartEscrow Sponsor StructuredCredit Subscription TokenEscrow TokenIssuance TokenPaychan VaultContinuousAccrual fixAMMClawbackRounding fixAMMv1_2 fixAMMv1_3 fixBatchV1_2 fixCleanup3_1_3 fixCleanup3_2_0 fixCleanup3_3_0 fixCleanup3_4_0 fixCleanup3_5_0 fixCleanup3_6_0 fixDirectoryLimit fixEmptyDID fixEnforceNFTokenTrustline fixEnforceNFTokenTrustlineV2 fixFrozenLPTokenTransfer fixIncludeKeyletFields fixInnerObjTemplate2 fixInvalidTxFlags fixMPTDeliveredAmount fixNFTokenPageLinks fixPayChanCancelAfter fixPreviousTxnID fixPriceOracleOrder fixReducedOffersV2 fixRemoveNFTokenAutoTrustLine fixTokenEscrowV1 fixTokenEscrowV1_1" ;;
 esac
 VETO=""
 case "$MODE" in kt-*) for a in Quantum QuantumUOV QuantumFalcon QuantumMLDSA65 QuantumSphincs QuantumShrincs Passkey; do
@@ -115,7 +121,7 @@ case "$MODE" in kt-*) for a in Quantum QuantumUOV QuantumFalcon QuantumMLDSA65 Q
 declare -A PID
 
 [ "$(id_of Quantum)" = 8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B ] || { echo "amendment IDs?"; exit 2; }
-for port in 15911 15912 15913 15921 15922 15923 15931 15932 15933; do
+for port in 15911 15912 15913 15914 15915 15916 15917 15919 15921 15922 15923 15924 15925 15926 15927 15931 15932 15933 15934 15935 15936 15937; do
   ss -ltn | grep -q ":$port " && { echo "port $port already in use, refusing"; exit 2; }
 done
 for b in "$XRPLD" "$REF" "$CHECK" "$LISTEN"; do [ -x "$b" ] || { echo "missing $b"; exit 2; }; done
@@ -364,6 +370,29 @@ case "$MODE" in
     XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/three_drill.py" run --mode "$MODE" --ref "$MREF" \
       --check "$CHECK" --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
     [ "${PIPESTATUS[0]}" = 0 ] || rc=7
+    ;;
+  pl)
+    [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
+    VREF=${VREF:-$P/bin/pq_referee_vl}
+    [ -x "$VREF" ] || { echo "missing $VREF"; exit 2; }
+    VALS=$(for n in 1 2 3; do rpc 1592$n '{"method":"server_info"}' | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["result"]["info"]["pubkey_validator"])'; done | paste -sd, -)
+    echo "== the lists (publisher_drill.py make; our SDK: $(basename "$VREF") sha256 $(sha256sum "$VREF" | cut -c1-16)…)"
+    python3 -I -u "$P/publisher_drill.py" make --ref "$VREF" --run "$RUN" --validators "$VALS" --amends "$AMENDS" \
+      --network-id $NETWORK_ID 2>&1 | tee "$OUT/make-console.log"
+    [ "${PIPESTATUS[0]}" = 0 ] || { echo "   make failed"; exit 7; }
+    echo "== n4 (peers, lists only), n5 (expiry publishers), n6 (no key-type amendment), n7 (an ML-DSA-65 publisher)"
+    for n in 4 5 6 7; do "$XRPLD" --conf "$RUN/n$n/xrpld.cfg" >> "$RUN/n$n/stdout.log" 2>&1 & PID[$n]=$!; done
+    echo "   xrpld PIDs (this run's): ${PID[*]}"
+    N7=""; for i in $(seq 1 60); do kill -0 ${PID[7]} 2>/dev/null || { wait ${PID[7]}; N7=$?; break; }; sleep 1; done
+    if [ -n "$N7" ]; then echo "   n7: exited with $N7"; else echo "   n7: still running after 60 s"; fi
+    for n in 4 5 6; do wait_up 1592$n ${PID[$n]} || { echo "n$n did not start"; tail -20 "$RUN/n$n/stdout.log" | cut -c1-200; exit 5; }; done
+    echo "== collect (publisher_drill.py collect; the engine: $(basename "$CHECK") sha256 $(sha256sum "$CHECK" | cut -c1-16)…)"
+    python3 -I -u "$P/publisher_drill.py" collect --ref "$VREF" --run "$RUN" --check "$CHECK" --out "$OUT" \
+      --date "$DATE" --xrpld-version "$("$XRPLD" --version 2>/dev/null | head -1)" \
+      --ref-sha "$(sha256sum "$VREF" | cut -c1-64)" --check-sha "$(sha256sum "$CHECK" | cut -c1-64)" \
+      ${N7:+--n7-exit $N7} 2>&1 | tee "$OUT/drill-console.log"
+    [ "${PIPESTATUS[0]}" = 0 ] || rc=7
+    mkdir -p "$OUT/lists"; cp "$RUN"/lists/*.json "$OUT/lists/"
     ;;
   sa-on)
     [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
