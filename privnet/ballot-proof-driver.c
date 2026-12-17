@@ -1,0 +1,237 @@
+/* ballot-proof-driver.c: TEST-ONLY. Makes the proofs a ConfidentialVoting
+ * ballot needs, for a private-network drill of xrpld 5f17c29's vote lock
+ * (GAP E, 2026-12-17). Never shipped, never linked into the engine or the
+ * SDK; built on the build machine against the mpt-crypto and secp256k1
+ * libraries of xrpld's own build (XRPLF/mpt-crypto 1.0.2).
+ *
+ * What it makes follows xrpld's own test helpers for ConfidentialVoting
+ * (src/test/jtx/Ballot.h at 5f17c29): a tally key and its Schnorr proof of
+ * possession for BallotCreate; for BallotCastVote, one ElGamal ciphertext and
+ * one Pedersen commitment per option (one random r per option, used as both
+ * the ElGamal randomness and the commitment's blinding), the aggregated
+ * Bulletproof range proof over the commitments, one compact-sigma linkage
+ * proof per option (the canonical vacuous balance witness sk_A = 1,
+ * rho_b = 1 that xrpld's verifier expects), and the aggregate randomness
+ * R = sum of r (the transaction's BlindingFactor, public by design: the
+ * weight is public too). Each proof is checked with the library's verifier
+ * before it is printed.
+ *
+ * The secrets (the tally private key, each option's r) come from the
+ * library's random generator, live only in this process's memory and are
+ * wiped before it exits. Nothing secret is printed.
+ *
+ * Text protocol, one command per line on stdin, one answer line on stdout:
+ *   K                          -> <tally public key, 33 bytes hex>
+ *   S <ctx>                    -> <Schnorr proof, 64 bytes hex>   (ctx: 32 bytes hex)
+ *   V <n> <choice> <weight> <ctx>
+ *                              -> {"cts":[..],"pcs":[..],"links":[..],"proof":"..","blinding":".."}
+ *         a cast of `weight` on option `choice` (0-based) and 0 on the others
+ *   Q                          -> exit
+ * An error answers "ERR <what>".
+ *
+ * xrpld (XRPLF/rippled), whose test helpers this follows, is ISC licensed:
+ *
+ * Copyright (c) 2011, Arthur Britto, David Schwartz, Jed McCaleb, Vinnie Falco,
+ * Bob Way, Eric Lombrozo, Nikolaos D. Bougalis, Howard Hinnant.
+ * Copyright (c) 2012-present, the XRP Ledger developers.
+ *
+ * Permission to use, copy, modify, and distribute this software for any
+ * purpose with or without fee is hereby granted, provided that the above
+ * copyright notice and this permission notice appear in all copies.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+ * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ */
+#include <utility/mpt_utility.h>
+
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_OPTIONS 8
+#define SIGMA_LEN SECP256K1_COMPACT_STANDARD_PROOF_SIZE
+
+static uint8_t tally_priv[kMPT_PRIVKEY_SIZE];
+static uint8_t tally_pub[kMPT_PUBKEY_SIZE];
+static int have_key = 0;
+
+static void wipe(void* p, size_t n)
+{
+    volatile uint8_t* v = (volatile uint8_t*)p;
+    while (n--)
+        *v++ = 0;
+}
+
+static void hex_out(uint8_t const* b, size_t n)
+{
+    for (size_t i = 0; i < n; ++i)
+        printf("%02X", b[i]);
+}
+
+static int hex_in(char const* s, uint8_t* out, size_t n)
+{
+    if (strlen(s) != 2 * n)
+        return 0;
+    for (size_t i = 0; i < n; ++i)
+    {
+        unsigned v;
+        if (sscanf(s + 2 * i, "%2x", &v) != 1)
+            return 0;
+        out[i] = (uint8_t)v;
+    }
+    return 1;
+}
+
+static void err(char const* what)
+{
+    printf("ERR %s\n", what);
+    fflush(stdout);
+}
+
+static void cmd_key(void)
+{
+    if (have_key)
+        return err("a tally key exists already");
+    if (mpt_generate_keypair(tally_priv, tally_pub) != 0)
+        return err("mpt_generate_keypair");
+    have_key = 1;
+    hex_out(tally_pub, sizeof tally_pub);
+    printf("\n");
+    fflush(stdout);
+}
+
+static void cmd_schnorr(char const* ctx_hex)
+{
+    uint8_t ctx[32], proof[kMPT_SCHNORR_PROOF_SIZE];
+    if (!have_key)
+        return err("no tally key");
+    if (!hex_in(ctx_hex, ctx, sizeof ctx))
+        return err("the context is not 32 bytes of hex");
+    if (mpt_get_convert_proof(tally_pub, tally_priv, ctx, proof) != 0)
+        return err("mpt_get_convert_proof");
+    if (mpt_verify_convert_proof(proof, tally_pub, ctx) != 0)
+        return err("the Schnorr proof does not verify");
+    hex_out(proof, sizeof proof);
+    printf("\n");
+    fflush(stdout);
+}
+
+static void cmd_cast(unsigned n, unsigned choice, unsigned long long weight, char const* ctx_hex)
+{
+    uint8_t ctx[32];
+    uint64_t values[MAX_OPTIONS] = {0};
+    uint8_t r[MAX_OPTIONS][kMPT_BLINDING_FACTOR_SIZE];
+    uint8_t ct[MAX_OPTIONS][kMPT_ELGAMAL_TOTAL_SIZE];
+    uint8_t pc[MAX_OPTIONS][kMPT_PEDERSEN_COMMIT_SIZE];
+    uint8_t link[MAX_OPTIONS][SIGMA_LEN];
+    uint8_t agg[kMPT_SCALAR_SIZE] = {0};
+    uint8_t range[kMPT_DOUBLE_BULLETPROOF_SIZE * MAX_OPTIONS];
+    size_t range_len = sizeof range;
+    uint8_t const* pcs[MAX_OPTIONS];
+    secp256k1_context* sc = mpt_secp256k1_context();
+    secp256k1_pubkey h, pk, pk_a, c1, c2, pcm;
+    uint8_t one[32] = {0};
+    int ok = 0;
+
+    one[31] = 1;
+    if (!have_key)
+        return err("no tally key");
+    if (n < 1 || n > MAX_OPTIONS || choice >= n)
+        return err("the option count or the choice");
+    if (!hex_in(ctx_hex, ctx, sizeof ctx))
+        return err("the context is not 32 bytes of hex");
+    values[choice] = (uint64_t)weight;
+    if (secp256k1_mpt_get_h_generator(sc, &h) != 1 || secp256k1_ec_pubkey_parse(sc, &pk, tally_pub, 33) != 1 ||
+        secp256k1_ec_pubkey_create(sc, &pk_a, one) != 1)
+        return err("the generators");
+
+    for (unsigned i = 0; i < n; ++i)
+    {
+        if (mpt_generate_blinding_factor(r[i]) != 0 || mpt_get_pedersen_commitment(values[i], r[i], pc[i]) != 0 ||
+            mpt_encrypt_amount(values[i], tally_pub, r[i], ct[i]) != 0)
+            goto out;
+        uint8_t sum[kMPT_SCALAR_SIZE];
+        secp256k1_mpt_scalar_add(sum, agg, r[i]);
+        memcpy(agg, sum, sizeof agg);
+        wipe(sum, sizeof sum);
+        pcs[i] = pc[i];
+    }
+    if (secp256k1_bulletproof_prove_agg(sc, range, &range_len, values, &r[0][0], n, &h, ctx) == 0)
+        goto out;
+    if (mpt_verify_aggregated_bulletproof(range, range_len, pcs, n, ctx) != 0)
+        goto out;
+    for (unsigned i = 0; i < n; ++i)
+    {
+        if (!mpt_make_ec_pair(ct[i], &c1, &c2) || secp256k1_ec_pubkey_parse(sc, &pcm, pc[i], 33) != 1)
+            goto out;
+        if (secp256k1_compact_standard_prove(sc, link[i], values[i], 0, r[i], one, one, 1, &c1, &c2, &pk, &pcm, &pk_a,
+                                             &h, &pk_a, &pk_a, ctx) != 1)
+            goto out;
+        if (secp256k1_compact_standard_verify(sc, link[i], 1, &c1, &c2, &pk, &pcm, &pk_a, &h, &pk_a, &pk_a, ctx) != 1)
+            goto out;
+    }
+    ok = 1;
+    printf("{\"cts\":[");
+    for (unsigned i = 0; i < n; ++i)
+    {
+        printf(i ? ",\"" : "\"");
+        hex_out(ct[i], sizeof ct[i]);
+        printf("\"");
+    }
+    printf("],\"pcs\":[");
+    for (unsigned i = 0; i < n; ++i)
+    {
+        printf(i ? ",\"" : "\"");
+        hex_out(pc[i], sizeof pc[i]);
+        printf("\"");
+    }
+    printf("],\"links\":[");
+    for (unsigned i = 0; i < n; ++i)
+    {
+        printf(i ? ",\"" : "\"");
+        hex_out(link[i], sizeof link[i]);
+        printf("\"");
+    }
+    printf("],\"proof\":\"");
+    hex_out(range, range_len);
+    printf("\",\"blinding\":\"");
+    hex_out(agg, sizeof agg);
+    printf("\"}\n");
+    fflush(stdout);
+out:
+    wipe(r, sizeof r);
+    wipe(values, sizeof values);
+    if (!ok)
+        err("a cast proof failed or did not verify");
+}
+
+int main(void)
+{
+    char line[512];
+    setvbuf(stdout, NULL, _IOFBF, 1 << 16);
+    while (fgets(line, sizeof line, stdin))
+    {
+        char a[128] = {0};
+        unsigned n = 0, choice = 0;
+        unsigned long long weight = 0;
+        line[strcspn(line, "\r\n")] = 0;
+        if (strcmp(line, "Q") == 0)
+            break;
+        if (strcmp(line, "K") == 0)
+            cmd_key();
+        else if (sscanf(line, "S %127s", a) == 1)
+            cmd_schnorr(a);
+        else if (sscanf(line, "V %u %u %llu %127s", &n, &choice, &weight, a) == 4)
+            cmd_cast(n, choice, weight, a);
+        else
+            err("unknown command");
+    }
+    wipe(tally_priv, sizeof tally_priv);
+    return 0;
+}

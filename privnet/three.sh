@@ -66,9 +66,13 @@ MODE=${1:-on}
 #         ([validation_seed], [validator_key_type] ml-dsa-65), each alone, given 60 s. Phase 3: three SLH-DSA validators
 #         ([validator_key_type] sphincs) with the engine's listener (pq_peer_listen_gb --algo sphincs) and the watch,
 #         600 s; validator_drill.py collect writes the record.
-case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|ps-on|lt-on|lt-off|ct-off|lp-on|lp-off|lp-ctoff|lo-on|lo-off|lo-ctoff|lc-on|sa-on|ol-on|ol-b|am|am-lether|pl|vk) ;;
-  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off, ps-on, lt-on|lt-off|ct-off, lp-on|lp-off|lp-ctoff, lo-on|lo-off|lo-ctoff, lc-on, sa-on, ol-on, ol-b, am, am-lether, pl or vk"; exit 2 ;; esac
-case "$MODE" in off|kt-*|pk-*|ps-*|lt-*|ct-off|lp-*|lo-*|lc-*|sa-*|ol-*|am|am-lether|pl) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
+#   vl      GAP E (2026-12-17, the engine doc vote-lock-2026-12-17.md §5): ConfidentialVoting's vote lock. The am
+#         network (AlphaNet's 78); a ballot created and voted on (its proofs by the test-only ballot-proof-driver.c,
+#         VDRIVER), then confidential converts by the voter while locked and after the ballot closes; our SDK signing
+#         (pq_referee_matrix) and the engine's checker built from the GAP E code (pq_mempool_check_ge).
+case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|ps-on|lt-on|lt-off|ct-off|lp-on|lp-off|lp-ctoff|lo-on|lo-off|lo-ctoff|lc-on|sa-on|ol-on|ol-b|am|am-lether|pl|vk|vl) ;;
+  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off, ps-on, lt-on|lt-off|ct-off, lp-on|lp-off|lp-ctoff, lo-on|lo-off|lo-ctoff, lc-on, sa-on, ol-on, ol-b, am, am-lether, pl, vk or vl"; exit 2 ;; esac
+case "$MODE" in off|kt-*|pk-*|ps-*|lt-*|ct-off|lp-*|lo-*|lc-*|sa-*|ol-*|am|am-lether|pl|vl) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
 P=$HOME/pq-work/privnet
 XRPLD=${XRPLD:-$HOME/pq-work/bin/xrpld-alphanet-5f17c29}
 VK=${VK:-$HOME/pq-work/bin/validator-keys-shrincs-3bcfc37}
@@ -78,6 +82,7 @@ case "$MODE" in pk-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_pk} ;; lt-*|ct-off)
   lc-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_lattice_l7} ;;
   sa-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l8} ;;
   ol-b|am|am-lether|ps-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l10} ;;
+  vl) CHECK=${CHECK:-$P/bin/pq_mempool_check_ge} ;;
   pl) CHECK=${CHECK:-$P/bin/pq_vl_check} ;;
   vk) CHECK=${CHECK:-$P/bin/pq_peer_listen_gb} ;;
   ol-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l9} ;;
@@ -121,7 +126,7 @@ case "$MODE" in
   # am: AlphaNet's 80 enabled amendments (its public RPC, 16 Dec 2026) less XChainBridge and fixXChainRewardRounding,
   # VoteBehavior::Obsolete in 5f17c29: the server vetoes an obsolete amendment, so no genesis vote enables it. The
   # Supported::No ones are supported in this build (as on AlphaNet), so they are on.
-  am|am-lether|pl|vk) AMENDS="AMMClawback AMMCurves BatchV1_1 Beneficiary ConfidentialMPTKeyRotation ConfidentialTransfer ConfidentialTransferLattice ConfidentialVoting Cosign CouponPayments Credentials DID DeepFreeze DynamicMPT DynamicNFT Firewall LendingProtocol LendingProtocolV1_1 LendingProtocolV1_2 LoanCollateral MPTStructuredData MPTokensV1 MPTokensV2 ManagedVault NFTokenMintOffer OfferQualifiers OnChainManifests Options Passkey PermissionDelegationV1_1 PermissionedDEX PermissionedDomains PerpetualFutures PriceOracle Quantum QuantumFalcon QuantumMLDSA65 QuantumShrincs QuantumSphincs QuantumUOV Repo SingleAssetVault SmartContract SmartEscrow Sponsor StructuredCredit Subscription TokenEscrow TokenIssuance TokenPaychan VaultContinuousAccrual fixAMMClawbackRounding fixAMMv1_2 fixAMMv1_3 fixBatchV1_2 fixCleanup3_1_3 fixCleanup3_2_0 fixCleanup3_3_0 fixCleanup3_4_0 fixCleanup3_5_0 fixCleanup3_6_0 fixDirectoryLimit fixEmptyDID fixEnforceNFTokenTrustline fixEnforceNFTokenTrustlineV2 fixFrozenLPTokenTransfer fixIncludeKeyletFields fixInnerObjTemplate2 fixInvalidTxFlags fixMPTDeliveredAmount fixNFTokenPageLinks fixPayChanCancelAfter fixPreviousTxnID fixPriceOracleOrder fixReducedOffersV2 fixRemoveNFTokenAutoTrustLine fixTokenEscrowV1 fixTokenEscrowV1_1" ;;
+  am|am-lether|pl|vk|vl) AMENDS="AMMClawback AMMCurves BatchV1_1 Beneficiary ConfidentialMPTKeyRotation ConfidentialTransfer ConfidentialTransferLattice ConfidentialVoting Cosign CouponPayments Credentials DID DeepFreeze DynamicMPT DynamicNFT Firewall LendingProtocol LendingProtocolV1_1 LendingProtocolV1_2 LoanCollateral MPTStructuredData MPTokensV1 MPTokensV2 ManagedVault NFTokenMintOffer OfferQualifiers OnChainManifests Options Passkey PermissionDelegationV1_1 PermissionedDEX PermissionedDomains PerpetualFutures PriceOracle Quantum QuantumFalcon QuantumMLDSA65 QuantumShrincs QuantumSphincs QuantumUOV Repo SingleAssetVault SmartContract SmartEscrow Sponsor StructuredCredit Subscription TokenEscrow TokenIssuance TokenPaychan VaultContinuousAccrual fixAMMClawbackRounding fixAMMv1_2 fixAMMv1_3 fixBatchV1_2 fixCleanup3_1_3 fixCleanup3_2_0 fixCleanup3_3_0 fixCleanup3_4_0 fixCleanup3_5_0 fixCleanup3_6_0 fixDirectoryLimit fixEmptyDID fixEnforceNFTokenTrustline fixEnforceNFTokenTrustlineV2 fixFrozenLPTokenTransfer fixIncludeKeyletFields fixInnerObjTemplate2 fixInvalidTxFlags fixMPTDeliveredAmount fixNFTokenPageLinks fixPayChanCancelAfter fixPreviousTxnID fixPriceOracleOrder fixReducedOffersV2 fixRemoveNFTokenAutoTrustLine fixTokenEscrowV1 fixTokenEscrowV1_1" ;;
 esac
 VETO=""
 case "$MODE" in kt-*) for a in Quantum QuantumUOV QuantumFalcon QuantumMLDSA65 QuantumSphincs QuantumShrincs Passkey; do
@@ -439,6 +444,16 @@ case "$MODE" in
     [ -x "$MREF" ] || { echo "missing $MREF"; exit 2; }
     echo "== the drill (three_drill.py run --mode $MODE, every key type and our prover: $(basename "$MREF") sha256 $(sha256sum "$MREF" | cut -c1-16)…)"
     XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/three_drill.py" run --mode "$MODE" --ref "$MREF" \
+      --check "$CHECK" --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
+    [ "${PIPESTATUS[0]}" = 0 ] || rc=7
+    ;;
+  vl)
+    [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
+    MREF=${MREF:-$P/bin/pq_referee_matrix}
+    VDRIVER=${VDRIVER:-$P/bin/ballot-proof-driver}
+    for x in "$MREF" "$VDRIVER"; do [ -x "$x" ] || { echo "missing $x"; exit 2; }; done
+    echo "== the drill (three_drill.py run --mode vl, our SDK: $(basename "$MREF") sha256 $(sha256sum "$MREF" | cut -c1-16)…; the ballot driver sha256 $(sha256sum "$VDRIVER" | cut -c1-16)…)"
+    XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/three_drill.py" run --mode vl --ref "$MREF" --driver "$VDRIVER" \
       --check "$CHECK" --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
     [ "${PIPESTATUS[0]}" = 0 ] || rc=7
     ;;

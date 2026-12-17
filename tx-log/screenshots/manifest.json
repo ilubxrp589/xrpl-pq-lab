@@ -6970,6 +6970,74 @@
    "row": "drill-2026-12-17-passkey-sdk#R4",
    "card_sha256": "b6ee9dd22abd0812cfb29c0778db80f8dd535c6aab103277bf7f85ab3683109e"
   },
+  "drill-2026-12-17-vote-lock/A1-487DF430964C.png": {
+   "row": "drill-2026-12-17-vote-lock#A1",
+   "card_sha256": "3b04f2afe82768d4af9e48a6d4ee9c5073d7c65e7ffbd501dcd5b714d7d84922"
+  },
+  "drill-2026-12-17-vote-lock/A2-70C358EEDABA.png": {
+   "row": "drill-2026-12-17-vote-lock#A2",
+   "card_sha256": "7910bf249eb68868e8b58c0d7a262a32124512ee4129dc36923a0cacb881db8b"
+  },
+  "drill-2026-12-17-vote-lock/A3-4133CFCA2AFB.png": {
+   "row": "drill-2026-12-17-vote-lock#A3",
+   "card_sha256": "ca6c22773d878bfb7aa120c52042c524855d02d0daa1cdcd39f1338b1f259715"
+  },
+  "drill-2026-12-17-vote-lock/V1-AF193D233757.png": {
+   "row": "drill-2026-12-17-vote-lock#V1",
+   "card_sha256": "08ab2290e23f291ee47092a2419a73942170a8319049384ea59ddc11ec4fcce6"
+  },
+  "drill-2026-12-17-vote-lock/V10-02FFE94C6E54.png": {
+   "row": "drill-2026-12-17-vote-lock#V10",
+   "card_sha256": "c169c3a90c277b7125d3857bd95ef47eb99f42a7168e771617bbf18bc36bdff4"
+  },
+  "drill-2026-12-17-vote-lock/V11-E3B09D8629B6.png": {
+   "row": "drill-2026-12-17-vote-lock#V11",
+   "card_sha256": "b1ee29e1ae181994e15f3201897cfff5d08b54928ef37aa3ff409370034e1d64"
+  },
+  "drill-2026-12-17-vote-lock/V12-B447CE74064F.png": {
+   "row": "drill-2026-12-17-vote-lock#V12",
+   "card_sha256": "b4d332bf651900df637a1a12231e0aa16585d53acb205ce9933235e0d2297d0e"
+  },
+  "drill-2026-12-17-vote-lock/V2a-B59F8AA42E77.png": {
+   "row": "drill-2026-12-17-vote-lock#V2a",
+   "card_sha256": "2470351df54630c997659f1028f1163ac4218bc9a3517a1791bd42030a0bbb29"
+  },
+  "drill-2026-12-17-vote-lock/V2b-554C6D86B2B8.png": {
+   "row": "drill-2026-12-17-vote-lock#V2b",
+   "card_sha256": "655a4d61de3398a069055265cae5cbd1f3817ec6cb22ce26b5e3cb3714e0c835"
+  },
+  "drill-2026-12-17-vote-lock/V3a-7E395D56CFCB.png": {
+   "row": "drill-2026-12-17-vote-lock#V3a",
+   "card_sha256": "da02facb4ee735c89d380b6444b339977db25ce2460759224447747b4895d667"
+  },
+  "drill-2026-12-17-vote-lock/V3b-260386913D16.png": {
+   "row": "drill-2026-12-17-vote-lock#V3b",
+   "card_sha256": "646b28b1b234cef9e507660f354dec94c29c920a55c6e82e799884b6afb29e46"
+  },
+  "drill-2026-12-17-vote-lock/V4-6485CB1D6019.png": {
+   "row": "drill-2026-12-17-vote-lock#V4",
+   "card_sha256": "dd4c2028eb74e541e809640bc97f6f935a3fc582e53a958e40b7f7581b2b2775"
+  },
+  "drill-2026-12-17-vote-lock/V5-3536634B5182.png": {
+   "row": "drill-2026-12-17-vote-lock#V5",
+   "card_sha256": "2cd79b1f398ad752ffc409e9fb1feb66e7039d885e6eefcb78e42c35bea43d10"
+  },
+  "drill-2026-12-17-vote-lock/V6-19A9160D257E.png": {
+   "row": "drill-2026-12-17-vote-lock#V6",
+   "card_sha256": "e13f2eaf05671c6f9c860c6e27bf4e3206f4a1d3cd38b929bdbc26adac78644f"
+  },
+  "drill-2026-12-17-vote-lock/V7-C44734062FC9.png": {
+   "row": "drill-2026-12-17-vote-lock#V7",
+   "card_sha256": "2f946e95be67a38f8910c6514b53fcdc7428f8f6e98c0aa2d08c9718622f499f"
+  },
+  "drill-2026-12-17-vote-lock/V8-02683E7DB620.png": {
+   "row": "drill-2026-12-17-vote-lock#V8",
+   "card_sha256": "7b39128ad0505d3ca7e5f39aaf9b9bf0dd3e9fe9013c25fe8f68eaf2aba4eec3"
+  },
+  "drill-2026-12-17-vote-lock/V9-36CCBCDCA0FC.png": {
+   "row": "drill-2026-12-17-vote-lock#V9",
+   "card_sha256": "24e585805d345e5ad91b5ff2354eab50f974a483f49fe80dfbb37d6c174706da"
+  },
   "falcon-sdk-drill-2026-12-08/fund-41EC1CD47669.png": {
    "row": "falcon-sdk-drill-2026-12-08#fund",
    "card_sha256": "86f7be238d5bd9b933c8e6037ef92726ed375264402b27641610d2db9787aa36"
