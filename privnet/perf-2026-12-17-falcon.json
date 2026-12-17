@@ -1,0 +1,345 @@
+{
+ "run": "perf-falcon",
+ "date": "2026-12-17",
+ "algo": "falcon",
+ "name": "Falcon-512",
+ "account_key_type": "falcon",
+ "validator_key_type": "falcon",
+ "rate_tx_s": 44.7,
+ "secs_planned": 1800.0,
+ "accounts": 1000,
+ "load_fee_drops": 1000,
+ "network_id": 24199,
+ "topology": "3 validators (quorum 2) and n4, a non-validating peer and the submission server; localhost",
+ "notes": [],
+ "safety": [],
+ "keys_as_secs": 2.2,
+ "funding_sign": {
+  "derive_secs": 0.00032082,
+  "key_type": "secp256k1",
+  "keys": 1,
+  "sign_secs": 0.017845012,
+  "signed": 1000,
+  "threads": 10,
+  "wall_secs": 0.0
+ },
+ "funding": {
+  "payments": 1000,
+  "xrp_each": 1000,
+  "submit_results": {
+   "tesSUCCESS": 1000
+  },
+  "secs": 26.5
+ },
+ "load_sign": {
+  "derive_secs": 1.817766664,
+  "key_type": "falcon",
+  "keys": 1000,
+  "sign_secs": 44.719343821,
+  "signed": 80460,
+  "threads": 10,
+  "wall_secs": 46.8
+ },
+ "tx_bytes": {
+  "min": 1649,
+  "max": 1649,
+  "mean": 1649.0
+ },
+ "checker_options": [
+  "--signing-authority",
+  "on",
+  "--in-flight",
+  "overlay"
+ ],
+ "load": {
+  "started_s": 15.0,
+  "ended_s": 1815.03,
+  "sent": 80460,
+  "stopped_early": null,
+  "dispatch_late_p95_ms": 0.07,
+  "dispatch_late_max_ms": 93.43
+ },
+ "metrics": {
+  "stall_s": null,
+  "fork": null,
+  "quorum_lost": null,
+  "max_validated_gap_s": 4.922,
+  "measured_tps_validated": 44.609,
+  "success_pct": 100.0,
+  "validated_any_result_pct": 100.0,
+  "validated_p95_s": 4.031,
+  "measured_publish_p95_s": 6.542,
+  "response_p95_ms": 1.146,
+  "cpu_cores_p95": 0.31,
+  "mem_gb": 1.123,
+  "mem_slope_gb_per_h": 1.544
+ },
+ "per_node": {
+  "n1": {
+   "cpu_cores_p95": 0.31,
+   "cpu_cores_mean": 0.104,
+   "peak_mem_gib": 0.962,
+   "mem_slope_gib_h_second_half": 1.514
+  },
+  "n2": {
+   "cpu_cores_p95": 0.28,
+   "cpu_cores_mean": 0.094,
+   "peak_mem_gib": 1.123,
+   "mem_slope_gib_h_second_half": 1.487
+  },
+  "n3": {
+   "cpu_cores_p95": 0.29,
+   "cpu_cores_mean": 0.096,
+   "peak_mem_gib": 0.949,
+   "mem_slope_gib_h_second_half": 1.544
+  },
+  "n4": {
+   "cpu_cores_p95": 1.28,
+   "cpu_cores_mean": 1.146,
+   "peak_mem_gib": 0.966,
+   "mem_slope_gib_h_second_half": 1.601
+  }
+ },
+ "counts": {
+  "submitted": 80460,
+  "submit_results": {
+   "tesSUCCESS": 56262,
+   "terQUEUED": 24198
+  },
+  "validated": 80460,
+  "validated_tes": 80460,
+  "validated_results": {
+   "0": 80460
+  },
+  "applied_by_account_sequences": 80460,
+  "validated_in_window": 80297,
+  "ledgers_in_window": 492,
+  "ledgers_collected": 535,
+  "validated_seq_jumps": 0,
+  "watcher_errors": 0,
+  "rpc_reconnects": 1541
+ },
+ "submit_to_validated_s": {
+  "p50": 4.674,
+  "p95": 6.542,
+  "max": 7.89
+ },
+ "response_ms": {
+  "p50": 0.744,
+  "p95": 1.146,
+  "max": 51.981
+ },
+ "engine_checker": {
+  "fed": 80460,
+  "answered": 80460,
+  "all_answered": true,
+  "verdicts": {
+   "Valid": 80398,
+   "Invalid": 62
+  },
+  "not_valid_reasons": {
+   "Invalid: tefPAST_SEQ: This sequence number has already passed.": 62
+  },
+  "invalid_examples": [
+   {
+    "i": 38478,
+    "hash": "3F29BD370AED4B52AA799143355C6719E4047C4E13AE303202DA9F15EEA42DD4",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 38479,
+    "hash": "1F70F4D97CDF9956D0EF18763BAA392573E46BFB854B2D457B90981A2E9254D7",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 38480,
+    "hash": "07F0DDE04C8D3F801B3075ECB4DA6FCBDC7261B1A321BB0CEC8CB5599782B529",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 38481,
+    "hash": "A59888678A47902A40AD28F9A7D3CF01FF82B71B7C2188F1EB3C1A676661160A",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 38482,
+    "hash": "992C9601E04CFFA6AF56BC1040E3AB8276DFCE96B935520BA982FAFA828A23C1",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   }
+  ],
+  "checks_per_s_during_load": 44.66,
+  "latency_ms": {
+   "p50": 1472.36,
+   "p95": 2008.93,
+   "max": 2618.45
+  },
+  "backlog_max": 117,
+  "backlog_at_load_end": 70,
+  "last_answer_after_load_end_s": 1.54,
+  "signature_verify_us": {
+   "p50": null,
+   "p95": null,
+   "max": null
+  },
+  "in_flight_max": 252,
+  "per_process": {
+   "checker": {
+    "cpu_cores_p95": 0.55,
+    "peak_mem_gib": 0.017
+   },
+   "listener": {
+    "cpu_cores_p95": 0.01,
+    "peak_mem_gib": 0.016
+   }
+  },
+  "kept_up": true,
+  "invalid_sequence_passed": 62,
+  "invalid_other": 0,
+  "no_genuine_invalid": true
+ },
+ "listener": {
+  "exit": 0,
+  "message_sizes": [
+   {
+    "algo": "Falcon-512/Falcon-512",
+    "kind": "manifest",
+    "max": 3144,
+    "mean": 3144,
+    "min": 3144,
+    "n": 3,
+    "over_1024": 3
+   },
+   {
+    "algo": "-",
+    "kind": "manifests message",
+    "max": 9450,
+    "mean": 9450,
+    "min": 9450,
+    "n": 1,
+    "over_1024": 1
+   },
+   {
+    "algo": "Falcon-512",
+    "kind": "proposal",
+    "max": 1645,
+    "mean": 1645,
+    "min": 1645,
+    "n": 2525,
+    "over_1024": 2525
+   },
+   {
+    "algo": "Falcon-512",
+    "kind": "validation",
+    "max": 1706,
+    "mean": 1697,
+    "min": 1697,
+    "n": 1611,
+    "over_1024": 1611
+   }
+  ],
+  "counts": [
+   {
+    "form": "Falcon-512",
+    "key": "Falcon-512 0958489CA6E7\u2026",
+    "kind": "proposal",
+    "n": 847,
+    "outcome": "Valid"
+   },
+   {
+    "form": "Falcon-512",
+    "key": "Falcon-512 0965D28CE405\u2026",
+    "kind": "proposal",
+    "n": 824,
+    "outcome": "Valid"
+   },
+   {
+    "form": "Falcon-512",
+    "key": "Falcon-512 096A3D98FA54\u2026",
+    "kind": "proposal",
+    "n": 854,
+    "outcome": "Valid"
+   },
+   {
+    "form": "Falcon-512",
+    "key": "Falcon-512 0958489CA6E7\u2026",
+    "kind": "validation",
+    "n": 537,
+    "outcome": "Valid"
+   },
+   {
+    "form": "Falcon-512",
+    "key": "Falcon-512 0965D28CE405\u2026",
+    "kind": "validation",
+    "n": 537,
+    "outcome": "Valid"
+   },
+   {
+    "form": "Falcon-512",
+    "key": "Falcon-512 096A3D98FA54\u2026",
+    "kind": "validation",
+    "n": 537,
+    "outcome": "Valid"
+   }
+  ],
+  "distinct_proposals": 2525,
+  "distinct_validations": 1611,
+  "failed_checks": 0,
+  "checks": [
+   {
+    "ok": true,
+    "what": "every Falcon-512 proposal and validation Valid (4136 arrived, 0 were not)"
+   },
+   {
+    "ok": true,
+    "what": "proposals from 3 Falcon-512 keys, Valid (want 3)"
+   },
+   {
+    "ok": true,
+    "what": "validations from 3 Falcon-512 keys, Valid (want 3)"
+   },
+   {
+    "ok": true,
+    "what": "a Falcon proposal with one signature byte flipped: Some(Invalid)"
+   },
+   {
+    "ok": true,
+    "what": "a Falcon validation with one signature byte flipped: Some(Invalid)"
+   },
+   {
+    "ok": true,
+    "what": "a Falcon proposal with its signature's unpadded (compressed) form: Some(Invalid)"
+   },
+   {
+    "ok": true,
+    "what": "the same Falcon proposal judged with QuantumFalcon off: Some(Unsupported)"
+   },
+   {
+    "ok": true,
+    "what": "the same Falcon validation judged with QuantumFalcon off: Some(Unsupported)"
+   },
+   {
+    "ok": true,
+    "what": "the same Falcon proposal with only Quantum (ML-DSA-44) on: Some(Unsupported)"
+   },
+   {
+    "ok": true,
+    "what": "the same Falcon validation with only Quantum (ML-DSA-44) on: Some(Unsupported)"
+   }
+  ],
+  "ran_secs": 1935,
+  "connections": [
+   {
+    "attempt": 1,
+    "connected_at_secs": 0,
+    "ended": "the stop file",
+    "ended_at_secs": 1935
+   }
+  ]
+ },
+ "machine": {
+  "mem_available_gib_min": 6.87,
+  "disk_free_gb_min": 39.1
+ },
+ "validated_seq_jumps": [],
+ "states_not_proposing": []
+}

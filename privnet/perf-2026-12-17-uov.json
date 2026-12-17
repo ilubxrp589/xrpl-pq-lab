@@ -1,0 +1,383 @@
+{
+ "run": "perf-uov",
+ "date": "2026-12-17",
+ "algo": "uov",
+ "name": "UOV",
+ "account_key_type": "uov",
+ "validator_key_type": "uov",
+ "rate_tx_s": 44.7,
+ "secs_planned": 1800.0,
+ "accounts": 1000,
+ "load_fee_drops": 1000,
+ "network_id": 24199,
+ "topology": "3 validators (quorum 2) and n4, a non-validating peer and the submission server; localhost",
+ "notes": [],
+ "safety": [],
+ "keys_as_secs": 1.1,
+ "funding_sign": {
+  "derive_secs": 0.001147781,
+  "key_type": "secp256k1",
+  "keys": 1,
+  "sign_secs": 0.017802109,
+  "signed": 1000,
+  "threads": 10,
+  "wall_secs": 0.0
+ },
+ "funding": {
+  "payments": 1000,
+  "xrp_each": 1000,
+  "submit_results": {
+   "tesSUCCESS": 1000
+  },
+  "secs": 26.5
+ },
+ "pqkeyset_sign": {
+  "derive_secs": 0.716820833,
+  "key_type": "uov",
+  "keys": 1000,
+  "sign_secs": 1.040279891,
+  "signed": 1000,
+  "threads": 10,
+  "wall_secs": 1.8
+ },
+ "pqkeysets": {
+  "n": 1000,
+  "fee_drops": 46603,
+  "submit_results": {
+   "tesSUCCESS": 1000
+  },
+  "bytes_each": 46807,
+  "secs": 61.9
+ },
+ "load_sign": {
+  "derive_secs": 0.690453564,
+  "key_type": "uov",
+  "keys": 1000,
+  "sign_secs": 50.950293911,
+  "signed": 80460,
+  "threads": 10,
+  "wall_secs": 51.9
+ },
+ "tx_bytes": {
+  "min": 240,
+  "max": 240,
+  "mean": 240.0
+ },
+ "checker_options": [
+  "--signing-authority",
+  "on",
+  "--in-flight",
+  "overlay"
+ ],
+ "load": {
+  "started_s": 15.0,
+  "ended_s": 1815.02,
+  "sent": 80460,
+  "stopped_early": null,
+  "dispatch_late_p95_ms": 0.07,
+  "dispatch_late_max_ms": 94.67
+ },
+ "metrics": {
+  "stall_s": null,
+  "fork": null,
+  "quorum_lost": null,
+  "max_validated_gap_s": 4.719,
+  "measured_tps_validated": 44.528,
+  "success_pct": 100.0,
+  "validated_any_result_pct": 100.0,
+  "validated_p95_s": 4.019,
+  "measured_publish_p95_s": 6.464,
+  "response_p95_ms": 1.233,
+  "cpu_cores_p95": 0.35,
+  "mem_gb": 1.375,
+  "mem_slope_gb_per_h": -1.196
+ },
+ "per_node": {
+  "n1": {
+   "cpu_cores_p95": 0.35,
+   "cpu_cores_mean": 0.118,
+   "peak_mem_gib": 1.375,
+   "mem_slope_gib_h_second_half": -1.461
+  },
+  "n2": {
+   "cpu_cores_p95": 0.35,
+   "cpu_cores_mean": 0.106,
+   "peak_mem_gib": 1.257,
+   "mem_slope_gib_h_second_half": -1.289
+  },
+  "n3": {
+   "cpu_cores_p95": 0.35,
+   "cpu_cores_mean": 0.112,
+   "peak_mem_gib": 1.199,
+   "mem_slope_gib_h_second_half": -1.196
+  },
+  "n4": {
+   "cpu_cores_p95": 1.29,
+   "cpu_cores_mean": 1.122,
+   "peak_mem_gib": 1.295,
+   "mem_slope_gib_h_second_half": -1.276
+  }
+ },
+ "counts": {
+  "submitted": 80460,
+  "submit_results": {
+   "tesSUCCESS": 45927,
+   "terQUEUED": 34533
+  },
+  "validated": 80460,
+  "validated_tes": 80460,
+  "validated_results": {
+   "0": 80460
+  },
+  "applied_by_account_sequences": 80460,
+  "validated_in_window": 80151,
+  "ledgers_in_window": 489,
+  "ledgers_collected": 534,
+  "validated_seq_jumps": 0,
+  "watcher_errors": 0,
+  "rpc_reconnects": 1670
+ },
+ "submit_to_validated_s": {
+  "p50": 4.715,
+  "p95": 6.464,
+  "max": 7.251
+ },
+ "response_ms": {
+  "p50": 0.783,
+  "p95": 1.233,
+  "max": 187.222
+ },
+ "engine_checker": {
+  "fed": 80460,
+  "answered": 80460,
+  "all_answered": true,
+  "verdicts": {
+   "Valid": 80441,
+   "Invalid": 19
+  },
+  "not_valid_reasons": {
+   "Invalid: tefPAST_SEQ: This sequence number has already passed.": 19
+  },
+  "invalid_examples": [
+   {
+    "i": 44173,
+    "hash": "BFEE2DC9AEEF643D24D85496C2A73BE717F2C19A4C018740E801ADDBD1DA99A3",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 49092,
+    "hash": "35603B98AF84D09AB83B12D15DE3B9F001219D31B85E24831ABA20CFF701506E",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 49093,
+    "hash": "446BA116F3EC2F9DA6778421A48CC12149983446CFBB351601F070F3891A8FC1",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 49094,
+    "hash": "06974D3E715F90C6D4241B94A59B2F406046EC75D08BDFCE6AD8B34073C5A193",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 49095,
+    "hash": "65E790B65C1393EE4C7BEF67F40562EF6448E4D7F6B73F47C2CF01BD2B3258FB",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   }
+  ],
+  "checks_per_s_during_load": 44.64,
+  "latency_ms": {
+   "p50": 1617.53,
+   "p95": 2099.05,
+   "max": 2801.05
+  },
+  "backlog_max": 120,
+  "backlog_at_load_end": 85,
+  "last_answer_after_load_end_s": 1.65,
+  "signature_verify_us": {
+   "p50": null,
+   "p95": null,
+   "max": null
+  },
+  "in_flight_max": 256,
+  "per_process": {
+   "checker": {
+    "cpu_cores_p95": 0.56,
+    "peak_mem_gib": 0.017
+   },
+   "listener": {
+    "cpu_cores_p95": 0.01,
+    "peak_mem_gib": 0.018
+   }
+  },
+  "kept_up": true,
+  "invalid_sequence_passed": 19,
+  "invalid_other": 0,
+  "no_genuine_invalid": true
+ },
+ "listener": {
+  "exit": 0,
+  "message_sizes": [
+   {
+    "algo": "UOV key form/UOV key form",
+    "kind": "manifest",
+    "max": 93474,
+    "mean": 93474,
+    "min": 93474,
+    "n": 3,
+    "over_1024": 3
+   },
+   {
+    "algo": "-",
+    "kind": "manifests message",
+    "max": 280446,
+    "mean": 280446,
+    "min": 280446,
+    "n": 1,
+    "over_1024": 1
+   },
+   {
+    "algo": "UOV reference (F2)",
+    "kind": "proposal",
+    "max": 249,
+    "mean": 249,
+    "min": 249,
+    "n": 2569,
+    "over_1024": 0
+   },
+   {
+    "algo": "UOV reference (F2)",
+    "kind": "validation",
+    "max": 309,
+    "mean": 300,
+    "min": 300,
+    "n": 1606,
+    "over_1024": 0
+   }
+  ],
+  "counts": [
+   {
+    "form": "UOV F2 reference",
+    "key": "UOV 5ADD41A35A3F\u2026",
+    "kind": "proposal",
+    "n": 845,
+    "outcome": "Valid"
+   },
+   {
+    "form": "UOV F2 reference",
+    "key": "UOV DE5B7384C870\u2026",
+    "kind": "proposal",
+    "n": 863,
+    "outcome": "Valid"
+   },
+   {
+    "form": "UOV F2 reference",
+    "key": "UOV F2F39D5BFF0B\u2026",
+    "kind": "proposal",
+    "n": 861,
+    "outcome": "Valid"
+   },
+   {
+    "form": "UOV F2 reference",
+    "key": "UOV 5ADD41A35A3F\u2026",
+    "kind": "validation",
+    "n": 536,
+    "outcome": "Valid"
+   },
+   {
+    "form": "UOV F2 reference",
+    "key": "UOV DE5B7384C870\u2026",
+    "kind": "validation",
+    "n": 535,
+    "outcome": "Valid"
+   },
+   {
+    "form": "UOV F2 reference",
+    "key": "UOV F2F39D5BFF0B\u2026",
+    "kind": "validation",
+    "n": 535,
+    "outcome": "Valid"
+   }
+  ],
+  "distinct_proposals": 2569,
+  "distinct_validations": 1606,
+  "failed_checks": 0,
+  "checks": [
+   {
+    "ok": true,
+    "what": "every UOV proposal and validation Valid (4175 arrived, 0 were not)"
+   },
+   {
+    "ok": true,
+    "what": "proposals from 3 UOV validators, Valid (want 3)"
+   },
+   {
+    "ok": true,
+    "what": "validations from 3 UOV validators, Valid (want 3)"
+   },
+   {
+    "ok": true,
+    "what": "every reference resolved through the manifests we hold (0 did not)"
+   },
+   {
+    "ok": true,
+    "what": "a UOV proposal with one signature byte flipped: Some(Invalid)"
+   },
+   {
+    "ok": true,
+    "what": "a UOV validation with one signature byte flipped: Some(Invalid)"
+   },
+   {
+    "ok": true,
+    "what": "a UOV proposal with its signature cut to 134 bytes: Some(Invalid)"
+   },
+   {
+    "ok": true,
+    "what": "a UOV validation with one byte of its reference flipped (names no manifest we hold): Some(Unsupported)"
+   },
+   {
+    "ok": true,
+    "what": "a UOV proposal with its validator's manifest left out: Some(Unsupported)"
+   },
+   {
+    "ok": true,
+    "what": "a UOV validation with its validator's manifest left out: Some(Unsupported)"
+   },
+   {
+    "ok": true,
+    "what": "the same UOV proposal judged with QuantumUOV off: Some(Unsupported)"
+   },
+   {
+    "ok": true,
+    "what": "the same UOV validation judged with QuantumUOV off: Some(Unsupported)"
+   },
+   {
+    "ok": true,
+    "what": "the same UOV proposal under the quantum profile (an F2 names an ML-DSA-44 key there): Some(Unsupported)"
+   },
+   {
+    "ok": true,
+    "what": "the same UOV validation under the quantum profile: Some(Unsupported)"
+   },
+   {
+    "ok": true,
+    "what": "the peer's own identity is a 33-byte classic key (classic 03F2E3521009\u2026)"
+   }
+  ],
+  "ran_secs": 1935,
+  "connections": [
+   {
+    "attempt": 1,
+    "connected_at_secs": 0,
+    "ended": "the stop file",
+    "ended_at_secs": 1935
+   }
+  ]
+ },
+ "machine": {
+  "mem_available_gib_min": 6.11,
+  "disk_free_gb_min": 39.1
+ },
+ "validated_seq_jumps": [],
+ "states_not_proposing": []
+}

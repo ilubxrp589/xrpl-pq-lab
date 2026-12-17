@@ -1,0 +1,325 @@
+{
+ "run": "perf-mldsa44",
+ "date": "2026-12-17",
+ "algo": "mldsa44",
+ "name": "ML-DSA-44",
+ "account_key_type": "dilithium",
+ "validator_key_type": "dilithium",
+ "rate_tx_s": 44.7,
+ "secs_planned": 1800.0,
+ "accounts": 1000,
+ "load_fee_drops": 1000,
+ "network_id": 24199,
+ "topology": "3 validators (quorum 2) and n4, a non-validating peer and the submission server; localhost",
+ "notes": [],
+ "safety": [],
+ "keys_as_secs": 0.8,
+ "funding_sign": {
+  "derive_secs": 0.000694001,
+  "key_type": "secp256k1",
+  "keys": 1,
+  "sign_secs": 0.019797224,
+  "signed": 1000,
+  "threads": 10,
+  "wall_secs": 0.0
+ },
+ "funding": {
+  "payments": 1000,
+  "xrp_each": 1000,
+  "submit_results": {
+   "tesSUCCESS": 1000
+  },
+  "secs": 30.5
+ },
+ "load_sign": {
+  "derive_secs": 0.0475395,
+  "key_type": "dilithium",
+  "keys": 1000,
+  "sign_secs": 14.018606891,
+  "signed": 80460,
+  "threads": 10,
+  "wall_secs": 14.3
+ },
+ "tx_bytes": {
+  "min": 3818,
+  "max": 3818,
+  "mean": 3818.0
+ },
+ "checker_options": [
+  "--signing-authority",
+  "on",
+  "--in-flight",
+  "overlay"
+ ],
+ "load": {
+  "started_s": 15.0,
+  "ended_s": 1815.03,
+  "sent": 80460,
+  "stopped_early": null,
+  "dispatch_late_p95_ms": 0.07,
+  "dispatch_late_max_ms": 276.26
+ },
+ "metrics": {
+  "stall_s": null,
+  "fork": null,
+  "quorum_lost": null,
+  "max_validated_gap_s": 4.826,
+  "measured_tps_validated": 44.628,
+  "success_pct": 100.0,
+  "validated_any_result_pct": 100.0,
+  "validated_p95_s": 4.116,
+  "measured_publish_p95_s": 6.375,
+  "response_p95_ms": 1.585,
+  "cpu_cores_p95": 0.29,
+  "mem_gb": 1.432,
+  "mem_slope_gb_per_h": 2.368
+ },
+ "per_node": {
+  "n1": {
+   "cpu_cores_p95": 0.28,
+   "cpu_cores_mean": 0.112,
+   "peak_mem_gib": 1.425,
+   "mem_slope_gib_h_second_half": 2.155
+  },
+  "n2": {
+   "cpu_cores_p95": 0.28,
+   "cpu_cores_mean": 0.107,
+   "peak_mem_gib": 1.414,
+   "mem_slope_gib_h_second_half": 2.302
+  },
+  "n3": {
+   "cpu_cores_p95": 0.29,
+   "cpu_cores_mean": 0.108,
+   "peak_mem_gib": 1.432,
+   "mem_slope_gib_h_second_half": 2.368
+  },
+  "n4": {
+   "cpu_cores_p95": 1.27,
+   "cpu_cores_mean": 1.148,
+   "peak_mem_gib": 1.754,
+   "mem_slope_gib_h_second_half": 2.614
+  }
+ },
+ "counts": {
+  "submitted": 80460,
+  "submit_results": {
+   "tesSUCCESS": 70299,
+   "terQUEUED": 10161
+  },
+  "validated": 80460,
+  "validated_tes": 80460,
+  "validated_results": {
+   "0": 80460
+  },
+  "applied_by_account_sequences": 80460,
+  "validated_in_window": 80332,
+  "ledgers_in_window": 548,
+  "ledgers_collected": 590,
+  "validated_seq_jumps": 0,
+  "watcher_errors": 0,
+  "rpc_reconnects": 1731
+ },
+ "submit_to_validated_s": {
+  "p50": 4.121,
+  "p95": 6.375,
+  "max": 7.942
+ },
+ "response_ms": {
+  "p50": 1.028,
+  "p95": 1.585,
+  "max": 387.043
+ },
+ "engine_checker": {
+  "fed": 80460,
+  "answered": 80460,
+  "all_answered": true,
+  "verdicts": {
+   "Valid": 80195,
+   "Invalid": 265
+  },
+  "not_valid_reasons": {
+   "Invalid: tefPAST_SEQ: This sequence number has already passed.": 265
+  },
+  "invalid_examples": [
+   {
+    "i": 10463,
+    "hash": "2B4FF9C5AC40D4DD1DDA03D790E27977337CE3C2B14AEA34D5355285480A741F",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 10464,
+    "hash": "B03A31A1A8C6378D456BFCEBEF15877AA92DEB8C92D364B57924FD42295F549F",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 10465,
+    "hash": "9BA20E9A40BCF8DF2EC0DC87E2FF8E69AC51901B77A95B9B73AF84897E1119BE",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 10466,
+    "hash": "6CB0FBA34A9153AD43681EAA990B8A5F0EFAB1F3C7A9F92505BAC5C80BDE4333",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 10467,
+    "hash": "36C093576BFB1CE6612296C587DD04CD960404E0A5D7AE66A94705B611185F78",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   }
+  ],
+  "checks_per_s_during_load": 44.66,
+  "latency_ms": {
+   "p50": 912.38,
+   "p95": 2186.72,
+   "max": 2912.17
+  },
+  "backlog_max": 128,
+  "backlog_at_load_end": 61,
+  "last_answer_after_load_end_s": 1.25,
+  "signature_verify_us": {
+   "p50": null,
+   "p95": null,
+   "max": null
+  },
+  "in_flight_max": 252,
+  "per_process": {
+   "checker": {
+    "cpu_cores_p95": 0.55,
+    "peak_mem_gib": 0.017
+   },
+   "listener": {
+    "cpu_cores_p95": 0.02,
+    "peak_mem_gib": 0.014
+   }
+  },
+  "kept_up": true,
+  "invalid_sequence_passed": 265,
+  "invalid_other": 0,
+  "no_genuine_invalid": true
+ },
+ "listener": {
+  "exit": 0,
+  "message_sizes": [
+   {
+    "algo": "ML-DSA-44/ML-DSA-44",
+    "kind": "manifest",
+    "max": 7482,
+    "mean": 7482,
+    "min": 7482,
+    "n": 3,
+    "over_1024": 3
+   },
+   {
+    "algo": "-",
+    "kind": "manifests message",
+    "max": 22464,
+    "mean": 22464,
+    "min": 22464,
+    "n": 1,
+    "over_1024": 1
+   },
+   {
+    "algo": "ML-DSA-44",
+    "kind": "proposal",
+    "max": 3814,
+    "mean": 3814,
+    "min": 3814,
+    "n": 2494,
+    "over_1024": 2494
+   },
+   {
+    "algo": "ML-DSA-44",
+    "kind": "validation",
+    "max": 3875,
+    "mean": 3866,
+    "min": 3866,
+    "n": 1777,
+    "over_1024": 1777
+   }
+  ],
+  "counts": [
+   {
+    "form": "full key",
+    "key": "ML-DSA-44 C4108C00AA72\u2026",
+    "kind": "proposal",
+    "n": 724,
+    "outcome": "Valid"
+   },
+   {
+    "form": "full key",
+    "key": "ML-DSA-44 E87EA46E113B\u2026",
+    "kind": "proposal",
+    "n": 1044,
+    "outcome": "Valid"
+   },
+   {
+    "form": "full key",
+    "key": "ML-DSA-44 EC1765D93D1C\u2026",
+    "kind": "proposal",
+    "n": 726,
+    "outcome": "Valid"
+   },
+   {
+    "form": "full key",
+    "key": "ML-DSA-44 C4108C00AA72\u2026",
+    "kind": "validation",
+    "n": 592,
+    "outcome": "Valid"
+   },
+   {
+    "form": "full key",
+    "key": "ML-DSA-44 E87EA46E113B\u2026",
+    "kind": "validation",
+    "n": 593,
+    "outcome": "Valid"
+   },
+   {
+    "form": "full key",
+    "key": "ML-DSA-44 EC1765D93D1C\u2026",
+    "kind": "validation",
+    "n": 592,
+    "outcome": "Valid"
+   }
+  ],
+  "distinct_proposals": 2494,
+  "distinct_validations": 1777,
+  "failed_checks": 0,
+  "checks": [
+   {
+    "ok": true,
+    "what": "every ML-DSA-44 proposal and validation verified, full key or reference (0 did not)"
+   },
+   {
+    "ok": true,
+    "what": "proposals from 3 ML-DSA-44 keys (want 3)"
+   },
+   {
+    "ok": true,
+    "what": "validations from 3 ML-DSA-44 keys (want 3)"
+   },
+   {
+    "ok": true,
+    "what": "a full-key proposal with one signature byte flipped: Some(Invalid)"
+   },
+   {
+    "ok": true,
+    "what": "a full-key validation with one signature byte flipped: Some(Invalid)"
+   }
+  ],
+  "ran_secs": 1935,
+  "connections": [
+   {
+    "attempt": 1,
+    "connected_at_secs": 0,
+    "ended": "the stop file",
+    "ended_at_secs": 1935
+   }
+  ]
+ },
+ "machine": {
+  "mem_available_gib_min": 5.15,
+  "disk_free_gb_min": 39.1
+ },
+ "validated_seq_jumps": [],
+ "states_not_proposing": []
+}

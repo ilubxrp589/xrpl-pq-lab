@@ -1,0 +1,299 @@
+{
+ "run": "perf-base",
+ "date": "2026-12-17",
+ "algo": "base",
+ "name": "secp256k1 (baseline)",
+ "account_key_type": "secp256k1",
+ "validator_key_type": "secp256k1",
+ "rate_tx_s": 44.7,
+ "secs_planned": 180.0,
+ "accounts": 1000,
+ "load_fee_drops": 1000,
+ "network_id": 24199,
+ "topology": "3 validators (quorum 2) and n4, a non-validating peer and the submission server; localhost",
+ "notes": [],
+ "safety": [],
+ "keys_as_secs": 0.6,
+ "funding_sign": {
+  "derive_secs": 0.00037878,
+  "key_type": "secp256k1",
+  "keys": 1,
+  "sign_secs": 0.017778852,
+  "signed": 1000,
+  "threads": 10,
+  "wall_secs": 0.0
+ },
+ "funding": {
+  "payments": 1000,
+  "xrp_each": 1000,
+  "submit_results": {
+   "tesSUCCESS": 1000
+  },
+  "secs": 30.5
+ },
+ "load_sign": {
+  "derive_secs": 0.009238561,
+  "key_type": "secp256k1",
+  "keys": 1000,
+  "sign_secs": 0.132601074,
+  "signed": 8046,
+  "threads": 10,
+  "wall_secs": 0.2
+ },
+ "tx_bytes": {
+  "min": 185,
+  "max": 188,
+  "mean": 187.5
+ },
+ "load": {
+  "started_s": 15.0,
+  "ended_s": 194.98,
+  "sent": 8046,
+  "stopped_early": null,
+  "dispatch_late_p95_ms": 0.07,
+  "dispatch_late_max_ms": 4.06
+ },
+ "metrics": {
+  "stall_s": null,
+  "fork": null,
+  "quorum_lost": null,
+  "max_validated_gap_s": 4.121,
+  "measured_tps_validated": 43.205,
+  "success_pct": 100.0,
+  "validated_any_result_pct": 100.0,
+  "validated_p95_s": 4.019,
+  "measured_publish_p95_s": 6.436,
+  "response_p95_ms": 0.776,
+  "cpu_cores_p95": 0.13,
+  "mem_gb": 0.621,
+  "mem_slope_gb_per_h": 1.429
+ },
+ "per_node": {
+  "n1": {
+   "cpu_cores_p95": 0.11,
+   "cpu_cores_mean": 0.049,
+   "peak_mem_gib": 0.619,
+   "mem_slope_gib_h_second_half": 1.382
+  },
+  "n2": {
+   "cpu_cores_p95": 0.13,
+   "cpu_cores_mean": 0.043,
+   "peak_mem_gib": 0.515,
+   "mem_slope_gib_h_second_half": 1.429
+  },
+  "n3": {
+   "cpu_cores_p95": 0.11,
+   "cpu_cores_mean": 0.041,
+   "peak_mem_gib": 0.621,
+   "mem_slope_gib_h_second_half": 1.41
+  },
+  "n4": {
+   "cpu_cores_p95": 0.17,
+   "cpu_cores_mean": 0.086,
+   "peak_mem_gib": 0.518,
+   "mem_slope_gib_h_second_half": 1.463
+  }
+ },
+ "counts": {
+  "submitted": 8046,
+  "submit_results": {
+   "tesSUCCESS": 4897,
+   "terQUEUED": 3149
+  },
+  "validated": 8046,
+  "validated_tes": 8046,
+  "validated_results": {
+   "0": 8046
+  },
+  "applied_by_account_sequences": 8046,
+  "validated_in_window": 7776,
+  "ledgers_in_window": 49,
+  "ledgers_collected": 92,
+  "validated_seq_jumps": 0,
+  "watcher_errors": 0,
+  "rpc_reconnects": 413
+ },
+ "submit_to_validated_s": {
+  "p50": 4.661,
+  "p95": 6.436,
+  "max": 7.035
+ },
+ "response_ms": {
+  "p50": 0.59,
+  "p95": 0.776,
+  "max": 10.834
+ },
+ "engine_checker": {
+  "fed": 8046,
+  "answered": 8046,
+  "all_answered": true,
+  "verdicts": {
+   "Valid": 91,
+   "Invalid": 7955
+  },
+  "not_valid_reasons": {
+   "Invalid: tefPAST_SEQ: This sequence number has already passed.": 7955
+  },
+  "invalid_examples": [
+   {
+    "i": 62,
+    "hash": "A352194B256332E3A04AF92B4461DB8BC284358C5B12F5BDE2F98EF276C84414",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 63,
+    "hash": "7B199C29428A79183A2E9ACDBEF1A975A94512830C48AB924254E5E11846C2CD",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 64,
+    "hash": "44F63AFBBA75BF55553E96CF84DB96BAA173B3940EE7835B9560878B8527F390",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 65,
+    "hash": "1D474067AB8EC32D6FDA5138F43AE573EE342BB93EC8DD94086AB70EF318F930",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 66,
+    "hash": "8B6B462124933923616138AB7B817AF77C0D298D8D7E921D1C1347108535516D",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   }
+  ],
+  "checks_per_s_during_load": 15.81,
+  "latency_ms": {
+   "p50": 9358.96,
+   "p95": 9999.4,
+   "max": 10309.42
+  },
+  "backlog_max": 163,
+  "backlog_at_load_end": 154,
+  "last_answer_after_load_end_s": 324.19,
+  "signature_verify_us": {
+   "p50": null,
+   "p95": null,
+   "max": null
+  },
+  "in_flight_max": 61,
+  "per_process": {
+   "checker": {
+    "cpu_cores_p95": 1.0,
+    "peak_mem_gib": 0.022
+   },
+   "listener": {
+    "cpu_cores_p95": 0.02,
+    "peak_mem_gib": 0.017
+   }
+  },
+  "kept_up": false,
+  "no_genuine_invalid": false
+ },
+ "listener": {
+  "exit": 1,
+  "message_sizes": [
+   {
+    "algo": "secp256k1",
+    "kind": "proposal",
+    "max": 184,
+    "mean": 183,
+    "min": 182,
+    "n": 596,
+    "over_1024": 0
+   },
+   {
+    "algo": "secp256k1",
+    "kind": "validation",
+    "max": 236,
+    "mean": 235,
+    "min": 234,
+    "n": 489,
+    "over_1024": 0
+   }
+  ],
+  "counts": [
+   {
+    "form": "classic",
+    "key": "classic 0273601F09B4\u2026",
+    "kind": "proposal",
+    "n": 207,
+    "outcome": "Valid"
+   },
+   {
+    "form": "classic",
+    "key": "classic 02C67E6DDE95\u2026",
+    "kind": "proposal",
+    "n": 195,
+    "outcome": "Valid"
+   },
+   {
+    "form": "classic",
+    "key": "classic 03531565BE26\u2026",
+    "kind": "proposal",
+    "n": 194,
+    "outcome": "Valid"
+   },
+   {
+    "form": "classic",
+    "key": "classic 0273601F09B4\u2026",
+    "kind": "validation",
+    "n": 163,
+    "outcome": "Valid"
+   },
+   {
+    "form": "classic",
+    "key": "classic 02C67E6DDE95\u2026",
+    "kind": "validation",
+    "n": 163,
+    "outcome": "Valid"
+   },
+   {
+    "form": "classic",
+    "key": "classic 03531565BE26\u2026",
+    "kind": "validation",
+    "n": 163,
+    "outcome": "Valid"
+   }
+  ],
+  "distinct_proposals": 596,
+  "distinct_validations": 489,
+  "failed_checks": 2,
+  "checks": [
+   {
+    "ok": true,
+    "what": "every ML-DSA-44 proposal and validation verified, full key or reference (0 did not)"
+   },
+   {
+    "ok": true,
+    "what": "proposals from 0 ML-DSA-44 keys (want 0)"
+   },
+   {
+    "ok": true,
+    "what": "validations from 0 ML-DSA-44 keys (want 0)"
+   },
+   {
+    "ok": false,
+    "what": "a full-key proposal with one signature byte flipped: None"
+   },
+   {
+    "ok": false,
+    "what": "a full-key validation with one signature byte flipped: None"
+   }
+  ],
+  "ran_secs": 520,
+  "connections": [
+   {
+    "attempt": 1,
+    "connected_at_secs": 0,
+    "ended": "the stop file",
+    "ended_at_secs": 520
+   }
+  ]
+ },
+ "machine": {
+  "mem_available_gib_min": 8.18,
+  "disk_free_gb_min": 39.1
+ },
+ "validated_seq_jumps": [],
+ "states_not_proposing": []
+}

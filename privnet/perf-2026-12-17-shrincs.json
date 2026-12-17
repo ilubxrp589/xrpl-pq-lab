@@ -1,0 +1,330 @@
+{
+ "run": "perf-shrincs",
+ "date": "2026-12-17",
+ "algo": "shrincs",
+ "name": "SHRINCS",
+ "account_key_type": "shrincs",
+ "validator_key_type": "shrincs",
+ "rate_tx_s": 44.7,
+ "secs_planned": 1800.0,
+ "accounts": 1000,
+ "load_fee_drops": 1000,
+ "network_id": 24199,
+ "topology": "3 validators (quorum 2) and n4, a non-validating peer and the submission server; localhost",
+ "notes": [],
+ "safety": [],
+ "keys_as_secs": 4.3,
+ "funding_sign": {
+  "derive_secs": 0.000554751,
+  "key_type": "secp256k1",
+  "keys": 1,
+  "sign_secs": 0.017518349,
+  "signed": 1000,
+  "threads": 10,
+  "wall_secs": 0.0
+ },
+ "funding": {
+  "payments": 1000,
+  "xrp_each": 1000,
+  "submit_results": {
+   "tesSUCCESS": 1000
+  },
+  "secs": 30.5
+ },
+ "load_sign": {
+  "derive_secs": 3.739520742,
+  "key_type": "shrincs",
+  "keys": 1000,
+  "sign_secs": 1692.257218134,
+  "signed": 80460,
+  "threads": 10,
+  "wall_secs": 1696.2
+ },
+ "tx_bytes": {
+  "min": 5911,
+  "max": 5911,
+  "mean": 5911.0
+ },
+ "checker_options": [
+  "--signing-authority",
+  "on",
+  "--in-flight",
+  "overlay"
+ ],
+ "load": {
+  "started_s": 15.0,
+  "ended_s": 1814.99,
+  "sent": 80460,
+  "stopped_early": null,
+  "dispatch_late_p95_ms": 0.07,
+  "dispatch_late_max_ms": 128.7
+ },
+ "metrics": {
+  "stall_s": null,
+  "fork": null,
+  "quorum_lost": null,
+  "max_validated_gap_s": 5.019,
+  "measured_tps_validated": 44.615,
+  "success_pct": 100.0,
+  "validated_any_result_pct": 100.0,
+  "validated_p95_s": 4.132,
+  "measured_publish_p95_s": 7.089,
+  "response_p95_ms": 2.069,
+  "cpu_cores_p95": 0.52,
+  "mem_gb": 1.937,
+  "mem_slope_gb_per_h": 3.297
+ },
+ "per_node": {
+  "n1": {
+   "cpu_cores_p95": 0.52,
+   "cpu_cores_mean": 0.238,
+   "peak_mem_gib": 1.937,
+   "mem_slope_gib_h_second_half": 3.187
+  },
+  "n2": {
+   "cpu_cores_p95": 0.51,
+   "cpu_cores_mean": 0.225,
+   "peak_mem_gib": 1.799,
+   "mem_slope_gib_h_second_half": 3.297
+  },
+  "n3": {
+   "cpu_cores_p95": 0.51,
+   "cpu_cores_mean": 0.225,
+   "peak_mem_gib": 1.836,
+   "mem_slope_gib_h_second_half": 3.033
+  },
+  "n4": {
+   "cpu_cores_p95": 1.31,
+   "cpu_cores_mean": 1.156,
+   "peak_mem_gib": 2.064,
+   "mem_slope_gib_h_second_half": 3.406
+  }
+ },
+ "counts": {
+  "submitted": 80460,
+  "submit_results": {
+   "tesSUCCESS": 48104,
+   "terQUEUED": 32356
+  },
+  "validated": 80460,
+  "validated_tes": 80460,
+  "validated_results": {
+   "0": 80460
+  },
+  "applied_by_account_sequences": 80460,
+  "validated_in_window": 80306,
+  "ledgers_in_window": 460,
+  "ledgers_collected": 500,
+  "validated_seq_jumps": 0,
+  "watcher_errors": 0,
+  "rpc_reconnects": 1629
+ },
+ "submit_to_validated_s": {
+  "p50": 5.219,
+  "p95": 7.089,
+  "max": 8.594
+ },
+ "response_ms": {
+  "p50": 1.246,
+  "p95": 2.069,
+  "max": 366.187
+ },
+ "engine_checker": {
+  "fed": 80460,
+  "answered": 80460,
+  "all_answered": true,
+  "verdicts": {
+   "Valid": 80458,
+   "Invalid": 2
+  },
+  "not_valid_reasons": {
+   "Invalid: tefPAST_SEQ: This sequence number has already passed.": 2
+  },
+  "invalid_examples": [
+   {
+    "i": 38078,
+    "hash": "214FD2A5492458BB368C213CF2024B3DAE59473358AB3736FA3013B38EB71B49",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   },
+   {
+    "i": 38079,
+    "hash": "68D65C7CEFD89A9AE87FFCC930AA815E9A355C83DB58445E41EA1546B783A11A",
+    "reason": "tefPAST_SEQ: This sequence number has already passed."
+   }
+  ],
+  "checks_per_s_during_load": 44.64,
+  "latency_ms": {
+   "p50": 2184.92,
+   "p95": 2599.35,
+   "max": 3201.89
+  },
+  "backlog_max": 130,
+  "backlog_at_load_end": 92,
+  "last_answer_after_load_end_s": 2.08,
+  "signature_verify_us": {
+   "p50": null,
+   "p95": null,
+   "max": null
+  },
+  "in_flight_max": 280,
+  "per_process": {
+   "checker": {
+    "cpu_cores_p95": 0.55,
+    "peak_mem_gib": 0.017
+   },
+   "listener": {
+    "cpu_cores_p95": 0.02,
+    "peak_mem_gib": 0.014
+   }
+  },
+  "kept_up": true,
+  "invalid_sequence_passed": 2,
+  "invalid_other": 0,
+  "no_genuine_invalid": true
+ },
+ "listener": {
+  "exit": 0,
+  "message_sizes": [
+   {
+    "algo": "SHRINCS/SHRINCS",
+    "kind": "manifest",
+    "max": 6439,
+    "mean": 6439,
+    "min": 6439,
+    "n": 3,
+    "over_1024": 3
+   },
+   {
+    "algo": "-",
+    "kind": "manifests message",
+    "max": 19335,
+    "mean": 19335,
+    "min": 19335,
+    "n": 1,
+    "over_1024": 1
+   },
+   {
+    "algo": "SHRINCS",
+    "kind": "proposal",
+    "max": 5907,
+    "mean": 5907,
+    "min": 5907,
+    "n": 2362,
+    "over_1024": 2362
+   },
+   {
+    "algo": "SHRINCS",
+    "kind": "validation",
+    "max": 5968,
+    "mean": 5959,
+    "min": 5959,
+    "n": 1507,
+    "over_1024": 1507
+   }
+  ],
+  "counts": [
+   {
+    "form": "SHRINCS",
+    "key": "SHRINCS 2EFDBC09AC66\u2026",
+    "kind": "proposal",
+    "n": 826,
+    "outcome": "Valid"
+   },
+   {
+    "form": "SHRINCS",
+    "key": "SHRINCS C3456BC75B2B\u2026",
+    "kind": "proposal",
+    "n": 768,
+    "outcome": "Valid"
+   },
+   {
+    "form": "SHRINCS",
+    "key": "SHRINCS DF25B3D83899\u2026",
+    "kind": "proposal",
+    "n": 768,
+    "outcome": "Valid"
+   },
+   {
+    "form": "SHRINCS",
+    "key": "SHRINCS 2EFDBC09AC66\u2026",
+    "kind": "validation",
+    "n": 502,
+    "outcome": "Valid"
+   },
+   {
+    "form": "SHRINCS",
+    "key": "SHRINCS C3456BC75B2B\u2026",
+    "kind": "validation",
+    "n": 503,
+    "outcome": "Valid"
+   },
+   {
+    "form": "SHRINCS",
+    "key": "SHRINCS DF25B3D83899\u2026",
+    "kind": "validation",
+    "n": 502,
+    "outcome": "Valid"
+   }
+  ],
+  "distinct_proposals": 2362,
+  "distinct_validations": 1507,
+  "failed_checks": 0,
+  "checks": [
+   {
+    "ok": true,
+    "what": "every SHRINCS proposal and validation Valid (3869 arrived, 0 were not)"
+   },
+   {
+    "ok": true,
+    "what": "no post-quantum proposal or validation Invalid on genuine traffic (0)"
+   },
+   {
+    "ok": true,
+    "what": "proposals from 3 SHRINCS keys, Valid (want 3)"
+   },
+   {
+    "ok": true,
+    "what": "validations from 3 SHRINCS keys, Valid (want 3)"
+   },
+   {
+    "ok": true,
+    "what": "a SHRINCS proposal with one signature byte flipped: Some(Invalid)"
+   },
+   {
+    "ok": true,
+    "what": "a SHRINCS validation with one signature byte flipped: Some(Invalid)"
+   },
+   {
+    "ok": true,
+    "what": "a SHRINCS proposal with its signature one byte short: Some(Invalid)"
+   },
+   {
+    "ok": true,
+    "what": "the same SHRINCS proposal with QuantumShrincs off: Some(Unsupported)"
+   },
+   {
+    "ok": true,
+    "what": "the same SHRINCS validation with QuantumShrincs off: Some(Unsupported)"
+   },
+   {
+    "ok": true,
+    "what": "the peer's own identity is a node key type xrpld takes (secp256k1, ML-DSA-44, Falcon-512), not SHRINCS (classic 02A85A2458AA\u2026)"
+   }
+  ],
+  "ran_secs": 1935,
+  "connections": [
+   {
+    "attempt": 1,
+    "connected_at_secs": 0,
+    "ended": "the stop file",
+    "ended_at_secs": 1935
+   }
+  ]
+ },
+ "machine": {
+  "mem_available_gib_min": 3.12,
+  "disk_free_gb_min": 39.1
+ },
+ "validated_seq_jumps": [],
+ "states_not_proposing": []
+}

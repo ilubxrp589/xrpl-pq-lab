@@ -1,0 +1,695 @@
+{
+ "limits_from": "XRPLF perf-inv-0778c577cdb8.json (ratio to the baseline)",
+ "runs": [
+  {
+   "algo": "base",
+   "name": "secp256k1 (baseline)",
+   "within": 11,
+   "of": 11,
+   "checks": [
+    {
+     "check": "stall_s",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "fork",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "quorum_lost",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "max_validated_gap_s",
+     "value": 4.925,
+     "baseline": 4.925,
+     "ratio": 1.0,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "measured_tps_validated",
+     "value": 44.57,
+     "baseline": 44.57,
+     "ratio": 1.0,
+     "limit": 0.95,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "success_pct",
+     "value": 100.0,
+     "baseline": 100.0,
+     "ratio": 1.0,
+     "limit": 0.99,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "validated_p95_s",
+     "value": 4.024,
+     "baseline": 4.024,
+     "ratio": 1.0,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "measured_publish_p95_s",
+     "value": 6.27,
+     "baseline": 6.27,
+     "ratio": 1.0,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "response_p95_ms",
+     "value": 0.848,
+     "baseline": 0.848,
+     "ratio": 1.0,
+     "limit": 1.2,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "cpu_cores_p95",
+     "value": 0.22,
+     "baseline": 0.22,
+     "ratio": 1.0,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "mem_gb",
+     "value": 1.113,
+     "baseline": 1.113,
+     "ratio": 1.0,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "mem_slope_gb_per_h",
+     "value": 0.609,
+     "baseline": 0.609,
+     "ratio": 1.0,
+     "limit": 1.1,
+     "within": true,
+     "counted": false
+    }
+   ],
+   "engine_kept_up": true,
+   "engine_no_genuine_invalid": true,
+   "proposal_sizes": [
+    {
+     "algo": "secp256k1",
+     "kind": "proposal",
+     "max": 184,
+     "mean": 183,
+     "min": 182,
+     "n": 2541,
+     "over_1024": 0
+    },
+    {
+     "algo": "secp256k1",
+     "kind": "validation",
+     "max": 245,
+     "mean": 235,
+     "min": 234,
+     "n": 1752,
+     "over_1024": 0
+    }
+   ]
+  },
+  {
+   "algo": "mldsa44",
+   "name": "ML-DSA-44",
+   "within": 8,
+   "of": 11,
+   "checks": [
+    {
+     "check": "stall_s",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "fork",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "quorum_lost",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "max_validated_gap_s",
+     "value": 4.826,
+     "baseline": 4.925,
+     "ratio": 0.98,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "measured_tps_validated",
+     "value": 44.628,
+     "baseline": 44.57,
+     "ratio": 1.001,
+     "limit": 0.95,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "success_pct",
+     "value": 100.0,
+     "baseline": 100.0,
+     "ratio": 1.0,
+     "limit": 0.99,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "validated_p95_s",
+     "value": 4.116,
+     "baseline": 4.024,
+     "ratio": 1.023,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "measured_publish_p95_s",
+     "value": 6.375,
+     "baseline": 6.27,
+     "ratio": 1.017,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "response_p95_ms",
+     "value": 1.585,
+     "baseline": 0.848,
+     "ratio": 1.869,
+     "limit": 1.2,
+     "within": false,
+     "counted": true
+    },
+    {
+     "check": "cpu_cores_p95",
+     "value": 0.29,
+     "baseline": 0.22,
+     "ratio": 1.318,
+     "limit": 1.1,
+     "within": false,
+     "counted": true
+    },
+    {
+     "check": "mem_gb",
+     "value": 1.432,
+     "baseline": 1.113,
+     "ratio": 1.287,
+     "limit": 1.1,
+     "within": false,
+     "counted": true
+    },
+    {
+     "check": "mem_slope_gb_per_h",
+     "value": 2.368,
+     "baseline": 0.609,
+     "ratio": 3.888,
+     "limit": 1.1,
+     "within": false,
+     "counted": false
+    }
+   ],
+   "engine_kept_up": true,
+   "engine_no_genuine_invalid": true,
+   "proposal_sizes": [
+    {
+     "algo": "ML-DSA-44",
+     "kind": "proposal",
+     "max": 3814,
+     "mean": 3814,
+     "min": 3814,
+     "n": 2494,
+     "over_1024": 2494
+    },
+    {
+     "algo": "ML-DSA-44",
+     "kind": "validation",
+     "max": 3875,
+     "mean": 3866,
+     "min": 3866,
+     "n": 1777,
+     "over_1024": 1777
+    }
+   ]
+  },
+  {
+   "algo": "uov",
+   "name": "UOV",
+   "within": 8,
+   "of": 11,
+   "checks": [
+    {
+     "check": "stall_s",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "fork",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "quorum_lost",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "max_validated_gap_s",
+     "value": 4.719,
+     "baseline": 4.925,
+     "ratio": 0.958,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "measured_tps_validated",
+     "value": 44.528,
+     "baseline": 44.57,
+     "ratio": 0.999,
+     "limit": 0.95,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "success_pct",
+     "value": 100.0,
+     "baseline": 100.0,
+     "ratio": 1.0,
+     "limit": 0.99,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "validated_p95_s",
+     "value": 4.019,
+     "baseline": 4.024,
+     "ratio": 0.999,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "measured_publish_p95_s",
+     "value": 6.464,
+     "baseline": 6.27,
+     "ratio": 1.031,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "response_p95_ms",
+     "value": 1.233,
+     "baseline": 0.848,
+     "ratio": 1.454,
+     "limit": 1.2,
+     "within": false,
+     "counted": true
+    },
+    {
+     "check": "cpu_cores_p95",
+     "value": 0.35,
+     "baseline": 0.22,
+     "ratio": 1.591,
+     "limit": 1.1,
+     "within": false,
+     "counted": true
+    },
+    {
+     "check": "mem_gb",
+     "value": 1.375,
+     "baseline": 1.113,
+     "ratio": 1.235,
+     "limit": 1.1,
+     "within": false,
+     "counted": true
+    },
+    {
+     "check": "mem_slope_gb_per_h",
+     "value": -1.196,
+     "baseline": 0.609,
+     "ratio": -1.964,
+     "limit": 1.1,
+     "within": true,
+     "counted": false
+    }
+   ],
+   "engine_kept_up": true,
+   "engine_no_genuine_invalid": true,
+   "proposal_sizes": [
+    {
+     "algo": "UOV reference (F2)",
+     "kind": "proposal",
+     "max": 249,
+     "mean": 249,
+     "min": 249,
+     "n": 2569,
+     "over_1024": 0
+    },
+    {
+     "algo": "UOV reference (F2)",
+     "kind": "validation",
+     "max": 309,
+     "mean": 300,
+     "min": 300,
+     "n": 1606,
+     "over_1024": 0
+    }
+   ]
+  },
+  {
+   "algo": "falcon",
+   "name": "Falcon-512",
+   "within": 9,
+   "of": 11,
+   "checks": [
+    {
+     "check": "stall_s",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "fork",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "quorum_lost",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "max_validated_gap_s",
+     "value": 4.922,
+     "baseline": 4.925,
+     "ratio": 0.999,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "measured_tps_validated",
+     "value": 44.609,
+     "baseline": 44.57,
+     "ratio": 1.001,
+     "limit": 0.95,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "success_pct",
+     "value": 100.0,
+     "baseline": 100.0,
+     "ratio": 1.0,
+     "limit": 0.99,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "validated_p95_s",
+     "value": 4.031,
+     "baseline": 4.024,
+     "ratio": 1.002,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "measured_publish_p95_s",
+     "value": 6.542,
+     "baseline": 6.27,
+     "ratio": 1.043,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "response_p95_ms",
+     "value": 1.146,
+     "baseline": 0.848,
+     "ratio": 1.351,
+     "limit": 1.2,
+     "within": false,
+     "counted": true
+    },
+    {
+     "check": "cpu_cores_p95",
+     "value": 0.31,
+     "baseline": 0.22,
+     "ratio": 1.409,
+     "limit": 1.1,
+     "within": false,
+     "counted": true
+    },
+    {
+     "check": "mem_gb",
+     "value": 1.123,
+     "baseline": 1.113,
+     "ratio": 1.009,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "mem_slope_gb_per_h",
+     "value": 1.544,
+     "baseline": 0.609,
+     "ratio": 2.535,
+     "limit": 1.1,
+     "within": false,
+     "counted": false
+    }
+   ],
+   "engine_kept_up": true,
+   "engine_no_genuine_invalid": true,
+   "proposal_sizes": [
+    {
+     "algo": "Falcon-512",
+     "kind": "proposal",
+     "max": 1645,
+     "mean": 1645,
+     "min": 1645,
+     "n": 2525,
+     "over_1024": 2525
+    },
+    {
+     "algo": "Falcon-512",
+     "kind": "validation",
+     "max": 1706,
+     "mean": 1697,
+     "min": 1697,
+     "n": 1611,
+     "over_1024": 1611
+    }
+   ]
+  },
+  {
+   "algo": "shrincs",
+   "name": "SHRINCS",
+   "within": 7,
+   "of": 11,
+   "checks": [
+    {
+     "check": "stall_s",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "fork",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "quorum_lost",
+     "value": false,
+     "baseline": false,
+     "ratio": null,
+     "limit": null,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "max_validated_gap_s",
+     "value": 5.019,
+     "baseline": 4.925,
+     "ratio": 1.019,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "measured_tps_validated",
+     "value": 44.615,
+     "baseline": 44.57,
+     "ratio": 1.001,
+     "limit": 0.95,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "success_pct",
+     "value": 100.0,
+     "baseline": 100.0,
+     "ratio": 1.0,
+     "limit": 0.99,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "validated_p95_s",
+     "value": 4.132,
+     "baseline": 4.024,
+     "ratio": 1.027,
+     "limit": 1.1,
+     "within": true,
+     "counted": true
+    },
+    {
+     "check": "measured_publish_p95_s",
+     "value": 7.089,
+     "baseline": 6.27,
+     "ratio": 1.131,
+     "limit": 1.1,
+     "within": false,
+     "counted": true
+    },
+    {
+     "check": "response_p95_ms",
+     "value": 2.069,
+     "baseline": 0.848,
+     "ratio": 2.44,
+     "limit": 1.2,
+     "within": false,
+     "counted": true
+    },
+    {
+     "check": "cpu_cores_p95",
+     "value": 0.52,
+     "baseline": 0.22,
+     "ratio": 2.364,
+     "limit": 1.1,
+     "within": false,
+     "counted": true
+    },
+    {
+     "check": "mem_gb",
+     "value": 1.937,
+     "baseline": 1.113,
+     "ratio": 1.74,
+     "limit": 1.1,
+     "within": false,
+     "counted": true
+    },
+    {
+     "check": "mem_slope_gb_per_h",
+     "value": 3.297,
+     "baseline": 0.609,
+     "ratio": 5.414,
+     "limit": 1.1,
+     "within": false,
+     "counted": false
+    }
+   ],
+   "engine_kept_up": true,
+   "engine_no_genuine_invalid": true,
+   "proposal_sizes": [
+    {
+     "algo": "SHRINCS",
+     "kind": "proposal",
+     "max": 5907,
+     "mean": 5907,
+     "min": 5907,
+     "n": 2362,
+     "over_1024": 2362
+    },
+    {
+     "algo": "SHRINCS",
+     "kind": "validation",
+     "max": 5968,
+     "mean": 5959,
+     "min": 5959,
+     "n": 1507,
+     "over_1024": 1507
+    }
+   ]
+  }
+ ]
+}
