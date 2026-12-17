@@ -3368,6 +3368,469 @@ def _drill_open_ledger(a):
     print(f"== open ledger: {json.dumps(OUT['notes']['open_ledger_counts'])}", flush=True)
 
 
+# ---- L11: every place a key signs (2026-12-16) ---------------------------------------------------------------------
+# XRPLF's migration page (pages.xrpl.foundation/quantum-migration/, updated 16 Dec 2026 23:52 UTC), "Every place a key
+# signs": for each key type, (1) a new account of that type signs one Payment with its master key; (2) SetRegularKey
+# names a key of that type on a secp256k1 account, and that key signs one Payment (the address stays the same); (3) two
+# signers of that type, on a signer list with a quorum of 2, sign one Payment; (4) a payment channel whose key is of that
+# type: it signs a claim, the claim is paid, the channel is closed. Their six columns and ML-DSA-65 and SLH-DSA-SHA2-128s;
+# then Lether (convert, send, convert back) from a Falcon-512 account and from an ML-DSA-44 one. Every signature and
+# proof by OUR SDK (pq_referee built with every key type and the lattice prover); the engine checks each row (L10's
+# checker, --signing-authority on --in-flight overlay). Expected: the engine doc account-matrix-2026-12-16.md §3.
+AM_NAME = {"am": "account-matrix", "am-lether": "account-matrix-lether"}
+AM_TYPES = [  # (column letter, name, the referee's key type, in XRPLF's table)
+    ("S", "secp256k1", "secp256k1", True),
+    ("E", "Ed25519", "ed25519", True),
+    ("D", "ML-DSA-44", "dilithium", True),
+    ("F", "Falcon-512", "falcon", True),
+    ("H", "SHRINCS", "shrincs", True),
+    ("U", "UOV", "uov", True),
+    ("M", "ML-DSA-65", "ml-dsa-65", False),
+    ("P", "SLH-DSA-SHA2-128s", "sphincs", False),
+]
+AM_COL = {c: (n, how, x) for c, n, how, x in AM_TYPES}
+# The key field's length: a public key, or UOV's 21-byte F1 reference to the published key.
+AM_KEY_LEN = {"secp256k1": 33, "ed25519": 33, "dilithium": 1312, "falcon": 897, "shrincs": 49, "uov": 21,
+              "ml-dsa-65": 1952, "sphincs": 33}
+AM_ROW_NAME = {1: "master key", 2: "regular key", 3: "multi-signed", 4: "payment channel claim", 5: "Lether"}
+# XRPLF's published cells (rows 1-4 for their six columns; Lether: only Falcon-512 has a record, 13 transactions on
+# 11 December 2026, convert, send and convert back, each tesSUCCESS).
+AM_XRPLF = {(r, c): ("refused by rule" if (r, c) == (4, "U") else "pass") for r in (1, 2, 3, 4)
+            for c, _, _, x in AM_TYPES if x}
+AM_XRPLF.update({(5, c): ("ran" if c == "F" else "no record") for c, _, _, x in AM_TYPES if x})
+# AlphaNet's enabled amendments (read-only `feature` on its public RPC, 16 Dec 2026): 80. Two are VoteBehavior::Obsolete
+# in 5f17c29 (the server vetoes them, so no genesis vote enables them); the private network has the other 78. The 13
+# that 5f17c29's features.macro marks Supported::No are supported in this build (as on AlphaNet), and are on.
+AM_ALPHANET_NOT_HERE = ("XChainBridge", "fixXChainRewardRounding")
+AM_OK = ("tesSUCCESS", "tesSUCCESS", "Valid", None, "")
+AM_OKP = ("tesSUCCESS", "tesSUCCESS", "Valid", "code:tesSUCCESS", "")
+AM_UOV_CHANNEL = ("temMALFORMED", None, "Invalid:temMALFORMED", None, "")
+TF_CLOSE_CHANNEL = 0x00020000
+
+
+def am_rows():
+    """(id, what, expected (xrpld prelim, final, engine, prediction, known), matrix row, column, role)."""
+    rows = []
+    for c, n, how, _ in AM_TYPES:
+        if how == "uov":
+            rows.append((f"{c}0", "PQKeySet proof (a): the new UOV account publishes its key (base + 1 drop per key-form "
+                         "byte)", AM_OK, 1, c, "setup"))
+        rows.append((f"{c}1", f"Payment (1 XRP) by a new {n} account, signed with its master key", AM_OK, 1, c, "cell"))
+        if how == "uov":
+            rows.append((f"{c}2p", "PQKeySet proof (b): the secp256k1 account publishes the UOV key it then names, with a "
+                         "135-byte PQKeySignature", AM_OK, 2, c, "setup"))
+        rows.append((f"{c}2a", f"SetRegularKey on a secp256k1 account: a {n} key with no account of its own", AM_OK, 2,
+                     c, "setup"))
+        rows.append((f"{c}2b", f"Payment (1 XRP) from that account, signed by the {n} regular key; the address the same",
+                     AM_OK, 2, c, "cell"))
+        rows.append((f"{c}3a", f"SignerListSet on a secp256k1 account: two {n} signers (the row-1 account and the row-2 "
+                     "key), weight 1 each, quorum 2", AM_OK, 3, c, "setup"))
+        rows.append((f"{c}3b", f"Payment (1 XRP) multi-signed by the two {n} signers", AM_OK, 3, c, "cell"))
+        if how == "uov":
+            rows.append((f"{c}4a", "PaymentChannelCreate by the UOV account, its 21-byte F1 reference as the channel key: "
+                         "refused by rule (a channel takes no UOV key)", AM_UOV_CHANNEL, 4, c, "cell"))
+        else:
+            rows.append((f"{c}4a", f"PaymentChannelCreate (10 XRP) by the {n} account, its {n} key as the channel key",
+                         AM_OK, 4, c, "setup"))
+            rows.append((f"{c}4b", f"PaymentChannelClaim (2 XRP) by the destination with a claim signed by the {n} "
+                         "channel key: paid", AM_OK, 4, c, "cell"))
+            rows.append((f"{c}4c", "PaymentChannelClaim tfClose by the destination: the channel closed", AM_OK, 4, c,
+                         "cell"))
+    return [r + ({},) for r in rows] + lether_rows()
+
+
+LSF_DEPOSIT_AUTH = 0x01000000
+
+
+def lether_rows(holders=("F", "D"), sends=(("F", "D", 100), ("D", "F", 50)), back=200, deposit_auth=True):
+    """The Lether rows (issuer SI, holders A<c>), in the order they run, each with what it does (its 7th element).
+
+    xrpld 5f17c29 applies a confidential Send only when its destination has DepositAuth and the sender is preauthorized
+    (or carries credentials); without them it is tecNO_PERMISSION (the engine: "a lattice destination needs
+    DepositAuth"). Four tables forgot it (L8 D2, L9 K1b/K3b/M1b, L10, L11's first run), so it is now the default: each
+    Send's destination sets asfDepositAuth and preauthorizes its sender before the Send, after the issuer's MPT payments
+    (which DepositAuth would refuse). The assertion at the end refuses a table that expects a Send to apply without
+    them."""
+    nm = lambda c: AM_COL[c][0]  # noqa: E731
+    rows = [("X1", "MPTokenIssuanceCreate by the issuer (secp256k1): CanLock, CanTransfer, CanClawback, "
+             "CanHoldConfidentialBalance", AM_OK, 5, "-", "setup", {"op": "issuance"})]
+    rows += [(f"X{c}1", f"MPTokenAuthorize by the {nm(c)} account", AM_OK, 5, c, "cell", {"op": "authorize", "who": c})
+             for c in holders]
+    rows += [(f"X{c}2", f"Payment of 1,000 of the MPT from the issuer to the {nm(c)} account", AM_OK, 5, c, "setup",
+              {"op": "fund", "who": c}) for c in holders]
+    if deposit_auth:
+        for to in [h for h in holders if any(t == h for _, t, _ in sends)]:
+            rows.append((f"X{to}d", f"AccountSet asfDepositAuth by the {nm(to)} account (a confidential Send's "
+                         "destination needs it)", AM_OK, 5, to, "cell", {"op": "deposit_auth", "who": to}))
+        for c, to, _ in sends:
+            rows.append((f"X{to}p{c}", f"DepositPreauth by the {nm(to)} account: it authorizes the {nm(c)} account",
+                         AM_OK, 5, to, "cell", {"op": "preauth", "who": to, "for": c}))
+    rows.append(("X2", "MPTokenIssuanceSet: the issuer's lattice key and its register proof (our prover)", AM_OKP, 5,
+                 "-", "setup", {"op": "issuer_key"}))
+    rows += [(f"X{c}3", f"ConfidentialMPTConvert 500 by the {nm(c)} account, with its lattice key and register proof",
+              AM_OKP, 5, c, "cell", {"op": "convert", "who": c}) for c in holders]
+    rows += [(f"X{c}4", f"ConfidentialMPTMergeInbox by the {nm(c)} account", AM_OKP, 5, c, "cell",
+              {"op": "merge", "who": c}) for c in holders]
+    for c, to, amt in sends:
+        ready = deposit_auth
+        rows.append((f"X{c}5", f"ConfidentialMPTSend {amt} from the {nm(c)} account to the {nm(to)} account" +
+                     ("" if ready else " (no DepositAuth: refused)"),
+                     AM_OKP if ready else ("tecNO_PERMISSION", "tecNO_PERMISSION", "Valid", "code:tecNO_PERMISSION",
+                                           ""), 5, c, "cell", {"op": "send", "who": c, "to": to, "amount": amt}))
+    rows += [(f"X{c}6", f"ConfidentialMPTConvertBack {back} by the {nm(c)} account", AM_OKP, 5, c, "cell",
+              {"op": "convert_back", "who": c, "amount": back}) for c in holders]
+    seen = set()
+    for r in rows:
+        m = r[6]
+        if m["op"] == "send" and r[2][1] == "tesSUCCESS":
+            assert ("deposit_auth", m["to"]) in seen and ("preauth", m["to"], m["who"]) in seen, \
+                f"{r[0]}: a Send expected to apply needs DepositAuth on its destination and its sender preauthorized"
+        seen.add((m["op"], m.get("who")) if m["op"] != "preauth" else ("preauth", m["who"], m["for"]))
+    return rows
+
+
+def lether_send_ready(dest_addr, sender_addr):
+    """None when the validated ledger lets `sender` Send to `dest` (DepositAuth set, the sender preauthorized), else why
+    not."""
+    root = rpc("account_info", account=dest_addr, ledger_index="validated")["account_data"]
+    if not int(root.get("Flags", 0)) & LSF_DEPOSIT_AUTH:
+        return "the destination has no DepositAuth"
+    r = rpc("deposit_authorized", source_account=sender_addr, destination_account=dest_addr, ledger_index="validated")
+    return None if r.get("deposit_authorized") else "the sender is not preauthorized"
+
+
+AM_ROWS = am_rows()
+AM_BY_ID = {r[0]: r for r in AM_ROWS}
+
+
+def am_use_lether():
+    """The am-lether mode: the Lether rows alone."""
+    AM_ROWS[:] = lether_rows()
+    AM_BY_ID.clear()
+    AM_BY_ID.update({r[0]: r for r in AM_ROWS})
+
+
+def am_table():
+    """The engine doc account-matrix-2026-12-16.md §3: the expected verdicts, from AM_ROWS."""
+    print("| Row | Column | What | xrpld | engine | predicted | XRPLF's cell |")
+    print("|---|---|---|---|---|---|---|")
+    for i, what, e, r, c, role, _ in AM_ROWS:
+        col = AM_COL[c][0] if c in AM_COL else "issuer"
+        cell = AM_XRPLF.get((r, c), "not in their table" if c in AM_COL else "—") if role == "cell" else "(setup)"
+        print(f"| {i} | {col} | {what} | {e[0]}{' → ' + e[1] if e[1] else ''} | `{e[2]}` | {e[3] or '—'} | {cell} |")
+    print(f"\n{len(AM_ROWS)} rows, after the fundings.")
+
+
+def am_submit(step, signed, signed_by, algorithms, prover=None, note=""):
+    i, what, e, r, c, role, _ = AM_BY_ID[step]
+    p, f, v, pred, k = e
+    col = AM_COL[c][0] if c in AM_COL else "issuer"
+    rec = submit(step, f"{col}: {AM_ROW_NAME[r]}", what, signed, signed_by, algorithms, p, f, v, known=k, note=note)
+    got = rec["engine"].get("validated", {}).get("predicted")
+    ok = lt_pred_ok(pred, got)
+    sp = signed["tx_json"].get("SigningPubKey") or ""
+    rec.update(expected_predicted=pred, engine_predicted=got, predicted_as_expected=ok, match=bool(rec["match"] and ok),
+               matrix={"row": r, "row_name": AM_ROW_NAME[r], "column": col, "role": role,
+                       "xrplf_cell": AM_XRPLF.get((r, c)) if role == "cell" else None,
+                       "signing_pub_key_bytes": len(sp) // 2,
+                       "signers": len(signed["tx_json"].get("Signers") or []),
+                       "blob_bytes": len(signed["tx_blob"]) // 2})
+    if prover:
+        rec["prover"] = {k2: prover.get(k2) for k2 in ("relation", "context_is_the_transactions", "proof_len",
+                                                        "tables_ms", "prove_ms", "rounds", "fee_drops")}
+        rec["prover"]["made_by"] = "our prover: pq_referee lattice-* (halcyon-xrpl-lattice prove)"
+    print(f"        {step:5} predicted {json.dumps(got)[:60]} {'ok' if ok else 'NOT AS EXPECTED'}; "
+          f"{rec['matrix']['blob_bytes']} bytes", flush=True)
+    md.save()
+    return rec
+
+
+def am_key(label, how):
+    """A key of type `how`, made by the SDK; its seed kept in memory only."""
+    if how == "uov":
+        k = tool("uov-keygen")
+        need(len(k.get("reference", "")) // 2 == 21, f"{label}: a UOV key and its 21-byte F1 reference")
+        k["key_field"] = k["reference"]
+    else:
+        s = tool("uov-keygen")["seed"]           # a fresh family seed, read as `how`'s seed
+        k = dict(tool("keys-as", s, how), seed=s)
+        k["key_field"] = k["public_key"]
+    need(len(k["key_field"]) // 2 == AM_KEY_LEN[how], f"{label}: the {how} key field is {AM_KEY_LEN[how]} bytes")
+    SEED[label], KIND[label] = k["seed"], how
+    md.keep(label, k, how)
+    ACCOUNTS[label]["key_field"] = k["key_field"]
+    return k
+
+
+def am_sign(label, tx, step):
+    how = KIND[label]
+    s = tool("uov-sign", SEED[label], json.dumps(tx)) if how == "uov" else \
+        tool("sign-as", SEED[label], how, json.dumps(tx))
+    need(s["tx_json"]["SigningPubKey"].upper() == ACCOUNTS[label]["key_field"].upper(),
+         f"{step}: signed by {label}'s {how} key")
+    return s
+
+
+def am_by(label):
+    how = KIND[label]
+    return f"{NAME_AM[how]}, our SDK `{'uov-sign' if how == 'uov' else 'sign-as ' + how}`"
+
+
+NAME_AM = {how: n for _, n, how, _ in AM_TYPES}
+
+
+def drill_account_matrix(a):
+    try:
+        _drill_account_matrix(a)
+    finally:
+        LO_SECRET.clear()
+        for d in LO_ARGDIR:
+            shutil.rmtree(d, ignore_errors=True)
+
+
+def _drill_account_matrix(a):
+    b = md.base
+    # Keys: A<c> the column's account (master key), K<c> a key of the column's type without an account, G<c> and W<c>
+    # secp256k1 accounts (the regular-key and multi-signed rows), DD the destination, SI the Lether issuer.
+    for c, n, how, _ in AM_TYPES:
+        am_key(f"A{c}", how)
+        am_key(f"K{c}", how)
+        am_key(f"G{c}", "secp256k1")
+        am_key(f"W{c}", "secp256k1")
+    am_key("DD", "secp256k1")
+    am_key("SI", "secp256k1")
+    made = {k: {"address": v["address"]} for k, v in ACCOUNTS.items()}
+    funded = [f"{x}{c}" for c, _, _, _ in AM_TYPES for x in ("A", "G", "W")] + ["DD", "SI"]
+    md.fund(made, funded)
+    addr = {k: v["address"] for k, v in ACCOUNTS.items()}
+    need(all(TXS[i]["final"] == "tesSUCCESS" for i in range(len(funded))), "every funding applied")
+    fee_u = base_fee() + md.UOV_FORM_LEN
+    OUT["notes"]["account_matrix"] = {
+        "accounts": {k: {"address": v["address"], "key_type": v["key_type"],
+                         "key_field_bytes": len(v.get("key_field", "")) // 2} for k, v in ACCOUNTS.items()},
+        "uov_pq_key_set_fee": fee_u,
+        "secrets": "every family seed in this process's memory (on the referee's command line, as every drill here); "
+                   "each lattice key a 32-byte seed drawn here, given to pq_referee on standard input; never in a "
+                   "file or a record"}
+    pay = lambda src, **kw: b(addr[src], "Payment", Destination=addr["DD"], Amount=str(XRP), **kw)  # noqa: E731
+
+    def pq_fields(src):
+        f = b(addr[src], "PQKeySet")
+        return json.dumps({x: f[x] for x in ("Account", "Sequence", "Flags", "NetworkID", "LastLedgerSequence")}
+                          | {"Fee": str(fee_u)})
+
+    for c, n, how, _ in AM_TYPES:
+        A, K, G, W = (f"{x}{c}" for x in "AKGW")
+        # 1. the master key
+        if how == "uov":
+            s = tool("uov-pqkeyset-a", SEED[A], pq_fields(A))
+            am_submit(f"{c}0", s, "UOV, its own F1 reference, our SDK `uov-pqkeyset-a`", ["UOV"])
+        am_submit(f"{c}1", am_sign(A, pay(A), f"{c}1"), am_by(A), [n])
+        # 2. the regular key
+        if how == "uov":
+            s = tool("uov-pqkeyset-b", SEED[K], SEED[G], "secp256k1", pq_fields(G))
+            need(s.get("pq_key_signature_verifies") is True, f"{c}2p: the 135-byte PQKeySignature verifies")
+            am_submit(f"{c}2p", s, "secp256k1 + PQKeySignature (UOV), our SDK `uov-pqkeyset-b`", ["secp256k1", "UOV"])
+        am_submit(f"{c}2a", am_sign(G, b(addr[G], "SetRegularKey", RegularKey=addr[K]), f"{c}2a"), am_by(G),
+                  ["secp256k1"])
+        s = am_sign(K, pay(G), f"{c}2b")
+        need(s["tx_json"]["Account"] == addr[G], f"{c}2b: the Payment is {G}'s, the address unchanged")
+        am_submit(f"{c}2b", s, am_by(K) + " (regular key)", [n], note=f"Account {addr[G]} (unchanged)")
+        # 3. multi-signed
+        am_submit(f"{c}3a", am_sign(W, b(addr[W], "SignerListSet", SignerQuorum=2, SignerEntries=[
+            {"SignerEntry": {"Account": addr[x], "SignerWeight": 1}} for x in (A, K)]), f"{c}3a"), am_by(W),
+            ["secp256k1"])
+        mode = "ref" if how == "uov" else "key"
+        s = tool("multisign", json.dumps(pay(W, n_sig=3)), f"{SEED[A]}:{how}:{mode}", f"{SEED[K]}:{how}:{mode}")
+        need(sorted(e["Signer"]["Account"] for e in s["tx_json"]["Signers"]) == sorted([addr[A], addr[K]])
+             and all(len(e["Signer"]["SigningPubKey"]) // 2 == AM_KEY_LEN[how] for e in s["tx_json"]["Signers"]),
+             f"{c}3b: two {n} Signers")
+        am_submit(f"{c}3b", s, f"{n}, our SDK `multisign` ({mode})", [n])
+        # 4. the payment channel
+        r = am_submit(f"{c}4a", am_sign(A, b(addr[A], "PaymentChannelCreate", Destination=addr["DD"],
+                                             Amount=str(10 * XRP), SettleDelay=3600,
+                                             PublicKey=ACCOUNTS[A]["key_field"]), f"{c}4a"), am_by(A), [n])
+        if how == "uov" or r["final"] != "tesSUCCESS":
+            continue
+        chan = channel_of(r)
+        cl = tool("channel-claim", SEED[A], how, chan, str(2 * XRP))
+        need(cl["public_key"].upper() == ACCOUNTS[A]["key_field"].upper(), f"{c}4b: the claim is by the channel key")
+        rc, v = tool_raw("claim-verify", chan, str(2 * XRP), cl["signature"], cl["public_key"])
+        need(v.get("verify") is True, f"{c}4b: the SDK verifies its own {n} claim signature")
+        s = tool("sign-as", SEED["DD"], "secp256k1", json.dumps(b(
+            addr["DD"], "PaymentChannelClaim", Channel=chan, Balance=str(2 * XRP), Amount=str(2 * XRP),
+            Signature=cl["signature"].upper(), PublicKey=cl["public_key"].upper())))
+        am_submit(f"{c}4b", s, f"secp256k1 (DD), the claim signature {n} from our SDK `channel-claim {how}` "
+                  f"({len(cl['signature']) // 2} bytes)", ["secp256k1", n])
+        s = tool("sign-as", SEED["DD"], "secp256k1", json.dumps(b(addr["DD"], "PaymentChannelClaim", Channel=chan,
+                                                                  Flags=TF_CLOSE_CHANNEL)))
+        r = am_submit(f"{c}4c", s, "secp256k1 (DD), our SDK `sign-as`", ["secp256k1"])
+        gone = rpc("ledger_entry", ledger_index="validated", payment_channel=chan)
+        r["channel_after"] = {"channel": chan, "in_the_validated_ledger": "node" in gone,
+                              "error": gone.get("error")}
+        need("node" not in gone, f"{c}4c: the channel is gone from the validated ledger")
+        md.save()
+
+    am_lether(addr)
+    am_cells()
+
+
+def am_lether(addr):
+    """The Lether rows (AM_ROWS with row 5), in order: the issuer SI is secp256k1; AF is Falcon-512, AD ML-DSA-44."""
+    b = md.base
+    by_l = lambda who: (f"{NAME_AM[KIND[who]]}, our SDK; the lattice fields, proofs and fees by our SDK "  # noqa: E731
+                        "(pq_referee lattice-*, halcyon-xrpl-lattice prove)")
+
+    def entry(**query):
+        rr = rpc("ledger_entry", ledger_index="validated", **query)
+        need("node" in rr, f"ledger_entry {query}")
+        return rr["node"]
+
+    def make_l(who, cmd, ttype, label=None, entries=(), opts=(), lead=(), **fields):
+        tx = b(addr[who], ttype, **fields)
+        tx.pop("Fee", None)
+        rc, out = lo_call(label, cmd, SEED[who], KIND[who], json.dumps(tx), *lead, *[json.dumps(e) for e in entries],
+                          *opts)
+        need(rc == 0 and out.get("tx_blob"), f"the referee made {cmd} for {who}: {str(out.get('error', ''))[:200]}")
+        need(out["tx_json"]["SigningPubKey"].upper() == ACCOUNTS[who]["key_field"].upper(),
+             f"{cmd} for {who}: signed by its {KIND[who]} key")
+        return out
+
+    def go(step, who, ttype, **fields):
+        return am_submit(step, am_sign(who, b(addr[who], ttype, **fields), step), am_by(who), [NAME_AM[KIND[who]]])
+
+    def lat(step, out, who):
+        return am_submit(step, out, by_l(who), [NAME_AM[KIND[who]]], prover=out.get("lattice"))
+
+    iss = None
+    m = lambda x: entry(mptoken={"mpt_issuance_id": iss, "account": addr[x]})  # noqa: E731
+    for step, _, e, r, _, _, op in AM_ROWS:
+        if r != 5:
+            continue
+        o = op["op"]
+        A = f"A{op['who']}" if "who" in op else None
+        if o == "issuance":
+            seq1 = md.seq_of(addr["SI"])
+            go(step, "SI", "MPTokenIssuanceCreate", Flags=0xE2)
+            iss = f"{seq1:08X}" + account_id(addr["SI"]).hex().upper()
+            OUT["notes"]["issuance"] = iss
+        elif o == "authorize":
+            go(step, A, "MPTokenAuthorize", MPTokenIssuanceID=iss)
+        elif o == "fund":
+            go(step, "SI", "Payment", Destination=addr[A], Amount={"mpt_issuance_id": iss, "value": "1000"})
+        elif o == "deposit_auth":
+            go(step, A, "AccountSet", SetFlag=9)
+        elif o == "preauth":
+            go(step, A, "DepositPreauth", Authorize=addr[f"A{op['for']}"])
+        elif o == "issuer_key":
+            for who in ["SI"] + [f"A{c}" for c in ("F", "D") if f"A{c}" in addr]:
+                lo_key(who)
+            lat(step, make_l("SI", "lattice-issuer-key", "MPTokenIssuanceSet", label="SI", MPTokenIssuanceID=iss), "SI")
+        elif o == "convert":
+            lat(step, make_l(A, "lattice-convert", "ConfidentialMPTConvert", label=A, opts=("--with-key",),
+                             MPTokenIssuanceID=iss, MPTAmount="500"), A)
+        elif o == "merge":
+            lat(step, make_l(A, "lattice-merge", "ConfidentialMPTMergeInbox", MPTokenIssuanceID=iss), A)
+        elif o == "send":
+            T = f"A{op['to']}"
+            why = lether_send_ready(addr[T], addr[A])
+            need(why is None or e[1] != "tesSUCCESS", f"{step}: the table expects the Send to apply: {why or 'ready'}")
+            lat(step, make_l(A, "lattice-send", "ConfidentialMPTSend", label=A, lead=(str(op["amount"]),),
+                             entries=(m(A), m(T), entry(mpt_issuance=iss)), MPTokenIssuanceID=iss,
+                             Destination=addr[T]), A)
+        elif o == "convert_back":
+            lat(step, make_l(A, "lattice-convert-back", "ConfidentialMPTConvertBack", label=A, entries=(m(A),),
+                             MPTokenIssuanceID=iss, MPTAmount=str(op["amount"])), A)
+
+
+def drill_account_matrix_lether(a):
+    """L11's second record: the Lether rows alone, with DepositAuth (the default now)."""
+    try:
+        am_use_lether()
+        for k, how in (("AF", "falcon"), ("AD", "dilithium"), ("SI", "secp256k1")):
+            am_key(k, how)
+        made = {k: {"address": v["address"]} for k, v in ACCOUNTS.items()}
+        md.fund(made, ["AF", "AD", "SI"])
+        need(all(t["final"] == "tesSUCCESS" for t in TXS), "every funding applied")
+        addr = {k: v["address"] for k, v in ACCOUNTS.items()}
+        OUT["notes"]["account_matrix"] = {
+            "accounts": {k: {"address": v["address"], "key_type": v["key_type"],
+                             "key_field_bytes": len(v.get("key_field", "")) // 2} for k, v in ACCOUNTS.items()},
+            "secrets": "every family seed in this process's memory (on the referee's command line, as every drill "
+                       "here); each lattice key a 32-byte seed drawn here, given to pq_referee on standard input; "
+                       "never in a file or a record"}
+        am_lether(addr)
+        am_cells()
+    finally:
+        LO_SECRET.clear()
+        for d in LO_ARGDIR:
+            shutil.rmtree(d, ignore_errors=True)
+
+
+def am_cells():
+    """Each cell of the matrix: ours (every row of it as expected, xrpld and the engine) against XRPLF's."""
+    order = [n for _, n, _, _ in AM_TYPES]
+    cells = {}
+    for t in TXS:
+        mx = t.get("matrix")
+        if mx and mx["column"] in order:
+            cells.setdefault((mx["row"], mx["column"]), []).append(t)
+    out = []
+    for (r, col) in sorted(cells, key=lambda k: (k[0], order.index(k[1]))):
+        ts = cells[(r, col)]
+        c = next(x for x, n, _, _ in AM_TYPES if n == col)
+        refused = any(str(t.get("expected_engine", "")).startswith("Invalid") for t in ts)
+        ok = all(t["match"] for t in ts)
+        ours = ("refused by rule" if refused else "pass") if ok else "differs"
+        xr = AM_XRPLF.get((r, c), "not in their table")
+        same = None if xr in ("not in their table", "no record") else (ours == xr or (xr == "ran" and ours == "pass"))
+        out.append({"row": r, "row_name": AM_ROW_NAME[r], "column": col, "ours": ours, "xrplf": xr,
+                    "same_as_xrplf": same, "rows": [t["id"] for t in ts],
+                    "engine_agrees_with_xrpld": all(t.get("comparison") in ("agree", "documented") for t in ts)})
+    OUT["notes"]["matrix_cells"] = out
+    for x in out:
+        print(f"   cell {x['row']} {x['column']:18} ours {x['ours']:16} XRPLF {x['xrplf']:18} engine agrees "
+              f"{x['engine_agrees_with_xrpld']} rows {','.join(x['rows'])}", flush=True)
+    md.save()
+
+
+def smoke_account_matrix(a):
+    """Offline: every key the drill makes, each signature form it uses (sign-as, uov-sign, multisign, channel-claim,
+    PQKeySet a and b), on made-up fields; no network."""
+    REF[0] = a.ref
+    tx = lambda acct, tt, **kw: {"TransactionType": tt, "Account": acct, "Sequence": 5, "Fee": "60", "Flags": 0,  # noqa
+                                 "NetworkID": NETWORK_ID, "LastLedgerSequence": 99, **kw}
+    am_key("DD", "secp256k1")
+    am_key("SX", "secp256k1")
+    dd = ACCOUNTS["DD"]["address"]
+    for c, n, how, _ in AM_TYPES:
+        A, K = am_key(f"A{c}", how), am_key(f"K{c}", how)
+        s = am_sign(f"A{c}", tx(A["address"], "Payment", Destination=dd, Amount="1000000"), f"{c}1")
+        s2 = am_sign(f"K{c}", tx(dd, "Payment", Destination=A["address"], Amount="1000000"), f"{c}2b")
+        mode = "ref" if how == "uov" else "key"
+        ms = tool("multisign", json.dumps(tx(dd, "Payment", Destination=A["address"], Amount="1000000")),
+                  f"{SEED[f'A{c}']}:{how}:{mode}", f"{SEED[f'K{c}']}:{how}:{mode}")
+        need(sorted(e["Signer"]["Account"] for e in ms["tx_json"]["Signers"]) == sorted([A["address"], K["address"]]),
+             f"{c}: multisign Signers are the two {n} accounts")
+        line = f"{n}: payment {len(s['tx_blob']) // 2} B, regular {len(s2['tx_blob']) // 2} B, multi " \
+               f"{len(ms['tx_blob']) // 2} B"
+        if how == "uov":
+            pa = tool("uov-pqkeyset-a", SEED[f"A{c}"], json.dumps(tx(A["address"], "PQKeySet", Fee="46603")))
+            pb = tool("uov-pqkeyset-b", SEED[f"K{c}"], SEED["SX"], "secp256k1",
+                      json.dumps(tx(ACCOUNTS["SX"]["address"], "PQKeySet", Fee="46603")))
+            need(pb.get("pq_key_signature_verifies") is True, "UOV: proof (b) verifies")
+            line += f", PQKeySet a {len(pa['tx_blob']) // 2} B, b {len(pb['tx_blob']) // 2} B"
+        else:
+            chan = "AB" * 32
+            cl = tool("channel-claim", SEED[f"A{c}"], how, chan, str(2 * XRP))
+            rc, v = tool_raw("claim-verify", chan, str(2 * XRP), cl["signature"], cl["public_key"])
+            need(v.get("verify") is True and cl["public_key"].upper() == A["key_field"].upper(),
+                 f"{c}: the claim signature verifies, by the channel key")
+            line += f", claim signature {len(cl['signature']) // 2} B"
+        print("  " + line, flush=True)
+    print("SMOKE account-matrix: ok", flush=True)
+
+
 # ---- the run --------------------------------------------------------------------------------------------------------
 def run(a):
     REF[0] = a.ref
@@ -3381,9 +3844,10 @@ def run(a):
             env.pop(v)
     errlog = open(os.path.join(a.out, "engine-checker.stderr.log"), "w")
     CHECKER[0] = subprocess.Popen([a.check, "--rpc", md.RPC, "--network-id", str(NETWORK_ID), "--profile", "alphanet",
-                                   *(["--signing-authority", "on"] if a.mode in SA_NETS or a.mode in OL_NETS else []),
-                                   *(["--in-flight", "overlay" if a.mode == "ol-b" else "on"] if a.mode in OL_NETS
-                                     else [])],
+                                   *(["--signing-authority", "on"] if a.mode in SA_NETS or a.mode in OL_NETS
+                                     or a.mode in AM_NAME else []),
+                                   *(["--in-flight", "overlay" if a.mode in ("ol-b", "am", "am-lether") else "on"]
+                                     if a.mode in OL_NETS or a.mode in AM_NAME else [])],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errlog, text=True, env=env)
     if a.mode == "ol-b":
         ol_use_b()
@@ -3410,8 +3874,9 @@ def run(a):
     lc = a.mode in LC_NETS
     sa = a.mode in SA_NETS
     ol = a.mode in OL_NETS
-    nets = OL_NETS[a.mode] if ol else SA_NETS[a.mode] if sa else LC_NETS[a.mode] if lc else LO_NETS[a.mode] if lo else LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
-    name = OL_NAME[a.mode] if ol else SA_NAME[a.mode] if sa else LC_NAME[a.mode] if lc else LO_NAME[a.mode] if lo else LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
+    am = a.mode in AM_NAME
+    nets = {"(AlphaNet's enabled amendments less the two obsolete in 5f17c29)": True} if am else OL_NETS[a.mode] if ol else SA_NETS[a.mode] if sa else LC_NETS[a.mode] if lc else LO_NETS[a.mode] if lo else LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
+    name = AM_NAME[a.mode] if am else OL_NAME[a.mode] if ol else SA_NAME[a.mode] if sa else LC_NAME[a.mode] if lc else LO_NAME[a.mode] if lo else LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
         f"{a.name}-{a.mode[3:]}"
     kt = a.mode.startswith("kt-")
     pk = a.mode.startswith("pk-")
@@ -3482,7 +3947,7 @@ def run(a):
         "label": (f"private network of xrpld 5f17c29, classic validators, "
                   f"{', '.join(k + (' on' if v else ' off') for k, v in nets.items())} "
                   f"(off: vetoed, or ConfidentialMPTKeyRotation Supported::No): xrpld vs the engine's mempool"
-                  if lt or lp or lo or lc or sa or ol else
+                  if lt or lp or lo or lc or sa or ol or am else
                   "private network of xrpld 5f17c29, the three amendments on: xrpld vs the engine's mempool"
                   if a.mode == "on" else
                   "private network of xrpld 5f17c29, the three amendments off: xrpld vs the engine's mempool"
@@ -3510,7 +3975,34 @@ def run(a):
     # tree's own cmake/XrplVersion.cmake names it 0.0.0-dev+5f17c29 (AlphaNet's reports 3.5.0-alphanet.3+5f17c29).
     need(str(si.get("build_version", "")).endswith("+5f17c29"), "xrpld built from 5f17c29")
     need(dd.get("sdk_reads_it") and dd.get("post_quantum_equal"), "the SDK's post-quantum numbers are this server's")
-    if ol:
+    if am:
+        enabled = sorted(v.get("name") for v in allf.values() if v.get("enabled"))
+        OUT["notes"]["features_enabled"] = enabled
+        need(len(enabled) == 78 and not set(enabled) & set(AM_ALPHANET_NOT_HERE),
+             f"78 amendments enabled (AlphaNet's 80 less the two obsolete in 5f17c29): {len(enabled)}")
+        OUT["notes"]["alphanet_enabled_not_here"] = list(AM_ALPHANET_NOT_HERE)
+        OUT["head"]["what"] = (
+            "the L11 drill: XRPLF's 'Every place a key signs' matrix (their migration page, 16 Dec 2026) mirrored: for "
+            "secp256k1, Ed25519, ML-DSA-44, Falcon-512, SHRINCS, UOV, ML-DSA-65 and SLH-DSA-SHA2-128s, a new account's "
+            "master key, a regular key on a secp256k1 account, two multi-signers at quorum 2, and a payment channel key "
+            "(claim paid, channel closed); then Lether (convert, send, convert back) from a Falcon-512 and an ML-DSA-44 "
+            "account. Every signature and proof by OUR SDK (pq_referee with every key type and the lattice prover), "
+            "through XRPLF's xrpld 5f17c29 (AlphaNet's build, built here) with AlphaNet's enabled amendments less the "
+            "two obsolete in 5f17c29 (78 of 80), and our engine's mempool check (L10's build, --signing-authority on --in-flight "
+            "overlay); the expected answers are the engine doc docs/post-quantum/account-matrix-2026-12-16.md §3, "
+            "committed before the run")
+        if a.mode == "am-lether":
+            OUT["head"]["what"] = (
+                "the L11 Lether drill (its second record): the Lether rows of the account matrix alone, from a "
+                "Falcon-512 account and an ML-DSA-44 account, with each Send's destination under DepositAuth and its "
+                "sender preauthorized (now the drill's default; the first record's table forgot it). Every signature "
+                "and proof by OUR SDK, through XRPLF's xrpld 5f17c29 with AlphaNet's 78 amendments and our engine's "
+                "mempool check (L10's build); the expected answers are the engine doc account-matrix-2026-12-16.md "
+                "§5, committed before the run")
+            drill_account_matrix_lether(a)
+        else:
+            drill_account_matrix(a)
+    elif ol:
         need({n: bool(feats.get(n)) for n in nets} == nets, f"the amendments as {a.mode} sets them: {nets}")
         drill_open_ledger(a)
     elif sa:
@@ -3646,11 +4138,15 @@ def main():
     sp.add_parser("lc-table")
     sp.add_parser("sa-table")
     sp.add_parser("ol-table")
+    sp.add_parser("am-table")
+    sp.add_parser("am-table-lether")
+    sam = sp.add_parser("smoke-account-matrix")
+    sam.add_argument("--ref", required=True)
     sp.add_parser("ol-table-b")
     r = sp.add_parser("run")
     r.add_argument("--mode", choices=("on", "off", "kt-off", "kt-on", "kt-mix", "pk-on", "pk-off", "lt-on", "lt-off",
                                       "ct-off", "lp-on", "lp-off", "lp-ctoff", "lo-on", "lo-off", "lo-ctoff", "lc-on",
-                                      "sa-on", "ol-on", "ol-b"),
+                                      "sa-on", "ol-on", "ol-b", "am", "am-lether"),
                    required=True)
     r.add_argument("--driver", default=None)
     r.add_argument("--pq-ref", default=None)
@@ -3687,6 +4183,13 @@ def main():
         return sa_table()
     if a.cmd == "ol-table":
         return ol_table()
+    if a.cmd == "am-table":
+        return am_table()
+    if a.cmd == "am-table-lether":
+        am_use_lether()
+        return am_table()
+    if a.cmd == "smoke-account-matrix":
+        return smoke_account_matrix(a)
     if a.cmd == "ol-table-b":
         ol_use_b()
         return ol_table()

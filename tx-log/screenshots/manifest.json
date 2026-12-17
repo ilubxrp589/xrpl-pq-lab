@@ -6354,6 +6354,506 @@
    "row": "drill-2026-12-15-signing-authority#R4",
    "card_sha256": "276ab465bdba7fde339ff233f95e70b1ce78ccb458647934c066158d5b24d9a1"
   },
+  "drill-2026-12-16-account-matrix-lether/A1-68F863075C10.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#A1",
+   "card_sha256": "84d3eca8b65091fb6e26432e8bff6274789b20269990302a23857324ececb846"
+  },
+  "drill-2026-12-16-account-matrix-lether/A2-05298E9873F2.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#A2",
+   "card_sha256": "f2500194b006349450ddb630019ae5c1aad5a2c3d87aa222e1783305f2a6c791"
+  },
+  "drill-2026-12-16-account-matrix-lether/A3-13373DFB9B25.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#A3",
+   "card_sha256": "f38532577831a57becb1e462ac314fdd6103cb8b1230924af1f2acac2402a7b0"
+  },
+  "drill-2026-12-16-account-matrix-lether/X1-84F3BD1802B5.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#X1",
+   "card_sha256": "be80255d1412ddfe7adeed1f42b626ecbe09a984ea073ecca52a8f391867045b"
+  },
+  "drill-2026-12-16-account-matrix-lether/X2-2C2B80D09B8B.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#X2",
+   "card_sha256": "8baf0d37dab7224dbfe4f01a125f07c010ff02082e36e9aa50853add6a6f9fd2"
+  },
+  "drill-2026-12-16-account-matrix-lether/XD1-464384ED42D1.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XD1",
+   "card_sha256": "140d623eedc923b7f034c7a87d232ac618adc21d3c72ec952df0450c966903d1"
+  },
+  "drill-2026-12-16-account-matrix-lether/XD2-F682C1914167.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XD2",
+   "card_sha256": "397ea0a89dcbbc9c36a09dba1f1fca7b0bb4e673ca776af231a318e12baddc90"
+  },
+  "drill-2026-12-16-account-matrix-lether/XD3-725A7AA873FB.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XD3",
+   "card_sha256": "a62e573cf05dd512a523b0cc211e7cfd25ece6aa4f52dc5429e86fd65748c021"
+  },
+  "drill-2026-12-16-account-matrix-lether/XD4-A1B1DD88D068.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XD4",
+   "card_sha256": "51dad2dc5e0f5efc0ce47f1c3fbe2b08a4e6edb240bc216634c2cc9e8c24801b"
+  },
+  "drill-2026-12-16-account-matrix-lether/XD5-736275DF903A.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XD5",
+   "card_sha256": "a6bc5437072ced58a3238eb0c465ad203d66364de6f2ada2b6e3a58d6968762b"
+  },
+  "drill-2026-12-16-account-matrix-lether/XD6-8CC2C64CBA64.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XD6",
+   "card_sha256": "3682928626816011719a3bac78c780a1ae381299e85fad45991446d2a520de27"
+  },
+  "drill-2026-12-16-account-matrix-lether/XDd-040BF10E0159.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XDd",
+   "card_sha256": "414b1dcdcc0505112ea5b64db3a0706886392655d3cf5319c0d611aaee227897"
+  },
+  "drill-2026-12-16-account-matrix-lether/XDpF-1FAE394A5F07.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XDpF",
+   "card_sha256": "53eb489bfe0ae35bc42f5219127aabd12ef4b79ec090c6450d96bff6fc90d6ab"
+  },
+  "drill-2026-12-16-account-matrix-lether/XF1-1C9EC06BA574.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XF1",
+   "card_sha256": "2f632526b888c36246257b9cb7932f749fa2950d2c977a158e9b14b88eaa4031"
+  },
+  "drill-2026-12-16-account-matrix-lether/XF2-E200CFD25E86.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XF2",
+   "card_sha256": "a6ba0f12cb251344e75e543b97dc3c3464cc6418e2b3fd8f894deaddb7f0ba1a"
+  },
+  "drill-2026-12-16-account-matrix-lether/XF3-ECA9F4B6E0A2.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XF3",
+   "card_sha256": "ee867ebad2b749fc15f21994f656191a792ae49389d0f86aa5090e48035e07f9"
+  },
+  "drill-2026-12-16-account-matrix-lether/XF4-6495EAA397E4.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XF4",
+   "card_sha256": "a0d2386a251c2a8992bf42d75c599565ed28c93152a13f1cccd29f6483c4fa9b"
+  },
+  "drill-2026-12-16-account-matrix-lether/XF5-3C2192B91E8E.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XF5",
+   "card_sha256": "fa65351e0a2042e0ce7e7217cdda60b2170e275581d4aa74961dd0fdcd7dac03"
+  },
+  "drill-2026-12-16-account-matrix-lether/XF6-05257F11B4ED.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XF6",
+   "card_sha256": "b6a12a4370c9ee924bc2ffc6dd9a67c850526ed67aa77e99c2c188801bc93194"
+  },
+  "drill-2026-12-16-account-matrix-lether/XFd-F60D3C53C1C2.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XFd",
+   "card_sha256": "683b99c37c7210b464c508b1d4f74f8de696f7d3c4e447ec6174ff2c7d9b8b7c"
+  },
+  "drill-2026-12-16-account-matrix-lether/XFpD-B8B4E68EDBF7.png": {
+   "row": "drill-2026-12-16-account-matrix-lether#XFpD",
+   "card_sha256": "135e467285861cb965e705bed6dd623a9c47c8a2949778da96a63ed23767f752"
+  },
+  "drill-2026-12-16-account-matrix/A1-1810060D6081.png": {
+   "row": "drill-2026-12-16-account-matrix#A1",
+   "card_sha256": "eadeab4e0478210fa096f567b0a3f87e2ba860a801867066f95d7cdfdb5392d1"
+  },
+  "drill-2026-12-16-account-matrix/A10-F0F15229E360.png": {
+   "row": "drill-2026-12-16-account-matrix#A10",
+   "card_sha256": "751eec284f2651ec7d0018706e48fe196c51a26159a70477873eb0b461bafa1d"
+  },
+  "drill-2026-12-16-account-matrix/A11-2B2E39D318E6.png": {
+   "row": "drill-2026-12-16-account-matrix#A11",
+   "card_sha256": "29d8dd4b6bead82e22fb0cfaaddcf7e47893173cf45a3f101c8e3084e161e6d5"
+  },
+  "drill-2026-12-16-account-matrix/A12-A9F00D18B683.png": {
+   "row": "drill-2026-12-16-account-matrix#A12",
+   "card_sha256": "4ee1c09e9e4c75fbb2b360d1fe5aee21cb01607d0d21f54cc53d77d6bd4c0e86"
+  },
+  "drill-2026-12-16-account-matrix/A13-DEE4F6F42D8F.png": {
+   "row": "drill-2026-12-16-account-matrix#A13",
+   "card_sha256": "9828b4517ab08b5b44a1b6883854b52ee0261cbefa5d30c602a5f7db3d2b6fc4"
+  },
+  "drill-2026-12-16-account-matrix/A14-E486F9B1B029.png": {
+   "row": "drill-2026-12-16-account-matrix#A14",
+   "card_sha256": "eb8fe3548bba4ca453dd00f721ddd079f7ceb7d189e29dbb5dec7698001b67af"
+  },
+  "drill-2026-12-16-account-matrix/A15-E65E39AF095B.png": {
+   "row": "drill-2026-12-16-account-matrix#A15",
+   "card_sha256": "41bd9e0d6fa705918f0062e40712b1c7ccfa59886648d0ac1312c32a4b9bdc80"
+  },
+  "drill-2026-12-16-account-matrix/A16-DBF0FB8C298B.png": {
+   "row": "drill-2026-12-16-account-matrix#A16",
+   "card_sha256": "ce3f01e20890b496bc8aa5e908f33d99d87f6cc333bfab63155f06b076620dcf"
+  },
+  "drill-2026-12-16-account-matrix/A17-212FF2F83EBB.png": {
+   "row": "drill-2026-12-16-account-matrix#A17",
+   "card_sha256": "0044fda2195093d3a4080988d6c70a81cdc333917609be2ce8a1ffcd4a3d1623"
+  },
+  "drill-2026-12-16-account-matrix/A18-8980C8D2280E.png": {
+   "row": "drill-2026-12-16-account-matrix#A18",
+   "card_sha256": "f9cc882c8fa8de43d2136d8af86d19e0d3b6482f8f72307b2cc49f4145e8810b"
+  },
+  "drill-2026-12-16-account-matrix/A19-CF82BF4C0E46.png": {
+   "row": "drill-2026-12-16-account-matrix#A19",
+   "card_sha256": "93e2fc515ec705eb0791e9dcbaa498bcf5f9a08b260164b1a0792ad97cbe2c2f"
+  },
+  "drill-2026-12-16-account-matrix/A2-D3CE2359E7AE.png": {
+   "row": "drill-2026-12-16-account-matrix#A2",
+   "card_sha256": "46186d474e2ee4af47eb025aafbd0961f57e9e408929f302478b4c5a184f93d8"
+  },
+  "drill-2026-12-16-account-matrix/A20-3EF7B3BA4B35.png": {
+   "row": "drill-2026-12-16-account-matrix#A20",
+   "card_sha256": "2d6134c7ec5db708564f8df9d571e02d82736a0dec831f05ad4f0235b19a7538"
+  },
+  "drill-2026-12-16-account-matrix/A21-D1B89473E8C2.png": {
+   "row": "drill-2026-12-16-account-matrix#A21",
+   "card_sha256": "40cd5c354210846058c7bf4cd6e04e5df2fd99916523086cf9c1a8bb70235769"
+  },
+  "drill-2026-12-16-account-matrix/A22-CE3352C0E522.png": {
+   "row": "drill-2026-12-16-account-matrix#A22",
+   "card_sha256": "db457ef92266a9f6dc1bc9490a8b169db1c8303b9aea6c8f55c4e9eb2f293597"
+  },
+  "drill-2026-12-16-account-matrix/A23-2414490FA68C.png": {
+   "row": "drill-2026-12-16-account-matrix#A23",
+   "card_sha256": "9d98625a36caba6780adf48d8fc3a3d1a25b41bf71834077890d56c6544d80de"
+  },
+  "drill-2026-12-16-account-matrix/A24-D2411A42A6CC.png": {
+   "row": "drill-2026-12-16-account-matrix#A24",
+   "card_sha256": "e5ec1a2be9b4dda63264940188f5fd725ac9aa7966a7fd5936a0af1646b6dea2"
+  },
+  "drill-2026-12-16-account-matrix/A25-5B52460025B1.png": {
+   "row": "drill-2026-12-16-account-matrix#A25",
+   "card_sha256": "053c78bd80e99462244d33d3cf7b4a4ddc9d27a6b4816dccb7e3f300963ca523"
+  },
+  "drill-2026-12-16-account-matrix/A26-A92BF2EA43F0.png": {
+   "row": "drill-2026-12-16-account-matrix#A26",
+   "card_sha256": "3d1fdb044684430e3c4cc3f33dc7d52536427fcc71660b12e4fd387b5b4af5f2"
+  },
+  "drill-2026-12-16-account-matrix/A3-F12AEDFF4365.png": {
+   "row": "drill-2026-12-16-account-matrix#A3",
+   "card_sha256": "c19cbe52c3e582648f9fff7906170d02212e804f293dd4bda1d5d157f1feeede"
+  },
+  "drill-2026-12-16-account-matrix/A4-0BB31FE73B26.png": {
+   "row": "drill-2026-12-16-account-matrix#A4",
+   "card_sha256": "7ae98c760ce3285df73b21596b7c6756b37c4b0f8e23b61f9c23f62784b5c4a7"
+  },
+  "drill-2026-12-16-account-matrix/A5-839DA3784F5B.png": {
+   "row": "drill-2026-12-16-account-matrix#A5",
+   "card_sha256": "808e3bf882b6d39e2f8bc286f79937b7b4f552539f4b9cb4a59e9978a9c50391"
+  },
+  "drill-2026-12-16-account-matrix/A6-A5FF6609481C.png": {
+   "row": "drill-2026-12-16-account-matrix#A6",
+   "card_sha256": "7753e06f03c2a15569b5f15612e5c5431b0ccb7d760ea38ecac6a99d433907e0"
+  },
+  "drill-2026-12-16-account-matrix/A7-94E42DD838A9.png": {
+   "row": "drill-2026-12-16-account-matrix#A7",
+   "card_sha256": "3d14b7b300d383402d80ba8e5fd96d77889c66772bad0132ca72e671f6885eba"
+  },
+  "drill-2026-12-16-account-matrix/A8-43420CE48DA5.png": {
+   "row": "drill-2026-12-16-account-matrix#A8",
+   "card_sha256": "4fca21e8d637acef0fbf5fbb0428ab7ec00de4dab1bc9f7eba0e22185c59121c"
+  },
+  "drill-2026-12-16-account-matrix/A9-77BD8BFFA9EF.png": {
+   "row": "drill-2026-12-16-account-matrix#A9",
+   "card_sha256": "c0c3c34a84b4cd7c5a86ad0c1e5d375c8669df64ee2a583e0185749c703543ea"
+  },
+  "drill-2026-12-16-account-matrix/D1-0EDBD96583B1.png": {
+   "row": "drill-2026-12-16-account-matrix#D1",
+   "card_sha256": "69316293bf5eec38389541f92fb708c7239982fefe1c3cc92a01b686c2d2be61"
+  },
+  "drill-2026-12-16-account-matrix/D2a-46972BEC6130.png": {
+   "row": "drill-2026-12-16-account-matrix#D2a",
+   "card_sha256": "e300ad33146c0dc98b17566c630d34cbe5201adf28f00b6ef3aafa914737669b"
+  },
+  "drill-2026-12-16-account-matrix/D2b-38084DB2E7A4.png": {
+   "row": "drill-2026-12-16-account-matrix#D2b",
+   "card_sha256": "fd59950dd0c458ad80ea7a6c55ae62e78ed26009b7d1d04d14e4210f4000390f"
+  },
+  "drill-2026-12-16-account-matrix/D3a-8FE6C1C3BA8E.png": {
+   "row": "drill-2026-12-16-account-matrix#D3a",
+   "card_sha256": "b11135f5bc2a4af9cfbf88f6f4ecd0b85e2292d449c54b7066dab5e97b171bdd"
+  },
+  "drill-2026-12-16-account-matrix/D3b-DC673AA244BD.png": {
+   "row": "drill-2026-12-16-account-matrix#D3b",
+   "card_sha256": "88afde804cb103cc054a552cd9da1ad952aa5b1142d2cb5d0e026ab5951352b9"
+  },
+  "drill-2026-12-16-account-matrix/D4a-28431AE9013D.png": {
+   "row": "drill-2026-12-16-account-matrix#D4a",
+   "card_sha256": "270433eb2a29f84980771209598d35e01b4a043601932cef2b82207a42affd8c"
+  },
+  "drill-2026-12-16-account-matrix/D4b-2454832EC1C2.png": {
+   "row": "drill-2026-12-16-account-matrix#D4b",
+   "card_sha256": "de8c34368bfe410447e0c0a685c46e40f3b52570bb2482ffb2b3c25a8e853474"
+  },
+  "drill-2026-12-16-account-matrix/D4c-1F6136F625DB.png": {
+   "row": "drill-2026-12-16-account-matrix#D4c",
+   "card_sha256": "cb35a28903b64eb297bf475d3ee56fb70500d388c1b80fe4615982ba1e9d42d5"
+  },
+  "drill-2026-12-16-account-matrix/E1-D3A390F242EA.png": {
+   "row": "drill-2026-12-16-account-matrix#E1",
+   "card_sha256": "b6fb2240529ab39b858f77749d245b30fc7f0d6646d0ecd10f6a5affa64b94d4"
+  },
+  "drill-2026-12-16-account-matrix/E2a-990C5AF4ECB3.png": {
+   "row": "drill-2026-12-16-account-matrix#E2a",
+   "card_sha256": "9ac272c525d41342b14f2862f4d143c88684278f15429e661faee773021bd6cf"
+  },
+  "drill-2026-12-16-account-matrix/E2b-8C6518923D98.png": {
+   "row": "drill-2026-12-16-account-matrix#E2b",
+   "card_sha256": "04f4d725571ce66ba927c41d7bc963939b65d41682cf9e6c439f8927c5040d2b"
+  },
+  "drill-2026-12-16-account-matrix/E3a-2B5D78D14481.png": {
+   "row": "drill-2026-12-16-account-matrix#E3a",
+   "card_sha256": "8a466ddb43eed97254d08e452b579aeda6dd46e550344b65bb481b4e27c87c31"
+  },
+  "drill-2026-12-16-account-matrix/E3b-71AE44648B4A.png": {
+   "row": "drill-2026-12-16-account-matrix#E3b",
+   "card_sha256": "87e9a29a23ef181d08350d1563290eb9afcd81107f0fbbdd0699ce841ad9f2c3"
+  },
+  "drill-2026-12-16-account-matrix/E4a-7847901655CA.png": {
+   "row": "drill-2026-12-16-account-matrix#E4a",
+   "card_sha256": "2e43c6c6975743d5c9bd24d9b5f5982d8103a5fef349c0c7b5015205d178fae7"
+  },
+  "drill-2026-12-16-account-matrix/E4b-DD36A8CA74CA.png": {
+   "row": "drill-2026-12-16-account-matrix#E4b",
+   "card_sha256": "789228d0ff6ee9ac2b18a8ffe951f6318c52e3412b5d1f459cd6d600381d4168"
+  },
+  "drill-2026-12-16-account-matrix/E4c-F128B904DBC8.png": {
+   "row": "drill-2026-12-16-account-matrix#E4c",
+   "card_sha256": "6886ffc0401dd9ca5e85c6e730eb36885e5edec690d0d536f47cddf1fceeaaa2"
+  },
+  "drill-2026-12-16-account-matrix/F1-BCA68D55AE47.png": {
+   "row": "drill-2026-12-16-account-matrix#F1",
+   "card_sha256": "837e533adb701cc93736407a310bf1aff181997ec8a5c39c119636d5ffb35645"
+  },
+  "drill-2026-12-16-account-matrix/F2a-E77872A0C7D5.png": {
+   "row": "drill-2026-12-16-account-matrix#F2a",
+   "card_sha256": "010db03e5a7a40f585fdf93f7318ad45124b9966895d8644f6b1dd62ff95aaa3"
+  },
+  "drill-2026-12-16-account-matrix/F2b-2A6FD9C5B653.png": {
+   "row": "drill-2026-12-16-account-matrix#F2b",
+   "card_sha256": "4c1a1d4f38dff3eb634291fd042acc617de87e79f1df89408b307558bd864edf"
+  },
+  "drill-2026-12-16-account-matrix/F3a-4190460B40FE.png": {
+   "row": "drill-2026-12-16-account-matrix#F3a",
+   "card_sha256": "e6ce251ae39068cc669cb1db3f45258cbef3b6c637d3e6bc0d5560c21d3716a8"
+  },
+  "drill-2026-12-16-account-matrix/F3b-DDE8C5ADCE39.png": {
+   "row": "drill-2026-12-16-account-matrix#F3b",
+   "card_sha256": "090a9baafc76109c7a6891a71eba34a3ecce3a42bdda53b0b280a9b50396ce49"
+  },
+  "drill-2026-12-16-account-matrix/F4a-5020F89B3088.png": {
+   "row": "drill-2026-12-16-account-matrix#F4a",
+   "card_sha256": "3ad0fd2b80fc3ab94d235f4b44b0bd3bab909148a4b6cbf180088a27e74bb854"
+  },
+  "drill-2026-12-16-account-matrix/F4b-36CE135E62B2.png": {
+   "row": "drill-2026-12-16-account-matrix#F4b",
+   "card_sha256": "c00d03f1853f756df5e8f78b9248a54599c643301ec47378353797d873d4656c"
+  },
+  "drill-2026-12-16-account-matrix/F4c-8E30E4B61608.png": {
+   "row": "drill-2026-12-16-account-matrix#F4c",
+   "card_sha256": "fcda97231c3e851a9957493d564b4dd0ccaf56aac38f479bdbb5ab550fa1bc16"
+  },
+  "drill-2026-12-16-account-matrix/H1-0C264AFC2265.png": {
+   "row": "drill-2026-12-16-account-matrix#H1",
+   "card_sha256": "8e36343f3dabb89037f7dad65a436947c272789b28161e99b6f5281e1e30f328"
+  },
+  "drill-2026-12-16-account-matrix/H2a-45A28488F4F9.png": {
+   "row": "drill-2026-12-16-account-matrix#H2a",
+   "card_sha256": "3c2e5fe271618de22c5af2f576c5f991038116f105542169dc8d9552ed23a6c9"
+  },
+  "drill-2026-12-16-account-matrix/H2b-40AD4CF7D19D.png": {
+   "row": "drill-2026-12-16-account-matrix#H2b",
+   "card_sha256": "48f40ef8aa4dcb34c48e740a665365e5573d8f7c2424c6f92ab69ab57f591df1"
+  },
+  "drill-2026-12-16-account-matrix/H3a-F435403DD2B7.png": {
+   "row": "drill-2026-12-16-account-matrix#H3a",
+   "card_sha256": "4d46bf8f66be9567f9fa8595582560b91696da629c851d3ba36261a9c964fa48"
+  },
+  "drill-2026-12-16-account-matrix/H3b-D0BAD9D7D37E.png": {
+   "row": "drill-2026-12-16-account-matrix#H3b",
+   "card_sha256": "48ba7c04891b038e7a558b0a23c105b8fb353a30ac7f951e31c71f4c865b19ab"
+  },
+  "drill-2026-12-16-account-matrix/H4a-FE31B09A4C1E.png": {
+   "row": "drill-2026-12-16-account-matrix#H4a",
+   "card_sha256": "b428502d47eacf6ecbac638afb97abd026bf0ebdfe4efd543b4dac23da9591b4"
+  },
+  "drill-2026-12-16-account-matrix/H4b-FAAA64188511.png": {
+   "row": "drill-2026-12-16-account-matrix#H4b",
+   "card_sha256": "ba8edbfcc58f4bdb3fcbeb42bce8a360ab18fd547c0894db02d9899483927d21"
+  },
+  "drill-2026-12-16-account-matrix/H4c-60690D17124F.png": {
+   "row": "drill-2026-12-16-account-matrix#H4c",
+   "card_sha256": "838a0cf9eb5d8f2b19ec3f00adb57f76bc2b90e68fc46b6d435cfae064771214"
+  },
+  "drill-2026-12-16-account-matrix/M1-F246110C4756.png": {
+   "row": "drill-2026-12-16-account-matrix#M1",
+   "card_sha256": "8f3ae6f7d51bab3d1f72699bea01cd4e5cbc649b7bcc9f849e42ec9be3438351"
+  },
+  "drill-2026-12-16-account-matrix/M2a-0105EC13E8C1.png": {
+   "row": "drill-2026-12-16-account-matrix#M2a",
+   "card_sha256": "0793bbf43fe7dfa1abcc8abd6bd6b6625dc75600948ee76bbab75c9dfababd8d"
+  },
+  "drill-2026-12-16-account-matrix/M2b-BDCD5114786B.png": {
+   "row": "drill-2026-12-16-account-matrix#M2b",
+   "card_sha256": "c19bc639ca2168b0cb97564307aecb0cda172ace19c0833b57576dd1caff0545"
+  },
+  "drill-2026-12-16-account-matrix/M3a-DACD5E1A80D8.png": {
+   "row": "drill-2026-12-16-account-matrix#M3a",
+   "card_sha256": "fa29d470db21695f631a439868b9069d1c03e71d57a3a91c204858ad7ac2af36"
+  },
+  "drill-2026-12-16-account-matrix/M3b-6A6C9B4CDEF0.png": {
+   "row": "drill-2026-12-16-account-matrix#M3b",
+   "card_sha256": "ed7015d8e8072f7e8e2fbfb73001bf35a1d25f626bf2ee28e48a783423abc659"
+  },
+  "drill-2026-12-16-account-matrix/M4a-7B179B6686D2.png": {
+   "row": "drill-2026-12-16-account-matrix#M4a",
+   "card_sha256": "652761de1b830542a758f9967ff5bbb36a63a1b8c659734c6572453ce68f35d9"
+  },
+  "drill-2026-12-16-account-matrix/M4b-5F0285F70133.png": {
+   "row": "drill-2026-12-16-account-matrix#M4b",
+   "card_sha256": "3cc4987e49f6959adb3f0987a23b5d7446cf75b7300b84217c0f68976ef347f0"
+  },
+  "drill-2026-12-16-account-matrix/M4c-173DA96A1829.png": {
+   "row": "drill-2026-12-16-account-matrix#M4c",
+   "card_sha256": "d1952bc40afab47ded91d993010ed0a427dacf44d96c62e5227239f836f64c3e"
+  },
+  "drill-2026-12-16-account-matrix/P1-1360270E09E9.png": {
+   "row": "drill-2026-12-16-account-matrix#P1",
+   "card_sha256": "24d03d741fb7ec00ce2327c5eb58e7e589297433c76f0019a99b40f9e200d0cc"
+  },
+  "drill-2026-12-16-account-matrix/P2a-C43A85D1AE34.png": {
+   "row": "drill-2026-12-16-account-matrix#P2a",
+   "card_sha256": "4fcbd159999a3b396206a6c7a59552c4eacca27730d97ca3d85bfa0212c63289"
+  },
+  "drill-2026-12-16-account-matrix/P2b-BFBAF8F009B1.png": {
+   "row": "drill-2026-12-16-account-matrix#P2b",
+   "card_sha256": "bdd7f94d9958deab19a420f5676c8d7b52d9298e825ee31778e14a43b6d7a36a"
+  },
+  "drill-2026-12-16-account-matrix/P3a-BD1D0F1FC648.png": {
+   "row": "drill-2026-12-16-account-matrix#P3a",
+   "card_sha256": "84d81d0e03951e4a4254ebec6050fe5b7ede86345af4ab07776b77c79461ca9a"
+  },
+  "drill-2026-12-16-account-matrix/P3b-F7C63B3E23A8.png": {
+   "row": "drill-2026-12-16-account-matrix#P3b",
+   "card_sha256": "33a0de3e13396b379f45f96dba55090d28fd3dc952de1e3a29f9d4b969b63624"
+  },
+  "drill-2026-12-16-account-matrix/P4a-A7A0387C0D18.png": {
+   "row": "drill-2026-12-16-account-matrix#P4a",
+   "card_sha256": "088129c18167adafc9af2fa19038973b164a765d030fb164b2bd45e0e8a81d03"
+  },
+  "drill-2026-12-16-account-matrix/P4b-A0F8711031C0.png": {
+   "row": "drill-2026-12-16-account-matrix#P4b",
+   "card_sha256": "25741811703d20b2f676642647530cee6fff31e78705c6b56dfa339ae6c6a441"
+  },
+  "drill-2026-12-16-account-matrix/P4c-26DCAF31A5E4.png": {
+   "row": "drill-2026-12-16-account-matrix#P4c",
+   "card_sha256": "4fe78d662fba9c59964e55e7a3e504932463e510e918234db1b4c3b678642b1e"
+  },
+  "drill-2026-12-16-account-matrix/S1-C48AAAF986EA.png": {
+   "row": "drill-2026-12-16-account-matrix#S1",
+   "card_sha256": "50c778372988ca792d35ec9b1028413f602ca134feedd451f4b6415b377a2393"
+  },
+  "drill-2026-12-16-account-matrix/S2a-4673427F1C68.png": {
+   "row": "drill-2026-12-16-account-matrix#S2a",
+   "card_sha256": "2bbe71c8fd33c2cb0ff16a5f702659b1e3695dc4822c53466bd1713ff17761e2"
+  },
+  "drill-2026-12-16-account-matrix/S2b-0F0AA6AAD74B.png": {
+   "row": "drill-2026-12-16-account-matrix#S2b",
+   "card_sha256": "a73a578e1aadf1d3fb91e43fec7d8f982035f7e38dbdfd4619f84c7923b0153f"
+  },
+  "drill-2026-12-16-account-matrix/S3a-F166CCB93E7F.png": {
+   "row": "drill-2026-12-16-account-matrix#S3a",
+   "card_sha256": "1c43afccd9a4c93bfb718a42cea5beb9edb7f28238b8cde55f89b2ff904fefb4"
+  },
+  "drill-2026-12-16-account-matrix/S3b-9E99F35A4A17.png": {
+   "row": "drill-2026-12-16-account-matrix#S3b",
+   "card_sha256": "c7c33cce5f9f2ad6aba5650cc060747e2added113b1976fe546a69e11ff2ad63"
+  },
+  "drill-2026-12-16-account-matrix/S4a-A3578C33B8ED.png": {
+   "row": "drill-2026-12-16-account-matrix#S4a",
+   "card_sha256": "7268f1436fd8e547108945ae826623db53a697adc83d7a655433730282c8c1ec"
+  },
+  "drill-2026-12-16-account-matrix/S4b-6BCD202125DB.png": {
+   "row": "drill-2026-12-16-account-matrix#S4b",
+   "card_sha256": "531b08c13303cbaac679808a128cacb57123016a00e243cca0f735322d55cace"
+  },
+  "drill-2026-12-16-account-matrix/S4c-E50C622AD3BF.png": {
+   "row": "drill-2026-12-16-account-matrix#S4c",
+   "card_sha256": "a80175e395e99f9bc6df1e995e858ae4491860b196fcc54dcb90d1b522fb4a9c"
+  },
+  "drill-2026-12-16-account-matrix/U0-1C10DAD2FFB7.png": {
+   "row": "drill-2026-12-16-account-matrix#U0",
+   "card_sha256": "53be1d3c7e6c42c78bb62f614f02589c9d00093d93da50041f6ff7013270118d"
+  },
+  "drill-2026-12-16-account-matrix/U1-6CAE0E4388FB.png": {
+   "row": "drill-2026-12-16-account-matrix#U1",
+   "card_sha256": "34461ea0a5966379d433a8fcf385a20edfa3ead837d4aabf5743e2f6068277bf"
+  },
+  "drill-2026-12-16-account-matrix/U2a-E21B8F0426ED.png": {
+   "row": "drill-2026-12-16-account-matrix#U2a",
+   "card_sha256": "22106bade03876adb6f9016ada7171e7737217cf39d22664e048a4493d369fef"
+  },
+  "drill-2026-12-16-account-matrix/U2b-BB5289B94A5D.png": {
+   "row": "drill-2026-12-16-account-matrix#U2b",
+   "card_sha256": "e8cbec155b782d5495dbc1c20c523e04e0ef84d9ba00778a24216ccdc0d9efa9"
+  },
+  "drill-2026-12-16-account-matrix/U2p-DB81BE35BF0B.png": {
+   "row": "drill-2026-12-16-account-matrix#U2p",
+   "card_sha256": "00e4503cd260ef2a93688331b6aea5fe930ed2632d5364220abe525e05d5abd0"
+  },
+  "drill-2026-12-16-account-matrix/U3a-C027ECB12A00.png": {
+   "row": "drill-2026-12-16-account-matrix#U3a",
+   "card_sha256": "1774eaa7e18eee6d08c6db0030aefe4103aff048811ee61195af045ba789412f"
+  },
+  "drill-2026-12-16-account-matrix/U3b-117D6D251087.png": {
+   "row": "drill-2026-12-16-account-matrix#U3b",
+   "card_sha256": "8dffec401c718cb3b75a69e2746f2bf6c5fac0d37587f83bf4b2b8b1cbb38c1b"
+  },
+  "drill-2026-12-16-account-matrix/U4a-90F51A801187.png": {
+   "row": "drill-2026-12-16-account-matrix#U4a",
+   "card_sha256": "23e41830a0d066b1bfbcbac9794382ce8f924dd6d9cfb25755762938dd599e4b"
+  },
+  "drill-2026-12-16-account-matrix/X1-9DA31185472D.png": {
+   "row": "drill-2026-12-16-account-matrix#X1",
+   "card_sha256": "0f7aa246a163cece1c2458d7b0024ffb627e45c68768c5d3dd9e9218bbaed915"
+  },
+  "drill-2026-12-16-account-matrix/X2-F718E21E7296.png": {
+   "row": "drill-2026-12-16-account-matrix#X2",
+   "card_sha256": "95d84ec7c0cd1380509e5c1333e9207b7ec1ba6dc7cb91c1fc43bfb069ad9276"
+  },
+  "drill-2026-12-16-account-matrix/XD1-519F3A614BD3.png": {
+   "row": "drill-2026-12-16-account-matrix#XD1",
+   "card_sha256": "7c6fc9514fa734809c90073c4d2797576bd8336e2d8c96f22050c960f8f31023"
+  },
+  "drill-2026-12-16-account-matrix/XD2-5C64A760544C.png": {
+   "row": "drill-2026-12-16-account-matrix#XD2",
+   "card_sha256": "b60916338c4e4e8abbf774c97b3226e67d61a14756b346ea630fcbd17d22c345"
+  },
+  "drill-2026-12-16-account-matrix/XD3-1107C6F6873C.png": {
+   "row": "drill-2026-12-16-account-matrix#XD3",
+   "card_sha256": "99090420d40838c4ea6a4beb69aacb68665c67e3f394cec4e10d9a0c5daaf951"
+  },
+  "drill-2026-12-16-account-matrix/XD4-EDA8ECC6D788.png": {
+   "row": "drill-2026-12-16-account-matrix#XD4",
+   "card_sha256": "e14318bb9346ce43fe9c69e239abb739d3bfd00bfda74fb4dbdf8f1fdfe60a94"
+  },
+  "drill-2026-12-16-account-matrix/XD5-914911FEBEC1.png": {
+   "row": "drill-2026-12-16-account-matrix#XD5",
+   "card_sha256": "0a0abcda2d37bc0a2b1230d683df7c40543333e5cd068350ebff54900cdf71ff"
+  },
+  "drill-2026-12-16-account-matrix/XD6-5A62EFEDE5AD.png": {
+   "row": "drill-2026-12-16-account-matrix#XD6",
+   "card_sha256": "03bd34ee9f1751b09e96fc1efd45e491f303020de206256847fdf078fa7d7132"
+  },
+  "drill-2026-12-16-account-matrix/XF1-6E1EF989CEA5.png": {
+   "row": "drill-2026-12-16-account-matrix#XF1",
+   "card_sha256": "c8380cd06c9d92b7e8099514adeac35627c71840caaced965675520177b47692"
+  },
+  "drill-2026-12-16-account-matrix/XF2-2AC814C07712.png": {
+   "row": "drill-2026-12-16-account-matrix#XF2",
+   "card_sha256": "3938aa227e94fe7926f0bf63419c30648c57470845db2eddab9129043e842b64"
+  },
+  "drill-2026-12-16-account-matrix/XF3-27DE5F0E0DAE.png": {
+   "row": "drill-2026-12-16-account-matrix#XF3",
+   "card_sha256": "5cf665eb58d840a6f0f9cd48c670e9ae75a9d9f1c9457e3112db9594d4ab4b64"
+  },
+  "drill-2026-12-16-account-matrix/XF4-5720D0BEC693.png": {
+   "row": "drill-2026-12-16-account-matrix#XF4",
+   "card_sha256": "56a5bfe8c9ca00fb14de83ca4601b845451405cdba95ed7cc1f7f15eb96ef42b"
+  },
+  "drill-2026-12-16-account-matrix/XF5-A548D22E417E.png": {
+   "row": "drill-2026-12-16-account-matrix#XF5",
+   "card_sha256": "62b67dfcc36f3eae8565b4314e4cf61a25e93db1bfe6ddfcf047c68a51411db4"
+  },
+  "drill-2026-12-16-account-matrix/XF6-5DC7B27A81D4.png": {
+   "row": "drill-2026-12-16-account-matrix#XF6",
+   "card_sha256": "7239b46a0eab18a81870086151610f0db0582c2a1de86a3d5ba0331a0bcdf1d9"
+  },
   "falcon-sdk-drill-2026-12-08/fund-41EC1CD47669.png": {
    "row": "falcon-sdk-drill-2026-12-08#fund",
    "card_sha256": "86f7be238d5bd9b933c8e6037ef92726ed375264402b27641610d2db9787aa36"
