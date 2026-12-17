@@ -3832,6 +3832,327 @@ def smoke_account_matrix(a):
 
 
 # ---- the run --------------------------------------------------------------------------------------------------------
+# ---- GAP C: passkey signing by OUR SDK (2026-12-17) -----------------------------------------------------------------
+# The engine doc docs/post-quantum/passkey-signing-2026-12-17.md §4: every P-256 signature made by our SDK (pq_referee
+# built with pq,passkey: `sign-as … p256`, `passkey-sign`, `passkey-challenge` + `passkey-assemble`, `multisign`,
+# `batch-signers`, `channel-claim`), on pk-on's network (Passkey and BatchV1_1 at genesis), through xrpld 5f17c29 and
+# the engine's mempool check (pq_mempool_check from the L10b build, --signing-authority on). Two rows (F3, P3) use an
+# outside authenticator: this driver, holding PA's key derived from its seed with python3 `cryptography`, signs the
+# SDK's challenge with a high S. Before the first row the driver derives every P-256 key from its seed itself (xrpld's
+# construction: the first SHA-512Half(seed ‖ n) that is a secp256k1 secret, used as the P-256 scalar) and compares.
+PS_NAME = {"ps-on": "passkey-sdk"}
+SECP256K1_N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+PS_OK = ("tesSUCCESS", "tesSUCCESS", "Valid", True)
+PS_BAD = ("invalidTransaction", None, "Invalid", False)
+PS_ROWS = [
+    ("F1", "forgery of P1: its S made high (n − S) by the driver", PS_BAD),
+    ("P1", "PA pays SB 5 XRP: plain P-256 `TxnSignature`, SDK `sign-as … p256`", PS_OK),
+    ("F2", "forgery of P2: one byte of the `PasskeySignature`'s `Signature` flipped", PS_BAD),
+    ("P2", "PA pays SB 5 XRP: passkey form, SDK `passkey-sign` (the SDK as authenticator)", PS_OK),
+    ("F3", "P3's outside assertion, its high S as the authenticator gave it, put in by the driver", PS_BAD),
+    ("P3", "PA pays SB 1 XRP: an outside authenticator signed the SDK's `passkey-challenge` with a high S; SDK "
+     "`passkey-assemble` made it low", PS_OK),
+    ("M1", "SignerListSet on SA: PA (P-256) and SB, quorum 2 (SDK `sign-as`, secp256k1)", PS_OK),
+    ("M2", "SA pays SB 2 XRP, multi-signed by PA (P-256) and SB, SDK `multisign`", PS_OK),
+    ("B1", "Batch by SB (all or nothing): SB pays PA 1 XRP, PA pays SB 1 XRP; PA's BatchSigner P-256, SDK "
+     "`batch-signers`", PS_OK),
+    ("C1", "PaymentChannelCreate SA → SB, 10 XRP, channel key PA's P-256 key", PS_OK),
+    ("C3", "claim of C2 with the claim signature's S made high by the driver",
+     ("temBAD_SIGNATURE", None, "Invalid:temBAD_SIGNATURE", False)),
+    ("C2", "PaymentChannelClaim by SB of 1 XRP on C1's channel, the claim signed by PA's key, SDK `channel-claim … "
+     "p256`", PS_OK),
+    ("R1", "SetRegularKey: SA sets PR (a P-256 key with no account)", PS_OK),
+    ("R2", "SA pays SB 1 XRP signed by PR, plain form (SA's regular key)", PS_OK),
+    ("R3", "SA pays SB 1 XRP signed by PR, passkey form", PS_OK),
+    ("R4", "SB pays SA 1 XRP signed by PR, passkey form (nothing to SB)",
+     ("tefBAD_AUTH", None, "Invalid:tefBAD_AUTH", True)),
+    ("L1", "PasskeyListSet on SB (secp256k1): Q's key", PS_OK),
+    ("L2", "SB pays SA 1 XRP signed by Q, passkey form (SB's list holds Q)", PS_OK),
+    ("L3", "SB pays SA 1 XRP signed by Q, plain form (a listed key, any form)", PS_OK),
+    ("L4", "SA pays SB 1 XRP signed by Q, passkey form (SA has no list)",
+     ("tefBAD_AUTH", None, "Invalid:tefBAD_AUTH", True)),
+    ("D1", "SetRegularKey: PA sets SB's account, signed by PA's master key, passkey form", PS_OK),
+    ("D2", "AccountSet asfDisableMaster on PA, signed by PA's master key, plain form", PS_OK),
+    ("D3", "PA pays SB 1 XRP signed by PA's master key, passkey form (disabled)",
+     ("tefMASTER_DISABLED", None, "Invalid:tefMASTER_DISABLED", True)),
+    ("D4", "PA pays SB 1 XRP signed by SB's secp256k1 key (PA's regular key)", PS_OK),
+]
+PS_BY_ID = {r[0]: r for r in PS_ROWS}
+
+
+def ps_table():
+    """The engine doc passkey-signing-2026-12-17.md §4: the expected verdicts, from PS_ROWS."""
+    print("| Row | What | xrpld | engine | SDK verify |")
+    print("|---|---|---|---|---|")
+    for i, what, e in PS_ROWS:
+        print(f"| {i} | {what} | {e[0]}{' → ' + e[1] if e[1] else ''} | `{e[2]}` | {str(e[3]).lower()} |")
+
+
+def p256_key_of_seed(seed_b58):
+    """xrpld's generateKeyPair(KeyType::P256, seed), done here: the 16 seed bytes, the first SHA-512Half(seed ‖ n)
+    (n = 0..127, 4 bytes big-endian) that is a secp256k1 secret, used as the P-256 scalar; None if it is not one."""
+    hashes, ec, utils = pk_crypto()
+    raw = md.b58decode(seed_b58)
+    if len(raw) != 21 or raw[0] != 0x21:
+        return None
+    seed = raw[1:17]
+    for n in range(128):
+        k = int.from_bytes(sha512half(seed + n.to_bytes(4, "big")), "big")
+        if 0 < k < SECP256K1_N:
+            break
+    else:
+        return None
+    if k >= P256_N:
+        return None
+    return ec.derive_private_key(k, ec.SECP256R1())
+
+
+def make_p256(label):
+    """A P-256 key from a fresh family seed (the SDK's), its public key checked against this driver's own derivation."""
+    s = tool("uov-keygen")["seed"]
+    k = tool("keys-as", s, "p256")
+    mine = p256_key_of_seed(s)
+    n = mine.public_key().public_numbers() if mine else None
+    pk = ("F6" + n.x.to_bytes(32, "big").hex() + n.y.to_bytes(32, "big").hex()).upper() if n else None
+    same = pk is not None and k.get("public_key", "").upper() == pk
+    need(same and k.get("key_type") in ("p256", None), f"{label}: the SDK's P-256 key = this driver's derivation "
+         "from the same seed (xrpld's construction)")
+    SEED[label], KIND[label] = s, "p256"
+    PK_KEYS[label] = mine
+    PK_PUB[label] = pk
+    OUT.setdefault("notes", {}).setdefault("key_check", {})[label] = {"public_key": pk, "sdk_equal": same}
+    return md.keep(label, k, "p256")
+
+
+def der_high_s(der_hex):
+    """The same signature with S high (n − S): the forgery xrpld refuses (it requires S low)."""
+    hashes, ec, utils = pk_crypto()
+    r, s = utils.decode_dss_signature(bytes.fromhex(der_hex))
+    need(s <= P256_N // 2, "the SDK's P-256 signature has a low S")
+    return utils.encode_dss_signature(r, P256_N - s).hex().upper()
+
+
+def ps_sdk_verify(step, signed):
+    """The SDK's own `verify` of the blob (decode, verify_transaction)."""
+    rc, v = tool_raw("verify", signed["tx_blob"])
+    return v.get("verify") if isinstance(v, dict) else None
+
+
+def ps_submit(step, signed, signed_by, algorithms, sdk_verify=None, **kw):
+    """Submit a GAP C row; its SDK verify (the blob's, or `sdk_verify` given) joins the comparison."""
+    what, e = PS_BY_ID[step][1], PS_BY_ID[step][2]
+    group = {"P": "P-256 payment", "F": "forgery", "M": "multi-sign", "B": "batch", "C": "channel",
+             "R": "regular key", "L": "PasskeyList", "D": "disabled master"}[step[0]]
+    got = ps_sdk_verify(step, signed) if sdk_verify is None else sdk_verify
+    rec = submit(step, group, what, signed, signed_by, algorithms, e[0], e[1], e[2], **kw)
+    ok = got is e[3]
+    rec.update(sdk_verify=got, expected_sdk_verify=e[3], sdk_verify_as_expected=ok, match=bool(rec["match"] and ok))
+    print(f"        {step:5} SDK verify {got} {'ok' if ok else 'NOT AS EXPECTED'}", flush=True)
+    md.save()
+    return rec
+
+
+def drill_passkey_sdk(a):
+    """GAP C: PS_ROWS, every P-256 signature made by our SDK."""
+    b = md.base
+    made = make([("SA", "secp256k1"), ("SB", "secp256k1")])
+    made["PA"] = make_p256("PA")
+    pr, q = make_p256("PR"), make_p256("Q")          # no account of their own
+    md.fund(made, ["SA", "SB", "PA"])
+    addr = {k: v["address"] for k, v in ACCOUNTS.items()}
+    import hashlib
+    cred = {k: hashlib.sha256(bytes.fromhex(PK_PUB[k])).digest()[:16].hex().upper() for k in ("PA", "PR", "Q")}
+    OUT["notes"]["passkeys"] = {
+        k: {"public_key": PK_PUB[k], "passkey_id (the SDK's default: SHA-256 of the key, first 16 bytes)": cred[k],
+            "address": addr.get(k) or {"PR": pr, "Q": q}[k]["address"]} for k in ("PA", "PR", "Q")}
+    OUT["notes"]["authenticator"] = {
+        "sdk": "pq_referee passkey-sign: rp id wallet.example, origin https://wallet.example, flags 05 (UP|UV), "
+               "counter 1",
+        "outside (F3, P3)": "this driver: python3 cryptography (OpenSSL), PA's key derived from its seed, S made "
+                            "high on purpose; the same rp id, origin and flags"}
+    sdk = "our SDK `{}` (P-256)"
+    alg = ["P-256"]
+
+    def pay(src, dst, xrp, **f):
+        return b(addr[src], "Payment", Destination=addr[dst], Amount=str(xrp * XRP), **f)
+
+    def ps_sign(label, tx):
+        s = tool("passkey-sign", SEED[label], json.dumps(tx))
+        need(s.get("verify") is True and "PasskeySignature" in s["tx_json"] and "TxnSignature" not in s["tx_json"],
+             f"the SDK's passkey-sign by {label}: a PasskeySignature, no TxnSignature, and the SDK verifies it")
+        pks = s["tx_json"]["PasskeySignature"]
+        cdj = json.loads(bytes.fromhex(pks["ClientDataJSON"]))
+        need(cdj.get("challenge") == b64url(stx_data(s["tx_json"])) and cdj.get("type") == "webauthn.get"
+             and p256_verifies(PK_PUB[label], bytes.fromhex(pks["AuthenticatorData"])
+                               + hashlib.sha256(bytes.fromhex(pks["ClientDataJSON"])).digest(),
+                               bytes.fromhex(pks["Signature"])),
+             f"{label}'s passkey signature checks here (challenge = base64url of the whole signing data; OpenSSL)")
+        return s
+
+    def plain(label, tx):
+        s = tool("sign-as", SEED[label], "p256", json.dumps(tx))
+        need(p256_verifies(PK_PUB[label], stx_data(s["tx_json"]), bytes.fromhex(s["tx_json"]["TxnSignature"])),
+             f"{label}'s plain P-256 signature verifies here (OpenSSL)")
+        return s
+
+    # P and F: the master key, plain then passkey, then an outside authenticator
+    p1 = plain("PA", pay("PA", "SB", 5))
+    f1 = signed_of(dict(p1["tx_json"], TxnSignature=der_high_s(p1["tx_json"]["TxnSignature"])))
+    ps_submit("F1", f1, sdk.format("sign-as … p256") + ", then S made high by this driver", alg)
+    ps_submit("P1", p1, sdk.format("sign-as … p256"), alg)
+    p2 = ps_sign("PA", pay("PA", "SB", 5))
+    pks = dict(p2["tx_json"]["PasskeySignature"])
+    sig = bytearray.fromhex(pks["Signature"])
+    sig[10] ^= 1
+    f2 = signed_of(dict(p2["tx_json"], PasskeySignature=dict(pks, Signature=sig.hex().upper())))
+    ps_submit("F2", f2, sdk.format("passkey-sign") + ", then one byte flipped by this driver", alg)
+    ps_submit("P2", p2, sdk.format("passkey-sign"), alg)
+    ch = tool("passkey-challenge", PK_PUB["PA"], json.dumps(pay("PA", "SB", 1)))
+    need(bytes.fromhex(ch["signing_data"]) == stx_data(ch["tx_json"]) and ch["challenge"] == b64url(stx_data(
+        ch["tx_json"])), "passkey-challenge: the signing data and challenge are this driver's (STX\\0 ‖ fields)")
+    cdj = client_data(ch["challenge"])
+    ad, high = assertion("PA", cdj, high_s=True)
+    r_, s_ = pk_crypto()[2].decode_dss_signature(high)
+    need(s_ > P256_N // 2, "the outside authenticator's signature has a high S")
+    f3 = signed_of(dict(ch["tx_json"], PasskeySignature={
+        "PasskeyID": cred["PA"], "AuthenticatorData": ad.hex().upper(), "ClientDataJSON": cdj.hex().upper(),
+        "Signature": high.hex().upper()}))
+    p3 = tool("passkey-assemble", json.dumps(ch["tx_json"]), cred["PA"], ad.hex(), cdj.hex(), high.hex())
+    low = bytes.fromhex(p3["tx_json"]["PasskeySignature"]["Signature"])
+    r2, s2 = pk_crypto()[2].decode_dss_signature(low)
+    need(p3.get("s_was_high") is True and r2 == r_ and s2 == P256_N - s_ and p3.get("verify") is True,
+         "passkey-assemble: s_was_high, the same r, S made n − S, and the SDK verifies it")
+    outside = "an outside authenticator (this driver, OpenSSL, S high) over the SDK's `passkey-challenge`"
+    ps_submit("F3", f3, outside + "; put in unchanged by this driver", alg)
+    ps_submit("P3", p3, outside + "; our SDK `passkey-assemble` made S low", alg)
+
+    # M. a P-256 multi-signer
+    s = tool("sign-as", SEED["SA"], "secp256k1", json.dumps(b(addr["SA"], "SignerListSet", SignerQuorum=2,
+             SignerEntries=[{"SignerEntry": {"Account": addr[x], "SignerWeight": 1}} for x in ("PA", "SB")])))
+    ps_submit("M1", s, "secp256k1, our SDK `sign-as`", ["secp256k1"])
+    ms = tool("multisign", json.dumps(b(addr["SA"], "Payment", n_sig=3, Destination=addr["SB"],
+                                        Amount=str(2 * XRP))),
+              f"{SEED['PA']}:p256:key", f"{SEED['SB']}:secp256k1:key")
+    pa_sig = next(e["Signer"] for e in ms["tx_json"]["Signers"] if e["Signer"]["Account"] == addr["PA"])
+    need(pa_sig["SigningPubKey"].upper() == PK_PUB["PA"] and p256_verifies(
+        PK_PUB["PA"], smt_data(ms["tx_json"], addr["PA"]), bytes.fromhex(pa_sig["TxnSignature"])),
+         "M2: PA's Signer (SDK) verifies here over SMT\\0 ‖ fields ‖ PA's account (OpenSSL)")
+    ps_submit("M2", ms, "our SDK `multisign`: PA P-256, SB secp256k1", ["P-256", "secp256k1"])
+
+    # B. a P-256 BatchSigner
+    seq_sb, seq_pa = md.seq_of(addr["SB"]), md.seq_of(addr["PA"])
+    bt = b(addr["SB"], "Batch", seq=seq_sb, Flags=TF_ALL_OR_NOTHING, Fee=str(100),
+           RawTransactions=[inner(addr, "SB", seq_sb + 1, "PA", 1), inner(addr, "PA", seq_pa, "SB", 1)])
+    chk = tool("batch-signers", json.dumps(bt), f"{SEED['PA']}:p256:{addr['PA']}:key")
+    bs = chk["tx_json"]["BatchSigners"]
+    need(len(bs) == 1 and p256_verifies(PK_PUB["PA"], batch_data(bt, addr["PA"]),
+                                        bytes.fromhex(bs[0]["BatchSigner"]["TxnSignature"])),
+         "B1: PA's BatchSigner (SDK) verifies here over BCH\\0 ‖ batch ‖ PA's account (OpenSSL)")
+    outer = tool("sign-as", SEED["SB"], "secp256k1", json.dumps(bt))["tx_json"]
+    b1 = signed_of(dict(outer, BatchSigners=bs))
+    b1["inner_transactions"] = [{"tx_blob": enc(r["RawTransaction"]).hex().upper(),
+                                 "hash": md.txid(enc(r["RawTransaction"]).hex())} for r in bt["RawTransactions"]]
+    r = ps_submit("B1", b1, "secp256k1 outer and P-256 BatchSigner, our SDK (`sign-as`, `batch-signers`)",
+                  ["secp256k1", "P-256"])
+    if r["final"] == "tesSUCCESS":
+        md.inner_rows(r, b1, ["SB pays PA 1 XRP", "PA pays SB 1 XRP"])
+
+    # C. a P-256 channel key, the claim signed by the SDK
+    c1 = ps_submit("C1", tool("sign-as", SEED["SA"], "secp256k1", json.dumps(b(
+        addr["SA"], "PaymentChannelCreate", Destination=addr["SB"], Amount=str(10 * XRP), SettleDelay=3600,
+        PublicKey=PK_PUB["PA"]))), "secp256k1, our SDK `sign-as`", ["secp256k1", "P-256"])
+    need(c1["final"] == "tesSUCCESS", "C1 made the channel")
+    chan = channel_of(c1)
+    cl = tool("channel-claim", SEED["PA"], "p256", chan, str(XRP))
+    need(cl["public_key"].upper() == PK_PUB["PA"] and p256_verifies(
+        PK_PUB["PA"], b"CLM\0" + bytes.fromhex(chan) + XRP.to_bytes(8, "big"), bytes.fromhex(cl["signature"])),
+         "C2: the SDK's claim signature verifies here over CLM\\0 ‖ channel ‖ drops (OpenSSL)")
+    for step, sig in (("C3", der_high_s(cl["signature"])), ("C2", cl["signature"].upper())):
+        rc, v = tool_raw("claim-verify", chan, str(XRP), sig, PK_PUB["PA"])
+        s = tool("sign-as", SEED["SB"], "secp256k1", json.dumps(b(
+            addr["SB"], "PaymentChannelClaim", Channel=chan, Balance=str(XRP), Amount=str(XRP), Signature=sig,
+            PublicKey=PK_PUB["PA"])))
+        rec = ps_submit(step, s, "secp256k1 (our SDK `sign-as`); the claim signature P-256, our SDK `channel-claim`"
+                        + (", then S made high by this driver" if step == "C3" else ""), ["secp256k1", "P-256"],
+                        sdk_verify=v.get("verify") if isinstance(v, dict) else None)
+        rec["sdk_verify_of"] = "claim-verify of the claim signature"
+        rec["sdk_verify_of_the_transaction"] = ps_sdk_verify(step, s)
+        md.save()
+
+    # R. a P-256 regular key
+    s = tool("sign-as", SEED["SA"], "secp256k1", json.dumps(b(addr["SA"], "SetRegularKey",
+                                                               RegularKey=pr["address"])))
+    ps_submit("R1", s, "secp256k1, our SDK `sign-as`", ["secp256k1"])
+    ps_submit("R2", plain("PR", pay("SA", "SB", 1)), sdk.format("sign-as … p256") + " (PR)", alg)
+    ps_submit("R3", ps_sign("PR", pay("SA", "SB", 1)), sdk.format("passkey-sign") + " (PR)", alg)
+    ps_submit("R4", ps_sign("PR", pay("SB", "SA", 1)), sdk.format("passkey-sign") + " (PR)", alg)
+
+    # L. a PasskeyList
+    s = tool("sign-as", SEED["SB"], "secp256k1", json.dumps(b(addr["SB"], "PasskeyListSet", Passkeys=[
+        {"Passkey": {"PasskeyID": cred["Q"], "PublicKey": PK_PUB["Q"]}}])))
+    ps_submit("L1", s, "secp256k1, our SDK `sign-as`", ["secp256k1", "P-256"])
+    ps_submit("L2", ps_sign("Q", pay("SB", "SA", 1)), sdk.format("passkey-sign") + " (Q)", alg)
+    ps_submit("L3", plain("Q", pay("SB", "SA", 1)), sdk.format("sign-as … p256") + " (Q)", alg)
+    ps_submit("L4", ps_sign("Q", pay("SA", "SB", 1)), sdk.format("passkey-sign") + " (Q)", alg)
+
+    # D. PA's master key disabled
+    ps_submit("D1", ps_sign("PA", b(addr["PA"], "SetRegularKey", RegularKey=addr["SB"])),
+              sdk.format("passkey-sign") + " (PA)", alg)
+    ps_submit("D2", plain("PA", b(addr["PA"], "AccountSet", SetFlag=4)), sdk.format("sign-as … p256") + " (PA)", alg)
+    ps_submit("D3", ps_sign("PA", pay("PA", "SB", 1)), sdk.format("passkey-sign") + " (PA)", alg)
+    ps_submit("D4", tool("sign-as", SEED["SB"], "secp256k1", json.dumps(pay("PA", "SB", 1))),
+              "secp256k1 (SB's key, PA's regular key), our SDK `sign-as`", ["secp256k1"])
+
+
+def smoke_passkey_sdk(a):
+    """Offline: the key check and every SDK command the GAP C rows use, against this driver's own checks."""
+    REF[0] = a.ref
+    import hashlib
+    import tempfile
+    KEYDIR[0] = tempfile.mkdtemp(prefix="ps-smoke-")
+    make([("SA", "secp256k1"), ("SB", "secp256k1")])
+    make_p256("PA")
+    ad = {k: v["address"] for k, v in ACCOUNTS.items()}
+    tx = lambda src, ttype="Payment", n=1, **f: dict({"TransactionType": ttype, "Account": ad[src], "Sequence": 5,  # noqa
+                                                      "Fee": str(20 * n), "Flags": 0, "NetworkID": NETWORK_ID,
+                                                      "LastLedgerSequence": 99}, **f)
+    s = tool("sign-as", SEED["PA"], "p256", json.dumps(tx("PA", Destination=ad["SB"], Amount="1")))
+    need(p256_verifies(PK_PUB["PA"], stx_data(s["tx_json"]), bytes.fromhex(s["tx_json"]["TxnSignature"])),
+         "smoke: sign-as p256")
+    rc, v = tool_raw("verify", s["tx_blob"])
+    need(v.get("verify") is True, "smoke: the SDK verifies its plain P-256 signature")
+    f = signed_of(dict(s["tx_json"], TxnSignature=der_high_s(s["tx_json"]["TxnSignature"])))
+    rc, v = tool_raw("verify", f["tx_blob"])
+    need(v.get("verify") is False, "smoke: the SDK refuses S high")
+    g = tool("passkey-sign", SEED["PA"], json.dumps(tx("PA", Destination=ad["SB"], Amount="2")))
+    pks = g["tx_json"]["PasskeySignature"]
+    need(g.get("verify") is True and p256_verifies(PK_PUB["PA"], bytes.fromhex(pks["AuthenticatorData"]) + hashlib.sha256(
+        bytes.fromhex(pks["ClientDataJSON"])).digest(), bytes.fromhex(pks["Signature"])), "smoke: passkey-sign")
+    ch = tool("passkey-challenge", PK_PUB["PA"], json.dumps(tx("PA", Destination=ad["SB"], Amount="3")))
+    need(bytes.fromhex(ch["signing_data"]) == stx_data(ch["tx_json"]), "smoke: passkey-challenge")
+    cdj = client_data(ch["challenge"])
+    adata, high = assertion("PA", cdj, high_s=True)
+    p3 = tool("passkey-assemble", json.dumps(ch["tx_json"]), "AB" * 16, adata.hex(), cdj.hex(), high.hex())
+    need(p3.get("s_was_high") is True and p3.get("verify") is True, "smoke: passkey-assemble")
+    ms = tool("multisign", json.dumps(tx("SA", n=3, Destination=ad["SB"], Amount="1")), f"{SEED['PA']}:p256:key",
+              f"{SEED['SB']}:secp256k1:key")
+    e = next(x["Signer"] for x in ms["tx_json"]["Signers"] if x["Signer"]["Account"] == ad["PA"])
+    need(p256_verifies(PK_PUB["PA"], smt_data(ms["tx_json"], ad["PA"]), bytes.fromhex(e["TxnSignature"])),
+         "smoke: multisign p256")
+    bt = tx("SB", "Batch", Fee="100", Flags=TF_ALL_OR_NOTHING,
+            RawTransactions=[inner(ad, "SB", 6, "PA", 1), inner(ad, "PA", 1, "SB", 1)])
+    bs = tool("batch-signers", json.dumps(bt), f"{SEED['PA']}:p256:{ad['PA']}:key")["tx_json"]["BatchSigners"]
+    need(p256_verifies(PK_PUB["PA"], batch_data(bt, ad["PA"]), bytes.fromhex(bs[0]["BatchSigner"]["TxnSignature"])),
+         "smoke: batch-signers p256")
+    chan = "AB" * 32
+    cl = tool("channel-claim", SEED["PA"], "p256", chan, str(XRP))
+    need(p256_verifies(PK_PUB["PA"], b"CLM\0" + bytes.fromhex(chan) + XRP.to_bytes(8, "big"),
+                       bytes.fromhex(cl["signature"])), "smoke: channel-claim p256")
+    rc, v = tool_raw("claim-verify", chan, str(XRP), der_high_s(cl["signature"]), PK_PUB["PA"])
+    need(v.get("verify") is False, "smoke: claim-verify refuses S high")
+    print("smoke-passkey-sdk: all ok")
+
+
 def run(a):
     REF[0] = a.ref
     KEYDIR[0] = a.keys
@@ -3845,7 +4166,7 @@ def run(a):
     errlog = open(os.path.join(a.out, "engine-checker.stderr.log"), "w")
     CHECKER[0] = subprocess.Popen([a.check, "--rpc", md.RPC, "--network-id", str(NETWORK_ID), "--profile", "alphanet",
                                    *(["--signing-authority", "on"] if a.mode in SA_NETS or a.mode in OL_NETS
-                                     or a.mode in AM_NAME else []),
+                                     or a.mode in AM_NAME or a.mode in PS_NAME else []),
                                    *(["--in-flight", "overlay" if a.mode in ("ol-b", "am", "am-lether") else "on"]
                                      if a.mode in OL_NETS or a.mode in AM_NAME else [])],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errlog, text=True, env=env)
@@ -3875,13 +4196,24 @@ def run(a):
     sa = a.mode in SA_NETS
     ol = a.mode in OL_NETS
     am = a.mode in AM_NAME
-    nets = {"(AlphaNet's enabled amendments less the two obsolete in 5f17c29)": True} if am else OL_NETS[a.mode] if ol else SA_NETS[a.mode] if sa else LC_NETS[a.mode] if lc else LO_NETS[a.mode] if lo else LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
-    name = AM_NAME[a.mode] if am else OL_NAME[a.mode] if ol else SA_NAME[a.mode] if sa else LC_NAME[a.mode] if lc else LO_NAME[a.mode] if lo else LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
+    ps = a.mode in PS_NAME
+    nets = {"Passkey": True, "BatchV1_1": True} if ps else \
+        {"(AlphaNet's enabled amendments less the two obsolete in 5f17c29)": True} if am else OL_NETS[a.mode] if ol else SA_NETS[a.mode] if sa else LC_NETS[a.mode] if lc else LO_NETS[a.mode] if lo else LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
+    name = PS_NAME[a.mode] if ps else AM_NAME[a.mode] if am else OL_NAME[a.mode] if ol else SA_NAME[a.mode] if sa else LC_NAME[a.mode] if lc else LO_NAME[a.mode] if lo else LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
         f"{a.name}-{a.mode[3:]}"
     kt = a.mode.startswith("kt-")
     pk = a.mode.startswith("pk-")
     OUT.update(path=os.path.join(a.out, f"drill-transactions-{a.date}-{name}.json"), head={
-        "what": ("the L9 drill: the open ledger, back to back. Pairs of dependent transactions (SetRegularKey then "
+        "what": ("GAP C, passkey signing by our SDK: every P-256 signature made by OUR SDK (pq_referee built with "
+                 "pq,passkey: sign-as p256, passkey-sign, passkey-challenge with passkey-assemble, multisign, "
+                 "batch-signers, channel-claim) as a master key (plain and passkey), a multi-signer, a BatchSigner, a "
+                 "channel key, a regular key, a PasskeyList key and a disabled master; an outside authenticator's high "
+                 "S made low by the SDK; forgeries; through XRPLF's xrpld 5f17c29 (AlphaNet's build, built here) and "
+                 "our engine's mempool check (pq_mempool_check from the L10b build, --signing-authority on), verdict "
+                 "by verdict, with the SDK's own verify of each; each P-256 key checked against this driver's own "
+                 "derivation from its seed; every seed in the drill's memory; the expected answers are the engine doc "
+                 "docs/post-quantum/passkey-signing-2026-12-17.md §4, committed before the run" if ps else
+                 "the L9 drill: the open ledger, back to back. Pairs of dependent transactions (SetRegularKey then "
                  "one signed by the new key; the master key disabled, then master-signed; enabled again, then "
                  "master-signed; SignerListSet then multi-signed; two confidential Sends in a row; MergeInbox then a "
                  "Send; CredentialAccept then a Send with it), the second made and submitted before the first is in a "
@@ -3948,6 +4280,9 @@ def run(a):
                   f"{', '.join(k + (' on' if v else ' off') for k, v in nets.items())} "
                   f"(off: vetoed, or ConfidentialMPTKeyRotation Supported::No): xrpld vs the engine's mempool"
                   if lt or lp or lo or lc or sa or ol or am else
+                  "private network of xrpld 5f17c29, classic validators, Passkey and BatchV1_1 on at genesis (pk-on's "
+                  "network): xrpld vs the engine's mempool (--signing-authority on), every P-256 signature by our SDK"
+                  if ps else
                   "private network of xrpld 5f17c29, the three amendments on: xrpld vs the engine's mempool"
                   if a.mode == "on" else
                   "private network of xrpld 5f17c29, the three amendments off: xrpld vs the engine's mempool"
@@ -4024,6 +4359,9 @@ def run(a):
         need({n: bool(feats.get(n)) for n in LT_NETS[a.mode]} == LT_NETS[a.mode],
              f"the amendments as {a.mode} sets them: {LT_NETS[a.mode]}")
         drill_lattice(a)
+    elif ps:
+        need(bool(feats.get("Passkey")) and feats.get("BatchV1_1"), "Passkey and BatchV1_1 on")
+        drill_passkey_sdk(a)
     elif pk:
         need(bool(feats.get("Passkey")) == (a.mode == "pk-on") and feats.get("BatchV1_1"),
              f"Passkey {'on' if a.mode == 'pk-on' else 'off'}, BatchV1_1 on")
@@ -4124,6 +4462,9 @@ def main():
     spk = sp.add_parser("smoke-passkey")
     spk.add_argument("--ref", required=True)
     sp.add_parser("pk-table")
+    sp.add_parser("ps-table")
+    sps = sp.add_parser("smoke-passkey-sdk")
+    sps.add_argument("--ref", required=True)
     sl = sp.add_parser("smoke-lattice")
     sl.add_argument("--ref", required=True)
     sp.add_parser("lt-table")
@@ -4146,7 +4487,7 @@ def main():
     r = sp.add_parser("run")
     r.add_argument("--mode", choices=("on", "off", "kt-off", "kt-on", "kt-mix", "pk-on", "pk-off", "lt-on", "lt-off",
                                       "ct-off", "lp-on", "lp-off", "lp-ctoff", "lo-on", "lo-off", "lo-ctoff", "lc-on",
-                                      "sa-on", "ol-on", "ol-b", "am", "am-lether"),
+                                      "sa-on", "ol-on", "ol-b", "am", "am-lether", "ps-on"),
                    required=True)
     r.add_argument("--driver", default=None)
     r.add_argument("--pq-ref", default=None)
@@ -4165,6 +4506,10 @@ def main():
         return smoke_passkey(a)
     if a.cmd == "pk-table":
         return pk_table()
+    if a.cmd == "ps-table":
+        return ps_table()
+    if a.cmd == "smoke-passkey-sdk":
+        return smoke_passkey_sdk(a)
     if a.cmd == "smoke-lattice":
         return smoke_lattice(a)
     if a.cmd == "lt-table":

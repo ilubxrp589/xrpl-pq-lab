@@ -6854,6 +6854,122 @@
    "row": "drill-2026-12-16-account-matrix#XF6",
    "card_sha256": "7239b46a0eab18a81870086151610f0db0582c2a1de86a3d5ba0331a0bcdf1d9"
   },
+  "drill-2026-12-17-passkey-sdk/A1-4C2C78F9AB3F.png": {
+   "row": "drill-2026-12-17-passkey-sdk#A1",
+   "card_sha256": "5afe8fc3d45d13e4b5142c77ecb73cd1c436ae8208ec7bd219aee7538700a2db"
+  },
+  "drill-2026-12-17-passkey-sdk/A2-ED4D45ECFD95.png": {
+   "row": "drill-2026-12-17-passkey-sdk#A2",
+   "card_sha256": "9e9856b3e4f2bb9c6d76d1336389e03216a89728350a42898b41bcba0604c2ee"
+  },
+  "drill-2026-12-17-passkey-sdk/A3-3D7A89322BBE.png": {
+   "row": "drill-2026-12-17-passkey-sdk#A3",
+   "card_sha256": "3ccc9a997de4e18264956e7c556f32046e3d78cc8a23963821490a11ceeb00bd"
+  },
+  "drill-2026-12-17-passkey-sdk/B1-A3EE6006C2A7.png": {
+   "row": "drill-2026-12-17-passkey-sdk#B1",
+   "card_sha256": "0e8f3a078dbb8d5fcde0dde72ee4c25aee1e20b85552271ad132de9416315442"
+  },
+  "drill-2026-12-17-passkey-sdk/B1.1-A1BE3AA9A0CA.png": {
+   "row": "drill-2026-12-17-passkey-sdk#B1.1",
+   "card_sha256": "de68ebbbcc2d55556b80c2b00565b65379ef4965ed51c5ca2614f51c2958f1e8"
+  },
+  "drill-2026-12-17-passkey-sdk/B1.2-EB7FB0F90564.png": {
+   "row": "drill-2026-12-17-passkey-sdk#B1.2",
+   "card_sha256": "d928fcaeda456c0a94801c1e0f395bd2da3b4d34a7a02b7db7acf75db5dda9dc"
+  },
+  "drill-2026-12-17-passkey-sdk/C1-E089F6430FD1.png": {
+   "row": "drill-2026-12-17-passkey-sdk#C1",
+   "card_sha256": "ded218a1de7308b6b47aacaf2ad59f1ce56675724aa854ee76cac984c8e4188b"
+  },
+  "drill-2026-12-17-passkey-sdk/C2-21BD5216AB3B.png": {
+   "row": "drill-2026-12-17-passkey-sdk#C2",
+   "card_sha256": "8312fdfa6eed7f57e3ebec18a41947b146640fa569d14259bcefe426e8f58f30"
+  },
+  "drill-2026-12-17-passkey-sdk/C3-182B6E140462.png": {
+   "row": "drill-2026-12-17-passkey-sdk#C3",
+   "card_sha256": "d6a01734a39f990ce3c5ec551a007f1733d004a5af6035e6698fb8c2101cac1a"
+  },
+  "drill-2026-12-17-passkey-sdk/D1-A8A852D68258.png": {
+   "row": "drill-2026-12-17-passkey-sdk#D1",
+   "card_sha256": "11227b326598ace2f25eb1f2c4496d4bb18f39b9986f2230bde29ec099067854"
+  },
+  "drill-2026-12-17-passkey-sdk/D2-A5240C20B829.png": {
+   "row": "drill-2026-12-17-passkey-sdk#D2",
+   "card_sha256": "52f9229ff16068c834a72770cfee0b2da4f1e246d7d0133e03e80c539f50674a"
+  },
+  "drill-2026-12-17-passkey-sdk/D3-F00BDB4153C8.png": {
+   "row": "drill-2026-12-17-passkey-sdk#D3",
+   "card_sha256": "a4e43c5f8312afc01db7980960aec8ef8903a5cc247d652c2eb6adb9053f03cd"
+  },
+  "drill-2026-12-17-passkey-sdk/D4-352672C11304.png": {
+   "row": "drill-2026-12-17-passkey-sdk#D4",
+   "card_sha256": "08d27466496d8cf6fb2bc696df63573761f1b35359d7069061156450c771aca7"
+  },
+  "drill-2026-12-17-passkey-sdk/F1-4679E0B8F7BF.png": {
+   "row": "drill-2026-12-17-passkey-sdk#F1",
+   "card_sha256": "c1bceea06923345f89c219017599c594fd5d5287dd37d6a901085669bc59e3b6"
+  },
+  "drill-2026-12-17-passkey-sdk/F2-28BF1B17625C.png": {
+   "row": "drill-2026-12-17-passkey-sdk#F2",
+   "card_sha256": "07940e77954abdd3e17ff48c4f44268f3c481b92f258853bd15f386d61a15964"
+  },
+  "drill-2026-12-17-passkey-sdk/F3-16813E70DBE4.png": {
+   "row": "drill-2026-12-17-passkey-sdk#F3",
+   "card_sha256": "9a3db665a58d67316d26b7a70e539372fd324985da21b9739f6544ed1687b0a6"
+  },
+  "drill-2026-12-17-passkey-sdk/L1-6DA005E310EA.png": {
+   "row": "drill-2026-12-17-passkey-sdk#L1",
+   "card_sha256": "9467c5b1d4cfdf3cd0317f0afefe5cede00511a20daf7f560c7c789a6f5c7155"
+  },
+  "drill-2026-12-17-passkey-sdk/L2-97A457A50952.png": {
+   "row": "drill-2026-12-17-passkey-sdk#L2",
+   "card_sha256": "d4f6fea8ec086c38c9c24cc035337829be85e11533fe229e0fd0c279b728af9c"
+  },
+  "drill-2026-12-17-passkey-sdk/L3-29CFAA3B6CEC.png": {
+   "row": "drill-2026-12-17-passkey-sdk#L3",
+   "card_sha256": "f6be25697df0fbe72b5b149608d9d9e6b2adff0b04893b9f7d08e7d3ec2810aa"
+  },
+  "drill-2026-12-17-passkey-sdk/L4-D0F6389B3BDC.png": {
+   "row": "drill-2026-12-17-passkey-sdk#L4",
+   "card_sha256": "335e2ce23d9cf2807ca181e39d032de83dc3ca7b533120c7888a10b6aa4b9469"
+  },
+  "drill-2026-12-17-passkey-sdk/M1-CB4396623D3D.png": {
+   "row": "drill-2026-12-17-passkey-sdk#M1",
+   "card_sha256": "97e839b33fe2efbe88eaf4e080a3a4d3fa881299419fb5178ef582ab8146a37b"
+  },
+  "drill-2026-12-17-passkey-sdk/M2-D433CDC1D3C7.png": {
+   "row": "drill-2026-12-17-passkey-sdk#M2",
+   "card_sha256": "0a2b6a629dc9b75bb112e00a5785b6b04d9f232b128e237a9f5ac51b64f1dde1"
+  },
+  "drill-2026-12-17-passkey-sdk/P1-8C183E8CBF09.png": {
+   "row": "drill-2026-12-17-passkey-sdk#P1",
+   "card_sha256": "bf27aa0a533054d2e7cd71dc32f3f580235a128b3b937fe58792591606777ca8"
+  },
+  "drill-2026-12-17-passkey-sdk/P2-92B9397BC770.png": {
+   "row": "drill-2026-12-17-passkey-sdk#P2",
+   "card_sha256": "39b37d77a6efebda4b362bcfad91b4ce69afcb2061617da57a6e1c36580bcdd9"
+  },
+  "drill-2026-12-17-passkey-sdk/P3-FC426B6C15C3.png": {
+   "row": "drill-2026-12-17-passkey-sdk#P3",
+   "card_sha256": "c0b349f7e3c708f52a41ce03c38184f5f5b3076d5d70274af8374179cb40d38f"
+  },
+  "drill-2026-12-17-passkey-sdk/R1-AFB490414EAA.png": {
+   "row": "drill-2026-12-17-passkey-sdk#R1",
+   "card_sha256": "75f22b1d2cae81bbda6fb0a2b94845020b86c3b51139c8a9d82d4499d0202a9c"
+  },
+  "drill-2026-12-17-passkey-sdk/R2-92A79BD252D8.png": {
+   "row": "drill-2026-12-17-passkey-sdk#R2",
+   "card_sha256": "d40eee550b6c02d01c1f084110a9375d3e016cfae0136ac1e600c9f3f82f3847"
+  },
+  "drill-2026-12-17-passkey-sdk/R3-ADD7BD0FF611.png": {
+   "row": "drill-2026-12-17-passkey-sdk#R3",
+   "card_sha256": "69eef63f8ee6874ca17f50a7a24c23f2d9f1d10c2db32f2b31d9c209ae18e2eb"
+  },
+  "drill-2026-12-17-passkey-sdk/R4-BD768A503056.png": {
+   "row": "drill-2026-12-17-passkey-sdk#R4",
+   "card_sha256": "b6ee9dd22abd0812cfb29c0778db80f8dd535c6aab103277bf7f85ab3683109e"
+  },
   "falcon-sdk-drill-2026-12-08/fund-41EC1CD47669.png": {
    "row": "falcon-sdk-drill-2026-12-08#fund",
    "card_sha256": "86f7be238d5bd9b933c8e6037ef92726ed375264402b27641610d2db9787aa36"

@@ -18,6 +18,9 @@
 #         classic secp256k1 validators; Passkey and BatchV1_1 at genesis (pk-on), or BatchV1_1 with Passkey vetoed
 #         (pk-off). Then three_drill.py run --mode pk-*, the driver acting as the authenticator; the engine's checker
 #         is pq_mempool_check_pk.
+#   ps-on   GAP C (2026-12-17, the engine doc passkey-signing-2026-12-17.md §4): pk-on's network (Passkey and
+#         BatchV1_1 at genesis), every P-256 signature made by OUR SDK (pq_referee built with pq,passkey: PSREF); the
+#         engine's checker is pq_mempool_check_l10 with --signing-authority on.
 #   lt-on, lt-off, ct-off   Lether L2 (2026-12-14, the engine doc lether-l2-2026-12-14.md §7): the confidential MPT
 #         rows that need no proof. Three classic secp256k1 validators; MPTokensV1, Credentials, ConfidentialTransfer and
 #         ConfidentialTransferLattice at genesis (lt-on), the lattice vetoed (lt-off), or ConfidentialTransfer and the
@@ -63,9 +66,9 @@ MODE=${1:-on}
 #         ([validation_seed], [validator_key_type] ml-dsa-65), each alone, given 60 s. Phase 3: three SLH-DSA validators
 #         ([validator_key_type] sphincs) with the engine's listener (pq_peer_listen_gb --algo sphincs) and the watch,
 #         600 s; validator_drill.py collect writes the record.
-case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|lt-on|lt-off|ct-off|lp-on|lp-off|lp-ctoff|lo-on|lo-off|lo-ctoff|lc-on|sa-on|ol-on|ol-b|am|am-lether|pl|vk) ;;
-  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off, lt-on|lt-off|ct-off, lp-on|lp-off|lp-ctoff, lo-on|lo-off|lo-ctoff, lc-on, sa-on, ol-on, ol-b, am, am-lether, pl or vk"; exit 2 ;; esac
-case "$MODE" in off|kt-*|pk-*|lt-*|ct-off|lp-*|lo-*|lc-*|sa-*|ol-*|am|am-lether|pl) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
+case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|ps-on|lt-on|lt-off|ct-off|lp-on|lp-off|lp-ctoff|lo-on|lo-off|lo-ctoff|lc-on|sa-on|ol-on|ol-b|am|am-lether|pl|vk) ;;
+  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off, ps-on, lt-on|lt-off|ct-off, lp-on|lp-off|lp-ctoff, lo-on|lo-off|lo-ctoff, lc-on, sa-on, ol-on, ol-b, am, am-lether, pl or vk"; exit 2 ;; esac
+case "$MODE" in off|kt-*|pk-*|ps-*|lt-*|ct-off|lp-*|lo-*|lc-*|sa-*|ol-*|am|am-lether|pl) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
 P=$HOME/pq-work/privnet
 XRPLD=${XRPLD:-$HOME/pq-work/bin/xrpld-alphanet-5f17c29}
 VK=${VK:-$HOME/pq-work/bin/validator-keys-shrincs-3bcfc37}
@@ -74,7 +77,7 @@ case "$MODE" in pk-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_pk} ;; lt-*|ct-off)
   lp-*|lo-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_lattice_l4} ;;
   lc-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_lattice_l7} ;;
   sa-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l8} ;;
-  ol-b|am|am-lether) CHECK=${CHECK:-$P/bin/pq_mempool_check_l10} ;;
+  ol-b|am|am-lether|ps-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l10} ;;
   pl) CHECK=${CHECK:-$P/bin/pq_vl_check} ;;
   vk) CHECK=${CHECK:-$P/bin/pq_peer_listen_gb} ;;
   ol-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l9} ;;
@@ -101,7 +104,7 @@ case "$MODE" in
   kt-off) AMENDS="" ;;
   kt-on) AMENDS="Quantum QuantumUOV QuantumFalcon QuantumMLDSA65 QuantumSphincs QuantumShrincs Passkey" ;;
   kt-mix) AMENDS="Quantum QuantumMLDSA65 QuantumShrincs" ;;
-  pk-on) AMENDS="Passkey BatchV1_1" ;;
+  pk-on|ps-on) AMENDS="Passkey BatchV1_1" ;;
   pk-off) AMENDS="BatchV1_1" ;;
   lt-on) AMENDS="MPTokensV1 Credentials ConfidentialTransfer ConfidentialTransferLattice" ;;
   lt-off) AMENDS="MPTokensV1 Credentials ConfidentialTransfer" ;;
@@ -394,6 +397,15 @@ case "$MODE" in
     [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
     echo "== the drill (three_drill.py run --mode $MODE --name passkey)"
     XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/three_drill.py" run --mode "$MODE" --name passkey --ref "$REF" \
+      --check "$CHECK" --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
+    [ "${PIPESTATUS[0]}" = 0 ] || rc=7
+    ;;
+  ps-on)
+    [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
+    PSREF=${PSREF:-$P/bin/pq_referee_passkey}
+    [ -x "$PSREF" ] || { echo "missing $PSREF"; exit 2; }
+    echo "== the drill (three_drill.py run --mode ps-on, our SDK signing: $(basename "$PSREF") sha256 $(sha256sum "$PSREF" | cut -c1-16)…)"
+    XRPL_PQ_PROFILE=alphanet python3 -I -u "$P/three_drill.py" run --mode ps-on --name passkey-sdk --ref "$PSREF" \
       --check "$CHECK" --out "$OUT" --keys "$KEYS/leaves" --date "$DATE" 2>&1 | tee "$OUT/drill-console.log"
     [ "${PIPESTATUS[0]}" = 0 ] || rc=7
     ;;
