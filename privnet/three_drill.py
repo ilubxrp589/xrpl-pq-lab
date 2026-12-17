@@ -42,6 +42,8 @@ transactions, the second submitted before the first is validated; the checker ru
 `vl` (GAP E, 2026-12-17, the engine doc vote-lock-2026-12-17.md §5): ConfidentialVoting's vote lock against the
 engine's ConfidentialMPTConvert prediction; `--driver` is the test-only ballot-proof-driver.c; `vl-table` prints the
 expected verdicts.
+`bl`, `bl-off` (2026-12-17, the engine doc ballots-2026-12-17.md §5): ConfidentialVoting's four ballot types in the
+engine, with ConfidentialVoting on and off; `--driver` as for `vl`; `bl-table` prints the expected verdicts.
 Seeds stay in this process's memory; leaf files (a SHRINCS key's used-leaf counter, no seed) stay in --keys. No record
 holds a seed or a secret key.
 """
@@ -4133,6 +4135,433 @@ def smoke_vote_lock(a):
     print("SMOKE vote-lock: ok", flush=True)
 
 
+# ---- Ballots: ConfidentialVoting's four types in the engine (2026-12-17) --------------------------------------------
+# The engine doc docs/post-quantum/ballots-2026-12-17.md §5: BallotCreate, BallotCastVote, BallotFinalize and
+# BallotDelete (214-217) through xrpld 5f17c29 and the engine's checker built from that doc's code (the checks before
+# each type's first proof; BallotDelete whole): preflight forgeries with xrpld's tem codes, the ledger reads before the
+# first proof, a ConfidentialMPTConvert while the voter's vote is in flight (with the in-flight record, and a second
+# checker without it), and a ballot finalized with decryption proofs and deleted. `bl`: AlphaNet's 78 amendments;
+# `bl-off`: the same less ConfidentialVoting (vetoed). The proofs (the tally key's Schnorr proof, each cast, each
+# option's decryption proof) by the test-only ballot-proof-driver.c (`--driver`); every signature and lattice proof by
+# OUR SDK.
+BL_NAME = {"bl": "ballots", "bl-off": "ballots-off"}
+BL_WINDOW = 240     # seconds from the ballot's OpenTime to its CloseTime
+BL_FEE = VL_FEE     # BallotCreate, BallotCastVote, BallotFinalize: base 10 + 9 x 10; BallotDelete pays the base fee
+SCHNORR = "the tally key's Schnorr proof"
+RANGE = "the cast's range proof"
+DECRYPT = "the decryption proofs"
+
+
+def bl_tem(code):
+    return (code, None, f"Invalid:{code}", None, "")
+
+
+def bl_tec(code, pred=None):
+    return (code, code, "Valid", pred or f"code:{code}", "")
+
+
+def bl_unk(prefix):
+    return ("tesSUCCESS", "tesSUCCESS", "Valid", f"unknown:{prefix}", "")
+
+
+def bl_type(n):
+    return f"Invalid: Invalid transaction type {n}"
+
+
+BL_ROWS = [  # (id, what, expected (xrpld prelim, final, engine, prediction, known), before the port, op)
+    ("S1", "MPTokenIssuanceCreate by the issuer (SI): CanLock, CanTransfer, CanClawback, CanHoldConfidentialBalance",
+     AM_OK, None, {"op": "issuance"}),
+    ("S2a", "MPTokenAuthorize by the voter (AV)", AM_OK, None, {"op": "authorize", "who": "AV"}),
+    ("S2b", "MPTokenAuthorize by a holder (AW)", AM_OK, None, {"op": "authorize", "who": "AW"}),
+    ("S3a", "Payment of 1,000 of the MPT from SI to AV", AM_OK, None, {"op": "fund", "who": "AV", "amount": 1000}),
+    ("S3b", "Payment of 1,000 of the MPT from SI to AW", AM_OK, None, {"op": "fund", "who": "AW", "amount": 1000}),
+    ("S4", "MPTokenIssuanceSet: the issuer's lattice key and its register proof (our prover)", AM_OKP, None,
+     {"op": "issuer_key"}),
+    ("F1", "forgery: BallotCreate with OptionCount 1", bl_tem("temINVALID_COUNT"), bl_type(214),
+     {"op": "create", "who": "SI", "set": {"OptionCount": 1}}),
+    ("F2", "forgery: BallotCreate with OptionCount 9", bl_tem("temINVALID_COUNT"), bl_type(214),
+     {"op": "create", "who": "SI", "set": {"OptionCount": 9}}),
+    ("F3", "forgery: BallotCreate with CloseTime 60 s before OpenTime", bl_tem("temMALFORMED"), bl_type(214),
+     {"op": "create", "who": "SI", "close_before_open": True}),
+    ("F4", "forgery: BallotCreate with a 63-byte ZKProof (the Schnorr proof less its last byte)",
+     bl_tem("temMALFORMED"), bl_type(214), {"op": "create", "who": "SI", "short_proof": True}),
+    ("F5", "forgery: BallotCreate with Flags 0x4 (only tfVoterRecoverable, 0x2, is BallotCreate's)",
+     bl_tem("temINVALID_FLAG"), bl_type(214), {"op": "create", "who": "SI", "set": {"Flags": 4}}),
+    ("F6", "forgery: BallotCreate naming both the issuance and a DomainID", bl_tem("temMALFORMED"), bl_type(214),
+     {"op": "create", "who": "SI", "domain": True}),
+    ("F7", "forgery: BallotCastVote whose first EncryptedVote is 65 bytes (the driver's, less its last byte)",
+     bl_tem("temBAD_CIPHERTEXT"), bl_type(215), {"op": "cast", "who": "AV", "short_vote": True}),
+    ("F8", "forgery: BallotFinalize with 2 results and a 127-byte ZKProof", bl_tem("temMALFORMED"), bl_type(216),
+     {"op": "finalize", "who": "SI", "weights": [1000, 0], "proof_len": 127}),
+    ("F9", "forgery: BallotDelete with a zero BallotID", bl_tem("temMALFORMED"), bl_type(217),
+     {"op": "delete", "who": "SI", "zero": True}),
+    ("F10", "BallotCastVote by AX at fee 10 drops (100 due), LastLedgerSequence 4 past the validated ledger (the engine "
+     "keeps a held transaction in flight until then)",
+     ("telINSUF_FEE_P", None, "Held:telINSUF_FEE_P", None, ""), bl_type(215),
+     {"op": "cast", "who": "AX", "fee": "10", "short_lls": True}),
+    ("B1", f"BallotCreate by SI: token mode, 2 options, OpenTime the validated ledger's close time, CloseTime "
+     f"{BL_WINDOW} s later; the tally key's Schnorr proof bound to the ballot's key (the driver)", bl_unk(SCHNORR),
+     bl_type(214), {"op": "create", "who": "SI", "the_ballot": True}),
+    ("B2", "BallotCreate by AW on SI's issuance (its own valid Schnorr proof): only the issuer creates a token-mode "
+     "ballot, a check after the proof", bl_tec("tecNO_PERMISSION", f"unknown:{SCHNORR}"), bl_type(214),
+     {"op": "create", "who": "AW"}),
+    ("B3", "BallotCreate by SI again while B1 is open: one open ballot per issuance, a check after the proof",
+     bl_tec("tecBALLOT_EXISTS", f"unknown:{SCHNORR}"), bl_type(214), {"op": "create", "who": "SI"}),
+    ("B4", "BallotCastVote by AV: weight 1,000 on option 0 (the driver's ciphertexts, commitments, range proof, "
+     "linkage proofs, BlindingFactor); sent without waiting", bl_unk(RANGE), bl_type(215),
+     {"op": "vote_and_convert"}),
+    ("B5", "ConfidentialMPTConvert 500 by AV with its lattice key and register proof (made before B4, AV's next "
+     "sequence), sent right after B4: xrpld applies B4 first, so 1,000 is locked",
+     ("tecINSUFFICIENT_FUNDS", "tecINSUFFICIENT_FUNDS", "Valid", "unknown:in flight: BallotCastVote", ""),
+     "code:tesSUCCESS (B4 refused, so never kept)", {"op": "(with B4)", "without": "code:tesSUCCESS"}),
+    ("B6", "BallotCastVote by AV again", bl_tec("tecBALLOT_VOTED"), bl_type(215),
+     {"op": "cast", "who": "AV", "weight": 1000}),
+    ("B7", "BallotCastVote by AW with 4 options on the 2-option ballot (the driver's 2-option cast with its two members "
+     "given twice: mpt-crypto's aggregated range proof takes at most 2 values, and xrpld refuses before the proof)",
+     bl_tec("tecBALLOT_BAD_OPTIONS"), bl_type(215), {"op": "cast", "who": "AW", "repeat": 2, "weight": 1000}),
+    ("B8", "BallotCastVote by AX, which holds no MPToken", bl_tec("tecNO_ENTRY"), bl_type(215),
+     {"op": "cast", "who": "AX", "weight": 1}),
+    ("B9", "BallotCastVote by AW on a BallotID no ballot has", bl_tec("tecNO_ENTRY"), bl_type(215),
+     {"op": "cast", "who": "AW", "weight": 1000, "no_ballot": True}),
+    ("B10", "BallotFinalize by SI before CloseTime (2 results, 128-byte proof)", bl_tec("tecTOO_SOON"), bl_type(216),
+     {"op": "finalize", "who": "SI", "weights": [1000, 0], "proof_len": 128}),
+    ("B11", "BallotDelete by SI, the ballot's owner, before CloseTime (not finalized)", bl_tec("tecTOO_SOON"),
+     bl_type(217), {"op": "delete", "who": "SI"}),
+    ("B12", "BallotDelete by AV, its own vote, before CloseTime", bl_tec("tecTOO_SOON"), bl_type(217),
+     {"op": "delete", "who": "AV"}),
+    ("B13", "BallotDelete by AW, neither the owner nor a voter", bl_tec("tecNO_PERMISSION"), bl_type(217),
+     {"op": "delete", "who": "AW"}),
+    ("B14", "BallotCastVote by AW once a validated ledger closes past CloseTime", bl_tec("tecBALLOT_CLOSED"),
+     bl_type(215), {"op": "cast", "who": "AW", "weight": 1000, "after_close": True}),
+    ("B15", "BallotFinalize by SI with 3 results and 3 proofs on the 2-option ballot", bl_tec("tecBALLOT_BAD_OPTIONS"),
+     bl_type(216), {"op": "finalize", "who": "SI", "weights": [1000, 0, 0], "proof_len": 192}),
+    ("B16", "BallotFinalize by SI: results 1,000 and 0, each with its decryption proof of the tally (the driver)",
+     bl_unk(DECRYPT), bl_type(216), {"op": "finalize", "who": "SI", "proved": True}),
+    ("B17", "BallotFinalize by SI again", bl_tec("tecDUPLICATE"), bl_type(216),
+     {"op": "finalize", "who": "SI", "weights": [1000, 0], "proof_len": 128}),
+    ("B18", "BallotDelete by AV: its vote, the ballot closed", bl_tec("tesSUCCESS"), bl_type(217),
+     {"op": "delete", "who": "AV"}),
+    ("B19", "BallotDelete by SI: the finalized ballot", bl_tec("tesSUCCESS"), bl_type(217),
+     {"op": "delete", "who": "SI"}),
+]
+BL_OFF_ROWS = [
+    ("O1", "BallotCreate by SI, well formed (the driver's tally key and Schnorr proof)", bl_tem("temDISABLED"),
+     bl_type(214), {"op": "create", "who": "SI", "no_issuance": True}),
+    ("O2", "BallotCastVote by AV, well formed (the driver's cast)", bl_tem("temDISABLED"), bl_type(215),
+     {"op": "cast", "who": "AV", "weight": 1000, "no_ballot": True}),
+    ("O3", "BallotFinalize by SI, 2 results and a 128-byte proof", bl_tem("temDISABLED"), bl_type(216),
+     {"op": "finalize", "who": "SI", "weights": [1000, 0], "proof_len": 128}),
+    ("O4", "BallotDelete by SI", bl_tem("temDISABLED"), bl_type(217), {"op": "delete", "who": "SI"}),
+]
+BL_BY_ID = {r[0]: r for r in BL_ROWS + BL_OFF_ROWS}
+
+
+def bl_table():
+    """The engine doc ballots-2026-12-17.md §5: the expected answers, from BL_ROWS and BL_OFF_ROWS."""
+    for title, rows in (("`bl`: AlphaNet's 78 amendments", BL_ROWS),
+                        ("`bl-off`: the same less ConfidentialVoting", BL_OFF_ROWS)):
+        print(f"\n{title}\n")
+        print("| Row | What | xrpld | engine | predicted | before the port |")
+        print("|---|---|---|---|---|---|")
+        for i, what, e, before, op in rows:
+            pred = e[3] or "—"
+            if op.get("without"):
+                pred += f"; without the record: {op['without']}"
+            print(f"| {i} | {what} | {e[0]}{' → ' + e[1] if e[1] else ''} | `{e[2]}` | {pred} | "
+                  f"{before or 'the same'} |")
+    print(f"\n{len(BL_ROWS)} + {len(BL_OFF_ROWS)} rows, after the fundings.")
+
+
+def bl_finalize_ctx(account_addr, ballot_id, seq):
+    """getBallotFinalizeContextHash (ConfidentialTransfer.cpp:743-749): SHA-512Half of 0x4246, account, ballot, seq."""
+    return sha512half(b"\x42\x46" + account_id(account_addr) + bytes.fromhex(ballot_id) + seq.to_bytes(4, "big")).hex()
+
+
+def bl_submit(step, signed, signed_by, algorithms, prover=None, wait=True, off=False):
+    i, what, e, before, op = BL_BY_ID[step]
+    p, f, v, pred, k = e
+    group = {"S": "setup", "F": "preflight", "B": "ballots", "O": "amendment off"}[step[0]]
+    without = ol_engine_off(signed["tx_blob"].upper()) if off else None
+    rec = submit(step, group, what, signed, signed_by, algorithms, p, f, v, known=k, wait=wait)
+    rec.update(expected_predicted=pred, before_the_port=before, engine_close_time=VL_SEEN.get("close_time"),
+               blob_bytes=len(signed["tx_blob"]) // 2)
+    if off:
+        rec.update(engine_without_in_flight=without, expected_without_in_flight=op.get("without"))
+    if prover:
+        rec["prover"] = {k2: prover.get(k2) for k2 in ("relation", "context_is_the_transactions", "proof_len",
+                                                        "tables_ms", "prove_ms", "rounds", "fee_drops")}
+        rec["prover"]["made_by"] = "our prover: pq_referee lattice-* (halcyon-xrpl-lattice prove)"
+    rec["submitted_at"] = time.time()
+    if rec["final"] != "(pending)":
+        bl_done(rec)
+    return rec
+
+
+def bl_done(rec):
+    got = rec["engine"].get("validated", {}).get("predicted")
+    ok = lt_pred_ok(rec["expected_predicted"], got)
+    w_ok = True
+    if rec.get("expected_without_in_flight"):
+        w_ok = lt_pred_ok(rec["expected_without_in_flight"], (rec.get("engine_without_in_flight") or {}).get("predicted"))
+    rec.update(engine_predicted=got, predicted_as_expected=ok, without_in_flight_as_expected=w_ok,
+               match=bool(rec["match"] and ok and w_ok))
+    print(f"        {rec['id']:5} predicted {json.dumps(got)[:70]} {'ok' if ok else 'NOT AS EXPECTED'}"
+          + (f"; without the record {json.dumps((rec.get('engine_without_in_flight') or {}).get('predicted'))[:50]} "
+             f"{'ok' if w_ok else 'NOT AS EXPECTED'}" if rec.get("expected_without_in_flight") else ""), flush=True)
+    md.save()
+
+
+def bl_wait(rec):
+    """A row sent without waiting: its final result, then the comparisons."""
+    if rec["final"] == "(pending)":
+        t = md.wait_final(rec["hash"], rec["last_ledger_sequence"]) if rec["prelim"].startswith(("tes", "tec", "ter")) \
+            else None
+        if t:
+            rec.update(final=t["meta"]["TransactionResult"], validated=True, ledger_index=int(t["ledger_index"]))
+            rb = rpc("tx", transaction=rec["hash"], binary=True)
+            rec["meta"] = rb.get("meta")
+            rec["ledger_blob_equal"] = str(rb.get("tx") or rb.get("tx_blob") or "").upper() == rec["blob"]
+        else:
+            rec.update(final="not in a validated ledger", validated=False, ledger_index=None)
+        md.finish(rec)
+        bl_done(rec)
+
+
+def drill_ballots(a, off):
+    drv = BallotDriver(a.driver)
+    try:
+        _drill_ballots(a, drv, off)
+    finally:
+        drv.close()
+        LO_SECRET.clear()
+        for d in LO_ARGDIR:
+            shutil.rmtree(d, ignore_errors=True)
+
+
+def _drill_ballots(a, drv, off):
+    who_all = ("SI", "AV") if off else ("SI", "AV", "AW", "AX")
+    for k in who_all:
+        am_key(k, "secp256k1")
+    made = {k: {"address": v["address"]} for k, v in ACCOUNTS.items()}
+    md.fund(made, list(who_all))
+    need(all(t["final"] == "tesSUCCESS" for t in TXS), "every funding applied")
+    addr = {k: v["address"] for k, v in ACCOUNTS.items()}
+    b = md.base
+    notes = OUT["notes"]["ballots"] = {
+        "accounts": {k: {"address": addr[k], "key_type": "secp256k1"} for k in who_all},
+        "secrets": "every family seed in this process's memory; each lattice key a 32-byte seed drawn here, given to "
+                   "pq_referee on standard input; the tally key and each option's randomness in the ballot driver's "
+                   "memory only; never in a file or a record",
+        "ballot_driver_sha256": md.sha256(open(a.driver, "rb").read())}
+
+    def entry(**query):
+        rr = rpc("ledger_entry", ledger_index="validated", **query)
+        need("node" in rr, f"ledger_entry {query}")
+        return rr["node"]
+
+    def make_l(who, cmd, ttype, label=None, opts=(), **fields):
+        tx = b(addr[who], ttype, **fields)
+        tx.pop("Fee", None)
+        rc, out = lo_call(label, cmd, SEED[who], KIND[who], json.dumps(tx), *opts)
+        need(rc == 0 and out.get("tx_blob"), f"the referee made {cmd} for {who}: {str(out.get('error', ''))[:200]}")
+        return out
+
+    def go(step, who, ttype, wait=True, off_too=False, **fields):
+        VL_SEEN["close_time"] = vl_close_time()
+        return bl_submit(step, am_sign(who, b(addr[who], ttype, **fields), step), am_by(who), ["secp256k1"],
+                         wait=wait, off=off_too)
+
+    tally = drv.ask("K")
+    notes["tally_public_key"] = tally
+    iss = ballot = close = None
+    no_ballot = hashlib.sha256(b"ballots drill: no ballot has this ID").hexdigest().upper()
+    m = lambda x: entry(mptoken={"mpt_issuance_id": iss, "account": addr[x]})  # noqa: E731
+
+    def cast_fields(who, seq, ballot_id, options=2, weight=1000):
+        c = json.loads(drv.ask(f"V {options} 0 {weight} {vl_cast_ctx(addr[who], ballot_id, seq)}"))
+        votes = [{"BallotOption": {"EncryptedVote": x, "AmountCommitment": y, "ZKProof": z}}
+                 for x, y, z in zip(c["cts"], c["pcs"], c["links"])]
+        return c, dict(BallotID=ballot_id, EncryptedVotes=votes, ZKProof=c["proof"], BlindingFactor=c["blinding"])
+
+    def results(weights):
+        return [{"BallotResult": {"BallotWeight": f"{w:X}"}} for w in weights]
+
+    rows = BL_OFF_ROWS if off else BL_ROWS
+    for step, _, e, _, op in rows:
+        o = op["op"]
+        who = op.get("who")
+        if o == "issuance":
+            seq1 = md.seq_of(addr["SI"])
+            go(step, "SI", "MPTokenIssuanceCreate", Flags=0xE2)
+            iss = f"{seq1:08X}" + account_id(addr["SI"]).hex().upper()
+            notes["issuance"] = iss
+        elif o == "authorize":
+            go(step, who, "MPTokenAuthorize", MPTokenIssuanceID=iss)
+        elif o == "fund":
+            go(step, "SI", "Payment", Destination=addr[who], Amount={"mpt_issuance_id": iss, "value": str(op["amount"])})
+        elif o == "issuer_key":
+            for x in ("SI", "AV"):
+                lo_key(x)
+            VL_SEEN["close_time"] = vl_close_time()
+            out = make_l("SI", "lattice-issuer-key", "MPTokenIssuanceSet", label="SI", MPTokenIssuanceID=iss)
+            bl_submit(step, out, "secp256k1, our SDK; the lattice fields, proofs and fees by our SDK (pq_referee "
+                      "lattice-*)", ["secp256k1"], prover=out.get("lattice"))
+        elif o == "create":
+            seq = md.seq_of(addr[who])
+            key = vl_ballot_id(addr[who], seq)
+            opened = vl_close_time()
+            shut = opened - 60 if op.get("close_before_open") else opened + BL_WINDOW
+            proof = drv.ask(f"S {key}")
+            if op.get("short_proof"):
+                proof = proof[:-2]
+            mode = {"MPTokenIssuanceID": iss or ("00000001" + account_id(addr["SI"]).hex().upper())}
+            if op.get("domain"):
+                mode["DomainID"] = hashlib.sha256(b"ballots drill: a domain").hexdigest().upper()
+            fields = dict(seq=seq, Fee=BL_FEE, **mode, Digest=hashlib.sha256(b"ballots drill: two options").hexdigest()
+                          .upper(), OptionCount=2, TallyPublicKey=tally, OpenTime=opened, CloseTime=shut, ZKProof=proof)
+            fields.update(op.get("set", {}))
+            go(step, who, "BallotCreate", **fields)
+            if op.get("the_ballot"):
+                ballot, close = key, shut
+                bl = entry(index=ballot)
+                need(entry(mpt_issuance=iss).get("BallotID", "").upper() == ballot,
+                     "the issuance names the ballot whose key the drill computed")
+                notes["ballot"] = {"id": ballot, "open_time": opened, "close_time": close, "option_count": 2,
+                                   "ledger_entry_type": bl.get("LedgerEntryType"), "entry_close_time": bl.get("CloseTime")}
+        elif o == "vote_and_convert":
+            need(vl_close_time() + 60 < close, f"{step}: well inside the voting window")
+            seq = md.seq_of(addr["AV"])
+            held = int(m("AV").get("MPTAmount", "0"))
+            need(held == 1000, f"AV holds 1,000 before it votes: {held}")
+            c, fields = cast_fields("AV", seq, ballot, weight=held)
+            vote = am_sign("AV", b(addr["AV"], "BallotCastVote", seq=seq, Fee=BL_FEE, **fields), step)
+            conv = make_l("AV", "lattice-convert", "ConfidentialMPTConvert", label="AV", opts=("--with-key",),
+                          seq=seq + 1, MPTokenIssuanceID=iss, MPTAmount="500")
+            VL_SEEN["close_time"] = vl_close_time()
+            r4 = bl_submit(step, vote, am_by("AV"), ["secp256k1"], wait=False, off=True)
+            r5 = bl_submit("B5", conv, "secp256k1, our SDK; the lattice fields, proofs and fees by our SDK (pq_referee "
+                           "lattice-*)", ["secp256k1"], prover=conv.get("lattice"), wait=False, off=True)
+            r5["sent_after_b4_s"] = round(r5.get("submitted_at", time.time()) - r4.get("submitted_at", time.time()), 3)
+            bl_wait(r4)
+            bl_wait(r5)
+            mv = m("AV")
+            notes["after_vote"] = {"VoteLockedAmount": mv.get("VoteLockedAmount"), "BallotID": mv.get("BallotID"),
+                                   "MPTAmount": mv.get("MPTAmount"), "ballot_vote_count": entry(index=ballot).get(
+                                       "VoteCount"), "range_proof_bytes": len(c["proof"]) // 2,
+                                   "b4_ledger": r4.get("ledger_index"), "b5_ledger": r5.get("ledger_index")}
+            need(str(mv.get("VoteLockedAmount")) == "1000" and str(mv.get("BallotID", "")).upper() == ballot,
+                 f"xrpld locked 1,000 on AV's MPToken under the ballot: {notes['after_vote']}")
+        elif o == "cast":
+            if op.get("after_close"):
+                t0 = time.time()
+                while vl_close_time() < close + VL_PAST:
+                    need(time.time() - t0 < BL_WINDOW + 300, "a validated ledger past the ballot's CloseTime")
+                    time.sleep(5)
+                notes["closed_wait_s"] = round(time.time() - t0, 1)
+            elif close is not None and not off:
+                need(vl_close_time() + 30 < close, f"{step}: inside the voting window")
+            seq = md.seq_of(addr[who])
+            target = no_ballot if op.get("no_ballot") or ballot is None else ballot
+            _, fields = cast_fields(who, seq, target, weight=op.get("weight", 1000))
+            fields["EncryptedVotes"] = fields["EncryptedVotes"] * op.get("repeat", 1)
+            if op.get("short_vote"):
+                ev = fields["EncryptedVotes"][0]["BallotOption"]
+                ev["EncryptedVote"] = ev["EncryptedVote"][:-2]
+            extra = {}
+            if op.get("short_lls"):
+                extra["LastLedgerSequence"] = md.validated_seq() + 4
+            go(step, who, "BallotCastVote", seq=seq, Fee=op.get("fee", BL_FEE), **fields, **extra)
+        elif o == "finalize":
+            if close is not None and not op.get("proved") and step in ("B10",):
+                need(vl_close_time() + 30 < close, f"{step}: inside the voting window")
+            seq = md.seq_of(addr[who])
+            target = ballot or no_ballot
+            if op.get("proved"):
+                bl = entry(index=ballot)
+                cts = [x.get("BallotOption", x).get("EncryptedVote") for x in bl.get("EncryptedTally", [])]
+                need(len(cts) == 2 and all(cts), f"{step}: the ballot's two tally ciphertexts")
+                weights = [int(drv.ask(f"D {ct} 5000")) for ct in cts]
+                notes["tally_decrypted"] = weights
+                need(weights == [1000, 0], f"{step}: the tally decrypts to 1,000 and 0: {weights}")
+                ctx = bl_finalize_ctx(addr[who], ballot, seq)
+                proof = "".join(drv.ask(f"F {w} {ct} {ctx}") for w, ct in zip(weights, cts))
+            else:
+                weights = op["weights"]
+                proof = hashlib.sha512(f"ballots drill {step}".encode()).hexdigest().upper() * 4
+                proof = proof[:2 * op["proof_len"]]
+            go(step, who, "BallotFinalize", seq=seq, Fee=BL_FEE, BallotID=target, Results=results(weights),
+               ZKProof=proof)
+            if op.get("proved"):
+                bl = entry(index=ballot)
+                notes["after_finalize"] = {k: bl.get(k) for k in ("Flags", "VoteCount", "Results")}
+        elif o == "delete":
+            if close is not None and step in ("B11", "B12", "B13"):
+                need(vl_close_time() + 15 < close, f"{step}: inside the voting window")
+            target = "00" * 32 if op.get("zero") else (ballot or no_ballot)
+            go(step, who, "BallotDelete", BallotID=target)
+    if not off:
+        notes["end"] = {"ballot_after": rpc("ledger_entry", ledger_index="validated", index=ballot).get("error"),
+                        "AV": {k: m("AV").get(k) for k in ("MPTAmount", "VoteLockedAmount", "BallotID")},
+                        "validated_close_time": vl_close_time()}
+
+
+def smoke_ballots(a):
+    """Offline: the four types signed by the SDK and decoded back (the forgeries' shapes too); the driver's decryption
+    and decryption proof on a cast's ciphertext; no network."""
+    REF[0] = a.ref
+    tx = lambda acct, tt, **kw: {"TransactionType": tt, "Account": acct, "Sequence": 5, "Fee": BL_FEE, "Flags": 0,  # noqa
+                                 "NetworkID": NETWORK_ID, "LastLedgerSequence": 99, **kw}
+    am_key("SI", "secp256k1")
+    am_key("AV", "secp256k1")
+    si, av = ACCOUNTS["SI"]["address"], ACCOUNTS["AV"]["address"]
+    iss = f"{1:08X}" + account_id(si).hex().upper()
+    drv = BallotDriver(a.driver)
+
+    def back(label, t, check):
+        s = am_sign(label, t, "smoke")
+        r = tool("verify", s["tx_blob"])
+        need(r.get("verify") is True and r.get("reencodes_to_same_blob") is True,
+             f"the SDK verifies its {t['TransactionType']} and re-encodes it to the same blob")
+        need(check(r["tx_json"]), f"{t['TransactionType']} decodes back: {json.dumps(r['tx_json'])[:300]}")
+        return s
+
+    try:
+        tally = drv.ask("K")
+        ballot = vl_ballot_id(si, 5)
+        proof = drv.ask(f"S {ballot}")
+        c = back("SI", tx(si, "BallotCreate", MPTokenIssuanceID=iss, Digest="AB" * 32, OptionCount=9,
+                          TallyPublicKey=tally, OpenTime=1300, CloseTime=1000, ZKProof=proof[:-2], Flags=4,
+                          DomainID="CD" * 32),
+                 lambda d: d.get("OptionCount") == 9 and len(d.get("ZKProof", "")) == 126 and d.get("Flags") == 4
+                 and d.get("DomainID", "").upper() == "CD" * 32)
+        cast = json.loads(drv.ask(f"V 2 0 1000 {vl_cast_ctx(av, ballot, 5)}"))
+        votes = [{"BallotOption": {"EncryptedVote": x, "AmountCommitment": y, "ZKProof": z}}
+                 for x, y, z in zip(cast["cts"], cast["pcs"], cast["links"])]
+        votes[0]["BallotOption"]["EncryptedVote"] = cast["cts"][0][:-2]
+        v = back("AV", tx(av, "BallotCastVote", BallotID=ballot, EncryptedVotes=votes, ZKProof=cast["proof"],
+                          BlindingFactor=cast["blinding"]),
+                 lambda d: len(d["EncryptedVotes"][0]["BallotOption"]["EncryptedVote"]) == 130)
+        got = int(drv.ask(f"D {cast['cts'][0]} 5000"))
+        need(got == 1000, f"the driver decrypts option 0 of a 1,000 cast: {got}")
+        need(int(drv.ask(f"D {cast['cts'][1]} 5000")) == 0, "the driver decrypts option 1 to 0")
+        ctx = bl_finalize_ctx(si, ballot, 5)
+        fp = drv.ask(f"F 1000 {cast['cts'][0]} {ctx}") + drv.ask(f"F 0 {cast['cts'][1]} {ctx}")
+        need(len(fp) == 256, "two 64-byte decryption proofs, each verified by the driver")
+        f = back("SI", tx(si, "BallotFinalize", BallotID=ballot,
+                          Results=[{"BallotResult": {"BallotWeight": "3E8"}}, {"BallotResult": {"BallotWeight": "0"}}],
+                          ZKProof=fp),
+                 lambda d: [int(r["BallotResult"]["BallotWeight"], 16) for r in d["Results"]] == [1000, 0]
+                 and len(d["ZKProof"]) == 256)
+        z = back("SI", dict(tx(si, "BallotDelete", BallotID="00" * 32), Fee="20"),
+                 lambda d: d.get("BallotID", "").upper() == "00" * 32)
+        print(f"  BallotCreate {len(c['tx_blob']) // 2} B; BallotCastVote {len(v['tx_blob']) // 2} B; BallotFinalize "
+              f"{len(f['tx_blob']) // 2} B; BallotDelete {len(z['tx_blob']) // 2} B; decrypt and decryption proofs ok",
+              flush=True)
+    finally:
+        drv.close()
+    print("SMOKE ballots: ok", flush=True)
+
+
 # ---- the run --------------------------------------------------------------------------------------------------------
 # ---- GAP C: passkey signing by OUR SDK (2026-12-17) -----------------------------------------------------------------
 # The engine doc docs/post-quantum/passkey-signing-2026-12-17.md §4: every P-256 signature made by our SDK (pq_referee
@@ -4468,13 +4897,16 @@ def run(a):
     errlog = open(os.path.join(a.out, "engine-checker.stderr.log"), "w")
     CHECKER[0] = subprocess.Popen([a.check, "--rpc", md.RPC, "--network-id", str(NETWORK_ID), "--profile", "alphanet",
                                    *(["--signing-authority", "on"] if a.mode in SA_NETS or a.mode in OL_NETS
-                                     or a.mode in AM_NAME or a.mode in PS_NAME or a.mode in VL_NAME else []),
-                                   *(["--in-flight", "overlay" if a.mode in ("ol-b", "am", "am-lether", "vl") else "on"]
-                                     if a.mode in OL_NETS or a.mode in AM_NAME or a.mode in VL_NAME else [])],
+                                     or a.mode in AM_NAME or a.mode in PS_NAME or a.mode in VL_NAME
+                                     or a.mode in BL_NAME else []),
+                                   *(["--in-flight", "overlay" if a.mode in ("ol-b", "am", "am-lether", "vl", "bl",
+                                                                             "bl-off") else "on"]
+                                     if a.mode in OL_NETS or a.mode in AM_NAME or a.mode in VL_NAME or a.mode in BL_NAME
+                                     else [])],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errlog, text=True, env=env)
     if a.mode == "ol-b":
         ol_use_b()
-    if a.mode in OL_NETS:
+    if a.mode in OL_NETS or a.mode == "bl":
         # L9: the same build without the in-flight record, for each row's "without the record" column.
         errlog2 = open(os.path.join(a.out, "engine-checker-off.stderr.log"), "w")
         CHECKER_OFF[0] = subprocess.Popen([a.check, "--rpc", md.RPC, "--network-id", str(NETWORK_ID), "--profile",
@@ -4500,9 +4932,12 @@ def run(a):
     am = a.mode in AM_NAME
     ps = a.mode in PS_NAME
     vl = a.mode in VL_NAME
+    bl = a.mode in BL_NAME
     nets = {"Passkey": True, "BatchV1_1": True} if ps else \
-        {"(AlphaNet's enabled amendments less the two obsolete in 5f17c29)": True} if am or vl else OL_NETS[a.mode] if ol else SA_NETS[a.mode] if sa else LC_NETS[a.mode] if lc else LO_NETS[a.mode] if lo else LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
-    name = VL_NAME[a.mode] if vl else PS_NAME[a.mode] if ps else AM_NAME[a.mode] if am else OL_NAME[a.mode] if ol else SA_NAME[a.mode] if sa else LC_NAME[a.mode] if lc else LO_NAME[a.mode] if lo else LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
+        {"(AlphaNet's enabled amendments less the two obsolete in 5f17c29, and less ConfidentialVoting)": True} \
+        if a.mode == "bl-off" else \
+        {"(AlphaNet's enabled amendments less the two obsolete in 5f17c29)": True} if am or vl or bl else OL_NETS[a.mode] if ol else SA_NETS[a.mode] if sa else LC_NETS[a.mode] if lc else LO_NETS[a.mode] if lo else LP_NETS[a.mode] if lp else LT_NETS.get(a.mode)
+    name = BL_NAME[a.mode] if bl else VL_NAME[a.mode] if vl else PS_NAME[a.mode] if ps else AM_NAME[a.mode] if am else OL_NAME[a.mode] if ol else SA_NAME[a.mode] if sa else LC_NAME[a.mode] if lc else LO_NAME[a.mode] if lo else LP_NAME[a.mode] if lp else LT_NAME[a.mode] if lt else f"{a.name}" if a.mode == "on" else f"{a.name}-off" if a.mode == "off" else \
         f"{a.name}-{a.mode[3:]}"
     kt = a.mode.startswith("kt-")
     pk = a.mode.startswith("pk-")
@@ -4582,7 +5017,7 @@ def run(a):
         "label": (f"private network of xrpld 5f17c29, classic validators, "
                   f"{', '.join(k + (' on' if v else ' off') for k, v in nets.items())} "
                   f"(off: vetoed, or ConfidentialMPTKeyRotation Supported::No): xrpld vs the engine's mempool"
-                  if lt or lp or lo or lc or sa or ol or am or vl else
+                  if lt or lp or lo or lc or sa or ol or am or vl or bl else
                   "private network of xrpld 5f17c29, classic validators, Passkey and BatchV1_1 on at genesis (pk-on's "
                   "network): xrpld vs the engine's mempool (--signing-authority on), every P-256 signature by our SDK"
                   if ps else
@@ -4630,6 +5065,29 @@ def run(a):
             "prediction; the expected answers are the engine doc docs/post-quantum/vote-lock-2026-12-17.md §5, "
             "committed before the run")
         drill_vote_lock(a)
+    elif bl:
+        enabled = sorted(v.get("name") for v in allf.values() if v.get("enabled"))
+        OUT["notes"]["features_enabled"] = enabled
+        off = a.mode == "bl-off"
+        want = 77 if off else 78
+        need(len(enabled) == want and not set(enabled) & set(AM_ALPHANET_NOT_HERE)
+             and ("ConfidentialVoting" in enabled) != off,
+             f"{want} amendments enabled (AlphaNet's 80 less the two obsolete in 5f17c29"
+             f"{', less ConfidentialVoting' if off else ''}): {len(enabled)}")
+        need(a.driver and os.path.exists(a.driver), "the test-only ballot proof driver (--driver)")
+        OUT["head"]["what"] = (
+            "ConfidentialVoting's four ballot types in the engine: BallotCreate, BallotCastVote, BallotFinalize and "
+            "BallotDelete through XRPLF's xrpld 5f17c29 (AlphaNet's build, built here) and our engine's mempool check "
+            "(built from the ballots code: each type's checks before its first proof, BallotDelete whole; "
+            "--signing-authority on --in-flight overlay, and for the vote in flight a second checker with the record "
+            "off), verdict by verdict and prediction by prediction: preflight forgeries, the ledger reads before the "
+            "first proof, a ConfidentialMPTConvert by the voter while its vote is in flight, a ballot finalized with "
+            "decryption proofs and deleted"
+            + (", with ConfidentialVoting off (vetoed): each type refused" if off else "")
+            + "; the ballot's proofs by a test-only driver on the mpt-crypto library of xrpld's build; every signature "
+            "and lattice proof by OUR SDK; the expected answers are the engine doc docs/post-quantum/ballots-2026-12-17.md "
+            "§5, committed before the run")
+        drill_ballots(a, off)
     elif am:
         enabled = sorted(v.get("name") for v in allf.values() if v.get("enabled"))
         OUT["notes"]["features_enabled"] = enabled
@@ -4805,13 +5263,17 @@ def main():
     sam.add_argument("--ref", required=True)
     sp.add_parser("ol-table-b")
     sp.add_parser("vl-table")
+    sp.add_parser("bl-table")
+    sbl = sp.add_parser("smoke-ballots")
+    sbl.add_argument("--ref", required=True)
+    sbl.add_argument("--driver", required=True)
     svl = sp.add_parser("smoke-vote-lock")
     svl.add_argument("--ref", required=True)
     svl.add_argument("--driver", required=True)
     r = sp.add_parser("run")
     r.add_argument("--mode", choices=("on", "off", "kt-off", "kt-on", "kt-mix", "pk-on", "pk-off", "lt-on", "lt-off",
                                       "ct-off", "lp-on", "lp-off", "lp-ctoff", "lo-on", "lo-off", "lo-ctoff", "lc-on",
-                                      "sa-on", "ol-on", "ol-b", "am", "am-lether", "ps-on", "vl"),
+                                      "sa-on", "ol-on", "ol-b", "am", "am-lether", "ps-on", "vl", "bl", "bl-off"),
                    required=True)
     r.add_argument("--driver", default=None)
     r.add_argument("--pq-ref", default=None)
@@ -4863,6 +5325,10 @@ def main():
         return vl_table()
     if a.cmd == "smoke-vote-lock":
         return smoke_vote_lock(a)
+    if a.cmd == "bl-table":
+        return bl_table()
+    if a.cmd == "smoke-ballots":
+        return smoke_ballots(a)
     if a.cmd == "ol-table-b":
         ol_use_b()
         return ol_table()

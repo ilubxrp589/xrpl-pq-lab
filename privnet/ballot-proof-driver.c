@@ -1,6 +1,6 @@
 /* ballot-proof-driver.c: TEST-ONLY. Makes the proofs a ConfidentialVoting
- * ballot needs, for a private-network drill of xrpld 5f17c29's vote lock
- * (GAP E, 2026-12-17). Never shipped, never linked into the engine or the
+ * ballot needs, for private-network drills of xrpld 5f17c29's vote lock
+ * (GAP E, 2026-12-17) and of its four ballot types (2026-12-17). Never shipped, never linked into the engine or the
  * SDK; built on the build machine against the mpt-crypto and secp256k1
  * libraries of xrpld's own build (XRPLF/mpt-crypto 1.0.2).
  *
@@ -13,8 +13,11 @@
  * proof per option (the canonical vacuous balance witness sk_A = 1,
  * rho_b = 1 that xrpld's verifier expects), and the aggregate randomness
  * R = sum of r (the transaction's BlindingFactor, public by design: the
- * weight is public too). Each proof is checked with the library's verifier
- * before it is printed.
+ * weight is public too). For BallotFinalize, one decryption proof per option
+ * (the library's clawback proof: the tally ciphertext decrypts to the result
+ * under the tally key, bound to the finalize context), as xrpld's
+ * verifyClawbackProof checks it. Each proof is checked with the library's
+ * verifier before it is printed.
  *
  * The secrets (the tally private key, each option's r) come from the
  * library's random generator, live only in this process's memory and are
@@ -26,6 +29,8 @@
  *   V <n> <choice> <weight> <ctx>
  *                              -> {"cts":[..],"pcs":[..],"links":[..],"proof":"..","blinding":".."}
  *         a cast of `weight` on option `choice` (0-based) and 0 on the others
+ *   D <ct> <max>               -> <the amount ct encrypts under the tally key, searched in 0..max>
+ *   F <amount> <ct> <ctx>      -> <decryption proof, 64 bytes hex>   (ct: 66 bytes hex)
  *   Q                          -> exit
  * An error answers "ERR <what>".
  *
@@ -211,13 +216,43 @@ out:
         err("a cast proof failed or did not verify");
 }
 
+static void cmd_decrypt(char const* ct_hex, unsigned long long max)
+{
+    uint8_t ct[kMPT_ELGAMAL_TOTAL_SIZE];
+    uint64_t amount = 0;
+    if (!have_key)
+        return err("no tally key");
+    if (!hex_in(ct_hex, ct, sizeof ct))
+        return err("the ciphertext is not 66 bytes of hex");
+    if (mpt_decrypt_amount(ct, tally_priv, &amount, 0, (uint64_t)max) != 0)
+        return err("mpt_decrypt_amount");
+    printf("%llu\n", (unsigned long long)amount);
+    fflush(stdout);
+}
+
+static void cmd_finalize(unsigned long long amount, char const* ct_hex, char const* ctx_hex)
+{
+    uint8_t ct[kMPT_ELGAMAL_TOTAL_SIZE], ctx[32], proof[SECP256K1_COMPACT_CLAWBACK_PROOF_SIZE];
+    if (!have_key)
+        return err("no tally key");
+    if (!hex_in(ct_hex, ct, sizeof ct) || !hex_in(ctx_hex, ctx, sizeof ctx))
+        return err("the ciphertext (66 bytes) or the context (32 bytes) in hex");
+    if (mpt_get_clawback_proof(tally_priv, tally_pub, ctx, (uint64_t)amount, ct, proof) != 0)
+        return err("mpt_get_clawback_proof");
+    if (mpt_verify_clawback_proof(proof, (uint64_t)amount, tally_pub, ct, ctx) != 0)
+        return err("the decryption proof does not verify");
+    hex_out(proof, sizeof proof);
+    printf("\n");
+    fflush(stdout);
+}
+
 int main(void)
 {
     char line[512];
     setvbuf(stdout, NULL, _IOFBF, 1 << 16);
     while (fgets(line, sizeof line, stdin))
     {
-        char a[128] = {0};
+        char a[160] = {0}, b[160] = {0};
         unsigned n = 0, choice = 0;
         unsigned long long weight = 0;
         line[strcspn(line, "\r\n")] = 0;
@@ -229,6 +264,10 @@ int main(void)
             cmd_schnorr(a);
         else if (sscanf(line, "V %u %u %llu %127s", &n, &choice, &weight, a) == 4)
             cmd_cast(n, choice, weight, a);
+        else if (sscanf(line, "D %159s %llu", a, &weight) == 2)
+            cmd_decrypt(a, weight);
+        else if (sscanf(line, "F %llu %159s %159s", &weight, a, b) == 3)
+            cmd_finalize(weight, a, b);
         else
             err("unknown command");
     }

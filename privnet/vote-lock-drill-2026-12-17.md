@@ -21,7 +21,8 @@ transaction. Our engine stopped at any balance carrying a lock. This drill check
 - **What we did not port, and why.** The four ballot transactions themselves (`BallotCreate`, `BallotCastVote`,
   `BallotFinalize`, `BallotDelete`), about 1,120 lines in xrpld. Their checks rest on elliptic-curve proofs (range
   proofs, linkage proofs, decryption proofs) that the engine cannot verify today. The engine still refuses these four
-  types, as before. That is rows V5 and V6 below.
+  types, as before. That is rows V5 and V6 below. (Update, later on 2026-12-17: the engine now checks the four types
+  up to their first proof: [`ballots-drill-2026-12-17.md`](ballots-drill-2026-12-17.md).)
 
 ## The rows
 
@@ -63,7 +64,9 @@ V12.
 **What this does not show:**
 - **A Convert sent before the vote is validated.** The engine judges from validated ledgers. It refuses
   `BallotCastVote` itself, so it does not know about a vote that is only in xrpld's open ledger. A Convert sent in that
-  gap would be judged without the lock.
+  gap would be judged without the lock. (Update: since the ballots step the engine keeps such a vote in flight, and the
+  voter's Convert is "unknown", naming the vote: [`ballots-drill-2026-12-17.md`](ballots-drill-2026-12-17.md), row
+  B5.)
 - **A ballot closing between two ledgers.** Within a ledger or two of `CloseTime`, the engine's clock (the last
   validated ledger) and xrpld's (the ledger being built) can disagree. The drill kept clear of that edge.
 - **The other users of the balance function** (vaults, lending, clawback and the rest). The engine predicts no result
