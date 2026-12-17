@@ -1,0 +1,1985 @@
+{
+ "date": "2026-12-17",
+ "doc": "docs/post-quantum/validators-mldsa65-slhdsa-2026-12-17.md",
+ "xrpld": "xrpld version 0.0.0-dev+5f17c29",
+ "sdk_referee_sha256": "438715e5d97865d9f9938479cc8019562321dc099932176a2a01b41a84813f4d",
+ "listener_sha256": "deef74b17982b4571d415b1df042679abd8d33bc5bf1d8763f6a2130623ee53b",
+ "amendments": [
+  "AMMClawback",
+  "AMMCurves",
+  "BatchV1_1",
+  "Beneficiary",
+  "ConfidentialMPTKeyRotation",
+  "ConfidentialTransfer",
+  "ConfidentialTransferLattice",
+  "ConfidentialVoting",
+  "Cosign",
+  "CouponPayments",
+  "Credentials",
+  "DID",
+  "DeepFreeze",
+  "DynamicMPT",
+  "DynamicNFT",
+  "Firewall",
+  "LendingProtocol",
+  "LendingProtocolV1_1",
+  "LendingProtocolV1_2",
+  "LoanCollateral",
+  "MPTStructuredData",
+  "MPTokensV1",
+  "MPTokensV2",
+  "ManagedVault",
+  "NFTokenMintOffer",
+  "OfferQualifiers",
+  "OnChainManifests",
+  "Options",
+  "Passkey",
+  "PermissionDelegationV1_1",
+  "PermissionedDEX",
+  "PermissionedDomains",
+  "PerpetualFutures",
+  "PriceOracle",
+  "Quantum",
+  "QuantumFalcon",
+  "QuantumMLDSA65",
+  "QuantumShrincs",
+  "QuantumSphincs",
+  "QuantumUOV",
+  "Repo",
+  "SingleAssetVault",
+  "SmartContract",
+  "SmartEscrow",
+  "Sponsor",
+  "StructuredCredit",
+  "Subscription",
+  "TokenEscrow",
+  "TokenIssuance",
+  "TokenPaychan",
+  "VaultContinuousAccrual",
+  "fixAMMClawbackRounding",
+  "fixAMMv1_2",
+  "fixAMMv1_3",
+  "fixBatchV1_2",
+  "fixCleanup3_1_3",
+  "fixCleanup3_2_0",
+  "fixCleanup3_3_0",
+  "fixCleanup3_4_0",
+  "fixCleanup3_5_0",
+  "fixCleanup3_6_0",
+  "fixDirectoryLimit",
+  "fixEmptyDID",
+  "fixEnforceNFTokenTrustline",
+  "fixEnforceNFTokenTrustlineV2",
+  "fixFrozenLPTokenTransfer",
+  "fixIncludeKeyletFields",
+  "fixInnerObjTemplate2",
+  "fixInvalidTxFlags",
+  "fixMPTDeliveredAmount",
+  "fixNFTokenPageLinks",
+  "fixPayChanCancelAfter",
+  "fixPreviousTxnID",
+  "fixPriceOracleOrder",
+  "fixReducedOffersV2",
+  "fixRemoveNFTokenAutoTrustLine",
+  "fixTokenEscrowV1",
+  "fixTokenEscrowV1_1"
+ ],
+ "network_id": 24199,
+ "keys": [
+  {
+   "name": "n1",
+   "master_key_len": 33,
+   "master_key_first_byte": "F5",
+   "signing_key_len": 33,
+   "manifest_sequence": 1,
+   "manifest_len": 15794,
+   "master_signature_len": 7856,
+   "signing_signature_len": 7856,
+   "sdk_master_equals_xrpld": true,
+   "sdk_signing_equals_xrpld": true,
+   "token_secret_bytes": 64,
+   "sdk_sign_ms": 458,
+   "manifest_sha256": "51831cf6422610e346230aea93891764eafc2fa80207d3587b90866584445210",
+   "master_key": "F5FC5C0262D78D2F\u2026",
+   "signing_key": "F5A25C9BB49DDA41\u2026",
+   "validator_public_key": "nH7FXv7xJ1\u2026"
+  },
+  {
+   "name": "n2",
+   "master_key_len": 33,
+   "master_key_first_byte": "F5",
+   "signing_key_len": 33,
+   "manifest_sequence": 1,
+   "manifest_len": 15794,
+   "master_signature_len": 7856,
+   "signing_signature_len": 7856,
+   "sdk_master_equals_xrpld": true,
+   "sdk_signing_equals_xrpld": true,
+   "token_secret_bytes": 64,
+   "sdk_sign_ms": 462,
+   "manifest_sha256": "3966769c1bfbdc7357935b095300c84e6a0dfce552ad87c43b4bd8fed98a4a7f",
+   "master_key": "F57B0DF244EFC154\u2026",
+   "signing_key": "F5E28A4B97F58991\u2026",
+   "validator_public_key": "nHTqbrh8Jt\u2026"
+  },
+  {
+   "name": "n3",
+   "master_key_len": 33,
+   "master_key_first_byte": "F5",
+   "signing_key_len": 33,
+   "manifest_sequence": 1,
+   "manifest_len": 15794,
+   "master_signature_len": 7856,
+   "signing_signature_len": 7856,
+   "sdk_master_equals_xrpld": true,
+   "sdk_signing_equals_xrpld": true,
+   "token_secret_bytes": 64,
+   "sdk_sign_ms": 462,
+   "manifest_sha256": "a0ecd95e140dd8ba2406d3e46d26e729daff9595de44763e539e7697ffab482c",
+   "master_key": "F512DC9F0D70A936\u2026",
+   "signing_key": "F53EAF2AD4A37640\u2026",
+   "validator_public_key": "nHTs6YGPJn\u2026"
+  }
+ ],
+ "validation_create_ml_dsa_65": {
+  "no_seed": {
+   "status": "error",
+   "error": "badKeyType",
+   "error_code": 76,
+   "error_message": "Bad key type."
+  },
+  "with_seed": {
+   "status": "error",
+   "error": "badKeyType",
+   "error_code": 76,
+   "error_message": "Bad key type."
+  }
+ },
+ "key_server_log_check": {
+  "strings": 19,
+  "found": 0
+ },
+ "key_server_log_check_after_stop": {
+  "secrets": 3,
+  "found": 0
+ },
+ "ml_dsa_65_validators": [
+  {
+   "validator": "m1",
+   "exit": "1",
+   "log": [
+    {
+     "count": 1,
+     "line": "Application:FTL Invalid key type specified in [validator_key_type]: it must be secp256k1 or dilithium"
+    },
+    {
+     "count": 1,
+     "line": "Invalid key type specified in [validator_key_type]: it must be secp256k1 or dilithium"
+    }
+   ]
+  },
+  {
+   "validator": "m2",
+   "exit": "1",
+   "log": [
+    {
+     "count": 1,
+     "line": "Application:FTL Invalid key type specified in [validator_key_type]: it must be secp256k1 or dilithium"
+    },
+    {
+     "count": 1,
+     "line": "Invalid key type specified in [validator_key_type]: it must be secp256k1 or dilithium"
+    }
+   ]
+  },
+  {
+   "validator": "m3",
+   "exit": "1",
+   "log": [
+    {
+     "count": 1,
+     "line": "Application:FTL Invalid key type specified in [validator_key_type]: it must be secp256k1 or dilithium"
+    },
+    {
+     "count": 1,
+     "line": "Invalid key type specified in [validator_key_type]: it must be secp256k1 or dilithium"
+    }
+   ]
+  }
+ ],
+ "network": {
+  "formed_within_240s": true,
+  "nodes": {
+   "n1": {
+    "server_state": "proposing",
+    "peers": 2,
+    "validated": 181,
+    "validation_quorum": 2,
+    "build_version": "0.0.0-dev+5f17c29",
+    "pubkey_node": {
+     "bytes": 33,
+     "first_byte": "02",
+     "kind": "secp256k1"
+    },
+    "pubkey_validator": {
+     "bytes": 33,
+     "first_byte": "F5",
+     "kind": "SLH-DSA-SHA2-128s"
+    },
+    "trusted_validator_keys": 3,
+    "signing_keys_known": 3,
+    "log": [
+     {
+      "count": 5,
+      "line": "JobQueue:DBG addRefCountedJob : Adding job : RcvManifests : 12"
+     },
+     {
+      "count": 4,
+      "line": "ManifestCache:DBG Manifest: Stale;Pk: nH7FXv7xJ1Lhopxw\u2026;Seq: 1;OldSeq: 1;"
+     },
+     {
+      "count": 3,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: nH7FXv7xJ1Lhopxw\u2026;Seq: 1;"
+     },
+     {
+      "count": 1,
+      "line": "Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 68348F3451254D4A\u2026 (OnChainManifests) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 8EC4304A06AF03BE\u2026 (fixInvalidTxFlags) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment {OnChainManifests, 68348F3451254D4A\u2026} is upvoted."
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment {fixInvalidTxFlags, 8EC4304A06AF03BE\u2026} is upvoted."
+     },
+     {
+      "count": 1,
+      "line": "Amendments:NFO Voting for amendment fixInvalidTxFlags"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:NFO Voting for amendment OnChainManifests"
+     }
+    ]
+   },
+   "n2": {
+    "server_state": "proposing",
+    "peers": 1,
+    "validated": 181,
+    "validation_quorum": 2,
+    "build_version": "0.0.0-dev+5f17c29",
+    "pubkey_node": {
+     "bytes": 33,
+     "first_byte": "02",
+     "kind": "secp256k1"
+    },
+    "pubkey_validator": {
+     "bytes": 33,
+     "first_byte": "F5",
+     "kind": "SLH-DSA-SHA2-128s"
+    },
+    "trusted_validator_keys": 3,
+    "signing_keys_known": 3,
+    "log": [
+     {
+      "count": 3,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: nHTqbrh8JtQmwxVY\u2026;Seq: 1;"
+     },
+     {
+      "count": 3,
+      "line": "JobQueue:DBG addRefCountedJob : Adding job : RcvManifests : 12"
+     },
+     {
+      "count": 1,
+      "line": "Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 68348F3451254D4A\u2026 (OnChainManifests) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 8EC4304A06AF03BE\u2026 (fixInvalidTxFlags) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment {OnChainManifests, 68348F3451254D4A\u2026} is upvoted."
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment {fixInvalidTxFlags, 8EC4304A06AF03BE\u2026} is upvoted."
+     },
+     {
+      "count": 1,
+      "line": "Amendments:NFO Voting for amendment fixInvalidTxFlags"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:NFO Voting for amendment OnChainManifests"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:DBG Manifest: Stale;Pk: nHTqbrh8JtQmwxVY\u2026;Seq: 1;OldSeq: 1;"
+     }
+    ]
+   },
+   "n3": {
+    "server_state": "proposing",
+    "peers": 1,
+    "validated": 181,
+    "validation_quorum": 2,
+    "build_version": "0.0.0-dev+5f17c29",
+    "pubkey_node": {
+     "bytes": 33,
+     "first_byte": "03",
+     "kind": "secp256k1"
+    },
+    "pubkey_validator": {
+     "bytes": 33,
+     "first_byte": "F5",
+     "kind": "SLH-DSA-SHA2-128s"
+    },
+    "trusted_validator_keys": 3,
+    "signing_keys_known": 3,
+    "log": [
+     {
+      "count": 3,
+      "line": "ManifestCache:NFO Manifest: AcceptedNew;Pk: nHTs6YGPJnDDiGue\u2026;Seq: 1;"
+     },
+     {
+      "count": 2,
+      "line": "JobQueue:DBG addRefCountedJob : Adding job : RcvManifests : 12"
+     },
+     {
+      "count": 1,
+      "line": "Application:WRN Manifest counts: max_untrusted_count 300 (default), max_trusted_count 300 (default)"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 68348F3451254D4A\u2026 (OnChainManifests) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment 8EC4304A06AF03BE\u2026 (fixInvalidTxFlags) is supported and will be down voted by default if not enabled on the ledger."
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment {OnChainManifests, 68348F3451254D4A\u2026} is upvoted."
+     },
+     {
+      "count": 1,
+      "line": "Amendments:DBG Amendment {fixInvalidTxFlags, 8EC4304A06AF03BE\u2026} is upvoted."
+     },
+     {
+      "count": 1,
+      "line": "Amendments:NFO Voting for amendment fixInvalidTxFlags"
+     },
+     {
+      "count": 1,
+      "line": "Amendments:NFO Voting for amendment OnChainManifests"
+     },
+     {
+      "count": 1,
+      "line": "ManifestCache:DBG Manifest: Stale;Pk: nHTs6YGPJnDDiGue\u2026;Seq: 1;OldSeq: 1;"
+     }
+    ]
+   }
+  }
+ },
+ "ledgers": {
+  "checked": 180,
+  "same_hash_everywhere": 178,
+  "tx_types": {},
+  "list": [
+   {
+    "seq": 2,
+    "error": "KeyError"
+   },
+   {
+    "seq": 3,
+    "error": "KeyError"
+   },
+   {
+    "seq": 4,
+    "hash": "43477EAAFDF9AB4B",
+    "close_time": 850796670,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 5,
+    "hash": "C511401AB43A5F06",
+    "close_time": 850796671,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 6,
+    "hash": "933E2423EA438CF8",
+    "close_time": 850796680,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 7,
+    "hash": "F547E5EC14279CA8",
+    "close_time": 850796681,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 8,
+    "hash": "7EA6BE009430099E",
+    "close_time": 850796682,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 9,
+    "hash": "FA83BB040DFBF7D0",
+    "close_time": 850796690,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 10,
+    "hash": "577B5797ACFFB88D",
+    "close_time": 850796691,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 11,
+    "hash": "A815120EA9551D97",
+    "close_time": 850796692,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 12,
+    "hash": "F9F4870B737EEC18",
+    "close_time": 850796700,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 13,
+    "hash": "22FE9961F6C4D34E",
+    "close_time": 850796701,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 14,
+    "hash": "A3A5C300D2374227",
+    "close_time": 850796702,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 15,
+    "hash": "E97BE76C2EDEB1C6",
+    "close_time": 850796710,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 16,
+    "hash": "922CC39C967503C3",
+    "close_time": 850796711,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 17,
+    "hash": "4730D8CF528299BB",
+    "close_time": 850796712,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 18,
+    "hash": "DA5AC0CA52546BBF",
+    "close_time": 850796720,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 19,
+    "hash": "CC148DFA063753F0",
+    "close_time": 850796721,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 20,
+    "hash": "7F113678A50C5645",
+    "close_time": 850796722,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 21,
+    "hash": "13B7EC748D673BEA",
+    "close_time": 850796730,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 22,
+    "hash": "2261FC52EA649676",
+    "close_time": 850796731,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 23,
+    "hash": "4FD9DD20C739FBB5",
+    "close_time": 850796732,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 24,
+    "hash": "C1B9D1B59485A466",
+    "close_time": 850796740,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 25,
+    "hash": "4F5A84642E3F65EA",
+    "close_time": 850796741,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 26,
+    "hash": "988CFC0069E9DB4C",
+    "close_time": 850796742,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 27,
+    "hash": "47356315CCFDEF59",
+    "close_time": 850796750,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 28,
+    "hash": "1A7F184E79B56B36",
+    "close_time": 850796751,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 29,
+    "hash": "F143884567F67993",
+    "close_time": 850796760,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 30,
+    "hash": "6F6602A3BEFAC3D9",
+    "close_time": 850796761,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 31,
+    "hash": "B63286EE48599655",
+    "close_time": 850796762,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 32,
+    "hash": "E9AD17136CD40BC9",
+    "close_time": 850796770,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 33,
+    "hash": "7A0BC9F66FBFB395",
+    "close_time": 850796771,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 34,
+    "hash": "F84440E303E03771",
+    "close_time": 850796772,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 35,
+    "hash": "BC3FC0BC31BD6667",
+    "close_time": 850796780,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 36,
+    "hash": "396509A721E082F7",
+    "close_time": 850796781,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 37,
+    "hash": "E6E417CFD49E85BA",
+    "close_time": 850796782,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 38,
+    "hash": "DAB33111F59083ED",
+    "close_time": 850796790,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 39,
+    "hash": "6F52FC4534EDA544",
+    "close_time": 850796791,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 40,
+    "hash": "7ACD3C9975F01D6C",
+    "close_time": 850796792,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 41,
+    "hash": "7E056072C739DD00",
+    "close_time": 850796800,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 42,
+    "hash": "3671A042F49672D7",
+    "close_time": 850796801,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 43,
+    "hash": "2A2ED8DA09ED3B1A",
+    "close_time": 850796802,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 44,
+    "hash": "5981D7A4DB2E69CF",
+    "close_time": 850796810,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 45,
+    "hash": "190E1B542971231F",
+    "close_time": 850796811,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 46,
+    "hash": "5DC9E0241A44F1FB",
+    "close_time": 850796812,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 47,
+    "hash": "77B7DA1F7F542447",
+    "close_time": 850796820,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 48,
+    "hash": "DA95A33666AB49C5",
+    "close_time": 850796821,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 49,
+    "hash": "A918A0F4B1BC25AB",
+    "close_time": 850796822,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 50,
+    "hash": "FE0107E8E912253E",
+    "close_time": 850796830,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 51,
+    "hash": "10CB04B2A0B42A3A",
+    "close_time": 850796831,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 52,
+    "hash": "88BFAD559D0C8575",
+    "close_time": 850796832,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 53,
+    "hash": "F813B8CF3D7BE367",
+    "close_time": 850796840,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 54,
+    "hash": "1117E1DFB0C8E36A",
+    "close_time": 850796841,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 55,
+    "hash": "F4845437F391796B",
+    "close_time": 850796842,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 56,
+    "hash": "FD64F5090FFFF922",
+    "close_time": 850796850,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 57,
+    "hash": "4B2F918C4AF60B9F",
+    "close_time": 850796851,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 58,
+    "hash": "D3B513234A57F426",
+    "close_time": 850796852,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 59,
+    "hash": "B3850CF106A36DAB",
+    "close_time": 850796860,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 60,
+    "hash": "D0888D34DF79CA28",
+    "close_time": 850796861,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 61,
+    "hash": "49FAE0D8D0F33024",
+    "close_time": 850796862,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 62,
+    "hash": "E207DE31ADA313AB",
+    "close_time": 850796870,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 63,
+    "hash": "4824671802CD7C27",
+    "close_time": 850796871,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 64,
+    "hash": "1A0A2F744F356EBA",
+    "close_time": 850796872,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 65,
+    "hash": "2DA9A04BF7B349A4",
+    "close_time": 850796880,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 66,
+    "hash": "DE1C770FADC3F5BC",
+    "close_time": 850796881,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 67,
+    "hash": "18D2314894574F30",
+    "close_time": 850796882,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 68,
+    "hash": "60AD28E2538608CD",
+    "close_time": 850796890,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 69,
+    "hash": "E31A74BED4F1A2B0",
+    "close_time": 850796891,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 70,
+    "hash": "BE4ED3FAC5A239DF",
+    "close_time": 850796892,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 71,
+    "hash": "D3FD38A69B6C3EBE",
+    "close_time": 850796900,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 72,
+    "hash": "FCBBB9346D233C1E",
+    "close_time": 850796901,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 73,
+    "hash": "98F491B0721579B7",
+    "close_time": 850796902,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 74,
+    "hash": "4F48C0B9834A3EC2",
+    "close_time": 850796910,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 75,
+    "hash": "5EAF1E64A58F0082",
+    "close_time": 850796911,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 76,
+    "hash": "8466BC87839EAE9C",
+    "close_time": 850796912,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 77,
+    "hash": "0003100A01A3BC7E",
+    "close_time": 850796920,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 78,
+    "hash": "724EF3FC8931BEFB",
+    "close_time": 850796921,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 79,
+    "hash": "2294FFC0241C8F68",
+    "close_time": 850796922,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 80,
+    "hash": "C420B1AF9F522645",
+    "close_time": 850796930,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 81,
+    "hash": "8C9228BED23917E4",
+    "close_time": 850796931,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 82,
+    "hash": "4CE0706F2C666AF3",
+    "close_time": 850796932,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 83,
+    "hash": "1F87CB2029D237B2",
+    "close_time": 850796940,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 84,
+    "hash": "DC503171D0E206DB",
+    "close_time": 850796941,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 85,
+    "hash": "65DC43C068A88F36",
+    "close_time": 850796942,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 86,
+    "hash": "E069A3CD1CF83442",
+    "close_time": 850796950,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 87,
+    "hash": "F0B7286636DD5937",
+    "close_time": 850796951,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 88,
+    "hash": "0A6C474D38AAFFAE",
+    "close_time": 850796952,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 89,
+    "hash": "2374541B8AF7F2F5",
+    "close_time": 850796960,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 90,
+    "hash": "F1469273B7D8C178",
+    "close_time": 850796961,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 91,
+    "hash": "F648CEEDA6447DBE",
+    "close_time": 850796970,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 92,
+    "hash": "EFDC38EC7EB2CBB8",
+    "close_time": 850796971,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 93,
+    "hash": "42053B01995E9B16",
+    "close_time": 850796972,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 94,
+    "hash": "4426C2A0B491BA08",
+    "close_time": 850796980,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 95,
+    "hash": "5699314C80F8A320",
+    "close_time": 850796981,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 96,
+    "hash": "CCE3BFC76ACFB2AA",
+    "close_time": 850796982,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 97,
+    "hash": "A96210B42544BF21",
+    "close_time": 850796990,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 98,
+    "hash": "5C9E1FA3A819A9E4",
+    "close_time": 850796991,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 99,
+    "hash": "2EB18742062CBAD0",
+    "close_time": 850796992,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 100,
+    "hash": "F552451220126C23",
+    "close_time": 850797000,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 101,
+    "hash": "BE70534E7518A460",
+    "close_time": 850797001,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 102,
+    "hash": "E12ACBCBC917E878",
+    "close_time": 850797002,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 103,
+    "hash": "22E1217CB7F02DBF",
+    "close_time": 850797010,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 104,
+    "hash": "A028D76C850770F9",
+    "close_time": 850797011,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 105,
+    "hash": "540558655DD714BC",
+    "close_time": 850797012,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 106,
+    "hash": "6C7318B7F8C91781",
+    "close_time": 850797020,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 107,
+    "hash": "EC32ADFD5F1C5B34",
+    "close_time": 850797021,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 108,
+    "hash": "3CDBC8301B15D956",
+    "close_time": 850797022,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 109,
+    "hash": "B4686D0A91980E68",
+    "close_time": 850797030,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 110,
+    "hash": "96AF664485DCDFD9",
+    "close_time": 850797031,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 111,
+    "hash": "182E9179606FE318",
+    "close_time": 850797032,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 112,
+    "hash": "76A3F76F1C4B7560",
+    "close_time": 850797040,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 113,
+    "hash": "25124BD9EEA16FD8",
+    "close_time": 850797041,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 114,
+    "hash": "F09735F7673F326C",
+    "close_time": 850797042,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 115,
+    "hash": "D2BA02B8196BA57E",
+    "close_time": 850797050,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 116,
+    "hash": "0980273CFDF9FAE4",
+    "close_time": 850797051,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 117,
+    "hash": "3C0EA9AB0F393020",
+    "close_time": 850797052,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 118,
+    "hash": "2EB4C945C4802FCC",
+    "close_time": 850797060,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 119,
+    "hash": "74A81237D747C275",
+    "close_time": 850797061,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 120,
+    "hash": "298846C7A10EF242",
+    "close_time": 850797062,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 121,
+    "hash": "541299680537B7A7",
+    "close_time": 850797070,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 122,
+    "hash": "C5E3D3EB6581A302",
+    "close_time": 850797071,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 123,
+    "hash": "DA1472DD47423F31",
+    "close_time": 850797072,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 124,
+    "hash": "663DE86B41D1A237",
+    "close_time": 850797080,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 125,
+    "hash": "441092FC333078A3",
+    "close_time": 850797081,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 126,
+    "hash": "8CAB835B37D12410",
+    "close_time": 850797082,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 127,
+    "hash": "FBCA8C80D9399B3E",
+    "close_time": 850797090,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 128,
+    "hash": "ED748FF3284B9CAF",
+    "close_time": 850797091,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 129,
+    "hash": "A66E0BE022DC75F7",
+    "close_time": 850797092,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 130,
+    "hash": "0C02A7961EA0886F",
+    "close_time": 850797100,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 131,
+    "hash": "6CE3F000DB1C2AE4",
+    "close_time": 850797101,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 132,
+    "hash": "364C7FB12A403427",
+    "close_time": 850797102,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 133,
+    "hash": "E448CB80E484FE8F",
+    "close_time": 850797110,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 134,
+    "hash": "4C308297F473ADCD",
+    "close_time": 850797111,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 135,
+    "hash": "A6FD2E8DEE8514E6",
+    "close_time": 850797112,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 136,
+    "hash": "DCF605885376C1E8",
+    "close_time": 850797120,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 137,
+    "hash": "8A8E3FAC34E36B6B",
+    "close_time": 850797121,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 138,
+    "hash": "55799EF7ECB5C933",
+    "close_time": 850797122,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 139,
+    "hash": "087E1280C0D51BAE",
+    "close_time": 850797130,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 140,
+    "hash": "DF588B946C01D7D9",
+    "close_time": 850797131,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 141,
+    "hash": "6ACDAC0667188091",
+    "close_time": 850797132,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 142,
+    "hash": "BC2174B1F8DD4F5E",
+    "close_time": 850797140,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 143,
+    "hash": "3F877F58F9A177EB",
+    "close_time": 850797141,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 144,
+    "hash": "CF1A535995981D8D",
+    "close_time": 850797142,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 145,
+    "hash": "591E6E23DC90493D",
+    "close_time": 850797150,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 146,
+    "hash": "AC3DC03FD4F78786",
+    "close_time": 850797151,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 147,
+    "hash": "BCEE489EC8F2A898",
+    "close_time": 850797152,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 148,
+    "hash": "2946E8659C0674E4",
+    "close_time": 850797160,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 149,
+    "hash": "2893BE577B8CB96F",
+    "close_time": 850797161,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 150,
+    "hash": "A0E524668E8EB58F",
+    "close_time": 850797162,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 151,
+    "hash": "7EA0C6ED57F94850",
+    "close_time": 850797170,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 152,
+    "hash": "B2CFC26B90282732",
+    "close_time": 850797171,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 153,
+    "hash": "E5A557B49F181676",
+    "close_time": 850797180,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 154,
+    "hash": "B39A01F6C0FBB5E5",
+    "close_time": 850797181,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 155,
+    "hash": "53FD0EBA75F06F73",
+    "close_time": 850797182,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 156,
+    "hash": "930A0005623D35B2",
+    "close_time": 850797190,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 157,
+    "hash": "C85E76B236FAE7EF",
+    "close_time": 850797191,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 158,
+    "hash": "F7134A92D0860A06",
+    "close_time": 850797192,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 159,
+    "hash": "0C4CEF3925EB6270",
+    "close_time": 850797200,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 160,
+    "hash": "7090AF9FFA9BC594",
+    "close_time": 850797201,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 161,
+    "hash": "B72A83A8B4880D98",
+    "close_time": 850797202,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 162,
+    "hash": "E2C85C2009CB7569",
+    "close_time": 850797210,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 163,
+    "hash": "1B3EA1277EE745F6",
+    "close_time": 850797211,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 164,
+    "hash": "CF93CDEA2A730015",
+    "close_time": 850797212,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 165,
+    "hash": "51A6B28FC0857FD7",
+    "close_time": 850797220,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 166,
+    "hash": "4F2A0F9B430EE309",
+    "close_time": 850797221,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 167,
+    "hash": "2B1A63BBFD4B865F",
+    "close_time": 850797222,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 168,
+    "hash": "720C5CB300046931",
+    "close_time": 850797230,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 169,
+    "hash": "B55016B68B996A25",
+    "close_time": 850797231,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 170,
+    "hash": "7C0D49C16E3A3633",
+    "close_time": 850797232,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 171,
+    "hash": "556D195B734377C0",
+    "close_time": 850797240,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 172,
+    "hash": "80CE58B6077E552B",
+    "close_time": 850797241,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 173,
+    "hash": "4471E8670E734473",
+    "close_time": 850797242,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 174,
+    "hash": "7FE6FB384BE67F75",
+    "close_time": 850797250,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 175,
+    "hash": "C7BC2B3DD2323C95",
+    "close_time": 850797251,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 176,
+    "hash": "CB20B2E3B6636D81",
+    "close_time": 850797252,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 177,
+    "hash": "EF9A8989AE3616ED",
+    "close_time": 850797260,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 178,
+    "hash": "BE0FDF7357BDF53D",
+    "close_time": 850797261,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 179,
+    "hash": "0BB95D2CDCB86178",
+    "close_time": 850797262,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 180,
+    "hash": "A9A26C3E84DE8B26",
+    "close_time": 850797270,
+    "same_on_n2_n3": true,
+    "tx": {}
+   },
+   {
+    "seq": 181,
+    "hash": "2AD0CB07FE5A5D4E",
+    "close_time": 850797271,
+    "same_on_n2_n3": true,
+    "tx": {}
+   }
+  ]
+ },
+ "watch": {
+  "n1": {
+   "samples": 600,
+   "missed_samples": 0,
+   "first_validated": 4,
+   "last_validated": 181,
+   "ledgers_seen": 178,
+   "gap_s": {
+    "n": 177,
+    "p50": 3.0,
+    "p95": 4.0,
+    "max": 4.010000000000019,
+    "mean": 3.385
+   },
+   "gaps_60s_or_more": 0,
+   "converge_s": {
+    "p50": 2.385,
+    "p95": 2.39,
+    "max": 2.393
+   },
+   "proposers_seen": [
+    2
+   ],
+   "states_seen": [
+    "proposing"
+   ],
+   "peers_seen": [
+    2,
+    3
+   ]
+  },
+  "n2": {
+   "samples": 600,
+   "missed_samples": 0,
+   "first_validated": 4,
+   "last_validated": 181,
+   "ledgers_seen": 178,
+   "gap_s": {
+    "n": 177,
+    "p50": 3.0,
+    "p95": 4.0,
+    "max": 4.010000000000105,
+    "mean": 3.385
+   },
+   "gaps_60s_or_more": 0,
+   "converge_s": {
+    "p50": 2.384,
+    "p95": 2.393,
+    "max": 2.405
+   },
+   "proposers_seen": [
+    2
+   ],
+   "states_seen": [
+    "proposing"
+   ],
+   "peers_seen": [
+    1
+   ]
+  },
+  "n3": {
+   "samples": 600,
+   "missed_samples": 0,
+   "first_validated": 4,
+   "last_validated": 181,
+   "ledgers_seen": 178,
+   "gap_s": {
+    "n": 177,
+    "p50": 3.0,
+    "p95": 4.0,
+    "max": 4.010000000000105,
+    "mean": 3.385
+   },
+   "gaps_60s_or_more": 0,
+   "converge_s": {
+    "p50": 2.385,
+    "p95": 2.392,
+    "max": 2.396
+   },
+   "proposers_seen": [
+    2
+   ],
+   "states_seen": [
+    "proposing"
+   ],
+   "peers_seen": [
+    1
+   ]
+  }
+ },
+ "engine": {
+  "listener_exit": 0,
+  "failed_checks": 0,
+  "ran_secs": 600,
+  "counts": {
+   "proposal SLH-DSA-SHA2-128s Valid": 535,
+   "validation SLH-DSA-SHA2-128s Valid": 531
+  },
+  "keys": [
+   "SLH-DSA 3EAF2AD4A376\u2026",
+   "SLH-DSA A25C9BB49DDA\u2026",
+   "SLH-DSA E28A4B97F589\u2026"
+  ],
+  "forgeries": {
+   "slhdsa_proposal_quantum_sphincs_other_way": "Unsupported",
+   "slhdsa_proposal_signature_flipped": "Invalid",
+   "slhdsa_proposal_signature_one_byte_short": "Invalid",
+   "slhdsa_validation_quantum_sphincs_other_way": "Unsupported",
+   "slhdsa_validation_signature_flipped": "Invalid"
+  },
+  "distinct_proposals": 535,
+  "distinct_validations": 531,
+  "peer_identity_bytes": 33,
+  "manifests_loaded": [
+   "manifest verified (15794 bytes): master F5FC5C0262D78D (33 bytes), sequence 1, signing key F5A25C9BB49D (33 bytes), reference none",
+   "manifest verified (15794 bytes): master F57B0DF244EFC1 (33 bytes), sequence 1, signing key F5E28A4B97F5 (33 bytes), reference none",
+   "manifest verified (15794 bytes): master F512DC9F0D70A9 (33 bytes), sequence 1, signing key F53EAF2AD4A3 (33 bytes), reference none"
+  ],
+  "manifest_messages": 1,
+  "message_sizes": [
+   {
+    "algo": "SLH-DSA-SHA2-128s/SLH-DSA-SHA2-128s",
+    "kind": "manifest",
+    "max": 15794,
+    "mean": 15794,
+    "min": 15794,
+    "n": 3,
+    "over_1024": 3
+   },
+   {
+    "algo": "-",
+    "kind": "manifests message",
+    "max": 47400,
+    "mean": 47400,
+    "min": 47400,
+    "n": 1,
+    "over_1024": 1
+   },
+   {
+    "algo": "SLH-DSA-SHA2-128s",
+    "kind": "proposal",
+    "max": 7970,
+    "mean": 7970,
+    "min": 7970,
+    "n": 535,
+    "over_1024": 535
+   },
+   {
+    "algo": "SLH-DSA-SHA2-128s",
+    "kind": "validation",
+    "max": 8022,
+    "mean": 8022,
+    "min": 8022,
+    "n": 531,
+    "over_1024": 531
+   }
+  ],
+  "checks": [
+   "ok   every SLH-DSA proposal and validation Valid (1066 arrived, 0 were not)",
+   "ok   no post-quantum proposal or validation Invalid on genuine traffic (0)",
+   "ok   proposals from 3 SLH-DSA keys, Valid (want 3)",
+   "ok   validations from 3 SLH-DSA keys, Valid (want 3)",
+   "ok   a SLH-DSA proposal with one signature byte flipped: Some(Invalid)",
+   "ok   a SLH-DSA validation with one signature byte flipped: Some(Invalid)",
+   "ok   a SLH-DSA proposal with its signature one byte short: Some(Invalid)",
+   "ok   the same SLH-DSA proposal with QuantumSphincs off: Some(Unsupported)",
+   "ok   the same SLH-DSA validation with QuantumSphincs off: Some(Unsupported)",
+   "ok   the peer's own identity is a node key type xrpld takes (secp256k1, ML-DSA-44, Falcon-512), not SLH-DSA (classic 02227770C0E4\u2026)"
+  ]
+ },
+ "rows": [
+  {
+   "what": "validation_create ml-dsa-65 (no seed)",
+   "expected": "badKeyType",
+   "got": "badKeyType",
+   "as_expected": true
+  },
+  {
+   "what": "validation_create ml-dsa-65 (with seed)",
+   "expected": "badKeyType",
+   "got": "badKeyType",
+   "as_expected": true
+  },
+  {
+   "what": "ML-DSA-65 validator m1",
+   "expected": "does not start; names [validator_key_type]",
+   "got": "exit 1: Application:FTL Invalid key type specified in [validator_key_type]: it must be secp256k1 or dilithium | Invalid key type specified in [validator_key_type]: it must be secp256k1 or dilithium",
+   "as_expected": true
+  },
+  {
+   "what": "ML-DSA-65 validator m2",
+   "expected": "does not start; names [validator_key_type]",
+   "got": "exit 1: Application:FTL Invalid key type specified in [validator_key_type]: it must be secp256k1 or dilithium | Invalid key type specified in [validator_key_type]: it must be secp256k1 or dilithium",
+   "as_expected": true
+  },
+  {
+   "what": "ML-DSA-65 validator m3",
+   "expected": "does not start; names [validator_key_type]",
+   "got": "exit 1: Application:FTL Invalid key type specified in [validator_key_type]: it must be secp256k1 or dilithium | Invalid key type specified in [validator_key_type]: it must be secp256k1 or dilithium",
+   "as_expected": true
+  },
+  {
+   "what": "n1 keys: SDK = xrpld",
+   "expected": "master and signing equal",
+   "got": "master True, signing True",
+   "as_expected": true
+  },
+  {
+   "what": "n2 keys: SDK = xrpld",
+   "expected": "master and signing equal",
+   "got": "master True, signing True",
+   "as_expected": true
+  },
+  {
+   "what": "n3 keys: SDK = xrpld",
+   "expected": "master and signing equal",
+   "got": "master True, signing True",
+   "as_expected": true
+  },
+  {
+   "what": "the key server's logs",
+   "expected": "no seed or secret",
+   "got": "0 of 19 strings found",
+   "as_expected": true
+  },
+  {
+   "what": "the key server's logs, after it stopped",
+   "expected": "no signing secret",
+   "got": "0 found (3 secrets)",
+   "as_expected": true
+  },
+  {
+   "what": "n1 keys",
+   "expected": "validator key SLH-DSA (F5, 33 B), node identity secp256k1",
+   "got": "validator {'bytes': 33, 'first_byte': 'F5', 'kind': 'SLH-DSA-SHA2-128s'}, node {'bytes': 33, 'first_byte': '02', 'kind': 'secp256k1'}",
+   "as_expected": true
+  },
+  {
+   "what": "n2 keys",
+   "expected": "validator key SLH-DSA (F5, 33 B), node identity secp256k1",
+   "got": "validator {'bytes': 33, 'first_byte': 'F5', 'kind': 'SLH-DSA-SHA2-128s'}, node {'bytes': 33, 'first_byte': '02', 'kind': 'secp256k1'}",
+   "as_expected": true
+  },
+  {
+   "what": "n3 keys",
+   "expected": "validator key SLH-DSA (F5, 33 B), node identity secp256k1",
+   "got": "validator {'bytes': 33, 'first_byte': 'F5', 'kind': 'SLH-DSA-SHA2-128s'}, node {'bytes': 33, 'first_byte': '03', 'kind': 'secp256k1'}",
+   "as_expected": true
+  },
+  {
+   "what": "the network forms",
+   "expected": "proposing, 2 peers, validated 3+ within 240 s on each node",
+   "got": true,
+   "as_expected": true
+  },
+  {
+   "what": "n1 keeps validating",
+   "expected": "no gap of 60 s or more over 600 s",
+   "got": "ledgers 4-181, gaps p50 3.0 s, max 4.010000000000019 s",
+   "as_expected": true
+  },
+  {
+   "what": "n2 keeps validating",
+   "expected": "no gap of 60 s or more over 600 s",
+   "got": "ledgers 4-181, gaps p50 3.0 s, max 4.010000000000105 s",
+   "as_expected": true
+  },
+  {
+   "what": "n3 keeps validating",
+   "expected": "no gap of 60 s or more over 600 s",
+   "got": "ledgers 4-181, gaps p50 3.0 s, max 4.010000000000105 s",
+   "as_expected": true
+  },
+  {
+   "what": "n1 trust",
+   "expected": "3 trusted keys, 3 signing keys learned from manifests",
+   "got": "3 trusted, 3 signing keys",
+   "as_expected": true
+  },
+  {
+   "what": "n2 trust",
+   "expected": "3 trusted keys, 3 signing keys learned from manifests",
+   "got": "3 trusted, 3 signing keys",
+   "as_expected": true
+  },
+  {
+   "what": "n3 trust",
+   "expected": "3 trusted keys, 3 signing keys learned from manifests",
+   "got": "3 trusted, 3 signing keys",
+   "as_expected": true
+  },
+  {
+   "what": "the same ledgers on all three",
+   "expected": "every validated ledger has the same hash on n1, n2, n3",
+   "got": "178 of 180",
+   "as_expected": false
+  },
+  {
+   "what": "proposal messages",
+   "expected": "about 7.9 KB, every one over 1,024 bytes",
+   "got": "n 535, 7970-7970 B, over 1,024: 535",
+   "as_expected": true
+  },
+  {
+   "what": "validation messages",
+   "expected": "about 8 KB",
+   "got": "n 531, 8022-8022 B",
+   "as_expected": true
+  },
+  {
+   "what": "manifests",
+   "expected": "about 15.8 KB each, the engine verifies all three",
+   "got": "[15794, 15794, 15794] B; 3 verified",
+   "as_expected": true
+  },
+  {
+   "what": "the engine",
+   "expected": "every SLH-DSA proposal and validation Valid, from 3 keys; forgeries Invalid; QuantumSphincs off: Unsupported",
+   "got": "listener exit 0, failed checks 0, {'proposal SLH-DSA-SHA2-128s Valid': 535, 'validation SLH-DSA-SHA2-128s Valid': 531}",
+   "as_expected": true
+  }
+ ],
+ "summary": {
+  "rows": 25,
+  "as_expected": 24
+ }
+}

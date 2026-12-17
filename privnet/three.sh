@@ -56,8 +56,15 @@ MODE=${1:-on}
 #         n4 (peers, no [validators]), n5, n6 (no key-type amendment) and n7 (an ML-DSA-65 publisher) alone, each
 #         with [ips_fixed] on a closed local port. publisher_drill.py make signs the lists with our SDK
 #         (pq_referee_vl: vl-sign), collect reads each server's view and runs the engine's pq_vl_check (CHECK).
-case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|lt-on|lt-off|ct-off|lp-on|lp-off|lp-ctoff|lo-on|lo-off|lo-ctoff|lc-on|sa-on|ol-on|ol-b|am|am-lether|pl) ;;
-  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off, lt-on|lt-off|ct-off, lp-on|lp-off|lp-ctoff, lo-on|lo-off|lo-ctoff, lc-on, sa-on, ol-on, ol-b, am, am-lether or pl"; exit 2 ;; esac
+#   vk      GAP B (2026-12-17, the engine doc validators-mldsa65-slhdsa-2026-12-17.md §2): validators on ML-DSA-65 and
+#         SLH-DSA, AlphaNet's 78 amendments. Phase 1: a key server (standalone xrpld, logging at warning) and
+#         validator_drill.py keys make three SLH-DSA tokens (manifest by our SDK's vl-sign, signing secret by xrpld's
+#         validation_create) and ask validation_create for ml-dsa-65. Phase 2: three ML-DSA-65 validators
+#         ([validation_seed], [validator_key_type] ml-dsa-65), each alone, given 60 s. Phase 3: three SLH-DSA validators
+#         ([validator_key_type] sphincs) with the engine's listener (pq_peer_listen_gb --algo sphincs) and the watch,
+#         600 s; validator_drill.py collect writes the record.
+case "$MODE" in on|off|q3a|q3b|q3c|kt-off|kt-on|kt-mix|pk-on|pk-off|lt-on|lt-off|ct-off|lp-on|lp-off|lp-ctoff|lo-on|lo-off|lo-ctoff|lc-on|sa-on|ol-on|ol-b|am|am-lether|pl|vk) ;;
+  *) echo "mode is on, off, q3a, q3b, q3c, kt-off|on|mix, pk-on|off, lt-on|lt-off|ct-off, lp-on|lp-off|lp-ctoff, lo-on|lo-off|lo-ctoff, lc-on, sa-on, ol-on, ol-b, am, am-lether, pl or vk"; exit 2 ;; esac
 case "$MODE" in off|kt-*|pk-*|lt-*|ct-off|lp-*|lo-*|lc-*|sa-*|ol-*|am|am-lether|pl) CLASSIC=1 ;; *) CLASSIC=0 ;; esac
 P=$HOME/pq-work/privnet
 XRPLD=${XRPLD:-$HOME/pq-work/bin/xrpld-alphanet-5f17c29}
@@ -69,10 +76,15 @@ case "$MODE" in pk-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_pk} ;; lt-*|ct-off)
   sa-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l8} ;;
   ol-b|am|am-lether) CHECK=${CHECK:-$P/bin/pq_mempool_check_l10} ;;
   pl) CHECK=${CHECK:-$P/bin/pq_vl_check} ;;
+  vk) CHECK=${CHECK:-$P/bin/pq_peer_listen_gb} ;;
   ol-*) CHECK=${CHECK:-$P/bin/pq_mempool_check_l9} ;;
   *) CHECK=${CHECK:-$P/bin/pq_mempool_check_three} ;; esac
+[ "$MODE" = vk ] && LISTEN=${LISTEN:-$P/bin/pq_peer_listen_gb}
 LISTEN=${LISTEN:-$HOME/pq-work/alphanet-listen/bin/pq_peer_listen_shrincs}
 KEYS=$P/three-keys
+# The validators' key type ([validator_key_type]) and keys: SHRINCS from XRPLF's tool, or (vk) SLH-DSA tokens.
+VKT=shrincs
+[ "$MODE" = vk ] && { VKT=sphincs; KEYS=$P/three-keys-vk; RUN0=$P/three-run-vk0; }
 SKEYS=$P/falcon-keys/keys.json
 RUN=$P/three-run-$MODE
 DATE=${DATE:-$(date +%Y-%m-%d)}
@@ -106,7 +118,7 @@ case "$MODE" in
   # am: AlphaNet's 80 enabled amendments (its public RPC, 16 Dec 2026) less XChainBridge and fixXChainRewardRounding,
   # VoteBehavior::Obsolete in 5f17c29: the server vetoes an obsolete amendment, so no genesis vote enables it. The
   # Supported::No ones are supported in this build (as on AlphaNet), so they are on.
-  am|am-lether|pl) AMENDS="AMMClawback AMMCurves BatchV1_1 Beneficiary ConfidentialMPTKeyRotation ConfidentialTransfer ConfidentialTransferLattice ConfidentialVoting Cosign CouponPayments Credentials DID DeepFreeze DynamicMPT DynamicNFT Firewall LendingProtocol LendingProtocolV1_1 LendingProtocolV1_2 LoanCollateral MPTStructuredData MPTokensV1 MPTokensV2 ManagedVault NFTokenMintOffer OfferQualifiers OnChainManifests Options Passkey PermissionDelegationV1_1 PermissionedDEX PermissionedDomains PerpetualFutures PriceOracle Quantum QuantumFalcon QuantumMLDSA65 QuantumShrincs QuantumSphincs QuantumUOV Repo SingleAssetVault SmartContract SmartEscrow Sponsor StructuredCredit Subscription TokenEscrow TokenIssuance TokenPaychan VaultContinuousAccrual fixAMMClawbackRounding fixAMMv1_2 fixAMMv1_3 fixBatchV1_2 fixCleanup3_1_3 fixCleanup3_2_0 fixCleanup3_3_0 fixCleanup3_4_0 fixCleanup3_5_0 fixCleanup3_6_0 fixDirectoryLimit fixEmptyDID fixEnforceNFTokenTrustline fixEnforceNFTokenTrustlineV2 fixFrozenLPTokenTransfer fixIncludeKeyletFields fixInnerObjTemplate2 fixInvalidTxFlags fixMPTDeliveredAmount fixNFTokenPageLinks fixPayChanCancelAfter fixPreviousTxnID fixPriceOracleOrder fixReducedOffersV2 fixRemoveNFTokenAutoTrustLine fixTokenEscrowV1 fixTokenEscrowV1_1" ;;
+  am|am-lether|pl|vk) AMENDS="AMMClawback AMMCurves BatchV1_1 Beneficiary ConfidentialMPTKeyRotation ConfidentialTransfer ConfidentialTransferLattice ConfidentialVoting Cosign CouponPayments Credentials DID DeepFreeze DynamicMPT DynamicNFT Firewall LendingProtocol LendingProtocolV1_1 LendingProtocolV1_2 LoanCollateral MPTStructuredData MPTokensV1 MPTokensV2 ManagedVault NFTokenMintOffer OfferQualifiers OnChainManifests Options Passkey PermissionDelegationV1_1 PermissionedDEX PermissionedDomains PerpetualFutures PriceOracle Quantum QuantumFalcon QuantumMLDSA65 QuantumShrincs QuantumSphincs QuantumUOV Repo SingleAssetVault SmartContract SmartEscrow Sponsor StructuredCredit Subscription TokenEscrow TokenIssuance TokenPaychan VaultContinuousAccrual fixAMMClawbackRounding fixAMMv1_2 fixAMMv1_3 fixBatchV1_2 fixCleanup3_1_3 fixCleanup3_2_0 fixCleanup3_3_0 fixCleanup3_4_0 fixCleanup3_5_0 fixCleanup3_6_0 fixDirectoryLimit fixEmptyDID fixEnforceNFTokenTrustline fixEnforceNFTokenTrustlineV2 fixFrozenLPTokenTransfer fixIncludeKeyletFields fixInnerObjTemplate2 fixInvalidTxFlags fixMPTDeliveredAmount fixNFTokenPageLinks fixPayChanCancelAfter fixPreviousTxnID fixPriceOracleOrder fixReducedOffersV2 fixRemoveNFTokenAutoTrustLine fixTokenEscrowV1 fixTokenEscrowV1_1" ;;
 esac
 VETO=""
 case "$MODE" in kt-*) for a in Quantum QuantumUOV QuantumFalcon QuantumMLDSA65 QuantumSphincs QuantumShrincs Passkey; do
@@ -173,7 +185,54 @@ echo "   xrpld $("$XRPLD" --version 2>/dev/null | head -1), sha256 $(sha256sum "
 echo "   pq_referee_three sha256 $(sha256sum "$REF" | cut -c1-16)…; $(basename "$CHECK") sha256 $(sha256sum "$CHECK" | cut -c1-16)…;" \
      "pq_peer_listen sha256 $(sha256sum "$LISTEN" | cut -c1-16)…"
 
-if [ $CLASSIC = 0 ]; then
+if [ "$MODE" = vk ]; then
+  VREF=${VREF:-$P/bin/pq_referee_vl}
+  [ -x "$VREF" ] || { echo "missing $VREF"; exit 2; }
+  rm -rf "$RUN0" "$KEYS"; mkdir -p "$RUN0/kg/db" "$KEYS"; chmod 700 "$KEYS"
+  D=$RUN0/kg
+  { printf '[server]\nport_rpc\n\n[port_rpc]\nport = 15924\nip = 127.0.0.1\nadmin = 127.0.0.1\nprotocol = http\n\n'
+    printf '[network_id]\n%s\n\n[node_size]\ntiny\n\n[node_db]\ntype=NuDB\npath=%s/db/nudb\n\n[database_path]\n%s/db\n\n' \
+      $NETWORK_ID "$D" "$D"
+    printf '[debug_logfile]\n%s/debug.log\n\n' "$D"
+    printf '[rpc_startup]\n{ "command": "log_level", "severity": "warning" }\n\n[ssl_verify]\n0\n'
+  } > "$D/xrpld.cfg"; chmod 600 "$D/xrpld.cfg"
+  "$XRPLD" --conf "$D/xrpld.cfg" -a --start >> "$D/stdout.log" 2>&1 & PID[4]=$!
+  wait_up 15924 ${PID[4]} || { echo "the key server did not start"; tail -20 "$D/stdout.log" | cut -c1-200; exit 5; }
+  echo "== phase 1: keys (validator_drill.py keys; our SDK: $(basename "$VREF") sha256 $(sha256sum "$VREF" | cut -c1-16)…;" \
+       "the key server: standalone xrpld PID ${PID[4]}, logging at warning)"
+  python3 -I -u "$P/validator_drill.py" keys --ref "$VREF" --keys "$KEYS" --run0 "$RUN0" 2>&1 | tee "$OUT/keys-console.log"
+  krc=${PIPESTATUS[0]}
+  kill ${PID[4]} 2>/dev/null; wait ${PID[4]} 2>/dev/null; unset 'PID[4]'
+  [ "$krc" = 0 ] || { echo "   keys failed"; exit 4; }
+  cp "$KEYS/public.json" "$OUT/validator-keys-full.json"
+  echo "== phase 2: three ML-DSA-65 validators ([validation_seed], [validator_key_type] ml-dsa-65), each alone, 60 s"
+  for i in 1 2 3; do
+    D=$RUN0/m$i; mkdir -p "$D/db"; p=$((4 + i))
+    S65=$("$VREF" uov-keygen | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["seed"])')
+    { printf '[server]\nport_peer\nport_rpc\n\n'
+      printf '[port_peer]\nport = 1591%s\nip = 127.0.0.1\nprotocol = peer\n\n' $p
+      printf '[port_rpc]\nport = 1592%s\nip = 127.0.0.1\nadmin = 127.0.0.1\nprotocol = http\n\n' $p
+      printf '[network_id]\n%s\n\n[peer_private]\n1\n\n[ips_fixed]\n127.0.0.1 15919\n\n' $NETWORK_ID
+      printf '[node_size]\ntiny\n\n[node_db]\ntype=NuDB\npath=%s/db/nudb\n\n[database_path]\n%s/db\n\n' "$D" "$D"
+      printf '[debug_logfile]\n%s/debug.log\n\n' "$D"
+      printf '[validation_seed]\n%s\n\n[validator_key_type]\nml-dsa-65\n\n[features]\n' "$S65"
+      for a in $AMENDS; do printf '%s\n' "$a"; done
+      printf '\n[ssl_verify]\n0\n'
+    } > "$D/xrpld.cfg"; chmod 600 "$D/xrpld.cfg"; S65=""
+    "$XRPLD" --conf "$D/xrpld.cfg" --start >> "$D/stdout.log" 2>&1 & PID[$p]=$!
+  done
+  for i in 1 2 3; do
+    p=$((4 + i)); X=running
+    for s in $(seq 1 60); do kill -0 ${PID[$p]} 2>/dev/null || { wait ${PID[$p]}; X=$?; break; }; sleep 1; done
+    echo "$X" > "$RUN0/m$i/exit"
+    if [ "$X" = running ]; then echo "   m$i: STILL RUNNING after 60 s, stopped"; kill ${PID[$p]}; wait ${PID[$p]} 2>/dev/null
+    else echo "   m$i: exited with $X"; fi
+    unset "PID[$p]"
+    grep -hE "FTL|validator_key_type" "$RUN0/m$i/debug.log" "$RUN0/m$i/stdout.log" 2>/dev/null | sed -E 's/^\S+ \S+ \S+ //' \
+      | sort | uniq -c | head -4 | cut -c1-200 | sed 's/^/     /'
+  done
+  echo "== phase 3: three SLH-DSA validators ([validator_key_type] sphincs, the tokens of phase 1)"
+elif [ $CLASSIC = 0 ]; then
   [ -x "$VK" ] || { echo "missing $VK"; exit 2; }
   echo "== SHRINCS validator keys: XRPLF validator-keys @3bcfc37, sha256 $(sha256sum "$VK" | cut -c1-16)…"
   mkdir -p "$KEYS"; chmod 700 "$KEYS"
@@ -263,7 +322,7 @@ write_cfg() {
       # Only the token: the tool prints a note after it (with its own [validator_key_type] example), so stop at the
       # first blank line.
       awk '/^\[validator_token\]/ { f = 1; next } f && /^[[:space:]]*$/ { exit } f' "$KEYS/v$1/token.txt"
-      printf '\n[validator_key_type]\nshrincs\n\n[validators]\n'
+      printf '\n[validator_key_type]\n%s\n\n[validators]\n' "$VKT"
       python3 -I -c 'import json,sys; print("\n".join(v["validator_public_key"] for v in json.load(open(sys.argv[1]))))' "$KEYS/public.json"
     else
       printf '[validation_seed]\n'
@@ -393,6 +452,28 @@ case "$MODE" in
       ${N7:+--n7-exit $N7} 2>&1 | tee "$OUT/drill-console.log"
     [ "${PIPESTATUS[0]}" = 0 ] || rc=7
     mkdir -p "$OUT/lists"; cp "$RUN"/lists/*.json "$OUT/lists/"
+    ;;
+  vk)
+    LPID=""
+    if [ $OK = 1 ]; then
+      echo "== the engine's listener on n1 (--algo sphincs) and the watch, 600 s"
+      nice -n 19 "$LISTEN" --peer 127.0.0.1:15911 --network-id $NETWORK_ID --algo sphincs --profile alphanet \
+        --quantum-sphincs on --on-chain-manifests on --want-keys 3 --manifests "$KEYS/manifests.hex" --crawl private \
+        --secs 600 --stop-file "$OUT/STOP" --out "$OUT/listen-vk.json" > "$OUT/listen-vk.log" 2>&1 &
+      LPID=$!
+      echo "   listener PID $LPID"
+    else
+      echo "   the network did NOT form within ${FORM_SECS:-240} s: the watch runs alone"
+    fi
+    python3 -I -u "$P/validator_drill.py" watch --secs 600 --stop-file "$OUT/STOP" --out-file "$OUT/watch.json"
+    lrc=""
+    if [ -n "$LPID" ]; then wait $LPID; lrc=$?; echo "   listener exit $lrc"; tail -45 "$OUT/listen-vk.log" | cut -c1-220 | sed 's/^/     /'; fi
+    echo "== collect (validator_drill.py collect)"
+    python3 -I -u "$P/validator_drill.py" collect --keys "$KEYS" --run "$RUN" --run0 "$RUN0" --out "$OUT" --date "$DATE" \
+      --amends "$AMENDS" --xrpld-version "$("$XRPLD" --version 2>/dev/null | head -1)" \
+      --ref-sha "$(sha256sum "$VREF" | cut -c1-64)" --listen-sha "$(sha256sum "$LISTEN" | cut -c1-64)" \
+      ${lrc:+--listen-exit $lrc} 2>&1 | tee "$OUT/drill-console.log"
+    [ "${PIPESTATUS[0]}" = 0 ] || rc=7
     ;;
   sa-on)
     [ $OK = 1 ] || { echo "   the network did NOT form"; exit 6; }
