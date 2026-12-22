@@ -38,6 +38,9 @@
  *         adds "range": how it was made and both answers.
  *   D <ct> <max>               -> <the amount ct encrypts under the tally key, searched in 0..max>
  *   F <amount> <ct> <ctx>      -> <decryption proof, 64 bytes hex>   (ct: 66 bytes hex)
+ *   P <secret>                 -> <the public key of that 32-byte secret>, kept as the tally key (2026-12-22)
+ *   E <amount> <pub> <r>       -> <mpt_encrypt_amount: 66 bytes hex>   (a Convert's EC ciphertext; 2026-12-22)
+ *   C <account> <issuance> <seq> -> <mpt_get_convert_context_hash, 32 bytes hex>   (2026-12-22)
  *   Q                          -> exit
  * An error answers "ERR <what>".
  *
@@ -114,6 +117,57 @@ static void cmd_key(void)
         return err("mpt_generate_keypair");
     have_key = 1;
     hex_out(tally_pub, sizeof tally_pub);
+    printf("\n");
+    fflush(stdout);
+}
+
+/* P <secret hex>: the tally key from a given 32-byte secret (2026-12-22, the c755b98 drill: an EC holder key whose
+ * secret the migrate witness needs). Its public key as mpt-crypto serializes it (compressed). */
+static void cmd_set_key(char const* priv_hex)
+{
+    secp256k1_context* sc = mpt_secp256k1_context();
+    secp256k1_pubkey pk;
+    size_t len = sizeof tally_pub;
+    if (have_key)
+        return err("a tally key exists already");
+    if (!hex_in(priv_hex, tally_priv, sizeof tally_priv))
+        return err("the secret is not 32 bytes of hex");
+    if (secp256k1_ec_pubkey_create(sc, &pk, tally_priv) != 1 ||
+        secp256k1_ec_pubkey_serialize(sc, tally_pub, &len, &pk, SECP256K1_EC_COMPRESSED) != 1)
+    {
+        wipe(tally_priv, sizeof tally_priv);
+        return err("the secret is not a key");
+    }
+    have_key = 1;
+    hex_out(tally_pub, sizeof tally_pub);
+    printf("\n");
+    fflush(stdout);
+}
+
+/* E <amount> <public key hex> <blinding hex>: mpt_encrypt_amount, the EC ciphertext (66 bytes) a Convert carries. */
+static void cmd_encrypt(unsigned long long amount, char const* pub_hex, char const* r_hex)
+{
+    uint8_t pub[kMPT_PUBKEY_SIZE], r[32], ct[66];
+    if (!hex_in(pub_hex, pub, sizeof pub) || !hex_in(r_hex, r, sizeof r))
+        return err("a public key (33 bytes) and a blinding factor (32 bytes), hex");
+    if (mpt_encrypt_amount((uint64_t)amount, pub, r, ct) != 0)
+        return err("mpt_encrypt_amount");
+    hex_out(ct, sizeof ct);
+    printf("\n");
+    fflush(stdout);
+}
+
+/* C <account hex> <issuance hex> <sequence>: mpt_get_convert_context_hash, the context of a Convert's Schnorr proof. */
+static void cmd_convert_context(char const* acct_hex, char const* iss_hex, unsigned long long seq)
+{
+    account_id acct;
+    mpt_issuance_id iss;
+    uint8_t out[kMPT_HALF_SHA_SIZE];
+    if (!hex_in(acct_hex, acct.bytes, sizeof acct.bytes) || !hex_in(iss_hex, iss.bytes, sizeof iss.bytes))
+        return err("an account (20 bytes) and an issuance (24 bytes), hex");
+    if (mpt_get_convert_context_hash(acct, iss, (uint32_t)seq, out) != 0)
+        return err("mpt_get_convert_context_hash");
+    hex_out(out, sizeof out);
     printf("\n");
     fflush(stdout);
 }
@@ -403,6 +457,12 @@ int main(void)
             cmd_key();
         else if (sscanf(line, "S %127s", a) == 1)
             cmd_schnorr(a);
+        else if (sscanf(line, "C %159s %159s %llu", a, b, &weight) == 3)
+            cmd_convert_context(a, b, weight);
+        else if (sscanf(line, "P %127s", a) == 1)
+            cmd_set_key(a);
+        else if (sscanf(line, "E %llu %159s %159s", &weight, a, b) == 3)
+            cmd_encrypt(weight, a, b);
         else if (sscanf(line, "V %u %u %llu %127s", &n, &choice, &weight, a) == 4)
             cmd_cast(n, choice, weight, a);
         else if (sscanf(line, "X %u %u %llu %127s", &n, &choice, &weight, a) == 4)

@@ -58,7 +58,12 @@ BUILD = "3.5.0-alphanet.3+3d9b1ab"
 # set is the field ConfidentialAdds (UInt8 245), which no transaction of this drill carries.
 KNOWN_BUILDS = {BUILD: (DEFS_HASH, []),
                 "3.5.0-alphanet.3+5f17c29": ("42FEACC3E793389C5C866D7F34DB4B4BF6486468591DFA4AC634C9F43E64AEA7",
-                                             ["ConfidentialAdds"])}
+                                             ["ConfidentialAdds"]),
+                # 2026-12-21: AlphaNet runs c755b98, whose answer the SDK now bundles (only additions
+                # to 5f17c29's: PaymentChannelRotate, QuantumRecover, ConfidentialMPTMigrate, two
+                # PayChannel fields, tefKEY_RETIRED).
+                "3.5.0-alphanet.3+c755b98": ("2E6A6538037E37F408722A0553C1A120C6E38DFBB927886E1B99A0D1C1824065",
+                                             [])}
 PQ_AMENDMENT_NAMES = ("Quantum", "QuantumUOV", "QuantumFalcon", "QuantumShrincs", "QuantumMLDSA65", "QuantumSphincs",
                       "OnChainManifests", "ConfidentialTransferLattice")
 AMENDMENTS = {"Quantum": "8BDE7A46A94C208C968B694659D99F89D5552A1F89F1879B7315AF2ADB3F390B",

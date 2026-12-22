@@ -1174,8 +1174,11 @@ def drill_rows(path):
         if inner and keys == "none":
             keys = "none (inner transaction of a Batch)"
         li = t.get("ledger_index")
-        validated = "yes" if li is not None and not str(t.get("final", "")).startswith("not in") else "no"
-        if validated == "yes":
+        # The key-moves drill (2026-12-22) kept no ledger record and no ledger index for its setup transactions: the
+        # driver stopped unless each was in a validated ledger, and its record says so ("validated": true).
+        validated = "yes" if (li is not None or t.get("validated") is True) and not str(
+            t.get("final", "")).startswith("not in") else "no"
+        if validated == "yes" and os.path.exists(lpath):
             checked["drill: validated row found in its ledger"] += 1
             if in_ledger.get(h) != li:
                 problems.append(f"{rid}: record says ledger {li}, the ledger record says {in_ledger.get(h)}")
