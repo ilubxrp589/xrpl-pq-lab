@@ -1103,8 +1103,46 @@ def ledger_close(ledger_data_hex):
     return int(ledger_data_hex[224:232], 16)
 
 
+def overlay_transactions(d):
+    """The overlay drill's record (2026-12-22) in the drill format: its setup, then its rows. Its driver
+    (privnet/overlay_drill.py, by keymoves_drill.Drill.setup) stopped unless each setup transaction was validated with
+    tesSUCCESS; the record keeps their hashes only."""
+    out = [{"id": f"setup-{i}", "group": "setup", "intent": t["intent"], "tx_type": t["tx_type"], "hash": t["hash"],
+            "final": "tesSUCCESS", "validated": True, "expected_prelim": "tesSUCCESS", "expected_final": "tesSUCCESS",
+            "match": True, "note": "setup: the driver stops unless it is in a validated ledger with tesSUCCESS (a "
+            "funding: unless the account exists in a validated ledger); its blob is not in the record"}
+           for i, t in enumerate(d["notes"].get("setup", []), 1)]
+    for r in d["rows"]:
+        x, w, e = r["xrpld"], r["expected"], r["engine"]["overlay"]
+        why = f" ({e['reason']})" if e.get("reason") else ""
+        off = [k for k, v in r["ok"].items() if not v]
+        out.append({"id": r["id"], "intent": r["what"], "tx_type": r["tx_type"], "hash": r["hash"], "blob": r["blob"],
+                    "prelim": x["submit"], "prelim_detail": x.get("detail") or "",
+                    "final": x["final"] or NOT_IN_LEDGER, "ledger_index": x["ledger_index"],
+                    "expected_prelim": w["submit"],
+                    "expected_final": (w["final"] or NOT_IN_LEDGER).replace("|", " or "), "match": r["match"],
+                    "note": f"engine, on top of the pending transactions: {e['verdict']}{why}, prediction: "
+                            f"{e.get('predicted') or 'none'}"
+                            + (f"; sent while {r['after']} was pending" if r.get("after") else "")
+                            + (f"; not as expected: {', '.join(off)}" if off else "")})
+    d["transactions"] = out
+    d["numbering"] = "AlphaNet"   # server_definitions 2E6A6538…, as in the key-moves drill
+    on = {f"AlphaNet's enabled amendments and others at genesis ({len(d['notes']['amendments']['at_genesis'])}; the "
+          "record names each)": True}
+    for k in d["notes"].get("enabled_at", {}):
+        on[f"{k} (voted in during the run)"] = True
+    d["notes"]["features"] = on
+    d["notes"]["server_info_start"] = {"n1": {"build_version": d["notes"]["build_version"]}}
+    d["label"] = (f"the overlay of pending transactions, network {d['net']}: private network of OUR merge of XRPLF's "
+                  "public branches (not AlphaNet's build), 3 validators on 127.0.0.1, network 24199"
+                  + ("; a fourth account's AccountSets that only kept ledgers closing are not listed"
+                     if d["net"] == "M" else ""))
+
+
 def drill_rows(path):
     d = load(path)
+    if "rows" in d and "transactions" not in d:
+        overlay_transactions(d)
     # Each record says its own numbering (the UOV and mempool runs: AlphaNet's, whose F1 and F2 references are UOV's);
     # without this a record inherited the numbering of the run read before it.
     NUMBERING[0] = d.get("numbering")

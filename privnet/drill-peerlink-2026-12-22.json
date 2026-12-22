@@ -1,0 +1,177 @@
+{
+ "what": "the post-quantum peer link, xrpld dialling our inbound side",
+ "date": "2026-12-22",
+ "network_id": 24199,
+ "servers": {
+  "peering": "0.0.0-dev+25d0806",
+  "plain": "0.0.0-dev+25d0806"
+ },
+ "rows": [
+  {
+   "id": "P1",
+   "what": "a peering node dials us, 720 s",
+   "expected": "sealed; at least 2 ratchets, the same epoch in xrpld's peers; the link lasts",
+   "as_expected": true,
+   "got": {
+    "us": {
+     "ended": "time up",
+     "ratchet_steps": [
+      [
+       0,
+       300
+      ],
+      [
+       1,
+       300
+      ],
+      [
+       1,
+       660
+      ],
+      [
+       2,
+       660
+      ]
+     ],
+     "read": {
+      "Endpoints": 5,
+      "Ping": 11,
+      "ProposeSet": 718,
+      "StatusChange": 479,
+      "Validation": 720
+     },
+     "sealed": true,
+     "seconds": 720,
+     "sent": 490,
+     "tls": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+    },
+    "xrpld": {
+     "tls_group": "x25519",
+     "pq_ratchet": {
+      "age": 57,
+      "epoch": 2,
+      "kem": "ML-KEM-768",
+      "opened_in": "54789",
+      "sealed_out": "393107"
+     },
+     "protocol": "XRPL/2.2",
+     "track": null,
+     "uptime": 717,
+     "version": "xrpl-rust-validator/0.4.0+dev",
+     "status": null
+    }
+   }
+  },
+  {
+   "id": "P2",
+   "what": "one byte of one of our records flipped",
+   "expected": "xrpld closes the link",
+   "as_expected": true,
+   "got": {
+    "us": {
+     "ended": "the peer closed the link",
+     "ratchet_steps": [
+      [
+       "one byte flipped",
+       20
+      ]
+     ],
+     "read": {
+      "GetLedger": 12,
+      "ProposeSet": 20,
+      "StatusChange": 14,
+      "Validation": 21
+     },
+     "sealed": true,
+     "seconds": 20,
+     "sent": 14,
+     "tls": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+    },
+    "xrpld_log": []
+   }
+  },
+  {
+   "id": "P3",
+   "what": "a node without the branch dials us, 60 s",
+   "expected": "an ordinary link that carries messages",
+   "as_expected": true,
+   "got": {
+    "us": {
+     "ended": "time up",
+     "ratchet_steps": [],
+     "read": {
+      "GetLedger": 40,
+      "ProposeSet": 60,
+      "StatusChange": 40,
+      "Validation": 60
+     },
+     "sealed": false,
+     "seconds": 60,
+     "sent": 40,
+     "tls": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+    }
+   }
+  },
+  {
+   "id": "P4",
+   "what": "the peering nodes' own links",
+   "expected": "SecP384r1MLKEM1024 and the ratchet on",
+   "as_expected": true,
+   "got": [
+    {
+     "tls_group": "SecP384r1MLKEM1024",
+     "pq_ratchet": {
+      "age": 239,
+      "epoch": 2,
+      "kem": "ML-KEM-768",
+      "opened_in": "226253",
+      "sealed_out": "1120273"
+     },
+     "protocol": "XRPL/2.3",
+     "track": null,
+     "uptime": 839,
+     "version": "xrpld-0.0.0-dev+25d0806",
+     "status": null
+    },
+    {
+     "tls_group": "SecP384r1MLKEM1024",
+     "pq_ratchet": {
+      "age": 179,
+      "epoch": 2,
+      "kem": "ML-KEM-768",
+      "opened_in": "1361525",
+      "sealed_out": "239555"
+     },
+     "protocol": "XRPL/2.3",
+     "track": null,
+     "uptime": 839,
+     "version": "xrpld-0.0.0-dev+25d0806",
+     "status": null
+    }
+   ]
+  }
+ ],
+ "ratchet_as_xrpld_saw_it": [
+  {
+   "age": 4,
+   "epoch": 0,
+   "kem": "ML-KEM-768",
+   "opened_in": "324",
+   "sealed_out": "2259"
+  },
+  {
+   "age": 0,
+   "epoch": 1,
+   "kem": "ML-KEM-768",
+   "opened_in": "22889",
+   "sealed_out": "164373"
+  },
+  {
+   "age": 1,
+   "epoch": 2,
+   "kem": "ML-KEM-768",
+   "opened_in": "50609",
+   "sealed_out": "362049"
+  }
+ ]
+}
