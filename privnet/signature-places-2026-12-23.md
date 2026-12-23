@@ -72,6 +72,25 @@ The engine now follows xrpld's rules in all three cases. We ran the 95 rows once
 | N14 | The sender's heir signs for it, too early | `tefBAD_AUTH` |
 | N15 | The same after 40 seconds of silence | `tesSUCCESS` |
 
+## Whose XRP pays a sponsored fee
+
+The first version of this page said our engine did not judge that. It does since later the same day, and a short drill sent the
+limits to xrpld: **9 of 9 as expected, both sides.** The fee is 1,000 drops.
+
+| | What | xrpld | Our engine |
+|---|---|---|---|
+| Y1, Y2 | The sponsor signs; it holds its reserve and two fees, then one | `tesSUCCESS` | Valid |
+| Y3 | Again; it holds its reserve only | `terINSUF_FEE_B` | Held |
+| Y4 | A Sponsorship holds 1,500 drops; only the sender signs | `tesSUCCESS` | Valid |
+| Y5 | Again; it holds 500 | `terINSUF_FEE_B` | Held |
+| Y6 | The same, and the sponsor, who has plenty of XRP, signs too | `terINSUF_FEE_B` | Held |
+| Y7 | The Sponsorship holds enough again, but allows 999 drops a fee | `terINSUF_FEE_B` | Held |
+| Y8 | The same with a fee of 999 | `tesSUCCESS` | Valid |
+| Y9 | The sender holds its reserve only; the sponsor signs | `tesSUCCESS` | Valid |
+
+**Y6 is worth knowing if you use sponsorships:** once a Sponsorship exists, only its prepaid XRP pays, even when the sponsor signs
+the transaction itself. In xrpld's code this is on purpose ("if pre-funded sponsorship exists, prefer it").
+
 ## What went wrong on the way
 
 - The first start stopped in the setup: since AlphaNet's newer lending rules, a loan broker needs a vault with fixed dates
@@ -81,9 +100,10 @@ The engine now follows xrpld's rules in all three cases. We ran the 95 rows once
 ## What this does not show
 
 - Passkeys (P-256) are left out. So are SHRINCS's stateful signatures.
-- Our engine still does not judge a sponsored transaction's fee: whose balance pays it, and the sponsor's reserve.
 - Other types take a second party's signature too (LoanTransfer, the Firewall types), each by its own rule. The engine says it
   cannot decide those, and we did not send any.
 
-**Records:** `drill-transactions-2026-12-23-places-{p,pf-run1,pf}.json`, the three runs in order; driver [`places_drill.py`](places_drill.py). No record holds a
+**Records:** `drill-transactions-2026-12-23-places-{p,pf-run1,pf}.json`, the three runs in order, and
+`drill-transactions-2026-12-23-sponsor-fee.json`; drivers [`places_drill.py`](places_drill.py) and
+[`sponsor_fee_drill.py`](sponsor_fee_drill.py). No record holds a
 seed.

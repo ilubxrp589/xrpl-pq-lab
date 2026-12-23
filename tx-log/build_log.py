@@ -1173,6 +1173,7 @@ def overlay_transactions(d):
              "G": "a balance move with a proof made on a graphics card",
              "W": "recovering accounts with seed proofs made on a graphics card",
              "P": "a transaction's other signatures by every algorithm, our engine before the fix",
+             "Y": "whose XRP pays a sponsored fee",
              "PF": "a transaction's other signatures by every algorithm, our engine after the fix"}.get(d["net"], "the overlay of pending transactions")
     if d["net"] == "PF" and "N13" not in d["notes"]["expected"]:
         about += " of one of its two holes"
