@@ -58,7 +58,7 @@ The engine now follows xrpld's rules in all three cases. We ran the 95 rows once
 |---|---|---|
 | N1 | A loan the borrower sends, no second party named; the broker's owner signs | `tesSUCCESS` |
 | N2 | The same, another account signs | `tefBAD_AUTH` |
-| N3 | The same, the loan broker named does not exist | `temBAD_SIGNER` |
+| N3 | The same, the loan broker named does not exist (our engine: Invalid; since the next drill Held, as it may be new) | `temBAD_SIGNER` |
 | N4 | The borrower named has no account | `terNO_ACCOUNT` |
 | N5 | The sponsor signs with its regular key | `tesSUCCESS` |
 | N6 | The sponsor signs with its disabled master key | `tefMASTER_DISABLED` |
@@ -100,8 +100,9 @@ the transaction itself. In xrpld's code this is on purpose ("if pre-funded spons
 ## What this does not show
 
 - Passkeys (P-256) are left out. So are SHRINCS's stateful signatures.
-- Other types take a second party's signature too (LoanTransfer, the Firewall types), each by its own rule. The engine says it
-  cannot decide those, and we did not send any.
+- Other types take a second party's signature too (LoanTransfer, the Firewall types), each by its own rule. We did not send any
+  here. **Corrected the same day:** this page said the engine "says it cannot decide those". It refused them, valid or not. The
+  next drill sent them, and the engine is fixed: [`second-signer-2026-12-23.md`](second-signer-2026-12-23.md).
 
 **Records:** `drill-transactions-2026-12-23-places-{p,pf-run1,pf}.json`, the three runs in order, and
 `drill-transactions-2026-12-23-sponsor-fee.json`; drivers [`places_drill.py`](places_drill.py) and

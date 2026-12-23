@@ -1174,6 +1174,11 @@ def overlay_transactions(d):
              "W": "recovering accounts with seed proofs made on a graphics card",
              "P": "a transaction's other signatures by every algorithm, our engine before the fix",
              "Y": "whose XRP pays a sponsored fee",
+             "LT": "who signs a loan transfer second", "FW": "who signs second behind a firewall",
+             "FL": "who signs second behind a firewall, FirewallLimits on",
+             "LT0": "who signs a loan transfer second, our engine before the fix",
+             "FW0": "who signs second behind a firewall, our engine before the fix",
+             "FL0": "who signs second behind a firewall, FirewallLimits on, our engine before the fix",
              "PF": "a transaction's other signatures by every algorithm, our engine after the fix"}.get(d["net"], "the overlay of pending transactions")
     if d["net"] == "PF" and "N13" not in d["notes"]["expected"]:
         about += " of one of its two holes"
