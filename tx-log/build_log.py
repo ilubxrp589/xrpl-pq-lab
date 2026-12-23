@@ -1160,9 +1160,13 @@ def overlay_transactions(d):
                             + (f"; not as expected: {', '.join(off)}" if off else "")})
     out += race_transactions(d["notes"].get("races") or [], d["net"])
     d["transactions"] = out
-    d["numbering"] = "AlphaNet"   # server_definitions 2E6A6538…, as in the key-moves drill
+    # AlphaNet's numbers: server_definitions 2E6A6538…, as in the key-moves drill. The escrow-key networks run
+    # `xrplf/quantum`'s code, with its numbers and its own list of amendments.
+    quantum = d["net"] in ("EK", "EN", "EQ")
+    d["numbering"] = None if quantum else "AlphaNet"
     at_genesis = (d["notes"].get("amendments") or {}).get("at_genesis")
-    on = {"AlphaNet's enabled amendments and others at genesis " + (f"({len(at_genesis)}; the record names each)"
+    whose = "amendments of the merged XRPLF branches" if quantum else "AlphaNet's enabled amendments and others"
+    on = {f"{whose} at genesis " + (f"({len(at_genesis)}; the record names each)"
           if at_genesis else "(the driver names them)"): True}
     for k in d["notes"].get("enabled_at", {}):
         on[f"{k} (voted in during the run)"] = True
@@ -1184,6 +1188,8 @@ def overlay_transactions(d):
              "FA0": "what a firewall lets out, our engine before it had these rules",
              "FB0": "a firewall's spending limits, our engine before it had these rules",
              "DG0": "what a delegate may do, our engine before it had these rules",
+             "EK": "escrows that a key releases", "EN": "escrows that a key releases, the amendment off",
+             "EQ": "escrows that a key releases, ML-DSA-44 off",
              "PF": "a transaction's other signatures by every algorithm, our engine after the fix"}.get(d["net"], "the overlay of pending transactions")
     if d["net"] == "PF" and "N13" not in d["notes"]["expected"]:
         about += " of one of its two holes"

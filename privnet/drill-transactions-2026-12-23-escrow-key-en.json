@@ -1,0 +1,847 @@
+{
+ "net": "EN",
+ "what": "escrows that a key releases, the amendment off",
+ "server": "xrpld-quantum-esckey-1223: our merge of xrplf/quantum 36d57223e9 and xrplf/escrow-key-condition 9e1d6a1f12",
+ "network_id": 24199,
+ "image_ids": "none",
+ "accounts": {
+  "A (makes the escrows)": {
+   "address": "rh6gb4UWE2vFp9wmqHk6Z2j6gH36DttaT1",
+   "key_type": "secp256k1"
+  },
+  "D (gets the money)": {
+   "address": "r9VNCwhGAd5HJgtrjr5hxvGH72DQBf6HeZ",
+   "key_type": "secp256k1"
+  },
+  "F (a stranger, finishes them)": {
+   "address": "rJkdz4mLCnZfJaBQGuEcWGznuhMfrXu5dm",
+   "key_type": "secp256k1"
+  },
+  "P (pace)": {
+   "address": "rfgAoSasZbEBwcKMZtvLgDQJR3S6eNvVR2",
+   "key_type": "secp256k1"
+  }
+ },
+ "notes": {
+  "transaction_queue": "minimum_txn_in_ledger = 1000 (the default is 32), so that nothing waits in the queue",
+  "expected": {
+   "C-secp": [
+    "an escrow that a key releases, secp256k1",
+    [
+     "temMALFORMED",
+     null,
+     "Invalid:temMALFORMED",
+     null,
+     []
+    ]
+   ],
+   "C-ed": [
+    "an escrow that a key releases, Ed25519",
+    [
+     "temMALFORMED",
+     null,
+     "Invalid:temMALFORMED",
+     null,
+     []
+    ]
+   ],
+   "C-m44": [
+    "an escrow that a key releases, ML-DSA-44",
+    [
+     "temMALFORMED",
+     null,
+     "Invalid:temMALFORMED",
+     null,
+     []
+    ]
+   ],
+   "P1": [
+    "an escrow under a preimage",
+    [
+     "tesSUCCESS",
+     "tesSUCCESS",
+     "Valid",
+     null,
+     []
+    ]
+   ],
+   "P2": [
+    "finished with the preimage",
+    [
+     "tesSUCCESS",
+     "tesSUCCESS",
+     "Valid",
+     null,
+     []
+    ]
+   ],
+   "P3": [
+    "another",
+    [
+     "tesSUCCESS",
+     "tesSUCCESS",
+     "Valid",
+     null,
+     []
+    ]
+   ],
+   "P4": [
+    "finished with a key's fulfillment",
+    [
+     "temMALFORMED",
+     null,
+     "Invalid:temMALFORMED",
+     null,
+     []
+    ]
+   ]
+  },
+  "rules": {
+   "paid": "after every escrow that is finished its destination holds its amount more"
+  },
+  "amendments": {
+   "at_genesis": [
+    "BatchV1_1",
+    "Credentials",
+    "DeepFreeze",
+    "MPTokensV1",
+    "Quantum",
+    "TokenEscrow",
+    "fixAMMClawbackRounding",
+    "fixAMMv1_2",
+    "fixAMMv1_3",
+    "fixBatchV1_2",
+    "fixCleanup3_1_3",
+    "fixCleanup3_2_0",
+    "fixCleanup3_3_0",
+    "fixCleanup3_4_0",
+    "fixCleanup3_5_0",
+    "fixCleanup3_6_0",
+    "fixDirectoryLimit",
+    "fixEmptyDID",
+    "fixEnforceNFTokenTrustline",
+    "fixEnforceNFTokenTrustlineV2",
+    "fixFrozenLPTokenTransfer",
+    "fixIncludeKeyletFields",
+    "fixInnerObjTemplate2",
+    "fixInvalidTxFlags",
+    "fixMPTDeliveredAmount",
+    "fixNFTokenPageLinks",
+    "fixPayChanCancelAfter",
+    "fixPreviousTxnID",
+    "fixPriceOracleOrder",
+    "fixReducedOffersV2",
+    "fixRemoveNFTokenAutoTrustLine",
+    "fixTokenEscrowV1"
+   ],
+   "vetoed_at_genesis": [
+    "SmartEscrow",
+    "WitnessSeparation",
+    "OnChainManifests",
+    "Cosign",
+    "EscrowKeyCondition"
+   ]
+  },
+  "sockets_at_start": [
+   "tcp LISTEN    0      4096                                 127.0.0.1:17761                  0.0.0.0:*     users:((\"xrpld-main\",pid=3605036,fd=21))    ",
+   "tcp LISTEN    0      4096                                 127.0.0.1:17762                  0.0.0.0:*     users:((\"xrpld-main\",pid=3605037,fd=21))    ",
+   "tcp LISTEN    0      4096                                 127.0.0.1:17763                  0.0.0.0:*     users:((\"xrpld-main\",pid=3605038,fd=21))    ",
+   "tcp LISTEN    0      4096                                 127.0.0.1:17752                  0.0.0.0:*     users:((\"xrpld-main\",pid=3605037,fd=20))    ",
+   "tcp LISTEN    0      4096                                 127.0.0.1:17753                  0.0.0.0:*     users:((\"xrpld-main\",pid=3605038,fd=20))    ",
+   "tcp LISTEN    0      4096                                 127.0.0.1:17751                  0.0.0.0:*     users:((\"xrpld-main\",pid=3605036,fd=20))    ",
+   "tcp ESTAB     0      0                                    127.0.0.1:33206                127.0.0.1:17752 users:((\"xrpld-main\",pid=3605036,fd=22))    ",
+   "tcp ESTAB     0      0                                    127.0.0.1:17751                127.0.0.1:39648 users:((\"xrpld-main\",pid=3605036,fd=23))    ",
+   "tcp ESTAB     0      0                                    127.0.0.1:39648                127.0.0.1:17751 users:((\"xrpld-main\",pid=3605038,fd=22))    ",
+   "tcp ESTAB     0      0                                    127.0.0.1:17752                127.0.0.1:33206 users:((\"xrpld-main\",pid=3605037,fd=22))    "
+  ],
+  "build_version": "0.0.0-dev+39fd587",
+  "server_definitions_hash": "E5323B1E5B868EFC16EC9C00936812E8F73C557B6C6B3EA903B5E21FA2E01A71",
+  "checker_sha256": "774e723aa32ce36c90559f719ee449dbd7c3237ac9db53105c8671e5122272e9",
+  "fees": {
+   "base_fee": 10,
+   "reserve_inc": 200000
+  },
+  "setup": [
+   {
+    "intent": "fund A (makes the escrows) (secp256k1)",
+    "hash": "B23D1449B8FEB1E6B0DA370D5E35CBB457E0724DF0226DA7DE11913ABA023168",
+    "tx_type": "Payment"
+   },
+   {
+    "intent": "fund D (gets the money) (secp256k1)",
+    "hash": "FBF88B53323EA4942E666851E529411B300F7387E72AD9A9D507BCACBAB2589E",
+    "tx_type": "Payment"
+   },
+   {
+    "intent": "fund F (a stranger, finishes them) (secp256k1)",
+    "hash": "801568535C34108E9AE75D235C70430F2B5D598D2D2834213CDC3BBDEB2FCC36",
+    "tx_type": "Payment"
+   },
+   {
+    "intent": "fund P (pace) (secp256k1)",
+    "hash": "F9272AF45B49AAB7429CCC4699D659344D5367D59FA8AAAF4D38DDD2BEA84D61",
+    "tx_type": "Payment"
+   }
+  ],
+  "races": [],
+  "paid": 1,
+  "sockets_at_end": [
+   "tcp LISTEN    0      4096                                 127.0.0.1:17761                  0.0.0.0:*     users:((\"xrpld-main\",pid=3605036,fd=21))    ",
+   "tcp LISTEN    0      4096                                 127.0.0.1:17762                  0.0.0.0:*     users:((\"xrpld-main\",pid=3605037,fd=21))    ",
+   "tcp LISTEN    0      4096                                 127.0.0.1:17763                  0.0.0.0:*     users:((\"xrpld-main\",pid=3605038,fd=21))    ",
+   "tcp LISTEN    0      4096                                 127.0.0.1:17752                  0.0.0.0:*     users:((\"xrpld-main\",pid=3605037,fd=20))    ",
+   "tcp LISTEN    0      4096                                 127.0.0.1:17753                  0.0.0.0:*     users:((\"xrpld-main\",pid=3605038,fd=20))    ",
+   "tcp LISTEN    0      4096                                 127.0.0.1:17751                  0.0.0.0:*     users:((\"xrpld-main\",pid=3605036,fd=20))    ",
+   "tcp ESTAB     0      947                                  127.0.0.1:17761                127.0.0.1:46156 users:((\"xrpld-main\",pid=3605036,fd=24))    ",
+   "tcp ESTAB     0      0                                    127.0.0.1:33206                127.0.0.1:17752 users:((\"xrpld-main\",pid=3605036,fd=22))    ",
+   "tcp ESTAB     0      0                                    127.0.0.1:17751                127.0.0.1:39648 users:((\"xrpld-main\",pid=3605036,fd=23))    ",
+   "tcp ESTAB     0      64                                   127.0.0.1:39648                127.0.0.1:17751 users:((\"xrpld-main\",pid=3605038,fd=22))    ",
+   "tcp ESTAB     0      947                                  127.0.0.1:17761                127.0.0.1:46158 users:((\"xrpld-main\",pid=3605036,fd=25))    ",
+   "tcp ESTAB     0      64                                   127.0.0.1:17752                127.0.0.1:33206 users:((\"xrpld-main\",pid=3605037,fd=22))    "
+  ],
+  "sockets_outside_127_at_end": [],
+  "summary": {}
+ },
+ "rows": [
+  {
+   "id": "C-secp",
+   "what": "an escrow that a key releases, secp256k1",
+   "tx_type": "EscrowCreate",
+   "hash": "19E4530B90FA93A16668FB8A9D950BCFD9CF7FF67B30254DEB95993FEE0211B7",
+   "blob": "1200012100005E8722000000002400000005201B0000001A2024773594006140000000000F4240684000000000000FA07321032695DE818CF876812CA3B353FC4F839A99B3C096ABADAC6C00B5E540BECED6D274473045022100BF37DEFFFD9A940F566B9369690846C6BC9E31D38686BC883EE732EF7207674502206A9BAB657F004C4F87653929A90BDEF878E44FADEDDA81B4C070F314C19C1883701127A5258020D2112DAE7583AE8A11A84573759B272BB53C3C44EE2F015F926D65DC1D97F8038101218114289A10E45CF4F48B86ACE0AE918AEA94B6EC891083145D180DE0CE76BAC61D118975FEBAAB06906E0BAC",
+   "blob_bytes": 242,
+   "sequence": 5,
+   "ticket": null,
+   "expected": {
+    "submit": "temMALFORMED",
+    "final": null,
+    "engine": "Invalid:temMALFORMED",
+    "predicted": null,
+    "note_names": []
+   },
+   "submitted_at": 1798054386.7646976,
+   "seconds_to_judge": 0.006,
+   "engine": {
+    "overlay": {
+     "verdict": "Invalid",
+     "reason": "temMALFORMED: Malformed transaction.",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 5,
+     "verify_us": null
+    },
+    "alone": {
+     "verdict": "Invalid",
+     "reason": "temMALFORMED: Malformed transaction.",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 5,
+     "verify_us": null
+    },
+    "open": {
+     "verdict": "Invalid",
+     "reason": "temMALFORMED: Malformed transaction.",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 6,
+     "verify_us": null
+    },
+    "noted": false
+   },
+   "xrpld": {
+    "submit": "temMALFORMED",
+    "detail": "Malformed transaction.",
+    "final": null,
+    "ledger_index": null
+   },
+   "entries_before_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {}
+   },
+   "entries_after_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {}
+   },
+   "lls": 26,
+   "after": null,
+   "entries_against_metadata": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "not_held": [],
+    "unclear": []
+   },
+   "ok": {
+    "xrpld": true,
+    "engine": true,
+    "predicted": true,
+    "note": true,
+    "entries": true,
+    "gap_met": true
+   },
+   "match": true
+  },
+  {
+   "id": "C-ed",
+   "what": "an escrow that a key releases, Ed25519",
+   "tx_type": "EscrowCreate",
+   "hash": "35505E5997F335B6B6F39BE3BFDBDE1030D24D9279B8F5DED375DC96FFD91C12",
+   "blob": "1200012100005E8722000000002400000005201B0000001A2024773594006140000000000F4240684000000000000FA07321032695DE818CF876812CA3B353FC4F839A99B3C096ABADAC6C00B5E540BECED6D27446304402207F70F32DD8956A16494B58F187C5F9C033EAD0600B168C3C712BF74C7C78365702205CEDD75B078201CB6DE599F3904FDAAED264ABC0D1A10C0533299B0236FB524F701127A5258020454FBA74848F965421DFFA555312CA0F022AD064EE2E8FEC4E1BF6E5468E8C2F8101218114289A10E45CF4F48B86ACE0AE918AEA94B6EC891083145D180DE0CE76BAC61D118975FEBAAB06906E0BAC",
+   "blob_bytes": 241,
+   "sequence": 5,
+   "ticket": null,
+   "expected": {
+    "submit": "temMALFORMED",
+    "final": null,
+    "engine": "Invalid:temMALFORMED",
+    "predicted": null,
+    "note_names": []
+   },
+   "submitted_at": 1798054386.7798948,
+   "seconds_to_judge": 0.006,
+   "engine": {
+    "overlay": {
+     "verdict": "Invalid",
+     "reason": "temMALFORMED: Malformed transaction.",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 5,
+     "verify_us": null
+    },
+    "alone": {
+     "verdict": "Invalid",
+     "reason": "temMALFORMED: Malformed transaction.",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 5,
+     "verify_us": null
+    },
+    "open": {
+     "verdict": "Invalid",
+     "reason": "temMALFORMED: Malformed transaction.",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 6,
+     "verify_us": null
+    },
+    "noted": false
+   },
+   "xrpld": {
+    "submit": "temMALFORMED",
+    "detail": "Malformed transaction.",
+    "final": null,
+    "ledger_index": null
+   },
+   "entries_before_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {}
+   },
+   "entries_after_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {}
+   },
+   "lls": 26,
+   "after": null,
+   "entries_against_metadata": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "not_held": [],
+    "unclear": []
+   },
+   "ok": {
+    "xrpld": true,
+    "engine": true,
+    "predicted": true,
+    "note": true,
+    "entries": true,
+    "gap_met": true
+   },
+   "match": true
+  },
+  {
+   "id": "C-m44",
+   "what": "an escrow that a key releases, ML-DSA-44",
+   "tx_type": "EscrowCreate",
+   "hash": "3435DEE71EB425F604A12E9101531E6916ED0C910A621B4B04790AC3009C6877",
+   "blob": "1200012100005E8722000000002400000005201B0000001A2024773594006140000000000F4240684000000000000FA07321032695DE818CF876812CA3B353FC4F839A99B3C096ABADAC6C00B5E540BECED6D27446304402204BD248D059CA607702F0F50A728325F5DF4CC20A436D3A86E2B15D895587A3D20220077C53B6DF9F23BEFD1D2DF5BE60D649FFEA705C55A098D2F1029FF79A7850FC701128A52680207DC887340C4F9C0AF49D128FE43D83A6DC72949072655E65283D50823E0AD3DF810205208114289A10E45CF4F48B86ACE0AE918AEA94B6EC891083145D180DE0CE76BAC61D118975FEBAAB06906E0BAC",
+   "blob_bytes": 242,
+   "sequence": 5,
+   "ticket": null,
+   "expected": {
+    "submit": "temMALFORMED",
+    "final": null,
+    "engine": "Invalid:temMALFORMED",
+    "predicted": null,
+    "note_names": []
+   },
+   "submitted_at": 1798054386.8006718,
+   "seconds_to_judge": 0.007,
+   "engine": {
+    "overlay": {
+     "verdict": "Invalid",
+     "reason": "temMALFORMED: Malformed transaction.",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 5,
+     "verify_us": null
+    },
+    "alone": {
+     "verdict": "Invalid",
+     "reason": "temMALFORMED: Malformed transaction.",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 5,
+     "verify_us": null
+    },
+    "open": {
+     "verdict": "Invalid",
+     "reason": "temMALFORMED: Malformed transaction.",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 6,
+     "verify_us": null
+    },
+    "noted": false
+   },
+   "xrpld": {
+    "submit": "temMALFORMED",
+    "detail": "Malformed transaction.",
+    "final": null,
+    "ledger_index": null
+   },
+   "entries_before_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {}
+   },
+   "entries_after_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {}
+   },
+   "lls": 26,
+   "after": null,
+   "entries_against_metadata": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "not_held": [],
+    "unclear": []
+   },
+   "ok": {
+    "xrpld": true,
+    "engine": true,
+    "predicted": true,
+    "note": true,
+    "entries": true,
+    "gap_met": true
+   },
+   "match": true
+  },
+  {
+   "id": "P1",
+   "what": "an escrow under a preimage",
+   "tx_type": "EscrowCreate",
+   "hash": "3A03B4D4C61C7E189DEFAE05055F728072DAE75968EDA6D5BA94A29927355C7E",
+   "blob": "1200012100005E8722000000002400000005201B0000001A2024773594006140000000000F4240684000000000000FA07321032695DE818CF876812CA3B353FC4F839A99B3C096ABADAC6C00B5E540BECED6D27446304402202162AB72E9F5C198C3D238E9B892F5B1D90E1AE0423D1E37EA97FFB3B0BA515D02201355404CAB92333FA7E795981A078190E4A741BB66E9C288C6AF2AFADAFDB0E0701127A0258020630DCD2966C4336691125448BBB25B4FF412A49C732DB2C8ABC1B8581BD710DD8101208114289A10E45CF4F48B86ACE0AE918AEA94B6EC891083145D180DE0CE76BAC61D118975FEBAAB06906E0BAC",
+   "blob_bytes": 241,
+   "sequence": 5,
+   "ticket": null,
+   "expected": {
+    "submit": "tesSUCCESS",
+    "final": "tesSUCCESS",
+    "engine": "Valid",
+    "predicted": null,
+    "note_names": []
+   },
+   "submitted_at": 1798054386.8172255,
+   "seconds_to_judge": 0.007,
+   "engine": {
+    "overlay": {
+     "verdict": "Valid",
+     "reason": "",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 5,
+     "verify_us": null
+    },
+    "alone": {
+     "verdict": "Valid",
+     "reason": "",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 5,
+     "verify_us": null
+    },
+    "open": {
+     "verdict": "Valid",
+     "reason": "",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 6,
+     "verify_us": null
+    },
+    "noted": true
+   },
+   "xrpld": {
+    "submit": "tesSUCCESS",
+    "detail": "The transaction was applied. Only final in a validated ledger.",
+    "final": "tesSUCCESS",
+    "ledger_index": 6,
+    "transaction_index": 0,
+    "meta": "201C00000000F8E5110061250000000555B23D1449B8FEB1E6B0DA370D5E35CBB457E0724DF0226DA7DE11913ABA0231685624528FA44BABD6171621B6AD38087AE0699AA05E739D7E39623041BF8B18975BE624000000052D0000000062400000174876E800E1E7220000000024000000062D000000016240000017486796208114289A10E45CF4F48B86ACE0AE918AEA94B6EC8910E1E1E31100755637EBF73C615E351D36DC157E06543DC59F73815B4E2A707FDAF60C7D8BA16AEAE824000000052024773594006140000000000F4240701127A0258020630DCD2966C4336691125448BBB25B4FF412A49C732DB2C8ABC1B8581BD710DD8101208114289A10E45CF4F48B86ACE0AE918AEA94B6EC891083145D180DE0CE76BAC61D118975FEBAAB06906E0BACE1E1E5110061250000000555FBF88B53323EA4942E666851E529411B300F7387E72AD9A9D507BCACBAB2589E563FDBA9DCDE443704CC4A3E749E09C505ACD80C8887036924BADB7515848203DFE1E311006456E098A6E3F22ACC9E0EA58640E1FC76B411BA458A8252467D17A69B093869F8E5E858E098A6E3F22ACC9E0EA58640E1FC76B411BA458A8252467D17A69B093869F8E58214289A10E45CF4F48B86ACE0AE918AEA94B6EC8910E1E1E311006456F04E9DE6465C63CBF07BFCC7BC11A2B180E9E136309E0CE0C080684F20202795E858F04E9DE6465C63CBF07BFCC7BC11A2B180E9E136309E0CE0C080684F2020279582145D180DE0CE76BAC61D118975FEBAAB06906E0BACE1E1F1031000"
+   },
+   "entries_before_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {}
+   },
+   "entries_after_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {}
+   },
+   "lls": 26,
+   "after": null,
+   "entries_against_metadata": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "not_held": [
+     {
+      "key": "37EBF73C615E351D36DC157E06543DC59F73815B4E2A707FDAF60C7D8BA16AEA",
+      "type": "Escrow"
+     }
+    ],
+    "unclear": []
+   },
+   "ok": {
+    "xrpld": true,
+    "engine": true,
+    "predicted": true,
+    "note": true,
+    "entries": true,
+    "gap_met": true
+   },
+   "match": true
+  },
+  {
+   "id": "P2",
+   "what": "finished with the preimage",
+   "tx_type": "EscrowFinish",
+   "hash": "558CED1374CE82F98AF5A3359A10DED31180D4FC2EC427021132F1539E449364",
+   "blob": "1200022100005E8722000000002400000005201900000005201B0000001B68400000000000015E73210249CCF50BFB0701B40703E6A557BB1DF2F804A4498CDE2CF07049108EB735B3057446304402203927CFA76804334AB95389067C05A570286947AED0BB83A0536960416D6960740220334A3AEAF7F52894888064D226000DD7E2EFFFB33C5E8C92C6E49E027980F7C8701024A0228020000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F701127A0258020630DCD2966C4336691125448BBB25B4FF412A49C732DB2C8ABC1B8581BD710DD8101208114C2BAE6D80BC66814592494C67FB507FBD5B4576B8214289A10E45CF4F48B86ACE0AE918AEA94B6EC8910",
+   "blob_bytes": 271,
+   "sequence": 5,
+   "ticket": null,
+   "expected": {
+    "submit": "tesSUCCESS",
+    "final": "tesSUCCESS",
+    "engine": "Valid",
+    "predicted": null,
+    "note_names": []
+   },
+   "submitted_at": 1798054389.84734,
+   "seconds_to_judge": 0.01,
+   "engine": {
+    "overlay": {
+     "verdict": "Valid",
+     "reason": "",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 6,
+     "verify_us": null
+    },
+    "alone": {
+     "verdict": "Valid",
+     "reason": "",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 6,
+     "verify_us": null
+    },
+    "open": {
+     "verdict": "Valid",
+     "reason": "",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 7,
+     "verify_us": null
+    },
+    "noted": true
+   },
+   "xrpld": {
+    "submit": "tesSUCCESS",
+    "detail": "The transaction was applied. Only final in a validated ledger.",
+    "final": "tesSUCCESS",
+    "ledger_index": 7,
+    "transaction_index": 0,
+    "meta": "201C00000000F8E51100612500000006553A03B4D4C61C7E189DEFAE05055F728072DAE75968EDA6D5BA94A29927355C7E5624528FA44BABD6171621B6AD38087AE0699AA05E739D7E39623041BF8B18975BE62D00000001E1E7220000000024000000062D000000006240000017486796208114289A10E45CF4F48B86ACE0AE918AEA94B6EC8910E1E1E41100755637EBF73C615E351D36DC157E06543DC59F73815B4E2A707FDAF60C7D8BA16AEAE7220000000024000000052500000006202477359400340000000000000000390000000000000000553A03B4D4C61C7E189DEFAE05055F728072DAE75968EDA6D5BA94A29927355C7E6140000000000F4240701127A0258020630DCD2966C4336691125448BBB25B4FF412A49C732DB2C8ABC1B8581BD710DD8101208114289A10E45CF4F48B86ACE0AE918AEA94B6EC891083145D180DE0CE76BAC61D118975FEBAAB06906E0BACE1E1E51100612500000006553A03B4D4C61C7E189DEFAE05055F728072DAE75968EDA6D5BA94A29927355C7E563FDBA9DCDE443704CC4A3E749E09C505ACD80C8887036924BADB7515848203DFE662400000174876E800E1E7220000000024000000052D00000000624000001748862A4081145D180DE0CE76BAC61D118975FEBAAB06906E0BACE1E1E51100642500000006553A03B4D4C61C7E189DEFAE05055F728072DAE75968EDA6D5BA94A29927355C7E56E098A6E3F22ACC9E0EA58640E1FC76B411BA458A8252467D17A69B093869F8E5E7220000000058E098A6E3F22ACC9E0EA58640E1FC76B411BA458A8252467D17A69B093869F8E58214289A10E45CF4F48B86ACE0AE918AEA94B6EC8910E1E1E51100642500000006553A03B4D4C61C7E189DEFAE05055F728072DAE75968EDA6D5BA94A29927355C7E56F04E9DE6465C63CBF07BFCC7BC11A2B180E9E136309E0CE0C080684F20202795E7220000000058F04E9DE6465C63CBF07BFCC7BC11A2B180E9E136309E0CE0C080684F2020279582145D180DE0CE76BAC61D118975FEBAAB06906E0BACE1E1E5110061250000000555801568535C34108E9AE75D235C70430F2B5D598D2D2834213CDC3BBDEB2FCC3656F590FB7F3C2BDABF3682614E5DC18AAFDEB299908C56C5DECD3D4B2B744D7175E6240000000562400000174876E800E1E7220000000024000000062D0000000062400000174876E6A28114C2BAE6D80BC66814592494C67FB507FBD5B4576BE1E1F1031000"
+   },
+   "entries_before_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {}
+   },
+   "entries_after_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {
+     "4BC50C9B0D8515D3EAAE1E74B29A95804346C491EE1A95BF25E4AAB854A6A651": "EscrowFinish 558CED1374CE82F9\u2026 from rJkdz4mLCnZfJaBQGuEcWGznuhMfrXu5dm (not yet in a validated ledger): its fields do not name every entry it writes",
+     "F590FB7F3C2BDABF3682614E5DC18AAFDEB299908C56C5DECD3D4B2B744D7175": "EscrowFinish 558CED1374CE82F9\u2026 from rJkdz4mLCnZfJaBQGuEcWGznuhMfrXu5dm (not yet in a validated ledger): its fields do not name every entry it writes"
+    }
+   },
+   "lls": 27,
+   "after": null,
+   "entries_against_metadata": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "not_held": [
+     {
+      "key": "37EBF73C615E351D36DC157E06543DC59F73815B4E2A707FDAF60C7D8BA16AEA",
+      "type": "Escrow"
+     }
+    ],
+    "unclear": []
+   },
+   "ok": {
+    "xrpld": true,
+    "engine": true,
+    "predicted": true,
+    "note": true,
+    "entries": true,
+    "gap_met": true
+   },
+   "match": true
+  },
+  {
+   "id": "P3",
+   "what": "another",
+   "tx_type": "EscrowCreate",
+   "hash": "FB28035042B5481CD134336C72005591304E9227E7B0CFE725005F298626D40B",
+   "blob": "1200012100005E8722000000002400000006201B0000001C2024773594006140000000000F4240684000000000000FA07321032695DE818CF876812CA3B353FC4F839A99B3C096ABADAC6C00B5E540BECED6D2744730450221008446484D8E47329B1CBA6331DCFF0807F3E889A3CAF7700D9ADFE9C23D361ECF02204F673B4B75BD1859CCED33E48CD0E47F0FBE60DDE0C0AD76A31F83BCFF5EA4E9701127A0258020630DCD2966C4336691125448BBB25B4FF412A49C732DB2C8ABC1B8581BD710DD8101208114289A10E45CF4F48B86ACE0AE918AEA94B6EC891083145D180DE0CE76BAC61D118975FEBAAB06906E0BAC",
+   "blob_bytes": 242,
+   "sequence": 6,
+   "ticket": null,
+   "expected": {
+    "submit": "tesSUCCESS",
+    "final": "tesSUCCESS",
+    "engine": "Valid",
+    "predicted": null,
+    "note_names": []
+   },
+   "submitted_at": 1798054392.8791225,
+   "seconds_to_judge": 0.01,
+   "engine": {
+    "overlay": {
+     "verdict": "Valid",
+     "reason": "",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 7,
+     "verify_us": null
+    },
+    "alone": {
+     "verdict": "Valid",
+     "reason": "",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 7,
+     "verify_us": null
+    },
+    "open": {
+     "verdict": "Valid",
+     "reason": "",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 8,
+     "verify_us": null
+    },
+    "noted": true
+   },
+   "xrpld": {
+    "submit": "tesSUCCESS",
+    "detail": "The transaction was applied. Only final in a validated ledger.",
+    "final": "tesSUCCESS",
+    "ledger_index": 8,
+    "transaction_index": 2,
+    "meta": "201C00000002F8E5110061250000000755558CED1374CE82F98AF5A3359A10DED31180D4FC2EC427021132F1539E4493645624528FA44BABD6171621B6AD38087AE0699AA05E739D7E39623041BF8B18975BE624000000062D00000000624000001748679620E1E7220000000024000000072D000000016240000017485844408114289A10E45CF4F48B86ACE0AE918AEA94B6EC8910E1E1E5110061250000000755558CED1374CE82F98AF5A3359A10DED31180D4FC2EC427021132F1539E449364563FDBA9DCDE443704CC4A3E749E09C505ACD80C8887036924BADB7515848203DFE1E3110075566474E41F59652D22936FDBC640D2A1C221A8A52381D38F798F7F955FC5B29481E824000000062024773594006140000000000F4240701127A0258020630DCD2966C4336691125448BBB25B4FF412A49C732DB2C8ABC1B8581BD710DD8101208114289A10E45CF4F48B86ACE0AE918AEA94B6EC891083145D180DE0CE76BAC61D118975FEBAAB06906E0BACE1E1E5110064250000000755558CED1374CE82F98AF5A3359A10DED31180D4FC2EC427021132F1539E44936456E098A6E3F22ACC9E0EA58640E1FC76B411BA458A8252467D17A69B093869F8E5E7220000000058E098A6E3F22ACC9E0EA58640E1FC76B411BA458A8252467D17A69B093869F8E58214289A10E45CF4F48B86ACE0AE918AEA94B6EC8910E1E1E5110064250000000755558CED1374CE82F98AF5A3359A10DED31180D4FC2EC427021132F1539E44936456F04E9DE6465C63CBF07BFCC7BC11A2B180E9E136309E0CE0C080684F20202795E7220000000058F04E9DE6465C63CBF07BFCC7BC11A2B180E9E136309E0CE0C080684F2020279582145D180DE0CE76BAC61D118975FEBAAB06906E0BACE1E1F1031000"
+   },
+   "entries_before_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {}
+   },
+   "entries_after_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {}
+   },
+   "lls": 28,
+   "after": null,
+   "entries_against_metadata": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "not_held": [
+     {
+      "key": "6474E41F59652D22936FDBC640D2A1C221A8A52381D38F798F7F955FC5B29481",
+      "type": "Escrow"
+     }
+    ],
+    "unclear": []
+   },
+   "ok": {
+    "xrpld": true,
+    "engine": true,
+    "predicted": true,
+    "note": true,
+    "entries": true,
+    "gap_met": true
+   },
+   "match": true
+  },
+  {
+   "id": "P4",
+   "what": "finished with a key's fulfillment",
+   "tx_type": "EscrowFinish",
+   "hash": "FC4AD3810959D7160345AA3E4D061EFF7705EC59C50EDF65B939180D6A5A431F",
+   "blob": "1200022100005E8722000000002400000006201900000006201B0000001D68400000000000018673210249CCF50BFB0701B40703E6A557BB1DF2F804A4498CDE2CF07049108EB735B3057446304402203C542BF6BC3D502D68BF44CAD68ABD9351FD3849E3BC72A9807A8EF17FCA3B71022011CD44323DADB912E09137A31F6AB79152CC7A8F57EABC223A37202CE211AEE3701067A5658021EDA0D2EEB9775BF71C8211E97B5604784F18DC3D06B5BAEE45C1683D1FB35ACB8381409823EC3FA946392F8F5F544236EC8FD0D9AE872E7AB37CD60C8EB94FF5353D2AD4FE049E3591E0CBC252DCAB5E05729597656E0275E522D6949B00902A347E00701127A0258020630DCD2966C4336691125448BBB25B4FF412A49C732DB2C8ABC1B8581BD710DD8101208114C2BAE6D80BC66814592494C67FB507FBD5B4576B8214289A10E45CF4F48B86ACE0AE918AEA94B6EC8910",
+   "blob_bytes": 338,
+   "sequence": 6,
+   "ticket": null,
+   "expected": {
+    "submit": "temMALFORMED",
+    "final": null,
+    "engine": "Invalid:temMALFORMED",
+    "predicted": null,
+    "note_names": []
+   },
+   "submitted_at": 1798054395.9127626,
+   "seconds_to_judge": 0.009,
+   "engine": {
+    "overlay": {
+     "verdict": "Invalid",
+     "reason": "temMALFORMED: Malformed transaction.",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 8,
+     "verify_us": null
+    },
+    "alone": {
+     "verdict": "Invalid",
+     "reason": "temMALFORMED: Malformed transaction.",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 8,
+     "verify_us": null
+    },
+    "open": {
+     "verdict": "Invalid",
+     "reason": "temMALFORMED: Malformed transaction.",
+     "error": null,
+     "predicted": null,
+     "note": null,
+     "in_flight": 0,
+     "ledger_index": 9,
+     "verify_us": null
+    },
+    "noted": false
+   },
+   "xrpld": {
+    "submit": "temMALFORMED",
+    "detail": "Malformed transaction.",
+    "final": null,
+    "ledger_index": null
+   },
+   "entries_before_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {}
+   },
+   "entries_after_submit": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "unclear": {}
+   },
+   "lls": 29,
+   "after": null,
+   "entries_against_metadata": {
+    "compared": 0,
+    "fields": 0,
+    "differ": {},
+    "not_held": [],
+    "unclear": []
+   },
+   "ok": {
+    "xrpld": true,
+    "engine": true,
+    "predicted": true,
+    "note": true,
+    "entries": true,
+    "gap_met": true
+   },
+   "match": true
+  }
+ ]
+}
