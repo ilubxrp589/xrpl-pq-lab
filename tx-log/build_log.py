@@ -1190,6 +1190,11 @@ def overlay_transactions(d):
              "DG0": "what a delegate may do, our engine before it had these rules",
              "EK": "escrows that a key releases", "EN": "escrows that a key releases, the amendment off",
              "EQ": "escrows that a key releases, ML-DSA-44 off", "EF": "escrows that a key releases, Falcon-512",
+             "OP": "AlphaNet's options", "OP0": "AlphaNet's options, our engine before it had their rules",
+             "AC": "who inherits, a token channel clawed back, subscriptions", "AC0": "who inherits, a token channel clawed back, subscriptions, our engine before it had their rules",
+             "TR": "a currency's own entry, and repos", "TR0": "a currency's own entry, and repos, our engine before it had their rules",
+             "PV": "pools of ranges and bins, coupons, a loan sold, a vault's manager", "PV0": "pools of ranges and bins, coupons, a loan sold, a vault's manager, our engine before it had their rules",
+             "FC": "perpetual futures, and contracts", "FC0": "perpetual futures, and contracts, our engine before it had their rules",
              "PF": "a transaction's other signatures by every algorithm, our engine after the fix"}.get(d["net"], "the overlay of pending transactions")
     if d["net"] == "PF" and "N13" not in d["notes"]["expected"]:
         about += " of one of its two holes"

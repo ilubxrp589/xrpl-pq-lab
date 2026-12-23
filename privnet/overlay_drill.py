@@ -170,7 +170,7 @@ class Codec:
     def value(self, n, ty):
         fixed = {"UInt8": 1, "UInt16": 2, "UInt32": 4, "UInt64": 8, "UInt96": 12, "Number": 12, "Int32": 4, "Int64": 8,
                  "Hash128": 16, "Hash160": 20, "UInt160": 20, "Hash192": 24, "UInt192": 24, "Hash256": 32, "UInt384": 48,
-                 "UInt512": 64}
+                 "UInt512": 64, "Currency": 20}
         if ty in fixed:
             v = self.take(fixed[ty])
             if n == "LedgerEntryType":
@@ -187,6 +187,13 @@ class Codec:
                 who = self.take(20)
                 b += who + (self.take(4) if who == bytes(19) + b"\x01" else b"")
             return b.hex().upper()
+        if ty == "DataType":   # the serialized type of a contract's parameter
+            return self.take(2).hex().upper()
+        if ty == "Data":       # that type, and a value of it
+            t = self.take(2)
+            of = {1: "UInt16", 2: "UInt32", 3: "UInt64", 5: "Hash256", 6: "Amount", 7: "Blob", 8: "AccountID", 9: "Number", 16: "UInt8",
+                  17: "Hash160", 21: "Hash192", 24: "Issue", 26: "Currency"}[int.from_bytes(t, "big")]
+            return [t.hex().upper(), self.value(n, of)]
         if ty == "STObject":
             return self.obj(True)
         if ty == "STArray":
