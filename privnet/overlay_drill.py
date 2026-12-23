@@ -181,6 +181,12 @@ class Codec:
             return (b + self.take(40 if b[0] & 0x80 else 25 if b[0] & 0x20 else 0)).hex().upper()
         if ty in ("Blob", "AccountID", "Vector256"):
             return self.vl().hex().upper()
+        if ty == "Issue":   # XRP is 20 zero bytes; an issued currency adds its issuer; an MPT its issuer, account one, a sequence
+            b = self.take(20)
+            if any(b):
+                who = self.take(20)
+                b += who + (self.take(4) if who == bytes(19) + b"\x01" else b"")
+            return b.hex().upper()
         if ty == "STObject":
             return self.obj(True)
         if ty == "STArray":

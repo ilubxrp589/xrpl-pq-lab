@@ -1171,7 +1171,11 @@ def overlay_transactions(d):
     about = {"C": "clawing back a confidential balance, lattice keys", "E": "clawing back a confidential balance, EC keys",
              "U": "clawing back from a holder who did not migrate", "Q": "predictions while transactions wait in the queue",
              "G": "a balance move with a proof made on a graphics card",
-             "W": "recovering accounts with seed proofs made on a graphics card"}.get(d["net"], "the overlay of pending transactions")
+             "W": "recovering accounts with seed proofs made on a graphics card",
+             "P": "a transaction's other signatures by every algorithm, our engine before the fix",
+             "PF": "a transaction's other signatures by every algorithm, our engine after the fix"}.get(d["net"], "the overlay of pending transactions")
+    if d["net"] == "PF" and "N13" not in d["notes"]["expected"]:
+        about += " of one of its two holes"
     d["label"] = (f"{about}, network {d['net']}: private network of OUR merge of XRPLF's "
                   "public branches (not AlphaNet's build), 3 validators on 127.0.0.1, network 24199"
                   + ("; a fourth account's AccountSets that only kept ledgers closing are not listed"

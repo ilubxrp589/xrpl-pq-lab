@@ -69,7 +69,7 @@ Then on a private network like the one above, with QuantumSunset voted in (it st
 | R4 | Recover the Ed25519 account, a GPU-made proof | `tesSUCCESS`, its new key set, its old one disabled |
 | R5 | That account pays, signed by its new key | `tesSUCCESS` |
 
-**xrpld gave the expected result 5 of 5 times. We count 3 of 5,** because our engine was expected to predict R2 and R4 and
+**xrpld gave the expected result 5 of 5 times. We count 3 of 5 in this run,** because our engine was expected to predict R2 and R4 and
 answered "unknown" to both. The proofs are not the reason: see below.
 
 ## What went wrong
@@ -80,8 +80,9 @@ answered "unknown" to both. The proofs are not the reason: see below.
   for half-size pieces (`.segment_limit_po2(19)`). The 3060 has 12 GB and made it unchanged, using 9,575 MiB.
 - **Our engine held on to a finished transaction.** It keeps a list of transactions still waiting for a ledger. One that uses a
   ticket stays on that list until its deadline (`LastLedgerSequence`), even when a ledger already has it. So after R1 it answered
-  "unknown" for R2 and R4. The same engine without that list predicted `tesSUCCESS` for both. The fix, checking whether the
-  ticket is used up, is still to do.
+  "unknown" for R2 and R4. The same engine without that list predicted `tesSUCCESS` for both. **Fixed the same day:** it now
+  drops the transaction once a ledger has used the ticket. We ran the whole seed drill again with the fix: 5 of 5 as expected
+  (`…-gpu-w-rerun.json`; builds ran beside it, so its processor times are not comparable and are not used here).
 - **Our proofs work only on our own networks.** A program's ID depends on where it is built, and a server accepts only the ID it
   was built with. For the balance move, ours is `e59c8e54…4d45` and XRPLF's `6bad0894…cc6b`; for the seed proof, ours is
   `4f69bda4…6d52`, also not XRPLF's. The programs' source files are XRPLF's, unchanged.
