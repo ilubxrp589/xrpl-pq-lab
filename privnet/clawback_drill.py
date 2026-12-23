@@ -627,6 +627,7 @@ NETS = {
 }
 WHAT = {"C": "clawing back a confidential balance, lattice keys", "E": "clawing back a confidential balance, EC keys",
         "U": "an issuer on a lattice key and a holder who did not migrate"}
+RUNS = {"C": run_C, "E": run_E, "U": run_U}
 
 
 def main():
@@ -675,7 +676,7 @@ def main():
         d.notes.update(build_version=net.info().get("build_version"), server_definitions_hash=defs.get("hash"),
                        checker_sha256=hashlib.sha256(open(path, "rb").read()).hexdigest(),
                        fees={"base_fee": d.base_fee, "reserve_inc": d.reserve_inc})
-        {"C": run_C, "E": run_E, "U": run_U}[a.net](d)
+        RUNS[a.net](d)
         need(len(d.rows) == EXPECTED_ROWS[a.net], f"{len(d.rows)} rows of {EXPECTED_ROWS[a.net]}")
     except Fail as e:
         d.log(f"STOP: {e}")

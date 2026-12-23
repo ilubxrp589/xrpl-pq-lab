@@ -1,0 +1,12 @@
+[package]
+name = "migrate-methods"
+version = "0.1.0"
+edition = "2024"
+
+[build-dependencies]
+risc0-build = "=3.0.8"
+
+# XRPLF's program, crates/migrate/guest of their branch xrplf/confidential-balance-move @fb83da2288, unchanged. Not copied here:
+# check that branch out as `compose` beside gpu-prover, or change the path.
+[package.metadata.risc0]
+methods = ["../../compose/crates/migrate/guest"]

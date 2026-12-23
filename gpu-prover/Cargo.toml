@@ -1,0 +1,23 @@
+[package]
+name = "migrate-prove-gpu"
+version = "0.1.0"
+edition = "2024"
+description = "Makes the receipt of a ConfidentialMPTMigrate, on an NVIDIA GPU with the feature `cuda` (lab tool)"
+license = "MIT"
+
+[workspace]
+members = ["methods"]
+
+[features]
+# RISC Zero's own CUDA prover, in this process. Without it: RISC Zero's processor prover, in this process too, so that
+# the two differ in nothing else.
+cuda = ["risc0-zkvm/cuda"]
+
+[dependencies]
+anyhow = "1"
+bincode = "1.3"
+migrate-methods = { path = "methods" }
+risc0-zkvm = { version = "=3.2.0", features = ["prove"] }
+
+[profile.release]
+opt-level = 3
