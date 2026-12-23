@@ -1103,10 +1103,43 @@ def ledger_close(ledger_data_hex):
     return int(ledger_data_hex[224:232], 16)
 
 
+RACE = {   # kind: (what the test expects, whether this test did it); written in the drivers before any run
+    "race-1": ("the clawback's result follows from the ledger's order", lambda r: r["order_rule"] and r["all_final"]),
+    "race-4": ("the clawback's result follows from the ledger's order", lambda r: r["order_rule"] and r["all_final"]),
+    "busy": ("a clawback applies in the end", lambda r: r["applied"]),
+    "lock": ("the first clawback applies", lambda r: r["applied"] and r["tries"] == 1),
+    "two": ("exactly one of the two clawbacks applies", lambda r: r["applied"] == 1),
+    "low": ("queued or applied at submit, then tesSUCCESS", lambda r: r["ok"]),
+    "high": ("tesSUCCESS at submit and in the end", lambda r: r["ok"]),
+    "chain": ("both tesSUCCESS in the end", lambda r: r["ok"]),
+    "over": ("the final results follow the ledger's order", lambda r: r["ok"]),
+    "short": ("telINSUF_FEE_P, never in a ledger", lambda r: r["ok"]),
+}
+
+
+def race_transactions(races, net):
+    """Every transaction of the clawback drill's races and the queue drill's tests. The expected result there belongs to a
+    test, not to one transaction, so all of a test's rows carry the test's."""
+    out = []
+    for i, r in enumerate(races, 1):
+        expects, did = RACE[r["kind"]]
+        for j, t in enumerate(r["txs"], 1):
+            e = t.get("engine")
+            why = f" ({e['reason']})" if e and e.get("reason") else ""
+            out.append({"id": f"{r['kind']}-{i}.{j}", "intent": f"{t['what']} (token {r['token']})", "tx_type": t["tx_type"],
+                        "hash": t["hash"], "prelim": t["submit"], "final": t["final"] or NOT_IN_LEDGER,
+                        "ledger_index": t["at"][0] if t["at"] else None, "expected_prelim": f"of the whole test {i}",
+                        "expected_final": expects, "match": bool(did(r)),
+                        "note": f"test {i} of network {net}, {len(r['txs'])} transactions; its blob is not in the record"
+                                + (f"; engine: {e['verdict']}{why}, prediction: {e.get('predicted') or 'none'}, with "
+                                   f"{e['in_flight']} pending" if e else "")})
+    return out
+
+
 def overlay_transactions(d):
-    """The overlay drill's record (2026-12-22) in the drill format: its setup, then its rows. Its driver
-    (privnet/overlay_drill.py, by keymoves_drill.Drill.setup) stopped unless each setup transaction was validated with
-    tesSUCCESS; the record keeps their hashes only."""
+    """The overlay, clawback and queue drills' records (2026-12-22) in the drill format: setup, rows, then races. Their
+    drivers (privnet/overlay_drill.py and the two built on it, by keymoves_drill.Drill.setup) stopped unless each setup
+    transaction was validated with tesSUCCESS; the record keeps the hashes of those and of the races only."""
     out = [{"id": f"setup-{i}", "group": "setup", "intent": t["intent"], "tx_type": t["tx_type"], "hash": t["hash"],
             "final": "tesSUCCESS", "validated": True, "expected_prelim": "tesSUCCESS", "expected_final": "tesSUCCESS",
             "match": True, "note": "setup: the driver stops unless it is in a validated ledger with tesSUCCESS (a "
@@ -1125,18 +1158,25 @@ def overlay_transactions(d):
                             f"{e.get('predicted') or 'none'}"
                             + (f"; sent while {r['after']} was pending" if r.get("after") else "")
                             + (f"; not as expected: {', '.join(off)}" if off else "")})
+    out += race_transactions(d["notes"].get("races") or [], d["net"])
     d["transactions"] = out
     d["numbering"] = "AlphaNet"   # server_definitions 2E6A6538…, as in the key-moves drill
-    on = {f"AlphaNet's enabled amendments and others at genesis ({len(d['notes']['amendments']['at_genesis'])}; the "
-          "record names each)": True}
+    at_genesis = (d["notes"].get("amendments") or {}).get("at_genesis")
+    on = {"AlphaNet's enabled amendments and others at genesis " + (f"({len(at_genesis)}; the record names each)"
+          if at_genesis else "(the driver names them)"): True}
     for k in d["notes"].get("enabled_at", {}):
         on[f"{k} (voted in during the run)"] = True
     d["notes"]["features"] = on
     d["notes"]["server_info_start"] = {"n1": {"build_version": d["notes"]["build_version"]}}
-    d["label"] = (f"the overlay of pending transactions, network {d['net']}: private network of OUR merge of XRPLF's "
+    about = {"C": "clawing back a confidential balance, lattice keys", "E": "clawing back a confidential balance, EC keys",
+             "U": "clawing back from a holder who did not migrate", "Q": "predictions while transactions wait in the queue"
+             }.get(d["net"], "the overlay of pending transactions")
+    d["label"] = (f"{about}, network {d['net']}: private network of OUR merge of XRPLF's "
                   "public branches (not AlphaNet's build), 3 validators on 127.0.0.1, network 24199"
                   + ("; a fourth account's AccountSets that only kept ledgers closing are not listed"
-                     if d["net"] == "M" else ""))
+                     if d["net"] == "M" else "")
+                  + ("; the other accounts' payments that kept the queue full are counted in the record, not listed"
+                     if d["net"] == "Q" else ""))
 
 
 def drill_rows(path):

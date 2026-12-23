@@ -163,6 +163,8 @@ def need(ok, what):
 # ---- the network ------------------------------------------------------------------------------------------------------
 
 class Net:
+    more_config = ()   # further lines of each node's configuration (later drills)
+
     def __init__(self, name, server, nid, base, amends, veto, run, log):
         self.name, self.server, self.nid, self.base = name, server, nid, base
         self.amends, self.veto, self.run, self.log = amends, veto, run, log
@@ -202,7 +204,7 @@ class Net:
                 "[amendments]", *[f"{amendment_id(a)} {a}" for a in self.amends], "",
                 "[veto_amendments]", *[f"{amendment_id(a)} {a}" for a in self.veto], "",
                 "[rpc_startup]", '{ "command": "log_level", "severity": "warning" }', "",
-                "[ssl_verify]", "0", ""])
+                "[ssl_verify]", "0", "", *self.more_config])
             path = os.path.join(d, "xrpld.cfg")
             fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
             with os.fdopen(fd, "w") as f:
