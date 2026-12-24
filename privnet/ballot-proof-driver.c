@@ -41,6 +41,9 @@
  *   P <secret>                 -> <the public key of that 32-byte secret>, kept as the tally key (2026-12-22)
  *   E <amount> <pub> <r>       -> <mpt_encrypt_amount: 66 bytes hex>   (a Convert's EC ciphertext; 2026-12-22)
  *   C <account> <issuance> <seq> -> <mpt_get_convert_context_hash, 32 bytes hex>   (2026-12-22)
+ *   M <n> <choice> <weight> <ctx> <key> [<key>]
+ *                              -> as V, with the same votes under one or two more keys (an auditor's, the voter's own):
+ *                                 "more" holds their ciphertexts, and each linkage proof covers them (2026-12-24)
  *   Q                          -> exit
  * An error answers "ERR <what>".
  *
@@ -441,15 +444,96 @@ static void cmd_finalize(unsigned long long amount, char const* ct_hex, char con
     fflush(stdout);
 }
 
+/* M: a cast that others can read too. One r per option for every key, as BallotCastVote::preclaim demands (the same C1). */
+static void cmd_cast_mirrored(unsigned n, unsigned choice, unsigned long long weight, char const* ctx_hex,
+                              char const* const* key_hex, unsigned more)
+{
+    uint8_t ctx[32], keys[3][kMPT_PUBKEY_SIZE], r[2][kMPT_BLINDING_FACTOR_SIZE], ct[3][2][kMPT_ELGAMAL_TOTAL_SIZE];
+    uint8_t pc[2][kMPT_PEDERSEN_COMMIT_SIZE], link[2][SIGMA_LEN], agg[kMPT_SCALAR_SIZE], one[32] = {0};
+    uint8_t range[kMPT_DOUBLE_BULLETPROOF_SIZE];
+    uint64_t values[2] = {0};
+    size_t range_len = sizeof range;
+    secp256k1_context* sc = mpt_secp256k1_context();
+    secp256k1_pubkey h, pk[3], pk_a, c1, c2[3], pcm;
+    int ok = 0;
+
+    one[31] = 1;
+    if (!have_key || n != 2 || choice >= n || !hex_in(ctx_hex, ctx, sizeof ctx))
+        return err("a tally key, two options and a context");
+    values[choice] = (uint64_t)weight;
+    memcpy(keys[0], tally_pub, sizeof tally_pub);
+    for (unsigned k = 0; k < more; ++k)
+        if (!hex_in(key_hex[k], keys[k + 1], kMPT_PUBKEY_SIZE))
+            return err("a key is 33 bytes of hex");
+    if (secp256k1_mpt_get_h_generator(sc, &h) != 1 || secp256k1_ec_pubkey_create(sc, &pk_a, one) != 1)
+        return err("the generators");
+    for (unsigned i = 0; i < n; ++i)
+    {
+        if (mpt_generate_blinding_factor(r[i]) != 0 || mpt_get_pedersen_commitment(values[i], r[i], pc[i]) != 0)
+            goto out;
+        for (unsigned k = 0; k <= more; ++k)
+            if (mpt_encrypt_amount(values[i], keys[k], r[i], ct[k][i]) != 0 ||
+                secp256k1_ec_pubkey_parse(sc, &pk[k], keys[k], 33) != 1)
+                goto out;
+    }
+    secp256k1_mpt_scalar_add(agg, r[0], r[1]);
+    if (secp256k1_bulletproof_prove_agg(sc, range, &range_len, values, &r[0][0], n, &h, ctx) != 1)
+        goto out;
+    for (unsigned i = 0; i < n; ++i)
+    {
+        for (unsigned k = 0; k <= more; ++k)
+            if (!mpt_make_ec_pair(ct[k][i], &c1, &c2[k]))
+                goto out;
+        if (secp256k1_ec_pubkey_parse(sc, &pcm, pc[i], 33) != 1 ||
+            secp256k1_compact_standard_prove(sc, link[i], values[i], 0, r[i], one, one, more + 1, &c1, c2, pk, &pcm,
+                                             &pk_a, &h, &pk_a, &pk_a, ctx) != 1)
+            goto out;
+    }
+    ok = 1;
+    printf("{\"cts\":[\"");
+    hex_out(ct[0][0], 66);
+    printf("\",\"");
+    hex_out(ct[0][1], 66);
+    printf("\"],\"more\":[");
+    for (unsigned k = 1; k <= more; ++k)
+    {
+        printf(k > 1 ? ",[\"" : "[\"");
+        hex_out(ct[k][0], 66);
+        printf("\",\"");
+        hex_out(ct[k][1], 66);
+        printf("\"]");
+    }
+    printf("],\"pcs\":[\"");
+    hex_out(pc[0], 33);
+    printf("\",\"");
+    hex_out(pc[1], 33);
+    printf("\"],\"links\":[\"");
+    hex_out(link[0], SIGMA_LEN);
+    printf("\",\"");
+    hex_out(link[1], SIGMA_LEN);
+    printf("\"],\"proof\":\"");
+    hex_out(range, range_len);
+    printf("\",\"blinding\":\"");
+    hex_out(agg, sizeof agg);
+    printf("\"}\n");
+    fflush(stdout);
+out:
+    wipe(r, sizeof r);
+    wipe(values, sizeof values);
+    if (!ok)
+        err("a mirrored cast failed");
+}
+
 int main(void)
 {
     char line[512];
     setvbuf(stdout, NULL, _IOFBF, 1 << 16);
     while (fgets(line, sizeof line, stdin))
     {
-        char a[160] = {0}, b[160] = {0};
+        char a[160] = {0}, b[160] = {0}, c[160] = {0};
         unsigned n = 0, choice = 0;
         unsigned long long weight = 0;
+        int got = 0;
         line[strcspn(line, "\r\n")] = 0;
         if (strcmp(line, "Q") == 0)
             break;
@@ -463,6 +547,11 @@ int main(void)
             cmd_set_key(a);
         else if (sscanf(line, "E %llu %159s %159s", &weight, a, b) == 3)
             cmd_encrypt(weight, a, b);
+        else if ((got = sscanf(line, "M %u %u %llu %127s %159s %159s", &n, &choice, &weight, a, b, c)) >= 5)
+        {
+            char const* const keys[2] = {b, c};
+            cmd_cast_mirrored(n, choice, weight, a, keys, (unsigned)got - 4);
+        }
         else if (sscanf(line, "V %u %u %llu %127s", &n, &choice, &weight, a) == 4)
             cmd_cast(n, choice, weight, a);
         else if (sscanf(line, "X %u %u %llu %127s", &n, &choice, &weight, a) == 4)

@@ -9,6 +9,7 @@ import gzip
 import hashlib
 import json
 import os
+import random
 import shutil
 import struct
 import subprocess
@@ -47,10 +48,69 @@ class Account:
 SENT = {}
 
 
+MIX = random.Random(int(os.environ.get("MIX") or 0))
+TICKETS, SPONSOR, HELPER, MAY = {}, [], [], {}
+# What a drill looks up by its hash, or cannot be in a batch, or has to be the one it is.
+AS_IT_IS = ("Batch", "TicketCreate", "SponsorshipSet", "AccountDelete", "LoanSet", "SetFee", "WithdrawPreauth", "FirewallDelete", "SetRegularKey", "DelegateSet")
+
+
+def wrapped(kind, who, fee, f):
+    """MIX=<seed>: any drill's transaction another way: with a ticket, its fee paid by a sponsor, in a batch beside one that does nothing, or
+    signed by a delegate, who may do up to ten things for the account.
+    None when it goes as it is."""
+    if kind in AS_IT_IS or kind.endswith("Create") or f.keys() & {"Sponsor", "TicketSequence", "Delegate", "CounterpartySignature"} or who.address == "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh":
+        return None
+    k, seq = MIX.random(), lambda: rpc("account_info", account=who.address, ledger_index="current").get("account_data", {}).get("Sequence", 0)
+    if k < 0.12:
+        if not TICKETS.get(who.address):
+            n = seq()
+            if send("TicketCreate", who, None, TicketCount=5).get("hash") and SENT["TicketCreate"][-1] == "tesSUCCESS":
+                TICKETS[who.address] = list(range(n + 1, n + 6))
+                close()
+        if TICKETS.get(who.address):
+            return kind, fee, dict(f, Sequence=0, TicketSequence=TICKETS[who.address].pop(MIX.randrange(len(TICKETS[who.address]))))
+    elif k < 0.24:
+        if not SPONSOR:
+            SPONSOR.append(Account("sponsor of all"))
+            send("Payment", Account("genesis"), None, Destination=SPONSOR[0].address, Amount="900000000")
+            close()
+        if SPONSOR[0].address not in (who.address, f.get("Destination")):
+            if who.address not in SPONSOR:
+                SPONSOR.append(who.address)
+                send("SponsorshipSet", SPONSOR[0], None, Sponsee=who.address, FeeAmountDelta="9000000", RemainingOwnerCountDelta=3)
+                close()
+            return kind, fee, dict(f, Sponsor=SPONSOR[0].address, SponsorFlags=1)
+    elif k < 0.36:
+        n = seq()
+        inner = dict({"TransactionType": kind, "Account": who.address}, **f)
+        some = [inner, {"TransactionType": "AccountSet", "Account": who.address}]
+        if MIX.random() < 0.3:
+            some.reverse()
+        raw = [{"RawTransaction": dict(t, Fee="0", SigningPubKey="", Sequence=n + 1 + i, NetworkID=24199, Flags=t.get("Flags", 0) | 0x40000000)} for i, t in enumerate(some)]
+        return "Batch", max(int(fee), 5000) * 4, {"RawTransactions": raw, "Flags": MIX.choice((0x10000, 0x20000, 0x40000, 0x80000))}
+    elif k < 0.48:
+        if not HELPER:
+            HELPER.append(Account("helper of all"))
+            send("Payment", Account("genesis"), None, Destination=HELPER[0].address, Amount="900000000")
+            close()
+        may = MAY.setdefault(who.address, [])
+        if kind not in may and len(may) < 10:
+            if send("DelegateSet", who, None, Authorize=HELPER[0].address, Permissions=[{"Permission": {"PermissionValue": x}} for x in may + [kind]]).get("hash") and SENT["DelegateSet"][-1] == "tesSUCCESS":
+                may.append(kind)
+            close()
+        if (kind in may or MIX.random() < 0.05) and HELPER[0].address not in (who.address, f.get("Destination")):
+            return kind, fee, dict(f, Delegate=HELPER[0].address)
+
+
 def send(kind, who, want="tesSUCCESS", **f):
     fee = f.pop("Fee", 5000)
+    if os.environ.get("MIX") and want is None:
+        other = wrapped(kind, who, fee, f)
+        if other:
+            kind, fee, f = other
     tx = dict({"TransactionType": kind, "Account": who.address, "Fee": str(fee)}, **f)
-    r = rpc("submit", tx_json=tx, seed=who.seed, key_type=who.kind, offline=False)
+    by = HELPER[0] if HELPER and f.get("Delegate") == HELPER[0].address else who
+    r = rpc("submit", tx_json=tx, seed=by.seed, key_type=by.kind, offline=False)
     got = r.get("engine_result") or r.get("error_message") or r.get("error")
     SENT.setdefault(kind, []).append(got)
     if want and got != want:
@@ -99,6 +159,7 @@ int clock_gettime(clockid_t id, struct timespec *t) {
 }
 """
 CLOSED, AHEAD, CHAIN = [0], [0, None], []
+MORE, SERVER = [], {}    # more lines for the server's configuration; the server's process and how it is started
 
 
 def result(h):
@@ -119,32 +180,51 @@ def drill(xrpld, folder, out, port, run, more_amendments=()):
     cfg = "\n".join(["[server]", "port_rpc", "", "[port_rpc]", f"port = {PORT}", "ip = 127.0.0.1", "admin = 127.0.0.1", "protocol = http", "", "[network_id]", "24199", "",
                      "[node_size]", "tiny", "", "[ledger_history]", "full", "", "[node_db]", "type=NuDB", f"path={work}/db/nudb", "", "[database_path]", f"{work}/db", "",
                      "[debug_logfile]", f"{work}/debug.log", "", "[signing_support]", "true", "", "[amendments]", *[f"{ident(a)} {a}" for a in amends], "", "[ssl_verify]", "0", "",
-                     *[x for part in filter(None, os.environ.get("TRACE", "").split(",")) for x in ("[rpc_startup]", f'{{"command": "log_level", "partition": "{part}", "severity": "trace"}}', "")]])
-    open(f"{work}/xrpld.cfg", "w").write(cfg)
-    AHEAD[1] = f"{work}/ahead"
+                     "[rpc_startup]", '{"command": "log_level", "partition": "LedgerConsensus", "severity": "debug"}',
+                     *[f'{{"command": "log_level", "partition": "{part}", "severity": "trace"}}' for part in filter(None, os.environ.get("TRACE", "").split(","))], ""])
+    AHEAD[1], SERVER["log"] = f"{work}/ahead", f"{work}/debug.log"
     open(AHEAD[1], "wb").write(struct.pack("<q", 0))
     open(f"{work}/clock.c", "w").write(CLOCK)
     subprocess.run(["cc", "-shared", "-fPIC", "-O1", "-o", f"{work}/clock.so", f"{work}/clock.c", "-ldl"], check=True)
     log = open(f"{work}/out.log", "w")
-    p = subprocess.Popen(["nice", "-n", "10", xrpld, "--conf", f"{work}/xrpld.cfg", "--standalone", "--start"], stdout=log, stderr=log, stdin=subprocess.DEVNULL,
-                         env=dict(os.environ, LD_PRELOAD=f"{work}/clock.so", LONE_AHEAD=AHEAD[1]))
-    try:
+
+    def start(how):
+        open(f"{work}/xrpld.cfg", "w").write("\n".join([cfg, *MORE, ""]))
+        p = SERVER["p"] = subprocess.Popen(["nice", "-n", "10", xrpld, "--conf", f"{work}/xrpld.cfg", "--standalone", *how], stdout=log, stderr=log, stdin=subprocess.DEVNULL,
+                                           env=dict(os.environ, LD_PRELOAD=f"{work}/clock.so", LONE_AHEAD=AHEAD[1]))
         for _ in range(60):
             try:
-                rpc("server_info")
-                break
+                return rpc("server_info")
             except OSError:
                 time.sleep(0.5)
                 if p.poll() is not None:
                     sys.exit("xrpld ended: " + open(log.name).read()[-800:])
+
+    SERVER["start"] = start
+    try:
+        start(["--start"])
         run()
         export()
     finally:
-        p.terminate()
-        p.wait(30)
+        SERVER["p"].terminate()
+        SERVER["p"].wait(30)
         log.close()
-        if os.environ.get("KEEP") is None:
+        if not os.environ.get("KEEP"):
             shutil.rmtree(work, ignore_errors=True)
+
+
+def restart(*more):
+    """The same server again, with these lines in its configuration, from its last ledger on. A server alone keeps no index of its ledgers on
+    disk, so it reads that ledger from a file, and what is recorded begins there."""
+    last = rpc("ledger", ledger_index="closed", full=True)["ledger"]
+    MORE[:] = more
+    SERVER["p"].terminate()
+    SERVER["p"].wait(60)
+    file = AHEAD[1] + ".ledger.json"
+    json.dump(last, open(file, "w"))
+    SERVER["start"](["--ledgerfile", file])
+    CHAIN.clear(), STATE.clear(), COUNT.clear()
+    SERVER["first"] = int(last["ledger_index"])
 
 
 def entry(index):
@@ -196,7 +276,7 @@ STATE, COUNT = {}, {}
 def gather():
     """The ledgers closed since the last time, with what changed in each."""
     last = int(rpc("ledger", ledger_index="closed")["ledger"]["ledger_index"])
-    for n in range(CHAIN[-1]["seq"] + 1 if CHAIN else 2, last + 1):
+    for n in range(CHAIN[-1]["seq"] + 1 if CHAIN else SERVER.get("first", 2), last + 1):
         head = rpc("ledger", ledger_index=n)["ledger"]
         r = rpc("ledger", ledger_index=n, transactions=True, expand=True, binary=True)
         txs = [{"blob": t.get("tx_blob"), "meta": t.get("meta_blob") or t.get("meta")} for t in r["ledger"].get("transactions") or []]
@@ -219,9 +299,25 @@ def gather():
             COUNT[k] = COUNT.get(k, 0) + 1
 
 
+def sets():
+    """The hash of the set each ledger was built from, as the server's log names it: it salts the order of the transactions, and may hold some
+    that came to nothing and are in no ledger."""
+    of, now = {}, None
+    for line in open(SERVER["log"], errors="replace"):
+        if "Building canonical tx set: " in line:
+            now = line.split("tx set: ")[1].strip()
+        elif "Built ledger #" in line and now:
+            of[int(line.split("Built ledger #")[1].split(":")[0])], now = now, None
+    return of
+
+
 def export():
     """The ledgers from the first one, as `export_chain.py` writes them."""
     gather()
+    of = sets()
+    for row in CHAIN:
+        if row["txs"] and row["seq"] in of:
+            row["set"] = of[row["seq"]]
     with gzip.open(OUT, "wt") as f:
         json.dump({"version": rpc("server_info")["info"]["build_version"], "network_id": 24199, "state": list(STATE["first"].items()), "ledgers": CHAIN}, f)
     if LAYOUT:

@@ -3,7 +3,8 @@
 
     money_drill.py <xrpld> <folder with keymoves-am.txt> <out.json.gz> [port] [seed] [steps] [kinds of vaults, by commas]
 
-One server alone (`lone.py`); WITHOUT=LendingProtocolV1_2 has vaults as they were before they were counted by their parts. Vaults of XRP, of dollars and of a token: open, with fees, with windows, closed-ended, in classes; what goes
+One server alone (`lone.py`); WITHOUT=LendingProtocolV1_2 has vaults as they were before they were counted by their parts. With EARN=1 too, most of them count interest
+by the second. Vaults of XRP, of dollars and of a token: open, with fees, with windows, closed-ended, in classes; what goes
 in, comes out, is clawed back; brokers with cover, with collateral ("secured": all of them) and for members of a domain only; loans paid
 on time, late, early, too much, impaired, called, liquidated, defaulted, sold;
 and stories of loans in trouble ("trouble"), which random steps rarely tell. What a step asks is random, and so is often refused: the refusal has to be the same too.
@@ -36,6 +37,9 @@ def cosigned(kind, who, other, **f):
         return {}, both.get("error_message")
     r = rpc("submit", tx_blob=both["tx_blob"])
     return r.get("tx_json", {}), r.get("engine_result")
+
+
+EARN = os.environ.get("EARN", "") != ""
 
 
 def run():
@@ -100,7 +104,9 @@ def world(kind, name, asset, G, owner, A, B, C, L):
     if name == "USD" and R.random() < 0.5:
         terms["Scale"] = R.choice((0, 2, 6, 9))
     if "LendingProtocolV1_2" in os.environ.get("WITHOUT", ""):    # the vaults of before: counted in one sum, interest when it comes
-        terms["AccountingMethod"] = 1
+        terms["AccountingMethod"] = 1 if not EARN or R.random() < 0.15 else 2
+        if terms["AccountingMethod"] == 2 and R.random() < 0.5:    # what such a network gives when nothing is said
+            del terms["AccountingMethod"]
     if R.random() < 0.3:
         terms["AssetsMaximum"] = str(int(R.choice((3000, 50_000, 10**6)) * unit))
     v = send("VaultCreate", owner, None, Asset=what, Fee=DEAR, **terms)
@@ -117,9 +123,10 @@ def world(kind, name, asset, G, owner, A, B, C, L):
         send("VaultDeposit", who, None, VaultID=vault, Amount=sum_(much), **pick(shares))
     close()
     brokers, loans = [], []
-    lends = kind.startswith(("closed", "secured", "trouble"))
+    earns = EARN and terms.get("AccountingMethod") != 1    # then a vault may lend that is always open
+    lends = kind.startswith(("closed", "secured", "trouble")) or earns
     if lends:
-        on = [None, R.choice(("same", "other", None))] if kind.startswith("closed") else ["same", "other"] if kind == "trouble" else ["same", "other", "private"]
+        on = [None, R.choice(("same", "other", None))] if not kind.startswith(("secured", "trouble")) else ["same", "other"] if kind == "trouble" else ["same", "other", "private"]
         for secured in on:
             more = {"ManagementFeeRate": R.choice((0, 100, 2500)), "CoverRateMinimum": R.choice((1000, 10_000)), "CoverRateLiquidation": R.choice((5000, 25_000, 100_000))}
             pledged = None
@@ -141,7 +148,7 @@ def world(kind, name, asset, G, owner, A, B, C, L):
                 continue
             send("LoanBrokerCoverDeposit", owner, None, LoanBrokerID=brokers[-1][0], Amount=sum_(400))
             close()
-    if kind == "rolling" or lends:
+    if "SubscriptionDate" in terms:
         wait_until(terms["SubscriptionDate"])
     for _ in range(STEPS // 4 if kind == "trouble" and brokers else 0):
         story(vault, *R.choice(brokers), what, sum_, name, G, owner, A, B, C, L)
@@ -164,7 +171,7 @@ def world(kind, name, asset, G, owner, A, B, C, L):
         send("LoanBrokerCoverWithdraw", owner, None, LoanBrokerID=b, Amount=sum_(100))
         send("LoanBrokerDelete", owner, None, LoanBrokerID=b)
         close()
-    if lends:
+    if "RedemptionDate" in terms:
         wait_until(terms["RedemptionDate"])
     for who in (A, B, C, L, owner):
         for s in shares:
