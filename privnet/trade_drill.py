@@ -62,6 +62,9 @@ def run():
 
 
 class World:
+    names = ("XRP", "USD", "EUR")
+    pairs = (("USD", "EUR"), ("XRP", "USD"), ("XRP", "EUR"))
+
     def __init__(self, G, *people):
         self.G, self.people = G, people
         self.pools, self.positions, self.offers = {}, [], []
@@ -74,10 +77,13 @@ class World:
             return str(max(1, int(v * 1_000_000)))
         return {"currency": n, "issuer": self.G.address, "value": f"{max(v, 1e-9):.{R.choice((2, 6, 9)) if v > 1 else 9}f}"}
 
+    def opener(self):
+        return self.people[-1]
+
     def open(self, kind):
-        """Pools of this kind for the three pairs, each at a price near one."""
-        L = self.people[-1]
-        for a, b in (("USD", "EUR"), ("XRP", "USD"), ("XRP", "EUR")):
+        """Pools of this kind for each pair, each at a price near one."""
+        L = self.opener()
+        for a, b in self.pairs:
             for k in CURVE if kind == "all" else [] if kind == "books" else [kind]:
                 price = R.uniform(0.8, 1.25) if k != "stable" else R.uniform(0.98, 1.02)
                 terms = {"product": {}, "ranges": {"FeeTier": R.randrange(0, 4)}, "stable": {"Amplification": R.choice((1, 10, 100, 2000))},
@@ -157,7 +163,7 @@ class World:
 
     def trade(self, who):
         """An offer, near the price or far, plain or with conditions."""
-        a, b = R.sample(("XRP", "USD", "EUR"), 2)
+        a, b = R.sample(self.names, 2)
         v = some(R.choice((50, 3000)))
         price = R.choice((R.uniform(0.7, 1.4), R.uniform(0.97, 1.03), R.uniform(0.2, 3)))
         f = {"TakerPays": self.sum(a, v), "TakerGets": self.sum(b, v * price)}
@@ -182,12 +188,13 @@ class World:
 
     def pay(self, who):
         """From one currency into another, by the book between them or by two."""
-        a, b = R.sample(("XRP", "USD", "EUR"), 2)
-        third = next(x for x in ("XRP", "USD", "EUR") if x not in (a, b))
+        a, b = R.sample(self.names, 2)
+        left = [x for x in self.names if x not in (a, b)]
+        third = left[0] if len(left) == 1 else R.choice(left)
         v = some(R.choice((50, 5000)))
         to = R.choice(self.people)
         f = {"Destination": to.address, "Amount": self.sum(b, v), "SendMax": self.sum(a, v * R.uniform(0.9, 2)), "Flags": 0}
-        hop = {"currency": "XRP"} if third == "XRP" else {"currency": third, "issuer": self.G.address}
+        hop = self.what(third)
         paths = R.choice(([], [[hop]], [[hop]]))
         if a != "XRP" or paths or b != "XRP":
             if paths:
@@ -201,6 +208,20 @@ class World:
         if R.random() < 0.25:
             f["Flags"] |= 0x40000    # at this quality or better
         send("Payment", who, None, **f)
+
+    def claw(self, pool, who):
+        """The issuer takes back what somebody has in a pool."""
+        kind, a, b = pool
+        f = self.pair(a, b, kind)
+        if R.random() < 0.5 and a != "XRP":
+            f["Asset"], f["Asset2"] = f["Asset2"], f["Asset"]
+        if f["Asset"] == {"currency": "XRP"}:
+            f["Asset"], f["Asset2"] = f["Asset2"], f["Asset"]
+        if R.random() < 0.6:
+            f["Amount"] = dict(self.sum("USD", some(2000)), currency=f["Asset"]["currency"])
+        if "issuer" in f["Asset2"] and R.random() < 0.4:
+            f["Flags"] = 1
+        send("AMMClawback", self.G, None, Holder=who.address, **f)
 
     def step(self):
         who = R.choice(self.people)
@@ -234,17 +255,7 @@ class World:
                 f["Amplification"] = R.choice((1, 9, 11, 95, 105, 1900, 2100))
             send("AMMVote", who, None, TradingFee=R.randrange(0, 1001), **f)
         elif k < 0.985:
-            kind, a, b = R.choice(pools)
-            f = self.pair(a, b, kind)
-            if R.random() < 0.5 and a != "XRP":
-                f["Asset"], f["Asset2"] = f["Asset2"], f["Asset"]
-            if f["Asset"] == {"currency": "XRP"}:
-                f["Asset"], f["Asset2"] = f["Asset2"], f["Asset"]
-            if R.random() < 0.6:
-                f["Amount"] = dict(self.sum("USD", some(2000)), currency=f["Asset"]["currency"])
-            if "issuer" in f["Asset2"] and R.random() < 0.4:
-                f["Flags"] = 1
-            send("AMMClawback", self.G, None, Holder=who.address, **f)
+            self.claw(R.choice(pools), who)
         elif k < 0.988:
             send("AMMDelete", who, None, **self.pair(*(lambda p: (p[1], p[2], p[0]))(R.choice(pools))))
         elif k < 0.993:
