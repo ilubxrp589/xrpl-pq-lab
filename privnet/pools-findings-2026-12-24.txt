@@ -1,0 +1,31 @@
+
+1. A price that goes through the end of a range
+   down, refused at tick 0, liquidity 276871; from there one after the other: 50: SUCCESS, 100: SUCCESS, 150: INVARIANT_FAILED, 200: INVARIANT_FAILED, 250: INVARIANT_FAILED, 300: INVARIANT_FAILED, 400: INVARIANT_FAILED, 500: INVARIANT_FAILED, 750: INVARIANT_FAILED, 1000: INVARIANT_FAILED, 1500: INVA
+   down, refused at tick 19, liquidity 210176; from there one after the other: 50: INVARIANT_FAILED, 100: INVARIANT_FAILED, 150: INVARIANT_FAILED, 200: INVARIANT_FAILED, 250: INVARIANT_FAILED, 300: INVARIANT_FAILED, 400: INVARIANT_FAILED, 500: INVARIANT_FAILED, 750: SUCCESS, 1000: SUCCESS, 1500: SUC
+   down  tecINVARIANT_FAILED     2
+   down  tesSUCCESS              38
+   up    tesSUCCESS              40
+   its lender leaves:
+   the pool has [('23972.10750867511', 'EUR'), ('16198.17440524196', 'USD')] | out: tecINVARIANT_FAILED
+   the pool has [('23972.10750867511', 'EUR'), ('16198.17440524196', 'USD')] | out: tesSUCCESS
+
+3. A pool that somebody makes, lends to, and leaves, with no trade between
+   after lending 1,000 and 1,000 the pool has [('1000', 'USD'), ('1000', 'GBP')]
+   all out: tesSUCCESS | the pool has [('0.0147708826353', 'USD'), ('0.0147708826353', 'GBP')] | positions: 0
+   deleted: tecINTERNAL
+
+2. A pool of bins with one side used up
+   USD/CHF: the pool has [('706.9546254593112', 'CHF'), ('735.786664674058', 'USD')]; K wants all out of bin +1: tecINVARIANT_FAILED
+   EUR/GBP: the pool has [('46.6582225349351', 'GBP'), ('1182.943221704501', 'EUR')]; K wants all out of bin +1: tecINVARIANT_FAILED
+   2 of 50 such withdrawals refused
+  AMMBinCreate            tesSUCCESS                  30
+  AMMCreate               tesSUCCESS                  12
+  AMMDelete               tecINTERNAL                 1
+  AMMDeposit              tesSUCCESS                  53
+  AMMWithdraw             tecINVARIANT_FAILED         3
+  AMMWithdraw             tesSUCCESS                  50
+  AccountSet              tesSUCCESS                  1
+  Payment                 tecINVARIANT_FAILED         22
+  Payment                 tecPATH_DRY                 3
+  Payment                 tesSUCCESS                  209
+  TrustSet                tesSUCCESS                  16

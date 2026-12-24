@@ -1,0 +1,24 @@
+== seed 1
+pool of EUR and USD; what it has over what it owes: 0.059990 EUR, 0.059990 USD
+swap 0: 358 EUR in: tecINVARIANT_FAILED; tick 0 to 0, price root 1.000000000 to 1.000000000, liquidity 276871 to 276871 (ranges there: 276871); spare 0.059990 EUR, 0.059990 USD
+swap 1: 1941 EUR in: tecINVARIANT_FAILED; tick 0 to 0, price root 1.000000000 to 1.000000000, liquidity 276871 to 276871 (ranges there: 276871); spare 0.059990 EUR, 0.059990 USD
+swap 11: 2677 EUR in: tesSUCCESS; tick 111 to -124, price root 1.005612224 to 0.993835410, liquidity 210176 to 210176 (ranges there: 210176); spare 100.408598 EUR, -99.811018 USD   <-- the books break here
+swap 31: 301 EUR in: tecINVARIANT_FAILED; tick -12 to -12, price root 0.999434372 to 0.999434372, liquidity 276871 to 276871 (ranges there: 276871); spare 101.321798 EUR, -98.810118 USD
+swap 32: 302 EUR in: tecINVARIANT_FAILED; tick -12 to -12, price root 0.999434372 to 0.999434372, liquidity 276871 to 276871 (ranges there: 276871); spare 101.321798 EUR, -98.810118 USD
+swap 33: 168 EUR in: tecINVARIANT_FAILED; tick -12 to -12, price root 0.999434372 to 0.999434372, liquidity 276871 to 276871 (ranges there: 276871); spare 101.321798 EUR, -98.810118 USD
+swap 34: 1122 EUR in: tecINVARIANT_FAILED; tick -12 to -12, price root 0.999434372 to 0.999434372, liquidity 276871 to 276871 (ranges there: 276871); spare 101.321798 EUR, -98.810118 USD
+swap 35: 856 EUR in: tecINVARIANT_FAILED; tick -12 to -12, price root 0.999434372 to 0.999434372, liquidity 276871 to 276871 (ranges there: 276871); spare 101.321798 EUR, -98.810118 USD
+at the end: spare 104.428798 EUR, -94.348218 USD
+== seed 2
+pool of EUR and USD; what it has over what it owes: 0.059990 EUR, 0.059990 USD
+swap 0: 447 EUR in: tecINVARIANT_FAILED; tick 0 to 0, price root 1.000000000 to 1.000000000, liquidity 276871 to 276871 (ranges there: 276871); spare 0.059990 EUR, 0.059990 USD
+swap 1: 2843 EUR in: tecINVARIANT_FAILED; tick 0 to 0, price root 1.000000000 to 1.000000000, liquidity 276871 to 276871 (ranges there: 276871); spare 0.059990 EUR, 0.059990 USD
+swap 3: 2715 EUR in: tesSUCCESS; tick 26 to -212, price root 1.001331881 to 0.989477497, liquidity 210176 to 210176 (ranges there: 210176); spare 100.368998 EUR, -99.944518 USD   <-- the books break here
+at the end: spare 103.969398 EUR, -93.843318 USD
+== seed 3
+pool of EUR and USD; what it has over what it owes: 0.059990 EUR, 0.059990 USD
+swap 0: 323 EUR in: tecINVARIANT_FAILED; tick 0 to 0, price root 1.000000000 to 1.000000000, liquidity 276871 to 276871 (ranges there: 276871); spare 0.059990 EUR, 0.059990 USD
+swap 1: 329 USD in: tesSUCCESS; tick 0 to 26, price root 1.000000000 to 1.001327124, liquidity 276871 to 210176 (ranges there: 210176); spare 0.059990 EUR, 0.092890 USD
+swap 2: 260 EUR in: tecINVARIANT_FAILED; tick 26 to 26, price root 1.001327124 to 1.001327124, liquidity 210176 to 210176 (ranges there: 210176); spare 0.059990 EUR, 0.092890 USD
+swap 3: 2026 EUR in: tesSUCCESS; tick 26 to -147, price root 1.001327124 to 0.992692521, liquidity 210176 to 210176 (ranges there: 210176); spare 100.300098 EUR, -99.944618 USD   <-- the books break here
+at the end: spare 104.653198 EUR, -94.019018 USD
