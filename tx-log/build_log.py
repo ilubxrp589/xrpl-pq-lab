@@ -1198,6 +1198,7 @@ def overlay_transactions(d):
              "KA": "offers, payments, settings, signer lists, checks, lines", "KA0": "offers, payments, settings, signer lists, checks, lines, our engine before it had their rules",
              "KB": "NFTs, tokens, credentials, identities, prices, domains", "KB0": "NFTs, tokens, credentials, identities, prices, domains, our engine before it had their rules",
              "KC": "escrows, channels, pools, vaults, loan terms", "KC0": "escrows, channels, pools, vaults, loan terms, our engine before it had their rules",
+             "KD": "what costs more than the usual fee", "KD0": "what costs more than the usual fee, our engine before it knew",
              "PF": "a transaction's other signatures by every algorithm, our engine after the fix"}.get(d["net"], "the overlay of pending transactions")
     if d["net"] == "PF" and "N13" not in d["notes"]["expected"]:
         about += " of one of its two holes"

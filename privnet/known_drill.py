@@ -4,21 +4,24 @@ amendments add to them (OfferQualifiers, MPTStructuredData, VaultContinuousAccru
 fixTokenEscrowV1_1), and whether our engine says beforehand what the ledger will make of them. On private networks of OUR merge
 of XRPLF's public branches, NOT AlphaNet's build; our engine is branch pq/alphanet-own-rules.
 
-    known_drill.py --net KA|KB|KC|KA0|KB0|KC0 --dir <drill dir> --servers <xrpld builds> --r0home <RISC0_HOME>
+    known_drill.py --net KA|KB|KC|KD|KA0|KB0|KC0|KD0 --dir <drill dir> --servers <xrpld builds> --r0home <RISC0_HOME>
 
 KA   offers, payments, an account's settings, signer lists, checks, lines.
 KB   NFTs, tokens, clawback, credentials, identities, prices, domains, preauthorization, tickets.
 KC   escrows, channels, pools, vaults, what a loan broker lends on.
+KD   what costs more than the usual fee: an escrow's code, the fuel to run it, many instalments of a loan at once.
 ...0 the same rows and the same expected results with our engine before it had these rules (its commit 75e71a15).
 
 Expected: TABLE. What xrpld answers was written before the first run, from its code (each type's `.cpp`). Where our engine can
 say the result beforehand and where not (`says(code, False)`: it says that it cannot) was corrected after a first run.
 """
+import time
+
 import clawback_drill as cd
 from firewall_drill import Cast, close_time
 from keymoves_drill import AM, NOT_AM, Acct
 from options_drill import says
-from second_signer_drill import final, held
+from second_signer_drill import created, final, held
 
 FEE = 1000
 OK, SEEN, BAD, NO = says("tesSUCCESS"), says("tesSUCCESS", False), final("temMALFORMED"), says("tecNO_PERMISSION")
@@ -101,7 +104,12 @@ KC = {
     "B1": ("lent on nothing", BAD), "B2": ("sold before it is called", BAD), "B3": ("a bonus above 15%", BAD), "B4": ("one source of prices twice", BAD), "B5": ("prices of any age", BAD),
     "B6": ("no such vault", silent("tecNO_ENTRY")), "B7": ("collateral in and out", FLAG), "B8": ("at least so much, nothing sold", BAD), "B9": ("called, and impaired", FLAG),
     "B10": ("more collateral for no loan", silent("tecNO_ENTRY")), "B11": ("terms changed", final("temINVALID"))}
-ALL = {"KA": KA, "KB": KB, "KC": KC}
+KD = {
+    "D1": ("an escrow with code, the fee a drop short", held("telINSUF_FEE_P")), "D2": ("an escrow whose code says yes, at its exact fee", SEEN),
+    "D3": ("finished without fuel", final("tefBYTECODE_NOT_INCLUDED")), "D4": ("finished, the fee a drop short for the fuel", held("telINSUF_FEE_P")),
+    "D5": ("finished, at the exact fee", silent("tesSUCCESS")), "D6": ("an escrow whose code says no", SEEN), "D7": ("finished: the code refuses", silent("tecBYTECODE_REJECTED")),
+    "D8": ("a hundred instalments paid at once, the fee a drop short", held("telINSUF_FEE_P")), "D9": ("the same at the exact fee", silent("tesSUCCESS"))}
+ALL = {"KA": KA, "KB": KB, "KC": KC, "KD": KD}
 
 
 def cast(d):
@@ -413,13 +421,55 @@ def run_KC(d):
     d.save()
 
 
+def program(answer):
+    """The smallest escrow program: `escrow_finish` returns `answer` (0 or 1). As XRPLF's own test writes it."""
+    return "0061736D01000000" "0105016000017F" "03020100" "071101" "0D" "657363726F775F66696E697368" "0000" f"0A06010400410{answer}0B"
+
+
+def run_KD(d):
+    c, money, m, one = begin(d, KD)
+    G, A, B, Z, X = c.more
+    # ---- a loan of 200 instalments, for later
+    opens = close_time(d) + 60
+    ids = {}
+
+    def made(what, tx, kind):
+        ids[kind] = created(d.setup(what, tx), kind)[0]["LedgerIndex"]
+        return ids[kind]
+    v = made("a vault", d.tx("VaultCreate", A, fee=d.reserve_inc, Asset=XRP, VaultKind=1, SubscriptionDate=opens, RedemptionDate=opens + 365 * 86400), "Vault")
+    d.setup("B pays in", d.tx("VaultDeposit", B, fee=FEE, VaultID=v, Amount="50000000"))
+    b = made("a broker", d.tx("LoanBrokerSet", A, fee=FEE, VaultID=v), "LoanBroker")
+    # ---- escrows that code releases
+    yes, no = program(1), program(0)
+    price = 100 + 5 * (len(yes) // 2)
+    lock = lambda rid, code, fee, **f: one(rid, "EscrowCreate", A, fee=fee, Destination=B.address, Amount="5000000", CancelAfter=close_time(d) + 5000, Bytecode=code, **f)  # noqa: E731
+    first = lock("D2", yes, price)["sequence"]
+    second = lock("D6", no, price)["sequence"]
+    done = lambda rid, seq, fee, **f: one(rid, "EscrowFinish", B, fee=fee, Owner=A.address, OfferSequence=seq, **f)  # noqa: E731
+    done("D3", first, FEE)
+    done("D5", first, 10 + 1000, Gas=1000)
+    done("D7", second, 10 + 1000, Gas=1000)
+    while close_time(d) <= opens:
+        time.sleep(2)
+    loan = made("A lends X 1 XRP in 200 parts", c.second({"TransactionType": "LoanSet", "Counterparty": X.address, "LoanBrokerID": b, "PrincipalRequested": "1000000",
+                                                         "PaymentTotal": 200, "PaymentInterval": 86400}, A, [X]), "Loan")
+    d.setup("X has XRP to pay with", d.tx("Payment", A, fee=FEE, Destination=X.address, Amount="5000000"))
+    pay = lambda rid, fee: one(rid, "LoanPay", X, fee=fee, LoanID=loan, Amount="500000")  # noqa: E731
+    pay("D9", 200)
+    # Last: our engine keeps what it holds.
+    lock("D1", yes, price - 1)
+    done("D4", second, 10 + 999, Gas=1000)
+    pay("D8", 199)
+    d.save()
+
+
 cd.ROWS.clear()
 cd.RULES.clear()
 cd.NETS.clear()
 for i, (n, table) in enumerate(ALL.items()):
     for z, checker, what in (("", "pq_mempool_check_own", ""), ("0", "pq_mempool_check_before", ", our engine before it had these rules")):
         cd.NETS[n + z] = ("xrpld-compose-1221", 18100 + 100 * i + (50 if z else 0), AM, NOT_AM, checker, [])
-        cd.WHAT[n + z], cd.EXPECTED_ROWS[n + z], cd.RUNS[n + z] = "types the main network has too" + what, len(table), {"KA": run_KA, "KB": run_KB, "KC": run_KC}[n]
+        cd.WHAT[n + z], cd.EXPECTED_ROWS[n + z], cd.RUNS[n + z] = "types the main network has too" + what, len(table), {"KA": run_KA, "KB": run_KB, "KC": run_KC, "KD": run_KD}[n]
 
 if __name__ == "__main__":
     import sys

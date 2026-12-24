@@ -29,6 +29,22 @@ it, and ran everything again; the table is that run.
 | KC | Escrows, channels, pools, vaults, loan terms | 62 | 38 | 38 | 0 | 14 of 24 |
 | | **All** | **207** | **117** | **116** | **0** | **74 of 90** |
 
+## Where the fee is not the usual one (KD)
+
+Added the same evening, on a network of its own: 9 of 9 rows as expected. An escrow on AlphaNet can carry a small program that decides whether it is
+released. We made two with a program of 46 bytes each, written as XRPLF's own test writes it: one always answers yes, one always no.
+
+| What | Fee | xrpld | Our engine before | Now |
+|---|---|---|---|---|
+| An escrow with code, 46 bytes | exact: 330 drops | `tesSUCCESS` | Valid | Valid |
+| the same | a drop less | `telINSUF_FEE_P` | Valid | Held |
+| finished without fuel | | `tefBYTECODE_NOT_INCLUDED` | Valid | Invalid |
+| finished with 1,000 units of fuel, the code says yes | exact: 1,010 drops | `tesSUCCESS` | Valid | Valid |
+| finished, the code says no | exact: 1,010 drops | `tecBYTECODE_REJECTED` | Valid | Valid |
+| finished | a drop less | `telINSUF_FEE_P` | Valid | Held |
+| 100 of a loan's 200 instalments paid at once | exact: 200 drops | `tesSUCCESS` | Valid | Valid |
+| the same | a drop less | `telINSUF_FEE_P` | Valid | Held |
+
 ## Checked against our own past as well
 
 We ran every transaction of our earlier drills through the new checks: 4,343 of them, of which XRPLF's code had taken 2,973 for a ledger. None of
@@ -43,5 +59,5 @@ post-quantum key was refused. (Left out: transactions with confidential amounts,
 
 ## To run it
 
-`known_drill.py --net KA`, `KB` or `KC` (add `0` for the engine before). Records with every transaction's bytes:
-`drill-transactions-2026-12-23-known-types-{ka,kb,kc}.json`.
+`known_drill.py --net KA`, `KB`, `KC` or `KD` (add `0` for the engine before). Records with every transaction's bytes:
+`drill-transactions-2026-12-23-known-types-{ka,kb,kc,kd}.json`.
