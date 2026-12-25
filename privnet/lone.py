@@ -5,6 +5,7 @@ AlphaNet's build. Accounts are throwaway ones of a run.
 
     lone.drill(xrpld, folder with keymoves-am.txt, out.json.gz, port, run, more_amendments=())
 """
+import itertools
 import gzip
 import hashlib
 import json
@@ -246,6 +247,16 @@ def txid(t):
     return SHA(b"TXN\0" + bytes.fromhex(t["blob"]))
 
 
+def flags_at(b):
+    """Where a transaction's Flags are, or would be, and whether it has them: behind its fields of two bytes and its network."""
+    i = 0
+    while b[i] >> 4 == 1:
+        i += 3 if b[i] & 15 else 4
+    if b[i] == 0x21:
+        i += 5
+    return i, b[i] == 0x22
+
+
 def tree(items):
     """The root of a ledger's transaction tree: (id, transaction) with its metadata."""
     def node(some, depth):
@@ -281,11 +292,23 @@ def gather():
         r = rpc("ledger", ledger_index=n, transactions=True, expand=True, binary=True)
         txs = [{"blob": t.get("tx_blob"), "meta": t.get("meta_blob") or t.get("meta")} for t in r["ledger"].get("transactions") or []]
         if tree([(txid(t), t) for t in txs]) != head["transaction_hash"]:
-            for t in txs:    # filed under the id it had before the flag of an inner transaction was added (bytes 8 to 12: Flags)
+            # A contract's may be filed under the id it had before the flag of an inner transaction was added.
+            # The server names each by what it is now. If a call handed it over in bytes, they are in the call; else the ids that make the tree are found by trying.
+            ways, calls = [], [t["blob"].upper() for t in txs if t["blob"].startswith("12006C")]
+            for t in txs:
                 b = bytes.fromhex(t["blob"])
-                if b[8:13] == bytes.fromhex("2240000000"):
-                    t["hash"] = SHA(b"TXN\0" + b[:8] + bytes.fromhex("2200000000") + b[13:]).hex().upper()
-            same = tree([(bytes.fromhex(t["hash"]) if "hash" in t else txid(t), t) for t in txs]) == head["transaction_hash"]
+                i, has = flags_at(b)
+                flags = int.from_bytes(b[i + 1:i + 5], "big") if has else 0
+                before = [b]
+                if flags & 0x40000000:
+                    before += [b[:i + 1] + (flags & ~0x40000000).to_bytes(4, "big") + b[i + 5:]] + ([b[:i] + b[i + 5:]] if flags == 0x40000000 else [])
+                handed = [x for x in before if any(x.hex().upper() in c for c in calls)] if len(before) > 1 else []
+                ways.append([SHA(b"TXN\0" + x) for x in handed[:1] or before])
+            right = next((w for w in itertools.product(*ways) if tree(list(zip(w, txs))) == head["transaction_hash"]), None)
+            same = right is not None
+            for t, i in zip(txs, right or ()):
+                if i != txid(t):
+                    t["hash"] = i.hex().upper()
             print(f"  ledger {n}: its transactions' hashes do not make its transaction tree; with the id a contract's transaction had before its flag: {same}")
             assert same
         now = entries(n)
